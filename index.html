@@ -241,7 +241,7 @@ td.c,th.c{text-align:left}
   <h2>Regras da troca</h2>
   <ul>
    <li>Até 3 jogadores de cada lado.</li>
-   <li>Só entra jogador com contrato com o clube em 2027. Emprestado por outro clube não pode ser negociado por quem só tem o empréstimo, e quem tem contrato até 31/12/2026 sem renovação registrada fica de fora.</li>
+   <li>Só entra jogador com contrato com o clube em 2027. Quem tem contrato até dez/26 sem renovação registrada não aparece, e emprestado por outro clube não pode ser negociado por quem só tem o empréstimo.</li>
    <li>Os elencos já levam em conta as voltas de empréstimo e as saídas confirmadas.</li>
   </ul>
   <h2>De onde vêm os dados</h2>
@@ -284,6 +284,8 @@ const SETOR = p => p === 'GOL' ? 'GOL' : ['ZAG','LD','LE'].includes(p) ? 'DEF' :
 const SETORN = {GOL:'Goleiros',DEF:'Defensores',MEI:'Meio-campistas',ATA:'Atacantes'};
 const REF = new Date(2027, 0, 1);
 const dataDe = s => s && s.length === 8 ? new Date(+s.slice(0,4), +s.slice(4,6)-1, +s.slice(6,8)) : null;
+const MESES = ['jan','fev','mar','abr','mai','jun','jul','ago','set','out','nov','dez'];
+const ctFmt = s => s && s.length === 8 ? MESES[+s.slice(4,6)-1] + '/' + s.slice(2,4) : 'n/d';
 const fmtData = s => s && s.length === 8 ? s.slice(6,8)+'/'+s.slice(4,6)+'/'+s.slice(0,4) : '';
 
 function toast(m){ const t=$('#toast'); t.textContent=m; t.classList.add('on'); clearTimeout(t._t); t._t=setTimeout(()=>t.classList.remove('on'),2200); }
@@ -305,7 +307,7 @@ TT.clubes.forEach(c => {
     j.vm = Math.max(v, 50) / 1000;
     j.pts = Math.round(j.vm * j.fi * j.fc * 10) / 10;
     if (st === 'emp') j.bloq = 'Emprestado pelo ' + (emp || 'clube de origem') + ' até ' + fmtData(ate) + ': não pode ser negociado por este clube.';
-    else if (dc && dc < REF) j.bloq = 'Contrato até ' + fmtData(ct) + ', sem renovação registrada.';
+    if (dc && dc < REF) j.fim = true;   // contrato acaba em 2026: fora do experimento
     J[id] = j;
     return j;
   });
@@ -316,7 +318,7 @@ const COD = TT.clubes.map(c => c.cod);
 const S = { a:'FLA', b:'VAS', selA:[], selB:[], filtro:{a:'', b:''}, setor:{a:'TUDO', b:'TUDO'} };
 
 function avatar(j, cls='av'){
-  if (FOTOS.has(j.id)) return `<img class="${cls}" src="fotos/${j.id}.png" alt="" loading="lazy">`;
+  if (FOTOS.has(j.id)) return `<img class="${cls}" src="fotos/${j.id}.webp" alt="" loading="lazy">`;
   const p = j.n.split(' ').filter(Boolean);
   const ini = (p[0][0] + (p.length > 1 ? p[p.length-1][0] : (p[0][1]||''))).toUpperCase();
   return `<span class="ini">${esc(ini)}</span>`;
@@ -324,14 +326,13 @@ function avatar(j, cls='av'){
 function subJ(j){
   const a = [j.p];
   if (j.idade != null) a.push(j.idade + ' anos');
-  a.push(j.ct ? 'até ' + j.ct.slice(0,4) : 'contrato n/d');
+  a.push(j.ct ? ctFmt(j.ct) : 'contrato n/d');
   return a.join(' · ');
 }
 function tagJ(j){
   if (j.st === 'novo') return '<span class="tag novo">chegou</span>';
   if (j.st === 'volta') return '<span class="tag volta">voltou</span>';
   if (j.st === 'emp') return '<span class="tag emp">emprestado</span>';
-  if (j.bloq) return '<span class="tag fim">sem contrato 2027</span>';
   return '';
 }
 
@@ -377,6 +378,7 @@ function renderLado(lado){
     const q = S.filtro[lado].normalize('NFD').replace(/[̀-ͯ]/g,'').toLowerCase();
     let ult = '';
     c.lista.forEach(j => {
+      if (j.fim) return;
       const st = SETOR(j.p);
       if (S.setor[lado] !== 'TUDO' && st !== S.setor[lado]) return;
       if (q && !j.n.normalize('NFD').replace(/[̀-ͯ]/g,'').toLowerCase().includes(q)) return;
@@ -479,7 +481,7 @@ function atualizaHash(){
 function leHash(){
   const m = location.hash.match(/^#t=(.+)$/); if (!m) return;
   const [pa, pb] = decodeURIComponent(m[1]).split('~');
-  const parse = p => { if (!p) return null; const [cod, ids] = p.split('-'); if (!CL[cod]) return null; return {cod, ids: (ids || '').split('.').map(Number).filter(id => J[id] && J[id].clube === cod && !J[id].bloq).slice(0, MAX)}; };
+  const parse = p => { if (!p) return null; const [cod, ids] = p.split('-'); if (!CL[cod]) return null; return {cod, ids: (ids || '').split('.').map(Number).filter(id => J[id] && J[id].clube === cod && !J[id].bloq && !J[id].fim).slice(0, MAX)}; };
   const A = parse(pa), B = parse(pb);
   if (A) { S.a = A.cod; S.selA = A.ids; }
   if (B && (!A || B.cod !== A.cod)) { S.b = B.cod; S.selB = B.ids; }
@@ -530,7 +532,7 @@ async function gerarCard(){
   const ca = CL[S.a], cb = CL[S.b];
   const [ea, eb, logo] = await Promise.all([carregaImg(escudo(ca)), carregaImg(escudo(cb)), carregaImg('marca-c.png')]);
   const fotos = {};
-  await Promise.all([...S.selA, ...S.selB].map(async id => { if (FOTOS.has(id)) fotos[id] = await carregaImg('fotos/' + id + '.png'); }));
+  await Promise.all([...S.selA, ...S.selB].map(async id => { if (FOTOS.has(id)) fotos[id] = await carregaImg('fotos/' + id + '.webp'); }));
   g.fillStyle = '#fff'; g.fillRect(0, 0, W, H);
   g.fillStyle = '#400078'; g.fillRect(0, 0, W, 14);
   // título
@@ -561,7 +563,7 @@ async function gerarCard(){
       let nome = j.n; while (g.measureText(nome).width > 470 && nome.length > 4) nome = nome.slice(0, -2) + '…';
       g.fillText(nome, cx, y + 2*r0 + 36);
       g.fillStyle = '#5b5765'; g.font = '500 22px Poppins';
-      g.fillText(POSN[j.p] + (j.idade != null ? ' · ' + j.idade + ' anos' : '') + (j.ct ? ' · até ' + j.ct.slice(0,4) : ''), cx, y + 2*r0 + 64);
+      g.fillText(POSN[j.p] + (j.idade != null ? ' · ' + j.idade + ' anos' : '') + (j.ct ? ' · ' + ctFmt(j.ct) : ''), cx, y + 2*r0 + 64);
     });
   };
   desenhaLado(S.selA, ex[0]); desenhaLado(S.selB, ex[1]);
@@ -650,10 +652,11 @@ function renderElencos(){
   const ec = $('#eClubes'); ec.innerHTML = '';
   TT.clubes.forEach(c => { const b = el('button', EC === c.cod ? 'on' : '', `<img class="esc" src="${escudo(c)}" width="26" height="26" alt="${esc(c.nome)}">`); b.title = c.nome; b.onclick = () => { EC = c.cod; renderElencos(); }; ec.appendChild(b); });
   const c = CL[EC];
-  const linhas = c.lista.map(j => `<tr><td class="c" style="display:flex;align-items:center;gap:8px">${avatar(j)}<span><b>${esc(j.n)}</b>${tagJ(j)}</span></td><td class="c">${POSN[j.p] || j.p}</td><td>${j.idade ?? '–'}</td><td class="c">${esc(j.nac.split('/')[0] || '–')}</td><td>${j.ct ? fmtData(j.ct) : 'n/d'}</td><td>${j.v ? '€' + num(j.v/1000, j.v < 1000 ? 2 : 1) + ' mi' : '–'}</td><td><b>${num(j.pts)}</b></td></tr>`).join('');
-  $('#eTabela').innerHTML = `<h2 style="display:flex;align-items:center;gap:8px"><img class="esc" src="${escudo(c)}" width="30" height="30" alt="">${esc(c.nome)} <span class="miud" style="font-weight:500">${c.lista.length} jogadores</span></h2>
-   <table><thead><tr><th class="c">Jogador</th><th class="c">Posição</th><th>Idade*</th><th class="c">Nacionalidade</th><th>Contrato até</th><th>Valor de mercado</th><th>Pontos de troca</th></tr></thead><tbody>${linhas}</tbody></table>
-   <p class="miud">*Idade em 1º/1/2027.</p>`;
+  const fora = c.lista.filter(j => j.fim);
+  const linhas = c.lista.filter(j => !j.fim).map(j => `<tr><td class="c" style="display:flex;align-items:center;gap:8px">${avatar(j)}<span><b>${esc(j.n)}</b>${tagJ(j)}</span></td><td class="c">${POSN[j.p] || j.p}</td><td>${j.idade ?? '–'}</td><td class="c">${esc(j.nac.split('/')[0] || '–')}</td><td>${ctFmt(j.ct)}</td><td>${j.v ? '€' + num(j.v/1000, j.v < 1000 ? 2 : 1) + ' mi' : '–'}</td><td><b>${num(j.pts)}</b></td></tr>`).join('');
+  $('#eTabela').innerHTML = `<h2 style="display:flex;align-items:center;gap:8px"><img class="esc" src="${escudo(c)}" width="30" height="30" alt="">${esc(c.nome)} <span class="miud" style="font-weight:500">${c.lista.length - fora.length} jogadores</span></h2>
+   <table><thead><tr><th class="c">Jogador</th><th class="c">Posição</th><th>Idade*</th><th class="c">Nacionalidade</th><th>Contrato</th><th>Valor de mercado</th><th>Pontos de troca</th></tr></thead><tbody>${linhas}</tbody></table>
+   <p class="miud">*Idade em 1º/1/2027.${fora.length ? ' Fora do Troca-Troca por contrato até dez/26 sem renovação registrada: ' + fora.map(j => esc(j.n)).join(', ') + '.' : ''}</p>`;
 }
 
 // ---------- geral ----------
