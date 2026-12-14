@@ -181,6 +181,7 @@ td.c,th.c{text-align:left}
  <nav class="tabs" role="tablist">
   <button class="tab on" data-p="troca">Troca-Troca</button>
   <button class="tab" data-p="mercado">Mercado</button>
+  <button class="tab" data-p="livres">Livres</button>
   <button class="tab" data-p="elencos">Elencos</button>
   <button class="tab" data-p="como">Como funciona</button>
  </nav>
@@ -210,6 +211,16 @@ td.c,th.c{text-align:left}
   </div>
   <div class="mercGrid" id="mLista"></div>
   <p class="miud" style="margin-top:14px">Só entra movimentação confirmada e registrada. Fonte: Transfermarkt, consulta em <span class="dtAtu"></span>. "Valor não divulgado" quer dizer que a transferência foi confirmada sem valor público.</p>
+ </section>
+
+ <section class="painel" id="p-livres">
+  <div class="resumo" id="lResumo" style="grid-template-columns:repeat(3,minmax(0,1fr))"></div>
+  <div class="barra">
+   <div class="seg" id="lTipo"><button data-t="tudo" class="on">Todos</button><button data-t="fim">Contrato até dez/26</button><button data-t="livre">Já sem clube</button></div>
+   <div class="seg" id="lSetor"><button data-s="TUDO" class="on">Todos</button><button data-s="GOL">GOL</button><button data-s="DEF">DEF</button><button data-s="MEI">MEI</button><button data-s="ATA">ATA</button></div>
+  </div>
+  <div class="card"><div class="tabwrap" id="lTabela"></div></div>
+  <p class="miud" style="margin-top:10px">Contrato até dez/26: jogadores dos 22 clubes com contrato terminando em dezembro de 2026, sem renovação registrada, que saem de graça se nada mudar. Já sem clube: jogadores livres no mercado segundo o Transfermarkt, com valor de mercado a partir de € 100 mil para quem jogou a Série A, € 250 mil para quem jogou a Série B e € 500 mil para os demais brasileiros. Fonte: Transfermarkt, consulta em <span class="dtAtu"></span>.</p>
  </section>
 
  <section class="painel" id="p-elencos">
@@ -646,6 +657,31 @@ function renderMercado(){
 function euro(x){ const n = parseFloat(x.replace(/[^\d.]/g,'')); return isNaN(n) ? x : '€ ' + n.toLocaleString('pt-BR', {maximumFractionDigits: 2}) + (/mil/.test(x) ? ' mil' : ' mi'); }
 function codDe(nome){ const c = TT.clubes.find(k => k.nome === nome); return c ? c.cod : COD[0]; }
 
+// ---------- livres ----------
+const L = {tipo: 'tudo', setor: 'TUDO'};
+const ORIG = {A: 'jogou a Série A', B: 'jogou a Série B', BR: 'brasileiro'};
+function renderLivres(){
+  const lv = TT.livres || [];
+  const nf = lv.filter(r => r[9] === 'fim').length, nl = lv.length - nf;
+  const top = lv[0];
+  $('#lResumo').innerHTML = `<div class="card"><h3>Contrato até dez/26</h3><div class="dest">${nf}</div><div class="miud">nos 22 clubes, sem renovação registrada</div></div>
+   <div class="card"><h3>Já sem clube</h3><div class="dest">${nl}</div><div class="miud">livres no mercado</div></div>
+   <div class="card"><h3>Maior valor de mercado</h3>${top ? `<div class="dest" style="font-size:22px">${esc(top[1])}</div><div class="miud">€ ${num(top[8]/1000, top[8] % 1000 ? 1 : 0)} mi${CL[top[6]] ? ' · ' + esc(CL[top[6]].nome) : ''}</div>` : ''}</div>`;
+  $('#lTipo').querySelectorAll('button').forEach(b => { b.classList.toggle('on', b.dataset.t === L.tipo); b.onclick = () => { L.tipo = b.dataset.t; renderLivres(); }; });
+  $('#lSetor').querySelectorAll('button').forEach(b => { b.classList.toggle('on', b.dataset.s === L.setor); b.onclick = () => { L.setor = b.dataset.s; renderLivres(); }; });
+  const linhas = lv.filter(r => (L.tipo === 'tudo' || r[9] === L.tipo) && (L.setor === 'TUDO' || SETOR(r[2]) === L.setor)).map(r => {
+    const [id, n, p, nasc, idade, nac, cl, data, v, tipo] = r;
+    const dn = dataDe(nasc), id2 = dn ? Math.floor((REF - dn) / 31557600000) : idade;
+    const c = CL[cl];
+    const sit = tipo === 'fim'
+      ? `<span style="display:inline-flex;align-items:center;gap:6px"><img class="esc" src="${escudo(c)}" width="20" height="20" alt="">${esc(c.nome)} · contrato até ${ctFmt(data)}</span>`
+      : `Sem clube desde ${ctFmt(data)} <span class="miud">(${ORIG[cl] || ''})</span>`;
+    const j = {id, n};
+    return `<tr><td class="c" style="display:flex;align-items:center;gap:8px">${avatar(j)}<b>${esc(n)}</b></td><td class="c">${POSN[p] || p}</td><td>${id2 || '–'}</td><td class="c">${esc((nac || '').split('/')[0] || '–')}</td><td class="c">${sit}</td><td>${v ? '€' + num(v/1000, v < 1000 ? 2 : 1) + ' mi' : '–'}</td></tr>`;
+  }).join('');
+  $('#lTabela').innerHTML = `<table><thead><tr><th class="c">Jogador</th><th class="c">Posição</th><th>Idade*</th><th class="c">Nacionalidade</th><th class="c">Situação</th><th>Valor de mercado</th></tr></thead><tbody>${linhas || '<tr><td class="c" colspan="6">Nenhum jogador nesse filtro.</td></tr>'}</tbody></table><p class="miud">*Idade em 1º/1/2027 para quem tem data de nascimento; para quem já está sem clube, a idade informada pelo Transfermarkt.</p>`;
+}
+
 // ---------- elencos ----------
 let EC = 'FLA';
 function renderElencos(){
@@ -668,6 +704,7 @@ document.querySelectorAll('.tab').forEach(t => t.onclick = () => {
   document.querySelectorAll('.painel').forEach(p => p.classList.toggle('on', p.id === 'p-' + t.dataset.p));
   if (t.dataset.p === 'mercado') renderMercado();
   if (t.dataset.p === 'elencos') renderElencos();
+  if (t.dataset.p === 'livres') renderLivres();
 });
 document.querySelectorAll('.dtAtu').forEach(e => e.textContent = TT.atualizado);
 leHash();
