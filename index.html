@@ -169,8 +169,11 @@ td.c,th.c{text-align:left}
 table.centro th,table.centro td{text-align:center;vertical-align:middle}
 table.centro td>span{vertical-align:middle}
 .jgc{display:inline-flex;align-items:center;gap:8px}
-.nac{display:inline-flex;align-items:center;gap:6px;white-space:nowrap}
-.band{width:20px;height:15px;border-radius:2px;box-shadow:0 0 0 1px rgba(0,0,0,.12);flex:none}
+.pilha{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;text-align:center}
+.pilha .av,.pilha .ini{margin:0 auto}
+.band{width:24px;height:18px;border-radius:2px;box-shadow:0 0 0 1px rgba(0,0,0,.12);flex:none}
+td.ctr,th.ctr{text-align:center}
+#eTabela td,#lTabela td{vertical-align:middle}
 .metodo{max-width:820px}
 .metodo p,.metodo li{color:var(--txt)}
 .metodo table{max-width:520px;margin:6px 0 14px}
@@ -852,7 +855,7 @@ function nacCel(nac){
   const pais = (nac || '').split('/')[0];
   if (!pais) return '–';
   const b = BAND[pais];
-  return `<span class="nac">${b ? `<img class="band" src="bandeiras/${b}.svg" width="20" height="15" alt="">` : ''}${esc(pais)}</span>`;
+  return `<div class="pilha">${b ? `<img class="band" src="bandeiras/${b}.svg" width="24" height="18" alt="">` : ''}<span>${esc(pais)}</span></div>`;
 }
 function renderLivres(){
   const lv = TT.livres || [];
@@ -868,12 +871,11 @@ function renderLivres(){
     const dn = dataDe(nasc), id2 = dn ? Math.floor((REF - dn) / 31557600000) : idade;
     const c = CL[cl];
     const m = MPID[id];
-    const sit = (tipo === 'fim'
-      ? `<span style="display:inline-flex;align-items:center;gap:6px"><img class="esc" src="${escudo(c)}" width="20" height="20" alt="">${esc(c.nome)} · contrato até ${ctFmt(data)}</span>`
-      : `Sem clube desde ${ctFmt(data)} <span class="miud">(${ORIG[cl] || ''})</span>`)
-      + (m && CL[m.c] ? ` <span class="tp ${m.st}">${m.st === 'oficial' ? 'acertou' : 'encaminhado'} com o ${esc(CL[m.c].nome)}</span>` : '');
+    const sit = `<div class="pilha">${tipo === 'fim'
+      ? `<img class="esc" src="${escudo(c)}" width="24" height="24" alt=""><span>${esc(c.nome)} · ${ctFmt(data)}</span>`
+      : `<span>Sem clube desde ${ctFmt(data)}</span><span class="miud">(${ORIG[cl] || ''})</span>`}${m && CL[m.c] ? `<span class="tp ${m.st}">${m.st === 'oficial' ? 'acertou' : 'encaminhado'} com o ${esc(CL[m.c].nome)}</span>` : ''}</div>`;
     const j = {id, n};
-    return `<tr><td><span class="jgc">${avatar(j)}<b>${esc(n)}</b></span></td><td>${POSN[p] || p}</td><td>${id2 || '–'}</td><td>${nacCel(nac)}</td><td>${sit}</td><td>${v ? '€' + num(v/1000, v < 1000 ? 2 : 1) + ' mi' : '–'}</td></tr>`;
+    return `<tr><td><div class="pilha">${avatar(j)}<b>${esc(n)}</b></div></td><td>${POSN[p] || p}</td><td>${id2 || '–'}</td><td>${nacCel(nac)}</td><td>${sit}</td><td>${v ? '€' + num(v/1000, v < 1000 ? 2 : 1) + ' mi' : '–'}</td></tr>`;
   }).join('');
   $('#lTabela').innerHTML = `<table class="centro"><thead><tr><th>Jogador</th><th>Posição</th><th>Idade*</th><th>Nacionalidade</th><th>Situação</th><th>Valor de mercado</th></tr></thead><tbody>${linhas || '<tr><td class="c" colspan="6">Nenhum jogador nesse filtro.</td></tr>'}</tbody></table><p class="miud">*Idade em 1º/1/2027 para quem tem data de nascimento; para quem já está sem clube, a idade informada pelo Transfermarkt.</p>`;
 }
@@ -885,9 +887,9 @@ function renderElencos(){
   TT.clubes.forEach(c => { const b = el('button', EC === c.cod ? 'on' : '', `<img class="esc" src="${escudo(c)}" width="26" height="26" alt="${esc(c.nome)}">`); b.title = c.nome; b.onclick = () => { EC = c.cod; renderElencos(); }; ec.appendChild(b); });
   const c = CL[EC];
   const fora = c.lista.filter(j => j.fim);
-  const linhas = c.lista.filter(j => !j.fim).map(j => `<tr><td class="c" style="display:flex;align-items:center;gap:8px">${avatar(j)}<span><b>${esc(j.n)}</b>${tagJ(j)}</span></td><td class="c">${POSN[j.p] || j.p}</td><td>${j.idade ?? '–'}</td><td class="c">${esc(j.nac.split('/')[0] || '–')}</td><td>${ctFmt(j.ct)}</td><td>${j.v ? '€' + num(j.v/1000, j.v < 1000 ? 2 : 1) + ' mi' : '–'}</td><td>${j.nota ? num(j.nota, 2) + (j.notaAno === 2025 ? '<small> (2025)</small>' : '') : '–'}</td><td><b>${num(j.pts)}</b></td></tr>`).join('');
+  const linhas = c.lista.filter(j => !j.fim).map(j => `<tr><td class="c"><div style="display:flex;align-items:center;gap:8px">${avatar(j)}<span><b>${esc(j.n)}</b>${tagJ(j)}</span></div></td><td class="c">${POSN[j.p] || j.p}</td><td class="ctr">${j.idade ?? '–'}</td><td class="ctr">${nacCel(j.nac)}</td><td>${ctFmt(j.ct)}</td><td>${j.v ? '€' + num(j.v/1000, j.v < 1000 ? 2 : 1) + ' mi' : '–'}</td><td>${j.nota ? num(j.nota, 2) + (j.notaAno === 2025 ? '<small> (2025)</small>' : '') : '–'}</td><td><b>${num(j.pts)}</b></td></tr>`).join('');
   $('#eTabela').innerHTML = `<h2 style="display:flex;align-items:center;gap:8px"><img class="esc" src="${escudo(c)}" width="30" height="30" alt="">${esc(c.nome)} <span class="miud" style="font-weight:500">${c.lista.length - fora.length} jogadores</span></h2>
-   <table><thead><tr><th class="c">Jogador</th><th class="c">Posição</th><th>Idade*</th><th class="c">Nacionalidade</th><th>Contrato</th><th>Valor de mercado</th><th>Nota FotMob**</th><th>Pontos de troca</th></tr></thead><tbody>${linhas}</tbody></table>
+   <table><thead><tr><th class="c">Jogador</th><th class="c">Posição</th><th class="ctr">Idade*</th><th class="ctr">Nacionalidade</th><th>Contrato</th><th>Valor de mercado</th><th>Nota FotMob**</th><th>Pontos de troca</th></tr></thead><tbody>${linhas}</tbody></table>
    <p class="miud">*Idade em 1º/1/2027. **Nota média na Série A 2026 (ou 2025, se não tem nota em 2026), pelo FotMob; sem nota quando o jogador não atingiu o mínimo de jogos do site.${fora.length ? ' Fora do Troca-Troca por contrato até dez/26 sem renovação registrada: ' + fora.map(j => esc(j.n)).join(', ') + '.' : ''}</p>`;
 }
 
