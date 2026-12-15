@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Troca-Troca · a janela de 2027 dos 22 clubes</title>
-<meta name="claude:search" content="Jogo de trocas entre os elencos dos 20 clubes da Série A 2027, Botafogo e Internacional: o torcedor escolhe até três jogadores de cada lado, uma balança compara valor de mercado, idade e contrato, e a troca vira um card para compartilhar. Também lista as contratações e saídas confirmadas da janela e os elencos prováveis de cada clube. Visual branco com roxo e verde, escudos dos clubes.">
+<meta name="claude:search" content="Jogo de trocas entre os elencos dos 20 clubes da Série A 2027, Botafogo e Internacional: o torcedor escolhe até três jogadores de cada lado, uma balança compara valor de mercado, idade, contrato e desempenho (nota do FotMob), e a troca vira um card para compartilhar. Também lista as contratações e saídas confirmadas da janela e os elencos prováveis de cada clube. Visual branco com roxo e verde, escudos dos clubes.">
 <meta name="description" content="Monte trocas entre os elencos dos 20 clubes da Série A 2027, Botafogo e Internacional, veja a balança e acompanhe as contratações confirmadas da janela.">
 <meta property="og:title" content="Troca-Troca: topa essa troca?">
 <meta property="og:description" content="Monte trocas entre os elencos dos 22 clubes e veja se a torcida do rival aceitaria. Contratações confirmadas da janela de 2027.">
@@ -232,7 +232,7 @@ td.c,th.c{text-align:left}
  <section class="painel metodo" id="p-como">
   <h2>Como a balança decide</h2>
   <p>Valor de mercado sozinho não mede quanto um jogador vale numa troca. A balança junta três coisas e dá a cada jogador uma nota, os <b>pontos de troca</b>:</p>
-  <p style="font-weight:600">pontos = valor de mercado (em milhões de euros) × peso da idade × peso do contrato</p>
+  <p style="font-weight:600">pontos = valor de mercado (em milhões de euros) × peso da idade × peso do contrato × peso do desempenho</p>
   <table>
    <tr><th>Idade em 1º/1/2027</th><th>Peso</th></tr>
    <tr><td>até 21 anos</td><td>1,15</td></tr><tr><td>22 a 24</td><td>1,05</td></tr><tr><td>25 a 27</td><td>1,00</td></tr>
@@ -242,6 +242,7 @@ td.c,th.c{text-align:left}
    <tr><th>Contrato restante em 1º/1/2027</th><th>Peso</th></tr>
    <tr><td>3 anos ou mais</td><td>1,00</td></tr><tr><td>de 2 a 3 anos</td><td>0,90</td></tr><tr><td>de 1 a 2 anos</td><td>0,75</td></tr><tr><td>menos de 1 ano</td><td>0,55</td></tr><tr><td>não divulgado</td><td>0,90</td></tr>
   </table>
+  <p><b>Peso do desempenho.</b> Vem da nota média do jogador na Série A pelo FotMob (dados Opta). A nota é comparada só com a de quem joga na mesma posição (goleiro com goleiro, zagueiro com zagueiro, lateral, volante, meia e ataque), porque meia e atacante costumam tirar nota mais alta que zagueiro. A temporada 2026 vale 70% e a de 2025, 30%; quem só tem nota em 2025 recebe metade do efeito. O peso vai de 0,85 (bem abaixo da média da posição) a 1,15 (bem acima) e fica em 1,00 para quem não tem nota, como quem jogou pouco, veio do exterior ou disputou só a Série B. No card, o selo no canto da foto mostra a nota: verde quando ela puxa os pontos para cima, vermelho quando puxa para baixo.</p>
   <p>Jogador sem valor de mercado registrado entra com o piso de 0,05 milhão. A balança compara a soma dos pontos de cada lado:</p>
   <ul>
    <li><b>Troca justa</b>: diferença de até 10%.</li>
@@ -256,12 +257,12 @@ td.c,th.c{text-align:left}
    <li>Os elencos já levam em conta as voltas de empréstimo e as saídas confirmadas.</li>
   </ul>
   <h2>De onde vêm os dados</h2>
-  <p>Elencos, posições, datas de nascimento, contratos, valores de mercado e transferências: Transfermarkt, consulta em <span class="dtAtu"></span>. Contratações só entram quando confirmadas. A balança é uma conta simples para provocar o debate. Ela não substitui a avaliação de um clube: rendimento em campo, salário e momento de cada um ficam de fora.</p>
+  <p>Elencos, posições, datas de nascimento, contratos, valores de mercado e transferências: Transfermarkt, consulta em <span class="dtAtu"></span>. Notas: FotMob (dados Opta), Série A 2026 e 2025, consulta em 15/12/2026. Contratações só entram quando confirmadas. A balança é uma conta simples para provocar o debate. Ela não substitui a avaliação de um clube: salário, lesões e momento de cada um ficam de fora.</p>
   <p class="miud">Se faltam dados, é só uma opinião.</p>
  </section>
 
  <div class="rodape">
-  <span>Fonte: Transfermarkt, consulta em <span class="dtAtu"></span>. Fotos: acervo @vcanedo.</span>
+  <span>Fontes: Transfermarkt, consulta em <span class="dtAtu"></span>; notas do FotMob (dados Opta). Fotos: acervo @vcanedo.</span>
   <span>Se faltam dados, é só uma opinião · @vcanedo</span>
  </div>
 </main>
@@ -307,8 +308,10 @@ const J = {};            // id -> jogador
 TT.clubes.forEach(c => {
   CL[c.cod] = c;
   c.lista = c.jog.map(r => {
-    const [id,n,p,nasc,nac,ct,v,st,emp,ate] = r;
-    const j = {id,n,p,nasc,nac,ct,v,st,emp,ate,clube:c.cod};
+    const [id,n,p,nasc,nac,ct,v,st,emp,ate,n26,n25,fd] = r;
+    const j = {id,n,p,nasc,nac,ct,v,st,emp,ate,n26,n25,clube:c.cod};
+    j.fd = fd || 1;
+    j.nota = n26 || n25 || null; j.notaAno = n26 ? 2026 : n25 ? 2025 : null;
     const dn = dataDe(nasc);
     j.idade = dn ? Math.floor((REF - dn) / 31557600000) : null;
     const dc = dataDe(ct);
@@ -316,7 +319,7 @@ TT.clubes.forEach(c => {
     j.fi = j.idade == null ? 1 : j.idade <= 21 ? 1.15 : j.idade <= 24 ? 1.05 : j.idade <= 27 ? 1 : j.idade <= 29 ? .9 : j.idade <= 31 ? .75 : j.idade <= 33 ? .6 : .45;
     j.fc = j.anos == null ? .9 : j.anos >= 3 ? 1 : j.anos >= 2 ? .9 : j.anos >= 1 ? .75 : .55;
     j.vm = Math.max(v, 50) / 1000;
-    j.pts = Math.round(j.vm * j.fi * j.fc * 10) / 10;
+    j.pts = Math.round(j.vm * j.fi * j.fc * j.fd * 10) / 10;
     if (st === 'emp') j.bloq = 'Emprestado pelo ' + (emp || 'clube de origem') + ' até ' + fmtData(ate) + ': não pode ser negociado por este clube.';
     if (dc && dc < REF) j.fim = true;   // contrato acaba em 2026: fora do experimento
     J[id] = j;
@@ -338,6 +341,7 @@ function subJ(j){
   const a = [j.p];
   if (j.idade != null) a.push(j.idade + ' anos');
   a.push(j.ct ? ctFmt(j.ct) : 'contrato n/d');
+  if (j.nota) a.push('nota ' + num(j.nota, 2) + (j.notaAno === 2025 ? ' (2025)' : ''));
   return a.join(' · ');
 }
 function tagJ(j){
@@ -397,7 +401,7 @@ function renderLado(lado){
       const on = sel.includes(j.id);
       const b = el('button', 'jog' + (on ? ' sel' : '') + (j.bloq ? ' bloq' : ''));
       b.type = 'button';
-      b.title = j.bloq || `${j.n}: €${num(j.vm,2)} mi × ${num(j.fi,2)} (idade) × ${num(j.fc,2)} (contrato) = ${num(j.pts)} pontos`;
+      b.title = j.bloq || `${j.n}: €${num(j.vm,2)} mi × ${num(j.fi,2)} (idade) × ${num(j.fc,2)} (contrato) × ${num(j.fd,2)} (desempenho) = ${num(j.pts)} pontos`;
       b.innerHTML = `${avatar(j)}<span class="jn"><b>${esc(j.n)}${tagJ(j)}</b><span>${subJ(j)}</span></span><span class="pts">${num(j.pts)}<small>pts</small></span>`;
       b.onclick = () => {
         if (j.bloq) { toast(j.bloq); return; }
@@ -465,7 +469,7 @@ function renderMesa(){
    <div class="envia">${col('a', ca, S.selA, r.sa)}${col('b', cb, S.selB, r.sb)}</div>
    ${svgBalanca(rb)}
    <div class="veredito ${r.ok ? r.cls : ''}">${r.ok ? esc(r.txt) : 'Monte os dois lados'}</div>
-   <div class="detalhe">${r.ok ? esc(r.det) : 'A balança junta valor de mercado, idade e contrato.'}</div>
+   <div class="detalhe">${r.ok ? esc(r.det) : 'A balança junta valor de mercado, idade, contrato e desempenho.'}</div>
    <div class="acoes">
     <button class="btn" id="btnCard" ${r.ok ? '' : 'disabled'}>Gerar card</button>
     <button class="btn sec" id="btnLink" ${r.ok ? '' : 'disabled'}>Copiar link</button>
@@ -570,6 +574,13 @@ async function gerarCard(){
       else { const p = j.n.split(' '); g.fillStyle = '#400078'; g.font = '700 38px Poppins'; g.textBaseline = 'middle'; g.fillText((p[0][0] + (p.length > 1 ? p[p.length-1][0] : '')).toUpperCase(), cx, y + r0 + 2); g.textBaseline = 'alphabetic'; }
       g.restore();
       g.strokeStyle = '#e6e3ea'; g.lineWidth = 3; g.beginPath(); g.arc(cx, y + r0, r0, 0, Math.PI*2); g.stroke();
+      if (j.nota) {   // selo com a nota do FotMob
+        const bx = cx + r0 * .78, by = y + r0 * 1.78;
+        g.fillStyle = j.fd >= 1.05 ? '#00AB48' : j.fd <= .95 ? '#c2281e' : '#5b5765';
+        roundRect(g, bx - 34, by - 18, 68, 36, 18); g.fill();
+        g.fillStyle = '#fff'; g.font = '700 22px Poppins'; g.textAlign = 'center'; g.textBaseline = 'middle';
+        g.fillText(num(j.nota, 1), bx, by + 1); g.textBaseline = 'alphabetic';
+      }
       g.fillStyle = '#1d1b22'; g.font = '700 30px Poppins'; g.textAlign = 'center';
       let nome = j.n; while (g.measureText(nome).width > 470 && nome.length > 4) nome = nome.slice(0, -2) + '…';
       g.fillText(nome, cx, y + 2*r0 + 36);
@@ -592,6 +603,7 @@ async function gerarCard(){
   g.fillText('Monte a sua: ' + (SITE ? SITE.replace(/^https?:\/\//, '').replace(/\/$/, '') : location.host + location.pathname), 70, 1262);
   g.fillStyle = '#5b5765'; g.font = '500 22px Poppins';
   g.fillText('Valor de mercado, idade e contrato: Transfermarkt, ' + TT.atualizado, 70, 1298);
+  g.fillText('Notas: FotMob (dados Opta), Série A 2026 e 2025', 70, 1328);
   g.textAlign = 'right'; g.fillStyle = '#400078'; g.font = '700 30px Poppins'; g.fillText('@vcanedo', W - 136, 1280);
   if (logo) g.drawImage(logo, W - 122, 1238, 52, 52);
   const url = cv.toDataURL('image/png');
@@ -689,10 +701,10 @@ function renderElencos(){
   TT.clubes.forEach(c => { const b = el('button', EC === c.cod ? 'on' : '', `<img class="esc" src="${escudo(c)}" width="26" height="26" alt="${esc(c.nome)}">`); b.title = c.nome; b.onclick = () => { EC = c.cod; renderElencos(); }; ec.appendChild(b); });
   const c = CL[EC];
   const fora = c.lista.filter(j => j.fim);
-  const linhas = c.lista.filter(j => !j.fim).map(j => `<tr><td class="c" style="display:flex;align-items:center;gap:8px">${avatar(j)}<span><b>${esc(j.n)}</b>${tagJ(j)}</span></td><td class="c">${POSN[j.p] || j.p}</td><td>${j.idade ?? '–'}</td><td class="c">${esc(j.nac.split('/')[0] || '–')}</td><td>${ctFmt(j.ct)}</td><td>${j.v ? '€' + num(j.v/1000, j.v < 1000 ? 2 : 1) + ' mi' : '–'}</td><td><b>${num(j.pts)}</b></td></tr>`).join('');
+  const linhas = c.lista.filter(j => !j.fim).map(j => `<tr><td class="c" style="display:flex;align-items:center;gap:8px">${avatar(j)}<span><b>${esc(j.n)}</b>${tagJ(j)}</span></td><td class="c">${POSN[j.p] || j.p}</td><td>${j.idade ?? '–'}</td><td class="c">${esc(j.nac.split('/')[0] || '–')}</td><td>${ctFmt(j.ct)}</td><td>${j.v ? '€' + num(j.v/1000, j.v < 1000 ? 2 : 1) + ' mi' : '–'}</td><td>${j.nota ? num(j.nota, 2) + (j.notaAno === 2025 ? '<small> (2025)</small>' : '') : '–'}</td><td><b>${num(j.pts)}</b></td></tr>`).join('');
   $('#eTabela').innerHTML = `<h2 style="display:flex;align-items:center;gap:8px"><img class="esc" src="${escudo(c)}" width="30" height="30" alt="">${esc(c.nome)} <span class="miud" style="font-weight:500">${c.lista.length - fora.length} jogadores</span></h2>
-   <table><thead><tr><th class="c">Jogador</th><th class="c">Posição</th><th>Idade*</th><th class="c">Nacionalidade</th><th>Contrato</th><th>Valor de mercado</th><th>Pontos de troca</th></tr></thead><tbody>${linhas}</tbody></table>
-   <p class="miud">*Idade em 1º/1/2027.${fora.length ? ' Fora do Troca-Troca por contrato até dez/26 sem renovação registrada: ' + fora.map(j => esc(j.n)).join(', ') + '.' : ''}</p>`;
+   <table><thead><tr><th class="c">Jogador</th><th class="c">Posição</th><th>Idade*</th><th class="c">Nacionalidade</th><th>Contrato</th><th>Valor de mercado</th><th>Nota FotMob**</th><th>Pontos de troca</th></tr></thead><tbody>${linhas}</tbody></table>
+   <p class="miud">*Idade em 1º/1/2027. **Nota média na Série A 2026 (ou 2025, se não tem nota em 2026), pelo FotMob; sem nota quando o jogador não atingiu o mínimo de jogos do site.${fora.length ? ' Fora do Troca-Troca por contrato até dez/26 sem renovação registrada: ' + fora.map(j => esc(j.n)).join(', ') + '.' : ''}</p>`;
 }
 
 // ---------- geral ----------
