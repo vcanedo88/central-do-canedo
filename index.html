@@ -156,6 +156,8 @@ h2{font-size:17px;margin:4px 0 10px;color:var(--roxo);font-weight:700}
 .tp.volta{background:var(--fundo);color:var(--txt2);border:1px solid var(--linha)}
 .tp.fim{background:var(--vermClaro);color:var(--verm)}
 .tp.base{background:var(--verdeClaro);color:#007a33}
+.tp.oficial{background:var(--verdeE);color:#fff}
+.tp.encaminhada{background:var(--amareloClaro);color:var(--amarelo);border:1px dashed var(--amarelo)}
 .nada{color:var(--cinza);font-size:12px;padding:4px 0}
 
 /* elencos */
@@ -222,12 +224,13 @@ td.c,th.c{text-align:left}
     <button data-t="tudo" class="on">Tudo</button>
     <button data-t="contratacoes">Contratações</button>
     <button data-t="voltas">Voltas de empréstimo</button>
+    <button data-t="encaminhadas">Encaminhadas</button>
     <button data-t="saidas">Saídas</button>
    </div>
    <div class="escs" id="mClubes"></div>
   </div>
   <div class="mercGrid" id="mLista"></div>
-  <p class="miud" style="margin-top:14px">Só entra movimentação confirmada e registrada. Fonte: Transfermarkt, consulta em <span class="dtAtu"></span>. "Valor não divulgado" quer dizer que a transferência foi confirmada sem valor público.</p>
+  <p class="miud" style="margin-top:14px"><b>Oficial</b> (verde): anunciada pelo clube. <b>Encaminhada</b> (amarelo): acerto noticiado pela imprensa, ainda sem anúncio oficial; pode não se confirmar. Só as oficiais mudam os elencos do jogo de trocas. "Valor não divulgado" quer dizer que a transferência foi confirmada sem valor público. Fontes: Transfermarkt, consulta em <span class="dtAtu"></span>; <span id="mFonte"></span>.</p>
  </section>
 
  <section class="painel" id="p-livres">
@@ -307,6 +310,7 @@ td.c,th.c{text-align:left}
 <div class="toast" id="toast"></div>
 
 <script src="dados.js"></script>
+<script src="mercado.js"></script>
 <script>
 // ---------- configuração ----------
 const API = '';            // URL do app da web do Apps Script (vazio = votos e ranking desligados)
@@ -337,6 +341,28 @@ function toast(m){ const t=$('#toast'); t.textContent=m; t.classList.add('on'); 
 // ---------- dados ----------
 const CL = {};           // cod -> clube
 const J = {};            // id -> jogador
+const MERC = (window.MERCADO && MERCADO.itens) || [];
+const POSM = {G:'GOL', Z:'ZAG', LD:'LD', LE:'LE', V:'VOL', M:'MEI', A:'ATA', CA:'CA'};
+const MPID = {};         // pid -> item do mercado (oficial ou encaminhada)
+const MSAI = [];         // saídas que o mercado acrescenta (clube de origem conhecido no site)
+(function aplicaMercado(){
+  const porCod = {}; TT.clubes.forEach(c => porCod[c.cod] = c);
+  MERC.forEach(it => {
+    if (!it.pid) return;
+    MPID[it.pid] = it;
+    let orig = null, idx = -1;
+    TT.clubes.forEach(c => { const k = c.jog.findIndex(r => r[0] === it.pid); if (k >= 0) { orig = c; idx = k; } });
+    const livre = (TT.livres || []).find(r => r[0] === it.pid);
+    const de = orig || (livre && porCod[livre[6]]);
+    if (de && de.cod !== it.c) MSAI.push({c: de.nome, n: it.n, p: POSM[it.p] || it.p, o: porCod[it.c] ? porCod[it.c].nome : '', t: it.st});
+    // contratação oficial: o jogador muda de clube no jogo de trocas (contrato novo não divulgado)
+    if (it.st === 'oficial' && orig && orig.cod !== it.c && porCod[it.c]) {
+      const r = orig.jog.splice(idx, 1)[0].slice();
+      r[5] = it.ct || ''; r[7] = 'novo'; r[8] = ''; r[9] = '';
+      porCod[it.c].jog.push(r);
+    }
+  });
+})();
 TT.clubes.forEach(c => {
   CL[c.cod] = c;
   c.lista = c.jog.map(r => {
@@ -380,6 +406,8 @@ function tagJ(j){
   if (j.st === 'novo') return '<span class="tag novo">chegou</span>';
   if (j.st === 'volta') return '<span class="tag volta">voltou</span>';
   if (j.st === 'emp') return '<span class="tag emp">emprestado</span>';
+  const m = MPID[j.id];
+  if (m && m.st === 'encaminhada' && m.c !== j.clube && CL[m.c]) return `<span class="tag emp" title="Acerto noticiado com o ${esc(CL[m.c].nome)}, sem anúncio oficial">encaminhado</span>`;
   return '';
 }
 
@@ -749,17 +777,35 @@ $('#btnShare').onclick = async () => {
 };
 
 // ---------- mercado ----------
-const TIPON = {base:'Subiu da base', compra:'Compra', livre:'Sem custo', acerto:'Valor não divulgado', emprestimo:'Empréstimo', volta:'Volta de empréstimo', fim:'Fim de contrato'};
+const TIPON = {oficial:'Oficial', encaminhada:'Encaminhada', base:'Subiu da base', compra:'Compra', livre:'Sem custo', acerto:'Valor não divulgado', emprestimo:'Empréstimo', volta:'Volta de empréstimo', fim:'Fim de contrato'};
 const M = {tipo: 'tudo', clube: null};
+const semAc = s => s.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().trim();
+let ENT_M = null;
+function entradasMercado(){
+  // junta o Transfermarkt com o acompanhamento diário (oficiais e encaminhadas); o que o Transfermarkt já tem não se repete
+  if (ENT_M) return ENT_M;
+  // movimento do Transfermarkt desfeito por uma contratação oficial (ex.: volta de empréstimo e o jogador assina com outro clube)
+  const superado = e => { const m = MPID[e.id]; return m && m.st === 'oficial' && CL[m.c] && CL[m.c].nome !== e.c; };
+  const base = TT.entradas.filter(e => !superado(e)).map(e => Object.assign({}, e));
+  MERC.forEach(it => {
+    const c = CL[it.c]; if (!c) return;
+    const ja = base.find(e => e.c === c.nome && semAc(e.n) === semAc(it.n));
+    if (ja) { if (it.st === 'oficial') ja.of = 1; return; }
+    base.push({c: c.nome, id: it.pid || 0, n: it.n, p: POSM[it.p] || it.p, i: '', o: it.de || '', t: it.st, x: '', f: it.f});
+  });
+  return ENT_M = base;
+}
 function renderMercado(){
-  const ent = TT.entradas, sai = TT.saidas;
-  const contr = ent.filter(e => ['compra','livre','acerto'].includes(e.t));
+  const ent = entradasMercado();
+  const sai = TT.saidas.filter(e => { const m = MPID[e.id]; return !(m && m.st === 'oficial' && CL[m.c] && CL[m.c].nome === e.c); }).concat(MSAI);
+  const contr = ent.filter(e => ['compra','livre','acerto','oficial'].includes(e.t));
+  const encam = ent.filter(e => e.t === 'encaminhada');
   const compras = ent.filter(e => e.t === 'compra').sort((a,b) => parseFloat(b.x.replace(/[^\d.]/g,'')) - parseFloat(a.x.replace(/[^\d.]/g,'')));
   const voltas = ent.filter(e => e.t === 'volta');
   const fims = sai.filter(e => e.t === 'fim');
   const maior = compras[0];
   $('#mResumo').innerHTML = `
-   <div class="card"><h3>Contratações confirmadas</h3><div class="dest">${contr.length}</div><div class="miud">compras, chegadas sem custo e acertos sem valor divulgado</div></div>
+   <div class="card"><h3>Contratações confirmadas</h3><div class="dest">${contr.length} <small>+ ${encam.length} encaminhadas</small></div><div class="miud">oficiais: compras, chegadas sem custo e acertos anunciados; encaminhadas: acerto noticiado, sem anúncio</div></div>
    <div class="card"><h3>Maior compra</h3>${maior ? `<div class="dest" style="font-size:22px">${esc(maior.n)}</div><div class="miud"><img class="esc" src="${escudo(CL[codDe(maior.c)])}" width="16" height="16" alt=""> ${esc(maior.c)} · ${esc(euro(maior.x))}</div>` : '<div class="miud">nenhuma ainda</div>'}</div>
    <div class="card"><h3>Voltas de empréstimo</h3><div class="dest">${voltas.length}</div><div class="miud">jogadores que retornam ao clube dono</div></div>
    <div class="card"><h3>Saídas por fim de contrato</h3><div class="dest">${fims.length}</div><div class="miud">deixam o clube sem renovar</div></div>`;
@@ -768,14 +814,16 @@ function renderMercado(){
   const bt = el('button', 'todos' + (M.clube ? '' : ' on'), 'Todos'); bt.onclick = () => { M.clube = null; renderMercado(); }; mc.appendChild(bt);
   TT.clubes.forEach(c => { const b = el('button', M.clube === c.cod ? 'on' : '', `<img class="esc" src="${escudo(c)}" width="26" height="26" alt="${esc(c.nome)}">`); b.title = c.nome; b.onclick = () => { M.clube = c.cod; renderMercado(); }; mc.appendChild(b); });
   $('#mTipo').querySelectorAll('button').forEach(b => { b.classList.toggle('on', b.dataset.t === M.tipo); b.onclick = () => { M.tipo = b.dataset.t; renderMercado(); }; });
+  $('#mFonte').textContent = window.MERCADO ? MERCADO.fonte + ', atualizado em ' + MERCADO.atualizado : '';
   const L = $('#mLista'); L.innerHTML = '';
   const filtra = (arr, lado) => arr.filter(e => {
-    if (M.tipo === 'contratacoes') return lado === 'in' && ['compra','livre','acerto'].includes(e.t);
+    if (M.tipo === 'contratacoes') return lado === 'in' && ['compra','livre','acerto','oficial'].includes(e.t);
+    if (M.tipo === 'encaminhadas') return e.t === 'encaminhada';
     if (M.tipo === 'voltas') return e.t === 'volta';
     if (M.tipo === 'saidas') return lado === 'out';
     return true;
   });
-  const ordemT = {compra:0, acerto:1, livre:2, base:3, emprestimo:4, fim:5, volta:6};
+  const ordemT = {compra:0, oficial:1, acerto:2, livre:3, encaminhada:4, base:5, emprestimo:6, fim:7, volta:8};
   TT.clubes.filter(c => !M.clube || c.cod === M.clube).forEach(c => {
     const i = filtra(ent.filter(e => e.c === c.nome), 'in').sort((a,b) => ordemT[a.t] - ordemT[b.t]);
     const o = filtra(sai.filter(e => e.c === c.nome), 'out').sort((a,b) => ordemT[a.t] - ordemT[b.t]);
@@ -807,9 +855,11 @@ function renderLivres(){
     const [id, n, p, nasc, idade, nac, cl, data, v, tipo] = r;
     const dn = dataDe(nasc), id2 = dn ? Math.floor((REF - dn) / 31557600000) : idade;
     const c = CL[cl];
-    const sit = tipo === 'fim'
+    const m = MPID[id];
+    const sit = (tipo === 'fim'
       ? `<span style="display:inline-flex;align-items:center;gap:6px"><img class="esc" src="${escudo(c)}" width="20" height="20" alt="">${esc(c.nome)} · contrato até ${ctFmt(data)}</span>`
-      : `Sem clube desde ${ctFmt(data)} <span class="miud">(${ORIG[cl] || ''})</span>`;
+      : `Sem clube desde ${ctFmt(data)} <span class="miud">(${ORIG[cl] || ''})</span>`)
+      + (m && CL[m.c] ? ` <span class="tp ${m.st}">${m.st === 'oficial' ? 'acertou' : 'encaminhado'} com o ${esc(CL[m.c].nome)}</span>` : '');
     const j = {id, n};
     return `<tr><td class="c" style="display:flex;align-items:center;gap:8px">${avatar(j)}<b>${esc(n)}</b></td><td class="c">${POSN[p] || p}</td><td>${id2 || '–'}</td><td class="c">${esc((nac || '').split('/')[0] || '–')}</td><td class="c">${sit}</td><td>${v ? '€' + num(v/1000, v < 1000 ? 2 : 1) + ' mi' : '–'}</td></tr>`;
   }).join('');

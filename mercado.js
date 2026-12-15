@@ -1,0 +1,36 @@
+// Contratações acompanhadas além do Transfermarkt. Atualizado à mão ou pela tarefa diária.
+// st: "oficial" (anunciada pelo clube) ou "encaminhada" (acerto noticiado, ainda sem anúncio oficial)
+// c: código do clube que contrata · n: jogador · p: posição (G, Z, LD, LE, V, M, A, CA) · de: clube de origem (se conhecido)
+// pid: id do Transfermarkt quando o jogador já está nos elencos do site; numa contratação oficial, ele muda de clube no jogo de trocas
+// f: fonte · d: data da informação (AAAA-MM-DD)
+window.MERCADO = {
+  atualizado: "15/12/2026",
+  fonte: "Tabela de Arthur Silva (@arthursilvav) de 14/12/2026, conferida com o Transfermarkt e a imprensa",
+  itens: [
+    {c: "VAS", n: "Robert Renan", p: "Z", de: "Zenit", st: "oficial", pid: 958598, f: "@arthursilvav", d: "2026-12-14"},
+    {c: "VIT", n: "Ramon", p: "LE", de: "Internacional", st: "oficial", pid: 663578, f: "@arthursilvav", d: "2026-12-14"},
+    {c: "NOV", n: "Léo Naldi", p: "V", de: "Vitória", st: "oficial", pid: 859135, f: "@arthursilvav", d: "2026-12-14"},
+    {c: "NOV", n: "Carlos Eduardo", p: "A", st: "oficial", f: "@arthursilvav", d: "2026-12-14"},
+    {c: "NOV", n: "Jefferson Maciel", p: "Z", st: "oficial", f: "@arthursilvav", d: "2026-12-14"},
+    {c: "CFC", n: "Vinicius Eduardo", p: "Z", st: "encaminhada", f: "@arthursilvav", d: "2026-12-14"},
+    {c: "GRE", n: "Mandaca", p: "V", de: "Juventude", st: "encaminhada", pid: 892091, f: "@arthursilvav", d: "2026-12-14"},
+    {c: "GRE", n: "Crystopher", p: "V", st: "encaminhada", f: "@arthursilvav", d: "2026-12-14"},
+    {c: "JUV", n: "Thiaguinho", p: "A", st: "encaminhada", f: "@arthursilvav", d: "2026-12-14"},
+    {c: "JUV", n: "Edenilson", p: "V", st: "encaminhada", f: "@arthursilvav", d: "2026-12-14"},
+    {c: "NOV", n: "Hereda", p: "LD", st: "encaminhada", f: "@arthursilvav", d: "2026-12-14"},
+    {c: "NOV", n: "Marcelo Hermes", p: "LE", st: "encaminhada", f: "@arthursilvav", d: "2026-12-14"},
+    {c: "NOV", n: "Perotti", p: "CA", st: "encaminhada", f: "@arthursilvav", d: "2026-12-14"},
+    {c: "VAS", n: "Carlos Vinícius", p: "CA", de: "Grêmio", st: "encaminhada", pid: 525287, f: "@arthursilvav", d: "2026-12-14"},
+    {c: "VAS", n: "Lucas Rodrigues", p: "V", st: "encaminhada", f: "@arthursilvav", d: "2026-12-14"},
+    {c: "VAS", n: "Henry Mosquera", p: "A", de: "Bragantino", st: "encaminhada", pid: 975191, f: "@arthursilvav", d: "2026-12-14"},
+    {c: "VAS", n: "Cuiabano", p: "LE", st: "encaminhada", f: "@arthursilvav", d: "2026-12-14"},
+    {c: "VIL", n: "César Martins", p: "Z", st: "encaminhada", f: "@arthursilvav", d: "2026-12-14"},
+    {c: "VIL", n: "Lucas Rodrigues", p: "Z", st: "encaminhada", f: "@arthursilvav", d: "2026-12-14"},
+    {c: "VIL", n: "Eduardo Ribeiro", p: "LD", st: "encaminhada", f: "@arthursilvav", d: "2026-12-14"},
+    {c: "VIL", n: "Káká", p: "CA", st: "encaminhada", f: "@arthursilvav", d: "2026-12-14"},
+    {c: "VIL", n: "Cristiano", p: "V", st: "encaminhada", f: "@arthursilvav", d: "2026-12-14"},
+    {c: "VIT", n: "Richard", p: "G", st: "encaminhada", f: "@arthursilvav", d: "2026-12-14"},
+    {c: "VIT", n: "Carlos Terán", p: "Z", de: "Athletico-PR", st: "encaminhada", pid: 649184, f: "@arthursilvav", d: "2026-12-14"},
+    {c: "VIT", n: "Cacá", p: "Z", de: "Corinthians", st: "encaminhada", pid: 603122, f: "@arthursilvav", d: "2026-12-14"}
+  ]
+};
