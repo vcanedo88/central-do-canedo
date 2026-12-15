@@ -71,7 +71,7 @@ h2{font-size:17px;margin:4px 0 10px;color:var(--roxo);font-weight:700}
 .jog.sel .pts{color:var(--roxo)}
 .jog.bloq{cursor:not-allowed;opacity:.5}
 .jog.bloq:hover{background:#fff}
-.av{width:36px;height:36px;border-radius:50%;flex:none;object-fit:cover;object-position:top;background:var(--fundo);border:1px solid var(--linha)}
+.av{width:36px;height:36px;border-radius:50%;flex:none;display:inline-block;background-color:var(--fundo);background-size:800% 800%;background-repeat:no-repeat;border:1px solid var(--linha)}
 .ini{width:36px;height:36px;border-radius:50%;flex:none;display:flex;align-items:center;justify-content:center;background:var(--roxoClaro);color:var(--roxo);font-weight:700;font-size:12.5px}
 .jn{flex:1;min-width:0}
 .jn b{display:block;font-weight:600;font-size:13.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
@@ -311,7 +311,10 @@ td.c,th.c{text-align:left}
 // ---------- configuração ----------
 const API = '';            // URL do app da web do Apps Script (vazio = votos e ranking desligados)
 const SITE = 'https://vcanedo88.github.io/troca-troca/';          // endereço público, usado no card
-const FOTOS = new Set(TT.fotos || []);
+const FOTO = TT.fotos || {};           // id -> [folha, posição] nas folhas de 8x8 fotos
+const FOTOS = {has: id => !!FOTO[id]};
+const FCOL = 8, FTAM = 128;
+const fotoPos = id => { const [f, k] = FOTO[id]; return {src: 'fotos/f' + f + '.webp', x: k % FCOL, y: Math.floor(k / FCOL)}; };
 const MAX = 3;
 
 // ---------- utilidades ----------
@@ -361,7 +364,7 @@ const COD = TT.clubes.map(c => c.cod);
 const S = { a:'FLA', b:'VAS', selA:[], selB:[], cashA:0, cashB:0, filtro:{a:'', b:''}, setor:{a:'TUDO', b:'TUDO'} };
 
 function avatar(j, cls='av'){
-  if (FOTOS.has(j.id)) return `<img class="${cls}" src="fotos/${j.id}.webp" alt="" loading="lazy">`;
+  if (FOTOS.has(j.id)) { const p = fotoPos(j.id); return `<span class="${cls}" role="img" aria-label="${esc(j.n)}" style="background-image:url(${p.src});background-position:${p.x / (FCOL - 1) * 100}% ${p.y / (FCOL - 1) * 100}%"></span>`; }
   const p = j.n.split(' ').filter(Boolean);
   const ini = (p[0][0] + (p.length > 1 ? p[p.length-1][0] : (p[0][1]||''))).toUpperCase();
   return `<span class="ini">${esc(ini)}</span>`;
@@ -659,7 +662,8 @@ async function gerarCard(){
   const ca = CL[S.a], cb = CL[S.b];
   const [ea, eb, logo] = await Promise.all([carregaImg(escudo(ca)), carregaImg(escudo(cb)), carregaImg('marca-c.png')]);
   const fotos = {};
-  await Promise.all([...S.selA, ...S.selB].map(async id => { if (FOTOS.has(id)) fotos[id] = await carregaImg('fotos/' + id + '.webp'); }));
+  const folhas = {};
+  await Promise.all([...S.selA, ...S.selB].map(async id => { if (!FOTOS.has(id)) return; const p = fotoPos(id); folhas[p.src] = folhas[p.src] || carregaImg(p.src); const im = await folhas[p.src]; if (im) fotos[id] = {im, sx: p.x * FTAM, sy: p.y * FTAM}; }));
   g.fillStyle = '#fff'; g.fillRect(0, 0, W, H);
   g.fillStyle = '#400078'; g.fillRect(0, 0, W, 14);
   // título
@@ -688,7 +692,7 @@ async function gerarCard(){
       const j = J[id], y = topo + k * passo, r0 = 52;
       g.save(); g.beginPath(); g.arc(cx, y + r0, r0, 0, Math.PI*2); g.closePath();
       g.fillStyle = '#f1eaf8'; g.fill(); g.clip();
-      if (fotos[id]) { const im = fotos[id], s = Math.max(2*r0 / im.width, 2*r0 / im.height); g.drawImage(im, cx - im.width*s/2, y, im.width*s, im.height*s); }
+      if (fotos[id]) { const f = fotos[id]; g.drawImage(f.im, f.sx, f.sy, FTAM, FTAM, cx - r0, y, 2*r0, 2*r0); }
       else { const p = j.n.split(' '); g.fillStyle = '#400078'; g.font = '700 38px Poppins'; g.textBaseline = 'middle'; g.fillText((p[0][0] + (p.length > 1 ? p[p.length-1][0] : '')).toUpperCase(), cx, y + r0 + 2); g.textBaseline = 'alphabetic'; }
       g.restore();
       g.strokeStyle = '#e6e3ea'; g.lineWidth = 3; g.beginPath(); g.arc(cx, y + r0, r0, 0, Math.PI*2); g.stroke();
