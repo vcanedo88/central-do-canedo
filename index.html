@@ -166,6 +166,11 @@ th{font-weight:600;color:var(--txt2);text-align:right;padding:6px;border-bottom:
 td{padding:5px 6px;text-align:right;border-bottom:1px solid #f1eff4;font-variant-numeric:tabular-nums}
 td.c,th.c{text-align:left}
 .tabwrap{overflow-x:auto}
+table.centro th,table.centro td{text-align:center;vertical-align:middle}
+table.centro td>span{vertical-align:middle}
+.jgc{display:inline-flex;align-items:center;gap:8px}
+.nac{display:inline-flex;align-items:center;gap:6px;white-space:nowrap}
+.band{width:20px;height:15px;border-radius:2px;box-shadow:0 0 0 1px rgba(0,0,0,.12);flex:none}
 .metodo{max-width:820px}
 .metodo p,.metodo li{color:var(--txt)}
 .metodo table{max-width:520px;margin:6px 0 14px}
@@ -842,6 +847,13 @@ function codDe(nome){ const c = TT.clubes.find(k => k.nome === nome); return c ?
 // ---------- livres ----------
 const L = {tipo: 'tudo', setor: 'TUDO'};
 const ORIG = {A: 'jogou a Série A', B: 'jogou a Série B', BR: 'brasileiro'};
+const BAND = {'Brasil':'br','Argentina':'ar','Uruguai':'uy','Colômbia':'co','Perú':'pe','Peru':'pe','Portugal':'pt','Gana':'gh','Inglaterra':'gb-eng','Paraguai':'py','Itália':'it','Equador':'ec','Chile':'cl','Venezuela':'ve','Angola':'ao','Espanha':'es','Marrocos':'ma','Bolívia':'bo','Guiné':'gn','Holanda':'nl','México':'mx','Croácia':'hr','Cabo Verde':'cv','Dinamarca':'dk','Senegal':'sn','Panamá':'pa','Suécia':'se'};
+function nacCel(nac){
+  const pais = (nac || '').split('/')[0];
+  if (!pais) return '–';
+  const b = BAND[pais];
+  return `<span class="nac">${b ? `<img class="band" src="bandeiras/${b}.svg" width="20" height="15" alt="">` : ''}${esc(pais)}</span>`;
+}
 function renderLivres(){
   const lv = TT.livres || [];
   const nf = lv.filter(r => r[9] === 'fim').length, nl = lv.length - nf;
@@ -861,9 +873,9 @@ function renderLivres(){
       : `Sem clube desde ${ctFmt(data)} <span class="miud">(${ORIG[cl] || ''})</span>`)
       + (m && CL[m.c] ? ` <span class="tp ${m.st}">${m.st === 'oficial' ? 'acertou' : 'encaminhado'} com o ${esc(CL[m.c].nome)}</span>` : '');
     const j = {id, n};
-    return `<tr><td class="c" style="display:flex;align-items:center;gap:8px">${avatar(j)}<b>${esc(n)}</b></td><td class="c">${POSN[p] || p}</td><td>${id2 || '–'}</td><td class="c">${esc((nac || '').split('/')[0] || '–')}</td><td class="c">${sit}</td><td>${v ? '€' + num(v/1000, v < 1000 ? 2 : 1) + ' mi' : '–'}</td></tr>`;
+    return `<tr><td><span class="jgc">${avatar(j)}<b>${esc(n)}</b></span></td><td>${POSN[p] || p}</td><td>${id2 || '–'}</td><td>${nacCel(nac)}</td><td>${sit}</td><td>${v ? '€' + num(v/1000, v < 1000 ? 2 : 1) + ' mi' : '–'}</td></tr>`;
   }).join('');
-  $('#lTabela').innerHTML = `<table><thead><tr><th class="c">Jogador</th><th class="c">Posição</th><th>Idade*</th><th class="c">Nacionalidade</th><th class="c">Situação</th><th>Valor de mercado</th></tr></thead><tbody>${linhas || '<tr><td class="c" colspan="6">Nenhum jogador nesse filtro.</td></tr>'}</tbody></table><p class="miud">*Idade em 1º/1/2027 para quem tem data de nascimento; para quem já está sem clube, a idade informada pelo Transfermarkt.</p>`;
+  $('#lTabela').innerHTML = `<table class="centro"><thead><tr><th>Jogador</th><th>Posição</th><th>Idade*</th><th>Nacionalidade</th><th>Situação</th><th>Valor de mercado</th></tr></thead><tbody>${linhas || '<tr><td class="c" colspan="6">Nenhum jogador nesse filtro.</td></tr>'}</tbody></table><p class="miud">*Idade em 1º/1/2027 para quem tem data de nascimento; para quem já está sem clube, a idade informada pelo Transfermarkt.</p>`;
 }
 
 // ---------- elencos ----------
