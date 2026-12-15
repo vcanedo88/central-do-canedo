@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Troca-Troca · a janela de 2027 dos 22 clubes</title>
-<meta name="claude:search" content="Jogo de trocas entre os elencos dos 20 clubes da Série A 2027, Botafogo e Internacional: o torcedor escolhe até três jogadores de cada lado, uma balança compara valor de mercado, idade, contrato e desempenho (nota do FotMob), e a troca vira um card para compartilhar. Também lista as contratações e saídas confirmadas da janela e os elencos prováveis de cada clube. Visual branco com roxo e verde, escudos dos clubes.">
+<meta name="claude:search" content="Jogo de trocas entre os elencos dos 20 clubes da Série A 2027, Botafogo e Internacional: o torcedor escolhe até três jogadores de cada lado, uma balança compara valor de mercado, idade, contrato e desempenho (nota do FotMob), dá para completar com dinheiro, a torcida aprova as melhores trocas num ranking, e a troca vira um card para compartilhar. Também lista as contratações e saídas confirmadas da janela e os elencos prováveis de cada clube. Visual branco com roxo e verde, escudos dos clubes.">
 <meta name="description" content="Monte trocas entre os elencos dos 20 clubes da Série A 2027, Botafogo e Internacional, veja a balança e acompanhe as contratações confirmadas da janela.">
 <meta property="og:title" content="Troca-Troca: topa essa troca?">
 <meta property="og:description" content="Monte trocas entre os elencos dos 22 clubes e veja se a torcida do rival aceitaria. Contratações confirmadas da janela de 2027.">
@@ -109,9 +109,29 @@ h2{font-size:17px;margin:4px 0 10px;color:var(--roxo);font-weight:700}
 .votos .vb.sim:hover{background:var(--verdeClaro)}.votos .vb.nao:hover{background:var(--vermClaro)}
 .votos .res{font-size:12px;color:var(--txt2)}
 .aviso{background:var(--amareloClaro);color:#6b4500;border-radius:10px;padding:8px 10px;font-size:12px;margin-top:8px}
-.ranking{margin-top:18px}
-.rkItem{display:flex;align-items:center;gap:8px;padding:7px 0;border-bottom:1px solid var(--linha);font-size:13px;cursor:pointer}
-.rkItem:hover{background:var(--fundo)}
+.din{margin-top:6px;font-size:11.5px;color:var(--txt2)}
+.din>span{font-weight:600;display:block;margin-bottom:3px}
+.dinC{display:flex;align-items:center;gap:4px}
+.din button{width:26px;height:26px;border:1px solid var(--linha);background:#fff;border-radius:8px;cursor:pointer;font:700 15px Poppins;color:var(--roxo);line-height:1}
+.din button:disabled{color:var(--cinza);cursor:default}
+.din input{width:58px;border:1px solid var(--linha);border-radius:8px;padding:3px 5px;font:600 13px Poppins;text-align:right}
+.aprova{display:flex;align-items:center;justify-content:center;gap:10px;flex-wrap:wrap;margin-top:12px;padding-top:10px;border-top:1px dashed var(--linha)}
+.rkItem{display:flex;align-items:center;gap:12px;padding:12px 14px;border:1px solid var(--linha);border-radius:14px;margin-bottom:10px;background:#fff;flex-wrap:wrap}
+.rkPos{font-weight:800;color:var(--roxo);font-size:18px;min-width:34px}
+.rkLado{display:flex;align-items:center;gap:8px;flex:1 1 220px;min-width:0}
+.rkLado b{display:block;font-size:13.5px}
+.rkLado span{display:block}
+.rkDin{color:var(--verdeE);font-weight:700;font-size:12.5px}
+.rkSeta{color:var(--verde);font-weight:800;font-size:20px}
+.rkFim{display:flex;flex-direction:column;align-items:flex-end;gap:6px;margin-left:auto}
+.rkFim b{font-size:14px}
+.rkBts{display:flex;gap:6px}
+.rkBts .btn{padding:7px 11px;font-size:12.5px}
+.rkTit{margin:22px 0 8px;font-size:12px;text-transform:uppercase;letter-spacing:.6px;color:var(--txt2);font-weight:600}
+.rkMini{display:flex;align-items:center;gap:10px;padding:8px 4px;border-bottom:1px solid var(--linha);cursor:pointer;flex-wrap:wrap}
+.rkMini:hover{background:var(--fundo)}
+.rkMini .rkLado b{font-size:12.5px}
+@media (max-width:620px){ .rkFim{align-items:flex-start;margin-left:46px} .rkSeta{display:none} .rkSeta + .rkLado{margin-left:46px} }
 
 /* mercado */
 .resumo{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-bottom:16px}
@@ -183,6 +203,7 @@ td.c,th.c{text-align:left}
   <button class="tab" data-p="mercado">Mercado</button>
   <button class="tab" data-p="livres">Livres</button>
   <button class="tab" data-p="elencos">Elencos</button>
+  <button class="tab" data-p="ranking">Ranking da torcida</button>
   <button class="tab" data-p="como">Como funciona</button>
  </nav>
 
@@ -191,10 +212,6 @@ td.c,th.c{text-align:left}
    <div class="lado" id="ladoA"></div>
    <div class="mesa" id="mesa"></div>
    <div class="lado" id="ladoB"></div>
-  </div>
-  <div class="ranking card" id="ranking" hidden>
-   <h3>As trocas que a torcida mais montou</h3>
-   <div id="rkLista"></div>
   </div>
  </section>
 
@@ -223,6 +240,15 @@ td.c,th.c{text-align:left}
   <p class="miud" style="margin-top:10px">Contrato até dez/26: jogadores dos 22 clubes com contrato terminando em dezembro de 2026, sem renovação registrada, que saem de graça se nada mudar. Já sem clube: jogadores livres no mercado segundo o Transfermarkt, com valor de mercado a partir de € 100 mil para quem jogou a Série A, € 250 mil para quem jogou a Série B e € 500 mil para os demais brasileiros. Fonte: Transfermarkt, consulta em <span class="dtAtu"></span>.</p>
  </section>
 
+ <section class="painel" id="p-ranking">
+  <div class="card" style="margin-bottom:14px"><h2 style="margin:0 0 4px">Ranking da torcida</h2>
+   <div class="miud">As trocas que mais gente aprovou. Monte a sua na mesa e aperte "Aprovo esta troca", ou apoie uma daqui. Só entra troca que a balança não considera desequilibrada (diferença de até 45% nos pontos), e cada pessoa aprova uma troca uma vez.</div></div>
+  <div class="barra"><div class="escs" id="rkClubes"></div></div>
+  <div id="rkAprov"></div>
+  <h3 class="rkTit">Mais montadas: viraram card</h3>
+  <div id="rkMont"></div>
+ </section>
+
  <section class="painel" id="p-elencos">
   <div class="barra"><div class="escs" id="eClubes"></div></div>
   <div class="card"><div class="tabwrap" id="eTabela"></div></div>
@@ -231,7 +257,7 @@ td.c,th.c{text-align:left}
 
  <section class="painel metodo" id="p-como">
   <h2>Como a balança decide</h2>
-  <p>Valor de mercado sozinho não mede quanto um jogador vale numa troca. A balança junta três coisas e dá a cada jogador uma nota, os <b>pontos de troca</b>:</p>
+  <p>Valor de mercado sozinho não mede quanto um jogador vale numa troca. A balança junta quatro coisas e dá a cada jogador uma conta, os <b>pontos de troca</b>:</p>
   <p style="font-weight:600">pontos = valor de mercado (em milhões de euros) × peso da idade × peso do contrato × peso do desempenho</p>
   <table>
    <tr><th>Idade em 1º/1/2027</th><th>Peso</th></tr>
@@ -243,6 +269,7 @@ td.c,th.c{text-align:left}
    <tr><td>3 anos ou mais</td><td>1,00</td></tr><tr><td>de 2 a 3 anos</td><td>0,90</td></tr><tr><td>de 1 a 2 anos</td><td>0,75</td></tr><tr><td>menos de 1 ano</td><td>0,55</td></tr><tr><td>não divulgado</td><td>0,90</td></tr>
   </table>
   <p><b>Peso do desempenho.</b> Vem da nota média do jogador na Série A pelo FotMob (dados Opta). A nota é comparada só com a de quem joga na mesma posição (goleiro com goleiro, zagueiro com zagueiro, lateral, volante, meia e ataque), porque meia e atacante costumam tirar nota mais alta que zagueiro. A temporada 2026 vale 70% e a de 2025, 30%; quem só tem nota em 2025 recebe metade do efeito. O peso vai de 0,85 (bem abaixo da média da posição) a 1,15 (bem acima) e fica em 1,00 para quem não tem nota, como quem jogou pouco, veio do exterior ou disputou só a Série B. No card, o selo no canto da foto mostra a nota: verde quando ela puxa os pontos para cima, vermelho quando puxa para baixo.</p>
+  <p><b>Dinheiro na troca.</b> Cada lado pode completar a troca com dinheiro, de € 0,5 milhão em € 0,5 milhão, até € 50 milhões. <b>Cada € 1 milhão vale 1 ponto.</b> É a mesma escala dos jogadores: um jogador de 25 a 27 anos, com três anos ou mais de contrato e desempenho na média da posição vale em pontos exatamente o seu valor de mercado em milhões. O dinheiro não envelhece, não perde contrato e não tem nota, por isso entra sem desconto. A troca precisa de pelo menos um jogador de cada lado: o dinheiro completa, não substitui.</p>
   <p>Jogador sem valor de mercado registrado entra com o piso de 0,05 milhão. A balança compara a soma dos pontos de cada lado:</p>
   <ul>
    <li><b>Troca justa</b>: diferença de até 10%.</li>
@@ -250,6 +277,8 @@ td.c,th.c{text-align:left}
    <li><b>Vantagem clara</b>: de 25% a 45%.</li>
    <li><b>Desequilibrada</b>: mais de 45%. Aí a torcida do outro lado dificilmente aceita.</li>
   </ul>
+  <h2>Ranking da torcida</h2>
+  <p>Quem gosta de uma troca aperta "Aprovo esta troca". As mais aprovadas sobem na aba Ranking da torcida. Troca desequilibrada (diferença acima de 45% nos pontos) não pode ser aprovada nem aparece no ranking, e o site confere de novo cada troca do ranking com os dados do dia: se um jogador saiu do clube ou a balança mudou e a troca passou do limite, ela sai da lista.</p>
   <h2>Regras da troca</h2>
   <ul>
    <li>Até 3 jogadores de cada lado.</li>
@@ -329,7 +358,7 @@ TT.clubes.forEach(c => {
 const COD = TT.clubes.map(c => c.cod);
 
 // ---------- estado ----------
-const S = { a:'FLA', b:'VAS', selA:[], selB:[], filtro:{a:'', b:''}, setor:{a:'TUDO', b:'TUDO'} };
+const S = { a:'FLA', b:'VAS', selA:[], selB:[], cashA:0, cashB:0, filtro:{a:'', b:''}, setor:{a:'TUDO', b:'TUDO'} };
 
 function avatar(j, cls='av'){
   if (FOTOS.has(j.id)) return `<img class="${cls}" src="fotos/${j.id}.webp" alt="" loading="lazy">`;
@@ -362,7 +391,7 @@ function picker(lado){
     if (i === 20) gl.appendChild(el('div', 'sep', 'Série B em 2027'));
     const b = el('button', k.cod === outro ? 'off' : '', `<img class="esc" src="${escudo(k)}" width="30" height="30" alt="">${esc(k.nome)}`);
     b.type = 'button';
-    b.onclick = e => { e.stopPropagation(); S[lado] = k.cod; S[lado === 'a' ? 'selA' : 'selB'] = []; g.classList.remove('on'); render(); };
+    b.onclick = e => { e.stopPropagation(); S[lado] = k.cod; S[lado === 'a' ? 'selA' : 'selB'] = []; S[lado === 'a' ? 'cashA' : 'cashB'] = 0; g.classList.remove('on'); render(); };
     gl.appendChild(b);
   });
   g.appendChild(gl); w.appendChild(g);
@@ -419,23 +448,26 @@ function renderLado(lado){
 }
 
 // ---------- balança ----------
-function avalia(){
-  const sa = S.selA.reduce((t, id) => t + J[id].pts, 0);
-  const sb = S.selB.reduce((t, id) => t + J[id].pts, 0);
-  const res = {sa, sb, ok: S.selA.length && S.selB.length};
+const DIN_MAX = 50, LIMITE_RANK = .45;
+const din = x => Math.max(0, Math.min(DIN_MAX, Math.round((+x || 0) * 2) / 2));
+function avaliaT(t){
+  const pa = t.selA.reduce((s, id) => s + J[id].pts, 0), pb = t.selB.reduce((s, id) => s + J[id].pts, 0);
+  const sa = pa + (t.cashA || 0), sb = pb + (t.cashB || 0);
+  const res = {sa, sb, pa, pb, ok: t.selA.length && t.selB.length};
   if (!res.ok) return res;
   const mx = Math.max(sa, sb), dif = mx ? Math.abs(sa - sb) / mx : 0;
   res.dif = dif;
   // quem recebe mais pontos leva vantagem
-  const ganhaA = sb > sa;   // A recebe os jogadores de B
-  const ganha = CL[ganhaA ? S.a : S.b].nome, perde = CL[ganhaA ? S.b : S.a].nome;
+  const ganhaA = sb > sa;   // A recebe o que B manda
+  const ganha = CL[ganhaA ? t.a : t.b].nome, perde = CL[ganhaA ? t.b : t.a].nome;
   res.ganha = ganha; res.perde = perde; res.ganhaLado = ganhaA ? 'a' : 'b';
   if (dif <= .10) { res.txt = 'Troca justa'; res.cls = 'justa'; res.det = 'Diferença de ' + Math.round(dif*100) + '% nos pontos.'; }
   else if (dif <= .25) { res.txt = 'Leve vantagem para o ' + ganha; res.cls = ''; res.det = 'O ' + ganha + ' recebe ' + Math.round(dif*100) + '% a mais em pontos.'; }
-  else if (dif <= .45) { res.txt = 'Vantagem clara para o ' + ganha; res.cls = ''; res.det = 'O ' + ganha + ' recebe ' + Math.round(dif*100) + '% a mais em pontos.'; }
+  else if (dif <= LIMITE_RANK) { res.txt = 'Vantagem clara para o ' + ganha; res.cls = ''; res.det = 'O ' + ganha + ' recebe ' + Math.round(dif*100) + '% a mais em pontos.'; }
   else { res.txt = 'Desequilibrada: o ' + perde + ' não topa'; res.cls = 'desq'; res.det = 'O ' + ganha + ' recebe ' + Math.round(dif*100) + '% a mais em pontos.'; }
   return res;
 }
+function avalia(){ return avaliaT(S); }
 function svgBalanca(r){
   // o prato de quem recebe mais pontos desce
   let ang = 0;
@@ -457,84 +489,164 @@ function svgBalanca(r){
 }
 
 // ---------- mesa ----------
+const euroMi = x => '€ ' + num(x, x % 1 ? 1 : 0) + ' mi';
 function renderMesa(){
   const m = $('#mesa'), ca = CL[S.a], cb = CL[S.b], r = avalia();
   // prato da esquerda (A) recebe os pontos de B: rotação usa sb vs sa
   const rb = Object.assign({}, r, {sa: r.sb, sb: r.sa});
-  const col = (lado, c, sel, soma) => `<div><h4><img class="esc" src="${escudo(c)}" width="18" height="18" alt="">${esc(c.nome)} manda</h4>${
+  const col = (lado, c, sel, soma, pj, cash) => `<div><h4><img class="esc" src="${escudo(c)}" width="18" height="18" alt="">${esc(c.nome)} manda</h4>${
     sel.length ? sel.map(id => { const j = J[id]; return `<div class="chipJ">${avatar(j)}<div><b>${esc(j.n)}</b><span>${subJ(j)} · ${num(j.pts)} pts</span></div><button class="x" data-l="${lado}" data-id="${id}" aria-label="Tirar">×</button></div>`; }).join('')
     : '<div class="vazio">Escolha até 3 jogadores na lista do ' + esc(c.nome) + '</div>'}
-    <div class="soma">${sel.length ? 'Total: <b>' + num(soma) + '</b> pts' : ''}</div></div>`;
-  m.innerHTML = `<h2>A mesa da troca</h2><div class="miud">Monte a troca e veja se a torcida do rival aceitaria.</div>
-   <div class="envia">${col('a', ca, S.selA, r.sa)}${col('b', cb, S.selB, r.sb)}</div>
+    <div class="din" data-l="${lado}"><span>+ Dinheiro (€ milhões)</span><div class="dinC"><button type="button" data-d="-1" aria-label="Menos 1 milhão" ${cash ? '' : 'disabled'}>−</button><input type="number" min="0" max="${DIN_MAX}" step="0.5" value="${cash}" inputmode="decimal" aria-label="Dinheiro em milhões de euros"><button type="button" data-d="1" aria-label="Mais 1 milhão" ${cash >= DIN_MAX ? 'disabled' : ''}>+</button></div></div>
+    <div class="soma">${sel.length || cash ? 'Total: <b>' + num(soma) + '</b> pts' + (cash ? `<br><span class="miud">${num(pj)} em jogadores + ${num(cash)} em dinheiro</span>` : '') : ''}</div></div>`;
+  m.innerHTML = `<h2>A mesa da troca</h2><div class="miud">Monte a troca, ponha dinheiro se precisar e veja se a torcida do rival aceitaria.</div>
+   <div class="envia">${col('a', ca, S.selA, r.sa, r.pa, S.cashA)}${col('b', cb, S.selB, r.sb, r.pb, S.cashB)}</div>
    ${svgBalanca(rb)}
    <div class="veredito ${r.ok ? r.cls : ''}">${r.ok ? esc(r.txt) : 'Monte os dois lados'}</div>
-   <div class="detalhe">${r.ok ? esc(r.det) : 'A balança junta valor de mercado, idade, contrato e desempenho.'}</div>
+   <div class="detalhe">${r.ok ? esc(r.det) : (S.selA.length || S.selB.length) && (S.cashA || S.cashB) ? 'Precisa de pelo menos um jogador de cada lado: dinheiro só completa a troca.' : 'A balança junta valor de mercado, idade, contrato e desempenho.'}</div>
    <div class="acoes">
     <button class="btn" id="btnCard" ${r.ok ? '' : 'disabled'}>Gerar card</button>
     <button class="btn sec" id="btnLink" ${r.ok ? '' : 'disabled'}>Copiar link</button>
     <button class="btn sec" id="btnLimpar">Limpar</button>
    </div>
+   <div id="aprova"></div>
    <div id="votos"></div>`;
   m.querySelectorAll('.x').forEach(b => b.onclick = () => { const arr = b.dataset.l === 'a' ? S.selA : S.selB; arr.splice(arr.indexOf(+b.dataset.id), 1); render(); });
-  $('#btnLimpar').onclick = () => { S.selA = []; S.selB = []; render(); };
+  m.querySelectorAll('.din').forEach(d => {
+    const k = d.dataset.l === 'a' ? 'cashA' : 'cashB';
+    d.querySelectorAll('button').forEach(b => b.onclick = () => { S[k] = din(S[k] + +b.dataset.d); render(); });
+    const inp = d.querySelector('input');
+    inp.onchange = () => { S[k] = din(inp.value); render(); };
+    inp.onkeydown = e => { if (e.key === 'Enter') inp.blur(); };
+  });
+  $('#btnLimpar').onclick = () => { S.selA = []; S.selB = []; S.cashA = 0; S.cashB = 0; render(); };
   $('#btnLink').onclick = () => { const u = linkTroca(); (navigator.clipboard ? navigator.clipboard.writeText(u) : Promise.reject()).then(() => toast('Link copiado'), () => prompt('Copie o link:', u)); };
   $('#btnCard').onclick = gerarCard;
-  if (r.ok) renderVotos();
+  if (r.ok) {
+    const fa = renderAprova(r), fv = renderVotos(), k = chaveTroca();
+    // uma consulta só para aprovações e votos, e só depois que a troca para de mudar
+    clearTimeout(renderMesa._t);
+    if (API) renderMesa._t = setTimeout(() => api({k}).then(d => { if (k !== chaveTroca()) return; if (fa) fa(d); if (fv) fv(d.votos); }).catch(() => {}), 450);
+  }
 }
 
-function chaveTroca(){
-  const a = S.a + '-' + [...S.selA].sort((x,y)=>x-y).join('.');
-  const b = S.b + '-' + [...S.selB].sort((x,y)=>x-y).join('.');
+// chave de um lado: COD-ids[_dinheiro], ex. PAL-745191_9 ou FLU-815558
+const ladoStr = (cod, ids, cash, ordena) => cod + '-' + (ordena ? [...ids].sort((x,y)=>x-y) : ids).join('.') + (cash ? '_' + cash : '');
+function chaveDe(t){
+  const a = ladoStr(t.a, t.selA, t.cashA, true), b = ladoStr(t.b, t.selB, t.cashB, true);
   return a < b ? a + '~' + b : b + '~' + a;   // mesma troca, mesma chave, qualquer ordem
 }
-function linkTroca(){ return (SITE || location.href.split('#')[0]) + '#t=' + S.a + '-' + S.selA.join('.') + '~' + S.b + '-' + S.selB.join('.'); }
+function chaveTroca(){ return chaveDe(S); }
+function hashDe(t){ return 't=' + ladoStr(t.a, t.selA, t.cashA) + '~' + ladoStr(t.b, t.selB, t.cashB); }
+function linkTroca(){ return (SITE || location.href.split('#')[0]) + '#' + hashDe(S); }
 function atualizaHash(){
-  const h = (S.selA.length || S.selB.length) ? '#t=' + S.a + '-' + S.selA.join('.') + '~' + S.b + '-' + S.selB.join('.') : '#t=' + S.a + '~' + S.b;
+  const h = (S.selA.length || S.selB.length || S.cashA || S.cashB) ? '#' + hashDe(S) : '#t=' + S.a + '~' + S.b;
   history.replaceState(null, '', h);
+}
+// lê "COD-ids_dinheiro"; null se o clube não existe. ok=false se algum jogador não está mais disponível
+function leLado(p){
+  if (!p) return null;
+  const i = p.indexOf('-'), cod = i < 0 ? p : p.slice(0, i);
+  if (!CL[cod]) return null;
+  const [ids, cash] = (i < 0 ? '' : p.slice(i + 1)).split('_');
+  const todos = (ids || '').split('.').filter(Boolean).map(Number);
+  const val = todos.filter(id => J[id] && J[id].clube === cod && !J[id].bloq && !J[id].fim).slice(0, MAX);
+  return {cod, ids: val, cash: din(cash), ok: val.length === todos.length && val.length > 0};
+}
+function trocaDeChave(k){
+  const [pa, pb] = String(k).split('~'), A = leLado(pa), B = leLado(pb);
+  if (!A || !B || A.cod === B.cod) return null;
+  return {a: A.cod, b: B.cod, selA: A.ids, selB: B.ids, cashA: A.cash, cashB: B.cash, ok: A.ok && B.ok};
 }
 function leHash(){
   const m = location.hash.match(/^#t=(.+)$/); if (!m) return;
   const [pa, pb] = decodeURIComponent(m[1]).split('~');
-  const parse = p => { if (!p) return null; const [cod, ids] = p.split('-'); if (!CL[cod]) return null; return {cod, ids: (ids || '').split('.').map(Number).filter(id => J[id] && J[id].clube === cod && !J[id].bloq && !J[id].fim).slice(0, MAX)}; };
-  const A = parse(pa), B = parse(pb);
-  if (A) { S.a = A.cod; S.selA = A.ids; }
-  if (B && (!A || B.cod !== A.cod)) { S.b = B.cod; S.selB = B.ids; }
+  const A = leLado(pa), B = leLado(pb);
+  if (A) { S.a = A.cod; S.selA = A.ids; S.cashA = A.cash; }
+  if (B && (!A || B.cod !== A.cod)) { S.b = B.cod; S.selB = B.ids; S.cashB = B.cash; }
 }
 
-// ---------- votos (Apps Script) ----------
+// ---------- aprovações e votos (Apps Script) ----------
 function api(params){ return fetch(API + '?' + new URLSearchParams(params)).then(r => r.json()); }
+const lerLS = (k) => { try { return JSON.parse(localStorage.getItem(k) || '{}'); } catch(e) { return {}; } };
+const gravarLS = (k, o) => { try { localStorage.setItem(k, JSON.stringify(o)); } catch(e) {} };
+const nAprov = n => n + (n === 1 ? ' aprovação' : ' aprovações');
+function aprovar(k, dif, depois){
+  const ja = lerLS('tt_aprov');
+  if (ja[k]) return;
+  ja[k] = 1; gravarLS('tt_aprov', ja);
+  api({a: 'aprova', k, d: dif.toFixed(3)}).then(d => { RK.dados = null; if (depois) depois(d); }).catch(() => {});
+  toast('Troca aprovada. Ela sobe no ranking da torcida.');
+}
+function renderAprova(r){
+  const box = $('#aprova'), k = chaveTroca();
+  const fora = r.dif > LIMITE_RANK, ja = lerLS('tt_aprov')[k];
+  box.innerHTML = `<div class="aprova">
+    <button class="btn ${ja ? 'sec' : ''}" id="btnAprova" ${fora || ja || !API ? 'disabled' : ''}>${ja ? '✓ Você aprovou' : '👍 Aprovo esta troca'}</button>
+    <span class="miud" id="apN">${fora ? 'Desequilibrada demais: não entra no ranking da torcida.' : !API ? 'O ranking da torcida liga quando o site estiver no ar.' : ''}</span></div>`;
+  if (!API || fora) return null;
+  const b = $('#btnAprova'), n = $('#apN');
+  const mostra = d => { if (d && d.ap != null) n.textContent = nAprov(d.ap); };
+  b.onclick = () => { aprovar(k, r.dif, mostra); b.disabled = true; b.classList.add('sec'); b.textContent = '✓ Você aprovou'; };
+  return mostra;
+}
 function renderVotos(){
-  const box = $('#votos'); if (!API) { box.innerHTML = ''; return; }
+  const box = $('#votos'); if (!API) { box.innerHTML = ''; return null; }
   const k = chaveTroca(), [ka, kb] = k.split('~'), codA = ka.split('-')[0], codB = kb.split('-')[0];
-  const ja = JSON.parse(localStorage.getItem('tt_votos') || '{}');
-  box.innerHTML = `<div class="votos"><div class="miud" style="font-weight:600;color:var(--roxo)">E a torcida, topa?</div>
+  const ja = lerLS('tt_votos');
+  box.innerHTML = `<div class="votos"><div class="miud" style="font-weight:600;color:var(--roxo)">E a torcida de cada lado, topa?</div>
    ${[codA, codB].map(cod => `<div class="vl" data-c="${cod}"><img class="esc" src="${escudo(CL[cod])}" width="22" height="22" alt=""><span>Torcida do ${esc(CL[cod].nome)}</span>
      ${ja[k + '|' + cod] ? '' : `<button class="vb sim" data-v="1">Aceito</button><button class="vb nao" data-v="0">Recuso</button>`}<span class="res"></span></div>`).join('')}</div>`;
   const mostra = d => box.querySelectorAll('.vl').forEach(l => { const v = (d && d[l.dataset.c]) || [0,0], t = v[0] + v[1]; l.querySelector('.res').textContent = t ? Math.round(v[0] / t * 100) + '% aceitam (' + t + (t === 1 ? ' voto)' : ' votos)') : 'sem votos ainda'; });
-  api({k}).then(d => mostra(d.votos)).catch(() => {});
   box.querySelectorAll('.vb').forEach(b => b.onclick = () => {
     const cod = b.closest('.vl').dataset.c;
-    try { ja[k + '|' + cod] = 1; localStorage.setItem('tt_votos', JSON.stringify(ja)); } catch(e) {}
+    ja[k + '|' + cod] = 1; gravarLS('tt_votos', ja);
     api({a: 'voto', k, c: cod, v: b.dataset.v}).then(d => { mostra(d.votos); }).catch(() => {});
     b.parentElement.querySelectorAll('.vb').forEach(x => x.remove());
     toast('Voto registrado');
   });
+  return mostra;
+}
+
+// ---------- ranking da torcida ----------
+const RK = {dados: null, clube: null};
+function descLado(t, lado){
+  const cod = lado === 'a' ? t.a : t.b, ids = lado === 'a' ? t.selA : t.selB, cash = lado === 'a' ? t.cashA : t.cashB;
+  return `<div class="rkLado"><img class="esc" src="${escudo(CL[cod])}" width="26" height="26" alt="${esc(CL[cod].nome)}"><div><b>${ids.map(i => esc(J[i].n)).join(', ')}</b>${cash ? `<span class="rkDin">+ ${euroMi(cash)}</span>` : ''}<span class="miud">${esc(CL[cod].nome)} manda</span></div></div>`;
+}
+function abrirTroca(t){
+  Object.assign(S, {a: t.a, b: t.b, selA: [...t.selA], selB: [...t.selB], cashA: t.cashA, cashB: t.cashB});
+  document.querySelector('.tab[data-p=troca]').click(); render(); scrollTo({top: 0, behavior: 'smooth'});
 }
 function renderRanking(){
-  if (!API) return;
-  api({a: 'ranking'}).then(d => {
-    if (!d.rank || !d.rank.length) return;
-    $('#ranking').hidden = false;
-    $('#rkLista').innerHTML = '';
-    d.rank.forEach(([k, n]) => {
-      const [pa, pb] = k.split('~');
-      const desc = p => { const [cod, ids] = p.split('-'); const c = CL[cod]; if (!c) return ''; return `<img class="esc" src="${escudo(c)}" width="20" height="20" alt=""> ${(ids||'').split('.').map(i => J[+i] ? esc(J[+i].n) : '?').join(', ')}`; };
-      const it = el('div', 'rkItem', `${desc(pa)} <span class="miud">⇄</span> ${desc(pb)} <span class="miud" style="margin-left:auto">${n} ${n === 1 ? 'vez' : 'vezes'}</span>`);
-      it.onclick = () => { location.hash = 't=' + k; leHash(); render(); scrollTo({top: 0, behavior: 'smooth'}); };
-      $('#rkLista').appendChild(it);
-    });
-  }).catch(() => {});
+  const box = $('#rkAprov'), box2 = $('#rkMont');
+  const ec = $('#rkClubes'); ec.innerHTML = '';
+  const bt = el('button', 'todos' + (RK.clube ? '' : ' on'), 'Todos'); bt.onclick = () => { RK.clube = null; renderRanking(); }; ec.appendChild(bt);
+  TT.clubes.forEach(c => { const b = el('button', RK.clube === c.cod ? 'on' : '', `<img class="esc" src="${escudo(c)}" width="26" height="26" alt="${esc(c.nome)}">`); b.title = c.nome; b.onclick = () => { RK.clube = c.cod; renderRanking(); }; ec.appendChild(b); });
+  if (!API) { box.innerHTML = '<div class="nada">O ranking liga quando o site estiver no ar. Monte uma troca e aperte "Aprovo esta troca": as mais aprovadas aparecem aqui.</div>'; box2.innerHTML = ''; return; }
+  if (!RK.dados) {
+    box.innerHTML = '<div class="nada">Carregando…</div>';
+    api({a: 'top'}).then(d => { RK.dados = d || {}; renderRanking(); }).catch(() => { box.innerHTML = '<div class="nada">Não deu para carregar o ranking agora.</div>'; });
+    return;
+  }
+  const ja = lerLS('tt_aprov');
+  // reconfere cada troca com os dados de hoje: some se algum jogador saiu ou se a balança passou do limite
+  const itens = (RK.dados.top || []).map(([k, n]) => { const t = trocaDeChave(k); if (!t || !t.ok) return null; const r = avaliaT(t); return r.ok && r.dif <= LIMITE_RANK ? {k, n, t, r} : null; })
+    .filter(x => x && (!RK.clube || x.t.a === RK.clube || x.t.b === RK.clube)).slice(0, 30);
+  box.innerHTML = itens.length ? '' : '<div class="nada">' + (RK.clube ? 'Nenhuma troca aprovada com o ' + esc(CL[RK.clube].nome) + ' ainda.' : 'Nenhuma troca aprovada ainda. Seja o primeiro.') + '</div>';
+  itens.forEach((x, i) => {
+    const it = el('div', 'rkItem', `<span class="rkPos">${i + 1}º</span>${descLado(x.t, 'a')}<span class="rkSeta">⇄</span>${descLado(x.t, 'b')}
+      <div class="rkFim"><span class="tp ${x.r.cls === 'justa' ? 'compra' : 'livre'}">${esc(x.r.txt)}</span><b>${nAprov(x.n)}</b>
+      <div class="rkBts"><button class="btn sec" data-a="abrir">Abrir na mesa</button><button class="btn ${ja[x.k] ? 'sec' : ''}" data-a="ap" ${ja[x.k] ? 'disabled' : ''}>${ja[x.k] ? '✓ Aprovada' : '👍 Aprovo'}</button></div></div>`);
+    it.querySelector('[data-a=abrir]').onclick = () => abrirTroca(x.t);
+    const ba = it.querySelector('[data-a=ap]');
+    ba.onclick = () => { aprovar(x.k, x.r.dif, () => renderRanking()); ba.disabled = true; ba.classList.add('sec'); ba.textContent = '✓ Aprovada'; };
+    box.appendChild(it);
+  });
+  const mont = (RK.dados.mont || []).map(([k, n]) => { const t = trocaDeChave(k); return t && t.ok ? {k, n, t} : null; })
+    .filter(x => x && (!RK.clube || x.t.a === RK.clube || x.t.b === RK.clube)).slice(0, 10);
+  box2.innerHTML = mont.length ? mont.map((x, i) => `<div class="rkMini" data-i="${i}"><span class="rkPos">${i + 1}º</span>${descLado(x.t, 'a')}<span class="rkSeta">⇄</span>${descLado(x.t, 'b')}<span class="miud" style="margin-left:auto">${x.n} ${x.n === 1 ? 'card' : 'cards'}</span></div>`).join('') : '<div class="nada">Nenhum card gerado ainda.</div>';
+  box2.querySelectorAll('.rkMini').forEach(d => d.onclick = () => abrirTroca(mont[+d.dataset.i].t));
 }
 
 // ---------- card ----------
@@ -562,7 +674,13 @@ async function gerarCard(){
   g.fillStyle = '#1d1b22'; g.font = '700 34px Poppins';
   g.fillText(ca.nome, ex[0], 386); g.fillText(cb.nome, ex[1], 386);
   g.fillStyle = '#5b5765'; g.font = '500 24px Poppins';
-  g.fillText('manda', ex[0], 420); g.fillText('manda', ex[1], 420);
+  [[S.cashA, ex[0]], [S.cashB, ex[1]]].forEach(([cash, x]) => {
+    if (!cash) { g.fillText('manda', x, 420); return; }
+    const t1 = 'manda ', t2 = '+ ' + euroMi(cash), w1 = g.measureText(t1).width; g.font = '700 26px Poppins'; const w2 = g.measureText(t2).width;
+    g.textAlign = 'left'; g.font = '500 24px Poppins'; g.fillStyle = '#5b5765'; g.fillText(t1, x - (w1 + w2) / 2, 420);
+    g.font = '700 26px Poppins'; g.fillStyle = '#00AB48'; g.fillText(t2, x - (w1 + w2) / 2 + w1, 420);
+    g.textAlign = 'center'; g.font = '500 24px Poppins'; g.fillStyle = '#5b5765';
+  });
   // jogadores
   const desenhaLado = (ids, cx) => {
     const passo = 186, topo = 455 + (MAX - ids.length) * passo / 2;
@@ -717,11 +835,11 @@ document.querySelectorAll('.tab').forEach(t => t.onclick = () => {
   if (t.dataset.p === 'mercado') renderMercado();
   if (t.dataset.p === 'elencos') renderElencos();
   if (t.dataset.p === 'livres') renderLivres();
+  if (t.dataset.p === 'ranking') renderRanking();
 });
 document.querySelectorAll('.dtAtu').forEach(e => e.textContent = TT.atualizado);
 leHash();
 render();
-renderRanking();
 </script>
 </body>
 </html>
