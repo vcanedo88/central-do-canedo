@@ -5,8 +5,9 @@
 // f: fonte · d: data da informação (AAAA-MM-DD)
 window.MERCADO = {
   atualizado: "15/12/2026",
-  fonte: "Tabela de Arthur Silva (@arthursilvav) de 14/12/2026, conferida com o Transfermarkt e a imprensa",
+  fonte: "Clubes, técnicos e tabela de Arthur Silva (@arthursilvav) de 14/12/2026, conferida com o Transfermarkt e a imprensa",
   itens: [
+    {c: "MIR", n: "Léo Pelé", p: "Z", de: "Athletico-PR", st: "oficial", pid: 403296, f: "Mozart, técnico do Mirassol", d: "2026-12-15"},
     {c: "VAS", n: "Robert Renan", p: "Z", de: "Zenit", st: "oficial", pid: 958598, f: "@arthursilvav", d: "2026-12-14"},
     {c: "VIT", n: "Ramon", p: "LE", de: "Internacional", st: "oficial", pid: 663578, f: "@arthursilvav", d: "2026-12-14"},
     {c: "NOV", n: "Léo Naldi", p: "V", de: "Vitória", st: "oficial", pid: 859135, f: "@arthursilvav", d: "2026-12-14"},
