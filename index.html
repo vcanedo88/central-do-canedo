@@ -3,11 +3,11 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Janela Aberta · o mercado de 2027 dos 22 clubes</title>
-<meta name="claude:search" content="Janela Aberta: o mercado de 2027 dos 20 clubes da Série A, Botafogo e Internacional. Aba Mercado com contratações oficiais e encaminhadas, retornos e saídas por clube, com escudos, fotos e ficha de cada jogador; aba Livres com quem termina contrato ou está sem clube; jogo de trocas entre elencos com balança (valor de mercado, idade, contrato, nota do FotMob e dinheiro), card para compartilhar e ranking da torcida. Visual branco com roxo e verde.">
-<meta name="description" content="O mercado de 2027 dos 20 clubes da Série A, Botafogo e Internacional: contratações, retornos, saídas, jogadores livres e um jogo de trocas entre os elencos.">
+<title>Janela Aberta · o mercado de 2027 das Séries A e B</title>
+<meta name="claude:search" content="Janela Aberta: o mercado de 2027 dos 40 clubes das Séries A e B do Brasileirão. Aba Mercado com contratações oficiais e encaminhadas, retornos e saídas por clube, com escudos, fotos e ficha de cada jogador; aba Livres com quem termina contrato ou está sem clube; jogo de trocas entre elencos com balança (valor de mercado, idade, contrato, nota do FotMob e dinheiro), card para compartilhar e ranking da torcida. Visual branco com roxo e verde.">
+<meta name="description" content="O mercado de 2027 dos 40 clubes das Séries A e B: contratações, retornos, saídas, jogadores livres e um jogo de trocas entre os elencos.">
 <meta property="og:title" content="Janela Aberta: o mercado de 2027">
-<meta property="og:description" content="Contratações, retornos, saídas e livres dos 22 clubes, e um jogo de trocas entre os elencos. Por @vcanedo.">
+<meta property="og:description" content="Contratações, retornos, saídas e livres dos 40 clubes das Séries A e B, e um jogo de trocas entre os elencos. Por @vcanedo.">
 <link rel="icon" href="marca-c.png">
 <link rel="stylesheet" href="fonte.css">
 <style>
@@ -62,6 +62,9 @@ h2{font-size:17px;margin:4px 0 10px;color:var(--roxo);font-weight:700}
 .grade button.off{opacity:.25;pointer-events:none}
 .grade .sep{grid-column:1/-1;font-size:11px;color:var(--txt2);font-weight:600;text-transform:uppercase;letter-spacing:.5px;margin:6px 0 2px;border-top:1px solid var(--linha);padding-top:6px}
 .filtros{display:flex;gap:8px;align-items:center;margin-top:8px;flex-wrap:wrap}
+.filtros2{display:flex;gap:6px;flex-basis:100%}
+.filtros2 .ord{flex:1;min-width:0;font-size:12.5px;padding:6px 6px}
+.sepB{display:inline-flex;align-items:center;font:700 11px Poppins;color:var(--txt2);text-transform:uppercase;letter-spacing:.6px;padding:0 6px 0 10px;border-left:1px solid var(--linha);margin-left:4px}
 .busca{flex:1 1 120px;min-width:0;border:1px solid var(--linha);border-radius:10px;padding:7px 10px;font:13px Poppins}
 .lista{max-height:640px;overflow-y:auto}
 .grupo{font-size:11px;text-transform:uppercase;letter-spacing:.6px;color:var(--txt2);font-weight:600;padding:8px 12px 4px;background:#fff;position:sticky;top:0;z-index:1}
@@ -142,27 +145,31 @@ h2{font-size:17px;margin:4px 0 10px;color:var(--roxo);font-weight:700}
 .escs button{border:1px solid transparent;background:#fff;border-radius:8px;padding:3px;cursor:pointer;line-height:0}
 .escs button.on{border-color:var(--roxo);box-shadow:0 0 0 1px var(--roxo)}
 .escs button.todos{font:600 12px Poppins;line-height:1.2;padding:7px 10px;color:var(--roxo)}
-.mercGrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(440px,1fr));gap:14px}
-.mc h3{display:flex;align-items:center;gap:8px;font-size:16px;color:var(--txt);text-transform:none;letter-spacing:0;font-weight:700;margin:0 0 10px}
-.secH{display:flex;align-items:center;justify-content:space-between;margin:12px 0 4px;padding:6px 10px;border-radius:8px;font-weight:800;font-size:12.5px;letter-spacing:.8px;text-transform:uppercase}
-.secH.in{background:var(--verdeClaro);color:#007a33;border-left:4px solid var(--verdeE)}
-.secH.out{background:var(--vermClaro);color:var(--verm);border-left:4px solid var(--verm)}
-.secH b{font-size:14px}
-.mrow{display:grid;grid-template-columns:30px minmax(0,1fr) auto minmax(0,34%);align-items:center;gap:8px;width:100%;padding:6px 4px;border:0;border-bottom:1px solid #f3f1f6;background:#fff;cursor:pointer;text-align:left;font:inherit;color:inherit}
+.mercGrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+@media (max-width:1100px){.mercGrid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.mc h3{display:flex;align-items:center;gap:10px;font-size:20px;color:var(--txt);text-transform:none;letter-spacing:0;font-weight:800;margin:0 0 6px}
+.mc h3 .esc{width:34px;height:34px}
+.secH{display:flex;align-items:center;gap:8px;margin:14px 0 4px;font-weight:800;font-size:12.5px;letter-spacing:.8px;text-transform:uppercase}
+.secH span{padding:3px 9px;border-radius:6px}
+.secH.in span{background:var(--verdeClaro);color:#007a33}
+.secH.out span{background:var(--vermClaro);color:var(--verm)}
+.secH b{font-size:13px;color:var(--txt2);font-weight:700}
+.mrow{display:grid;grid-template-columns:28px minmax(0,1fr) auto minmax(0,32%);align-items:center;gap:7px;width:100%;padding:6px 4px;border:0;border-bottom:1px solid #f3f1f6;background:#fff;cursor:pointer;text-align:left;font:inherit;color:inherit}
 .mrow:hover,.mrow.aberto{background:var(--fundo)}
 .mrow .av,.mrow .ini{width:30px;height:30px;font-size:11px}
-.mn{font-weight:600;font-size:13.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.mn{font-weight:700;font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .mo{display:flex;align-items:center;gap:4px;min-width:0;font-size:12.5px;color:var(--txt2)}
 .mo i{font-style:normal;color:var(--cinza)}
 .clb{display:inline-flex;align-items:center;gap:5px;min-width:0;max-width:100%}
 .clb>span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .escG{display:inline-flex;align-items:center;justify-content:center;flex:none;border-radius:4px 4px 50% 50%;background:#ece9f0;color:var(--txt2);font-weight:800;font-size:11px;line-height:1}
-.verMais{margin:6px 0 2px;border:1px solid var(--linha);background:#fff;border-radius:8px;padding:5px 10px;font:600 12px Poppins;color:var(--roxo);cursor:pointer}
+.verMais{margin:6px 0 2px;border:0;background:#ecebef;border-radius:8px;padding:6px 12px;font:700 12px Poppins;color:var(--txt);cursor:pointer}
+.verMais:hover{background:#e1dfe6}
 .ficha{background:var(--fundo);border:1px solid var(--linha);border-radius:10px;padding:10px 12px;margin:4px 0 8px;font-size:12.5px;text-align:left}
 .fInfo{display:flex;flex-wrap:wrap;align-items:center;gap:6px;color:var(--txt)}
 .fInfo i{font-style:normal;color:var(--cinza)}
 .fEst{display:flex;flex-wrap:wrap;gap:6px 14px;margin-top:8px}
-.fEst .fT{flex-basis:100%;display:flex;align-items:center;gap:6px;font-weight:600;color:var(--roxo)}
+.fEst .fT{flex-basis:100%;display:flex;align-items:center;gap:6px;font-weight:700;color:var(--txt)}
 .fFonte{margin-top:6px;font-size:11px;color:var(--cinza)}
 .legenda{display:flex;flex-wrap:wrap;align-items:center;gap:6px 8px;font-size:12px;color:var(--txt2);margin:-4px 0 14px}
 .legenda .tp{margin-left:6px}
@@ -171,7 +178,7 @@ h2{font-size:17px;margin:4px 0 10px;color:var(--roxo);font-weight:700}
 .ord{border:1px solid var(--linha);border-radius:10px;padding:7px 8px;font:13px Poppins;background:#fff;color:var(--txt)}
 .lnome{display:inline-flex;align-items:center;gap:8px;border:0;background:none;padding:0;cursor:pointer;font:inherit;color:inherit;text-align:left;white-space:nowrap}
 .lnome b{white-space:nowrap}
-.lnome:hover b,.lnome.aberto b{color:var(--roxo);text-decoration:underline}
+.lnome:hover b,.lnome.aberto b{text-decoration:underline}
 tr.fl td{padding:0 6px;border-bottom:0}
 .tl td{white-space:nowrap}
 .tp.acerto{background:var(--roxoClaro);color:var(--roxo)}
@@ -238,7 +245,7 @@ td.ctr,th.ctr{text-align:center}
 <header class="topo">
   
   <div class="titulos"><h1><em>Janela</em> Aberta</h1>
-  <p class="sub">O mercado de 2027 dos 20 clubes da Série A, mais Botafogo e Internacional</p></div>
+  <p class="sub">O mercado de 2027 dos 40 clubes das Séries A e B do Brasileirão</p></div>
   <div class="credito"><div class="cred-txt"><span>@vcanedo</span><nav class="redes" aria-label="Redes sociais"><a href="https://youtube.com/@vcanedo" target="_blank" rel="noopener" aria-label="YouTube" title="YouTube"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg></a><a href="https://www.instagram.com/vcanedo/" target="_blank" rel="noopener" aria-label="Instagram" title="Instagram"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7.0301.084c-1.2768.0602-2.1487.264-2.911.5634-.7888.3075-1.4575.72-2.1228 1.3877-.6652.6677-1.075 1.3368-1.3802 2.127-.2954.7638-.4956 1.6365-.552 2.914-.0564 1.2775-.0689 1.6882-.0626 4.947.0062 3.2586.0206 3.6671.0825 4.9473.061 1.2765.264 2.1482.5635 2.9107.308.7889.72 1.4573 1.388 2.1228.6679.6655 1.3365 1.0743 2.1285 1.38.7632.295 1.6361.4961 2.9134.552 1.2773.056 1.6884.069 4.9462.0627 3.2578-.0062 3.668-.0207 4.9478-.0814 1.28-.0607 2.147-.2652 2.9098-.5633.7889-.3086 1.4578-.72 2.1228-1.3881.665-.6682 1.0745-1.3378 1.3795-2.1284.2957-.7632.4966-1.636.552-2.9124.056-1.2809.0692-1.6898.063-4.948-.0063-3.2583-.021-3.6668-.0817-4.9465-.0607-1.2797-.264-2.1487-.5633-2.9117-.3084-.7889-.72-1.4568-1.3876-2.1228C21.2982 1.33 20.628.9208 19.8378.6165 19.074.321 18.2017.1197 16.9244.0645 15.6471.0093 15.236-.005 11.977.0014 8.718.0076 8.31.0215 7.0301.0839m.1402 21.6932c-1.17-.0509-1.8053-.2453-2.2287-.408-.5606-.216-.96-.4771-1.3819-.895-.422-.4178-.6811-.8186-.9-1.378-.1644-.4234-.3624-1.058-.4171-2.228-.0595-1.2645-.072-1.6442-.079-4.848-.007-3.2037.0053-3.583.0607-4.848.05-1.169.2456-1.805.408-2.2282.216-.5613.4762-.96.895-1.3816.4188-.4217.8184-.6814 1.3783-.9003.423-.1651 1.0575-.3614 2.227-.4171 1.2655-.06 1.6447-.072 4.848-.079 3.2033-.007 3.5835.005 4.8495.0608 1.169.0508 1.8053.2445 2.228.408.5608.216.96.4754 1.3816.895.4217.4194.6816.8176.9005 1.3787.1653.4217.3617 1.056.4169 2.2263.0602 1.2655.0739 1.645.0796 4.848.0058 3.203-.0055 3.5834-.061 4.848-.051 1.17-.245 1.8055-.408 2.2294-.216.5604-.4763.96-.8954 1.3814-.419.4215-.8181.6811-1.3783.9-.4224.1649-1.0577.3617-2.2262.4174-1.2656.0595-1.6448.072-4.8493.079-3.2045.007-3.5825-.006-4.848-.0608M16.953 5.5864A1.44 1.44 0 1 0 18.39 4.144a1.44 1.44 0 0 0-1.437 1.4424M5.8385 12.012c.0067 3.4032 2.7706 6.1557 6.173 6.1493 3.4026-.0065 6.157-2.7701 6.1506-6.1733-.0065-3.4032-2.771-6.1565-6.174-6.1498-3.403.0067-6.156 2.771-6.1496 6.1738M8 12.0077a4 4 0 1 1 4.008 3.9921A3.9996 3.9996 0 0 1 8 12.0077"/></svg></a><a href="https://www.tiktok.com/@vcanedo88" target="_blank" rel="noopener" aria-label="TikTok" title="TikTok"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12.525.02c1.31-.02 2.61-.01 3.91-.02.08 1.53.63 3.09 1.75 4.17 1.12 1.11 2.7 1.62 4.24 1.79v4.03c-1.44-.05-2.89-.35-4.2-.97-.57-.26-1.1-.59-1.62-.93-.01 2.92.01 5.84-.02 8.75-.08 1.4-.54 2.79-1.35 3.94-1.31 1.92-3.58 3.17-5.91 3.21-1.43.08-2.86-.31-4.08-1.03-2.02-1.19-3.44-3.37-3.65-5.71-.02-.5-.03-1-.01-1.49.18-1.9 1.12-3.72 2.58-4.96 1.66-1.44 3.98-2.13 6.15-1.72.02 1.48-.04 2.96-.04 4.44-.99-.32-2.15-.23-3.02.37-.63.41-1.11 1.04-1.36 1.75-.21.51-.15 1.07-.14 1.61.24 1.64 1.82 3.02 3.5 2.87 1.12-.01 2.19-.66 2.77-1.61.19-.33.4-.67.41-1.06.1-1.79.06-3.57.07-5.36.01-4.03-.01-8.05.02-12.07z"/></svg></a><a href="https://x.com/vcanedo" target="_blank" rel="noopener" aria-label="X" title="X"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18.901 1.153h3.68l-8.04 9.19L24 22.846h-7.406l-5.8-7.584-6.638 7.584H.474l8.6-9.83L0 1.154h7.594l5.243 6.932ZM17.61 20.644h2.039L6.486 3.24H4.298Z"/></svg></a></nav></div><img src="marca-c.png" alt="Canedo"></div>
 </header>
 <main>
@@ -265,7 +272,6 @@ td.ctr,th.ctr{text-align:center}
    <div class="seg" id="mTipo">
     <button data-t="tudo" class="on">Tudo</button>
     <button data-t="contratacoes">Contratações</button>
-    <button data-t="encaminhadas">Encaminhadas</button>
     <button data-t="voltas">Retornos</button>
     <button data-t="saidas">Saídas</button>
    </div>
@@ -285,7 +291,7 @@ td.ctr,th.ctr{text-align:center}
    <div class="ferr" id="lFerr"></div>
   </div>
   <div class="card"><div class="tabwrap" id="lTabela"></div></div>
-  <p class="miud" style="margin-top:10px">Contrato até dez/26: jogadores dos 22 clubes com contrato terminando em dezembro de 2026, sem renovação registrada, que saem de graça se nada mudar. Já sem clube: jogadores livres no mercado segundo o Transfermarkt, com valor de mercado a partir de € 100 mil para quem jogou a Série A, € 250 mil para quem jogou a Série B e € 500 mil para os demais brasileiros. Fonte: Transfermarkt, consulta em <span class="dtAtu"></span>.</p>
+  <p class="miud" style="margin-top:10px">Contrato até dez/26: jogadores dos 40 clubes com contrato terminando em dezembro de 2026, sem renovação registrada, que saem de graça se nada mudar. Já sem clube: jogadores livres no mercado segundo o Transfermarkt, com valor de mercado a partir de € 100 mil para quem jogou a Série A, € 250 mil para quem jogou a Série B e € 500 mil para os demais brasileiros. Fonte: Transfermarkt, consulta em <span class="dtAtu"></span>.</p>
  </section>
 
  <section class="painel" id="p-ranking">
@@ -432,7 +438,9 @@ TT.clubes.forEach(c => {
 const COD = TT.clubes.map(c => c.cod);
 
 // ---------- estado ----------
-const S = { a:'FLA', b:'VAS', selA:[], selB:[], cashA:0, cashB:0, filtro:{a:'', b:''}, setor:{a:'TUDO', b:'TUDO'} };
+const S = { a:'FLA', b:'VAS', selA:[], selB:[], cashA:0, cashB:0, filtro:{a:'', b:''}, setor:{a:'TUDO', b:'TUDO'}, ordem:{a:'posicao', b:'posicao'}, faixa:{a:'', b:''} };
+const FAIXAS = {'': 'Todos os pontos', '0-1': 'Até 1 ponto', '1-3': 'De 1 a 3 pontos', '3-6': 'De 3 a 6 pontos', '6-10': 'De 6 a 10 pontos', '10-999': 'Mais de 10 pontos'};
+const ORD_T = {posicao: 'Ordenar: posição', pmais: 'Ordenar: mais pontos', pmenos: 'Ordenar: menos pontos', nome: 'Ordenar: nome', idade: 'Ordenar: idade'};
 
 function avatar(j, cls='av'){
   if (FOTOS.has(j.id)) { const p = fotoPos(j.id); return `<span class="${cls}" role="img" aria-label="${esc(j.n)}" style="background-image:url(${p.src});background-position:${p.x / (FCOL - 1) * 100}% ${p.y / (FCOL - 1) * 100}%"></span>`; }
@@ -485,7 +493,8 @@ function renderLado(lado){
   const topo = el('div', 'ladoTopo');
   topo.appendChild(picker(lado));
   const f = el('div', 'filtros');
-  f.innerHTML = `<input class="busca" type="search" placeholder="Buscar jogador" value="${esc(S.filtro[lado])}"><div class="seg">${['TUDO','GOL','DEF','MEI','ATA'].map(s => `<button data-s="${s}" class="${S.setor[lado]===s?'on':''}">${s==='TUDO'?'Todos':s}</button>`).join('')}</div>`;
+  f.innerHTML = `<input class="busca" type="search" placeholder="Buscar jogador" value="${esc(S.filtro[lado])}"><div class="seg">${['TUDO','GOL','DEF','MEI','ATA'].map(s => `<button data-s="${s}" class="${S.setor[lado]===s?'on':''}">${s==='TUDO'?'Todos':s}</button>`).join('')}</div>
+   <div class="filtros2"><select class="ord" data-k="ordem" aria-label="Ordenar jogadores">${Object.entries(ORD_T).map(([k, v]) => `<option value="${k}" ${S.ordem[lado] === k ? 'selected' : ''}>${v}</option>`).join('')}</select><select class="ord" data-k="faixa" aria-label="Filtrar por pontos">${Object.entries(FAIXAS).map(([k, v]) => `<option value="${k}" ${S.faixa[lado] === k ? 'selected' : ''}>${v}</option>`).join('')}</select></div>`;
   topo.appendChild(f);
   box.appendChild(topo);
   const lista = el('div', 'lista');
@@ -493,16 +502,22 @@ function renderLado(lado){
   const inp = f.querySelector('input');
   inp.oninput = () => { S.filtro[lado] = inp.value; desenhaLista(); };
   f.querySelectorAll('.seg button').forEach(b => b.onclick = () => { S.setor[lado] = b.dataset.s; f.querySelectorAll('.seg button').forEach(x => x.classList.toggle('on', x === b)); desenhaLista(); });
+  f.querySelectorAll('select').forEach(s => s.onchange = () => { S[s.dataset.k][lado] = s.value; desenhaLista(); });
   function desenhaLista(){
     lista.innerHTML = '';
     const q = S.filtro[lado].normalize('NFD').replace(/[̀-ͯ]/g,'').toLowerCase();
     let ult = '';
-    c.lista.forEach(j => {
-      if (j.fim) return;
+    const [fmin, fmax] = S.faixa[lado] ? S.faixa[lado].split('-').map(Number) : [-1, 1e9];
+    const ord = S.ordem[lado];
+    let js = c.lista.filter(j => !j.fim && (S.setor[lado] === 'TUDO' || SETOR(j.p) === S.setor[lado]) && j.pts >= fmin && j.pts <= fmax
+      && (!q || j.n.normalize('NFD').replace(/[̀-ͯ]/g,'').toLowerCase().includes(q)));
+    if (ord === 'pmais') js.sort((x, y) => y.pts - x.pts);
+    else if (ord === 'pmenos') js.sort((x, y) => x.pts - y.pts);
+    else if (ord === 'nome') js.sort((x, y) => semAc(x.n).localeCompare(semAc(y.n)));
+    else if (ord === 'idade') js.sort((x, y) => (x.idade || 99) - (y.idade || 99));
+    js.forEach(j => {
       const st = SETOR(j.p);
-      if (S.setor[lado] !== 'TUDO' && st !== S.setor[lado]) return;
-      if (q && !j.n.normalize('NFD').replace(/[̀-ͯ]/g,'').toLowerCase().includes(q)) return;
-      if (st !== ult) { lista.appendChild(el('div', 'grupo', SETORN[st])); ult = st; }
+      if (ord === 'posicao' && st !== ult) { lista.appendChild(el('div', 'grupo', SETORN[st])); ult = st; }
       const on = sel.includes(j.id);
       const b = el('button', 'jog' + (on ? ' sel' : '') + (j.bloq ? ' bloq' : ''));
       b.type = 'button';
@@ -698,7 +713,7 @@ function renderRanking(){
   const box = $('#rkAprov'), box2 = $('#rkMont');
   const ec = $('#rkClubes'); ec.innerHTML = '';
   const bt = el('button', 'todos' + (RK.clube ? '' : ' on'), 'Todos'); bt.onclick = () => { RK.clube = null; renderRanking(); }; ec.appendChild(bt);
-  TT.clubes.forEach(c => { const b = el('button', RK.clube === c.cod ? 'on' : '', `<img class="esc" src="${escudo(c)}" width="26" height="26" alt="${esc(c.nome)}">`); b.title = c.nome; b.onclick = () => { RK.clube = c.cod; renderRanking(); }; ec.appendChild(b); });
+  TT.clubes.forEach((c, i) => { if (c.serie === 'B' && i && TT.clubes[i-1].serie === 'A') ec.appendChild(el('span', 'sepB', 'Série B')); const b = el('button', RK.clube === c.cod ? 'on' : '', `<img class="esc" src="${escudo(c)}" width="26" height="26" alt="${esc(c.nome)}">`); b.title = c.nome; b.onclick = () => { RK.clube = c.cod; renderRanking(); }; ec.appendChild(b); });
   if (!API) { box.innerHTML = '<div class="nada">O ranking liga quando o site estiver no ar. Monte uma troca e aperte "Aprovo esta troca": as mais aprovadas aparecem aqui.</div>'; box2.innerHTML = ''; return; }
   if (!RK.dados) {
     box.innerHTML = '<div class="nada">Carregando…</div>';
@@ -930,13 +945,13 @@ function renderMercado(){
   const fims = sai.filter(e => e.t === 'fim');
   const maior = compras[0];
   $('#mResumo').innerHTML = `
-   <div class="card"><h3>Contratações</h3><div class="dest">${contr.length} <small>oficiais + ${encam.length} encaminhadas</small></div><div class="miud">compras, chegadas sem custo e acertos</div></div>
+   <div class="card"><h3>Contratações</h3><div class="dest">${contr.length}</div><div class="miud">compras, chegadas sem custo e acertos confirmados</div></div>
    <div class="card"><h3>Maior compra</h3>${maior ? `<div class="dest" style="font-size:22px">${esc(maior.n)}</div><div class="miud">${clubeHTML(maior.c, 16)} · ${esc(euro(maior.x))}</div>` : '<div class="miud">nenhuma ainda</div>'}</div>
    <div class="card"><h3>Retornos</h3><div class="dest">${voltas.length}</div><div class="miud">voltam de empréstimo ao clube dono</div></div>
    <div class="card"><h3>Fim de contrato</h3><div class="dest">${fims.length}</div><div class="miud">deixam o clube sem renovar</div></div>`;
   const mc = $('#mClubes'); mc.innerHTML = '';
   const bt = el('button', 'todos' + (M.clube ? '' : ' on'), 'Todos'); bt.onclick = () => { M.clube = null; renderMercado(); }; mc.appendChild(bt);
-  TT.clubes.forEach(c => { const b = el('button', M.clube === c.cod ? 'on' : '', `<img class="esc" src="${escudo(c)}" width="26" height="26" alt="${esc(c.nome)}">`); b.title = c.nome; b.onclick = () => { M.clube = c.cod; renderMercado(); }; mc.appendChild(b); });
+  TT.clubes.forEach((c, i) => { if (c.serie === 'B' && i && TT.clubes[i-1].serie === 'A') mc.appendChild(el('span', 'sepB', 'Série B')); const b = el('button', M.clube === c.cod ? 'on' : '', `<img class="esc" src="${escudo(c)}" width="26" height="26" alt="${esc(c.nome)}">`); b.title = c.nome; b.onclick = () => { M.clube = c.cod; renderMercado(); }; mc.appendChild(b); });
   $('#mTipo').querySelectorAll('button').forEach(b => { b.classList.toggle('on', b.dataset.t === M.tipo); b.onclick = () => { M.tipo = b.dataset.t; renderMercado(); }; });
   const ferr = $('#mFerr');
   if (!ferr.dataset.ok) {
@@ -991,7 +1006,7 @@ function codDe(nome){ const c = TT.clubes.find(k => k.nome === nome); return c ?
 
 // ---------- livres ----------
 const L = {tipo: 'tudo', setor: 'TUDO', q: '', ord: 'valor'};
-const BAND = {'Brasil':'br','Argentina':'ar','Uruguai':'uy','Colômbia':'co','Perú':'pe','Peru':'pe','Portugal':'pt','Gana':'gh','Inglaterra':'gb-eng','Paraguai':'py','Itália':'it','Equador':'ec','Chile':'cl','Venezuela':'ve','Angola':'ao','Espanha':'es','Marrocos':'ma','Bolívia':'bo','Guiné':'gn','Holanda':'nl','México':'mx','Croácia':'hr','Cabo Verde':'cv','Dinamarca':'dk','Senegal':'sn','Panamá':'pa','Suécia':'se'};
+const BAND = {'Brasil':'br','Argentina':'ar','Uruguai':'uy','Colômbia':'co','Perú':'pe','Peru':'pe','Portugal':'pt','Gana':'gh','Inglaterra':'gb-eng','Paraguai':'py','Itália':'it','Equador':'ec','Chile':'cl','Venezuela':'ve','Angola':'ao','Espanha':'es','Marrocos':'ma','Bolívia':'bo','Guiné':'gn','Holanda':'nl','México':'mx','Croácia':'hr','Cabo Verde':'cv','Dinamarca':'dk','Senegal':'sn','Panamá':'pa','Suécia':'se','Camarões':'cm','Guiné Bissau':'gw','Guiné-Bissau':'gw','Japão':'jp','RD do Congo':'cd'};
 function nacCel(nac){
   const pais = (nac || '').split('/')[0];
   if (!pais) return '–';
@@ -999,14 +1014,14 @@ function nacCel(nac){
   return `<div class="pilha">${b ? `<img class="band" src="bandeiras/${b}.svg" width="24" height="18" alt="">` : ''}<span>${esc(pais)}</span></div>`;
 }
 function clube2026(r){
-  if (r[9] === 'fim') return CL[r[6]] ? CL[r[6]].nome : '';
+  if (r[9] === 'fim') return CL[r[6]] ? CL[r[6]].nome : (r[6] || '');
   const e = (TT.est || {})[r[0]]; return e ? e[0] : '';
 }
 function renderLivres(){
   const lv = TT.livres || [];
   const nf = lv.filter(r => r[9] === 'fim').length, nl = lv.length - nf;
   const top = lv[0];
-  $('#lResumo').innerHTML = `<div class="card"><h3>Contrato até dez/26</h3><div class="dest">${nf}</div><div class="miud">nos 22 clubes, sem renovação registrada</div></div>
+  $('#lResumo').innerHTML = `<div class="card"><h3>Contrato até dez/26</h3><div class="dest">${nf}</div><div class="miud">nos 40 clubes, sem renovação registrada</div></div>
    <div class="card"><h3>Já sem clube</h3><div class="dest">${nl}</div><div class="miud">livres no mercado</div></div>
    <div class="card"><h3>Maior valor de mercado</h3>${top ? `<div class="dest" style="font-size:22px">${esc(top[1])}</div><div class="miud">€ ${num(top[8]/1000, top[8] % 1000 ? 1 : 0)} mi${CL[top[6]] ? ' · ' + esc(CL[top[6]].nome) : ''}</div>` : ''}</div>`;
   $('#lTipo').querySelectorAll('button').forEach(b => { b.classList.toggle('on', b.dataset.t === L.tipo); b.onclick = () => { L.tipo = b.dataset.t; renderLivres(); }; });
@@ -1037,10 +1052,10 @@ let EC = 'FLA';
 const E = {q: '', ord: 'posicao'};
 function renderElencos(){
   const ec = $('#eClubes'); ec.innerHTML = '';
-  TT.clubes.forEach(c => { const b = el('button', EC === c.cod ? 'on' : '', `<img class="esc" src="${escudo(c)}" width="26" height="26" alt="${esc(c.nome)}">`); b.title = c.nome; b.onclick = () => { EC = c.cod; renderElencos(); }; ec.appendChild(b); });
+  TT.clubes.forEach((c, i) => { if (c.serie === 'B' && i && TT.clubes[i-1].serie === 'A') ec.appendChild(el('span', 'sepB', 'Série B')); const b = el('button', EC === c.cod ? 'on' : '', `<img class="esc" src="${escudo(c)}" width="26" height="26" alt="${esc(c.nome)}">`); b.title = c.nome; b.onclick = () => { EC = c.cod; renderElencos(); }; ec.appendChild(b); });
   const ferr = $('#eFerr');
   if (!ferr.dataset.ok) {
-    ferr.innerHTML = `<input class="busca" type="search" id="eBusca" placeholder="Buscar nos 22 elencos" aria-label="Buscar jogador">${selOrdem('eOrd', E.ord, ['posicao','nome','idade','pais','valor'])}`;
+    ferr.innerHTML = `<input class="busca" type="search" id="eBusca" placeholder="Buscar nos 40 elencos" aria-label="Buscar jogador">${selOrdem('eOrd', E.ord, ['posicao','nome','idade','pais','valor'])}`;
     $('#eBusca').oninput = e => { E.q = e.target.value; renderElencos(); };
     $('#eOrd').onchange = e => { E.ord = e.target.value; renderElencos(); };
     ferr.dataset.ok = 1;
