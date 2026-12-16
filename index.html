@@ -156,6 +156,9 @@ h2{font-size:17px;margin:4px 0 10px;color:var(--roxo);font-weight:700}
 .escs button{border:1px solid transparent;background:#fff;border-radius:8px;padding:3px;cursor:pointer;line-height:0}
 .escs button.on{border-color:var(--roxo);box-shadow:0 0 0 1px var(--roxo)}
 .escs button.todos{font:600 12px Poppins;line-height:1.2;padding:7px 10px;color:var(--roxo)}
+.mc.full{grid-column:1/-1}
+.mcCols{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:28px}
+@media (max-width:820px){.mcCols{grid-template-columns:1fr;gap:6px}}
 .mercGrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
 .mc h3{display:flex;align-items:center;gap:10px;font-size:20px;color:var(--txt);text-transform:none;letter-spacing:0;font-weight:800;margin:0 0 6px}
 .mc h3 .esc{width:34px;height:34px}
@@ -195,6 +198,26 @@ tr.fl td{padding:0 6px;border-bottom:0}
 .tl td{white-space:nowrap}
 .tp.acerto{background:var(--roxoClaro);color:var(--roxo)}
 .tp.emprestimo{background:var(--amareloClaro);color:var(--amarelo)}
+/* celular: destaques do resumo em coluna, nome inteiro */
+@media (max-width:620px){
+ .dJog{flex-direction:column;align-items:flex-start;gap:6px}
+ .dJog .av,.dJog .ini{width:44px;height:44px;font-size:14px}
+ .dNome{white-space:normal;font-size:17px}
+}
+/* celular: tabelas viram fichas, sem rolagem lateral */
+@media (max-width:620px){
+ table.cel,table.cel tbody{display:block;width:100%}
+ table.cel thead{display:none}
+ table.cel tbody tr:not(.fl){display:grid;grid-template-columns:1fr 1fr;gap:4px 12px;padding:10px 2px;border-bottom:1px solid var(--linha)}
+ table.cel tbody tr:not(.fl) td{display:flex;align-items:center;justify-content:space-between;gap:6px;padding:0;border:0;white-space:normal;text-align:right;min-width:0;font-size:12.5px}
+ table.cel tbody tr:not(.fl) td:first-child{grid-column:1/-1;justify-content:flex-start;text-align:left}
+ table.cel tbody tr:not(.fl) td[data-l]::before{content:attr(data-l);color:var(--txt2);font-size:11px;text-align:left}
+ table.cel td .pilha{flex-direction:row;gap:5px}
+ table.cel td .band{width:18px;height:13px}
+ table.cel tr.fl{display:block} table.cel tr.fl td{display:block;padding:0}
+ .tabwrap{overflow-x:visible}
+ .lnome,.lnome b{white-space:normal}
+}
 @media (max-width:620px){ .mrow{grid-template-columns:30px minmax(0,1fr) auto} .mrow .mo{grid-column:2/-1} .mercGrid{grid-template-columns:1fr} }
 
 .mc h3 .cont{margin-left:auto;font-size:12px;color:var(--txt2);font-weight:500}
@@ -245,7 +268,8 @@ th.srt i{font-style:normal;font-size:10px;margin-left:4px;color:var(--roxo)}
 @media (max-width:980px){
  .mesaGrid{grid-template-columns:1fr 1fr}
  .mesa{grid-column:1/-1;order:-1;position:static}
- .resumo{grid-template-columns:1fr 1fr}
+ .resumo{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .resumo>.card{min-width:0}
 }
 @media (max-width:620px){
  .mesaGrid{grid-template-columns:1fr}
@@ -877,9 +901,9 @@ const nomeClubeLimpo = s => String(s || '').replace(/\s+(U\d\d|Sub-?\d\d|B|II)$/
 // escudo de qualquer clube: os 22 do site, o acervo (TT.escudos) ou um escudo genérico com "?"
 function escudoDe(nome){
   const n = nomeClubeLimpo(nome); if (!n || /^(sem clube|fim de carreira|desconhecido|pausa na carreira)$/i.test(n)) return null;
-  const ALI = {'vasco da gama': 'vasco', 'inter limeira': 'inter de limeira'}, nn = ALI[semAc(n)] || semAc(n);
+  const ALI = {'vasco da gama': 'vasco', 'inter limeira': 'inter de limeira', 'nottingham forest': "nott'm forest"}, nn = ALI[semAc(n)] || semAc(n);
   const c = TT.clubes.find(k => semAc(k.nome) === nn); if (c) return escudo(c);
-  const f = (TT.escudos || {})[semAc(n)]; return f ? 'escudos/outros/' + encodeURIComponent(f) : null;
+  const f = (TT.escudos || {})[nn] || (TT.escudos || {})[semAc(n)]; return f ? 'escudos/outros/' + encodeURIComponent(f) : null;
 }
 function clubeHTML(nome, tam = 18){
   if (!nome) return '';
@@ -1050,11 +1074,11 @@ function renderMercado(){
     return `<button class="mrow" type="button" data-ficha="${fid}" aria-expanded="false">${avatar({id: e.id, n: e.n}, 'av')}<span class="mn">${esc(e.n)}</span>${acaoHTML(e)}<span class="mo">${lado === 'out' && outro ? '<i>→</i>' : ''}${clubeHTML(outro)}</span></button><div id="${fid}" hidden>${fichaHTML(e.id, e)}</div>`;
   };
   const bloco = (lista, lado, c) => {
-    const k = c.cod + lado, todos = !!q || M.mais.has(k), mostra = todos ? lista : lista.slice(0, 3);
+    const k = c.cod + lado, todos = !!q || !!M.clube || M.mais.has(k), mostra = todos ? lista : lista.slice(0, 3);
     if (q && !lista.length) return '';   // na busca, só aparece o lado que tem o jogador
     return `<div class="secH ${lado}"><span>${lado === 'in' ? 'Chegam' : 'Saem'}</span><b>${lista.length}</b></div>
       ${lista.length ? mostra.map(e => linha(e, lado)).join('') : `<div class="nada">${lado === 'in' ? 'Nenhuma chegada' : 'Nenhuma saída'} confirmada ainda.</div>`}
-      ${lista.length > 3 && !q ? `<button class="verMais" type="button" data-k="${k}">${todos ? 'Ver menos' : 'Ver mais (' + (lista.length - 3) + ')'}</button>` : ''}`;
+      ${lista.length > 3 && !q && !M.clube ? `<button class="verMais" type="button" data-k="${k}">${todos ? 'Ver menos' : 'Ver mais (' + (lista.length - 3) + ')'}</button>` : ''}`;
   };
   let serieAtual = null;
   TT.clubes.filter(c => (!M.clube || c.cod === M.clube) && (!M.serie || c.serie === M.serie)).forEach(c => {
@@ -1062,9 +1086,10 @@ function renderMercado(){
     const o = ordenar(filtra(sai.filter(e => e.c === c.nome), 'out'));
     if (!i.length && !o.length && (!M.clube || q)) return;
     if (!M.clube && c.serie !== serieAtual) { L.appendChild(el('div', 'serieH', 'Série ' + c.serie + ' em 2027')); serieAtual = c.serie; }
-    const card = el('div', 'card mc', `<h3><img class="esc" src="${escudo(c)}" width="28" height="28" alt="">${esc(c.nome)}</h3>
-      ${M.tipo !== 'saidas' ? bloco(i, 'in', c) : ''}
-      ${!['contratacoes', 'voltas'].includes(M.tipo) ? bloco(o, 'out', c) : ''}`);
+    const bi = M.tipo !== 'saidas' ? bloco(i, 'in', c) : '', bo = !['contratacoes', 'voltas'].includes(M.tipo) ? bloco(o, 'out', c) : '';
+    const so = M.clube && !q;   // um clube só: card na largura toda, chegam e saem lado a lado
+    const card = el('div', 'card mc' + (so ? ' full' : ''), `<h3><img class="esc" src="${escudo(c)}" width="28" height="28" alt="">${esc(c.nome)}</h3>
+      ${so && bi && bo ? `<div class="mcCols"><div>${bi}</div><div>${bo}</div></div>` : bi + bo}`);
     L.appendChild(card);
   });
   requestAnimationFrame(alinhaFerr);
@@ -1115,9 +1140,9 @@ function renderLivres(){
     const o = infoJog(id), m = MPID[id];
     const destino = m && CL[m.c] ? `<div class="pilha"><img class="esc" src="${escudo(CL[m.c])}" width="24" height="24" alt="${esc(CL[m.c].nome)}"><span class="tp ${m.st}">${m.st === 'oficial' ? 'acertou' : 'encaminhado'}</span></div>` : '';
     const fid = 'lf' + k;
-    return `<tr><td class="c"><button class="lnome" type="button" data-ficha="${fid}" aria-expanded="false">${avatar({id, n})}<b>${esc(n)}</b></button></td><td class="c">${clubeHTML(clube2026(r)) || '–'}</td><td>${POSN[p] || p}</td><td>${o.idade || '–'}</td><td>${nacCel(nac)}</td><td>${tipo === 'fim' ? ctFmt(data) : 'sem clube desde ' + ctFmt(data)}</td><td>${destino}</td><td>${v ? '€' + num(v/1000, v < 1000 ? 2 : 1) + ' mi' : '–'}</td></tr><tr class="fl"><td colspan="8"><div id="${fid}" hidden>${fichaHTML(id)}</div></td></tr>`;
+    return `<tr><td class="c"><button class="lnome" type="button" data-ficha="${fid}" aria-expanded="false">${avatar({id, n})}<b>${esc(n)}</b></button></td><td class="c" data-l="Clube em 2026">${clubeHTML(clube2026(r)) || '–'}</td><td data-l="Posição">${POSN[p] || p}</td><td data-l="Idade">${o.idade || '–'}</td><td data-l="País">${nacCel(nac)}</td><td data-l="Contrato">${tipo === 'fim' ? ctFmt(data) : 'sem clube desde ' + ctFmt(data)}</td><td data-l="Destino">${destino || '–'}</td><td data-l="Valor">${v ? '€' + num(v/1000, v < 1000 ? 2 : 1) + ' mi' : '–'}</td></tr><tr class="fl"><td colspan="8"><div id="${fid}" hidden>${fichaHTML(id)}</div></td></tr>`;
   }).join('');
-  $('#lTabela').innerHTML = `<table class="centro tl"><thead><tr>${thS('Jogador', 'nome', L, 'c')}${thS('Clube em 2026', 'clube', L, 'c')}${thS('Posição', 'posicao', L)}${thS('Idade*', 'idade', L)}${thS('Nacionalidade', 'pais', L)}${thS('Contrato', 'ct', L)}${thS('Destino', 'destino', L)}${thS('Valor de mercado', 'valor', L)}</tr></thead><tbody>${linhas || '<tr><td colspan="8">Nenhum jogador nesse filtro.</td></tr>'}</tbody></table><p class="miud">*Idade em 1º/1/2027. Clique no nome para ver a ficha e no título de uma coluna para ordenar. Destino: o escudo aparece quando há acerto noticiado ou anunciado.</p>`;
+  $('#lTabela').innerHTML = `<table class="centro tl cel"><thead><tr>${thS('Jogador', 'nome', L, 'c')}${thS('Clube em 2026', 'clube', L, 'c')}${thS('Posição', 'posicao', L)}${thS('Idade*', 'idade', L)}${thS('Nacionalidade', 'pais', L)}${thS('Contrato', 'ct', L)}${thS('Destino', 'destino', L)}${thS('Valor de mercado', 'valor', L)}</tr></thead><tbody>${linhas || '<tr><td colspan="8">Nenhum jogador nesse filtro.</td></tr>'}</tbody></table><p class="miud">*Idade em 1º/1/2027. Clique no nome para ver a ficha e no título de uma coluna para ordenar. Destino: o escudo aparece quando há acerto noticiado ou anunciado.</p>`;
   ligaFichas($('#lTabela')); ligaOrdem($('#lTabela'), L, '#lOrd', renderLivres);
 }
 
@@ -1128,7 +1153,7 @@ function renderElencos(){
   barraClubes($('#eClubes'), {sel: E.serie ? null : EC, serie: E.serie, onSerie: s => { E.serie = s; renderElencos(); }, onClube: c => { EC = c; E.serie = null; renderElencos(); }});
   const ferr = $('#eFerr');
   if (!ferr.dataset.ok) {
-    ferr.innerHTML = `<input class="busca" type="search" id="eBusca" placeholder="Buscar nos 40 elencos" aria-label="Buscar jogador">${selOrdem('eOrd', E.ord, ['posicao','nome','clube','idade','pais','ct','valor','nota','pts'])}`;
+    ferr.innerHTML = `<input class="busca" type="search" id="eBusca" placeholder="Buscar nos 40 elencos" aria-label="Buscar jogador">${selOrdem('eOrd', E.ord, ['posicao','nome','clube','idade','pais','ct','valor','nota'])}`;
     $('#eBusca').oninput = e => { E.q = e.target.value; renderElencos(); };
     $('#eOrd').onchange = e => { E.ord = e.target.value; E.dir = 1; renderElencos(); };
     ferr.dataset.ok = 1;
@@ -1142,9 +1167,9 @@ function renderElencos(){
     : sr ? TT.clubes.filter(k => k.serie === sr).flatMap(k => CL[k.cod].lista).filter(j => !j.fim)
     : c.lista.filter(j => !j.fim);
   lista = ordena(lista, E.ord, j => ({n: j.n, p: j.p, idade: j.idade, nac: (j.nac || '').split('/')[0], v: j.v, cl: CL[j.clube] ? CL[j.clube].nome : '', ct: j.ct, nota: j.nota, pts: j.pts}), E.dir);
-  const linhas = lista.map((j, k) => `<tr><td class="c"><button class="lnome" type="button" data-ficha="ef${k}" aria-expanded="false">${avatar(j)}<span><b>${esc(j.n)}</b>${tagJ(j)}</span></button></td>${largo ? `<td class="c">${clubeHTML(CL[j.clube].nome)}</td>` : ''}<td class="c">${POSN[j.p] || j.p}</td><td class="ctr">${j.idade ?? '–'}</td><td class="ctr">${nacCel(j.nac)}</td><td>${ctFmt(j.ct)}</td><td>${j.v ? '€' + num(j.v/1000, j.v < 1000 ? 2 : 1) + ' mi' : '–'}</td><td>${j.nota ? num(j.nota, 2) + (j.notaAno === 2025 ? '<small> (2025)</small>' : '') : '–'}</td><td><b>${num(j.pts)}</b></td></tr><tr class="fl"><td colspan="${largo ? 9 : 8}"><div id="ef${k}" hidden>${fichaHTML(j.id)}</div></td></tr>`).join('');
+  const linhas = lista.map((j, k) => `<tr><td class="c"><button class="lnome" type="button" data-ficha="ef${k}" aria-expanded="false">${avatar(j)}<span><b>${esc(j.n)}</b>${tagJ(j)}</span></button></td>${largo ? `<td class="c" data-l="Clube">${clubeHTML(CL[j.clube].nome)}</td>` : ''}<td class="c" data-l="Posição">${POSN[j.p] || j.p}</td><td class="ctr" data-l="Idade">${j.idade ?? '–'}</td><td class="ctr" data-l="País">${nacCel(j.nac)}</td><td data-l="Contrato">${ctFmt(j.ct)}</td><td data-l="Valor">${j.v ? '€' + num(j.v/1000, j.v < 1000 ? 2 : 1) + ' mi' : '–'}</td><td data-l="Nota FotMob">${j.nota ? num(j.nota, 2) + (j.notaAno === 2025 ? '<small> (2025)</small>' : '') : '–'}</td></tr><tr class="fl"><td colspan="${largo ? 8 : 7}"><div id="ef${k}" hidden>${fichaHTML(j.id)}</div></td></tr>`).join('');
   $('#eTabela').innerHTML = `<h2 style="display:flex;align-items:center;gap:8px">${q ? 'Busca em todos os elencos' : sr ? 'Série ' + sr + ': os 20 elencos' : `<img class="esc" src="${escudo(c)}" width="30" height="30" alt="">${esc(c.nome)}`} <span class="miud" style="font-weight:500">${lista.length} jogadores</span></h2>
-   <table class="tl"><thead><tr>${thS('Jogador', 'nome', E, 'c')}${largo ? thS('Clube', 'clube', E, 'c') : ''}${thS('Posição', 'posicao', E, 'c')}${thS('Idade*', 'idade', E, 'ctr')}${thS('Nacionalidade', 'pais', E, 'ctr')}${thS('Contrato', 'ct', E)}${thS('Valor de mercado', 'valor', E)}${thS('Nota FotMob**', 'nota', E)}${thS('Pontos de troca', 'pts', E)}</tr></thead><tbody>${linhas || `<tr><td colspan="9">Nenhum jogador encontrado.</td></tr>`}</tbody></table>
+   <table class="tl cel"><thead><tr>${thS('Jogador', 'nome', E, 'c')}${largo ? thS('Clube', 'clube', E, 'c') : ''}${thS('Posição', 'posicao', E, 'c')}${thS('Idade*', 'idade', E, 'ctr')}${thS('Nacionalidade', 'pais', E, 'ctr')}${thS('Contrato', 'ct', E)}${thS('Valor de mercado', 'valor', E)}${thS('Nota FotMob**', 'nota', E)}</tr></thead><tbody>${linhas || `<tr><td colspan="8">Nenhum jogador encontrado.</td></tr>`}</tbody></table>
    <p class="miud">*Idade em 1º/1/2027. **Nota média na Série A 2026 (ou 2025, se não tem nota em 2026), pelo FotMob; sem nota quando o jogador não atingiu o mínimo de jogos do site. Clique no nome para ver a ficha e no título de uma coluna para ordenar.${!largo && fora.length ? ' Fora do jogo de trocas por contrato até dez/26 sem renovação registrada: ' + fora.map(j => esc(j.n)).join(', ') + '.' : ''}</p>`;
   ligaFichas($('#eTabela')); ligaOrdem($('#eTabela'), E, '#eOrd', renderElencos);
 }
