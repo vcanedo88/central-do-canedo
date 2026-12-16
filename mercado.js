@@ -4,7 +4,7 @@
 // pid: id do Transfermarkt quando o jogador já está nos elencos do site; numa contratação oficial, ele muda de clube no jogo de trocas
 // f: fonte · d: data da informação (AAAA-MM-DD)
 window.MERCADO = {
-  atualizado: "15/12/2026",
+  atualizado: "16/12/2026",
   fonte: "Clubes, técnicos e tabela de Arthur Silva (@arthursilvav) de 14/12/2026, conferida com o Transfermarkt e a imprensa",
   itens: [
     {c: "MIR", n: "Léo Pelé", p: "Z", de: "Athletico-PR", st: "oficial", pid: 403296, f: "Mozart, técnico do Mirassol", d: "2026-12-15"},
@@ -23,7 +23,7 @@ window.MERCADO = {
     {c: "NOV", n: "Perotti", p: "CA", st: "encaminhada", f: "@arthursilvav", d: "2026-12-14"},
     {c: "VAS", n: "Carlos Vinícius", p: "CA", de: "Grêmio", st: "encaminhada", pid: 525287, f: "@arthursilvav", d: "2026-12-14"},
     {c: "VAS", n: "Lucas Rodrigues", p: "V", st: "encaminhada", f: "@arthursilvav", d: "2026-12-14"},
-    {c: "VAS", n: "Henry Mosquera", p: "A", de: "Bragantino", st: "encaminhada", pid: 975191, f: "@arthursilvav", d: "2026-12-14"},
+    {c: "VAS", n: "Henry Mosquera", p: "A", de: "Bragantino", st: "encaminhada", pid: 975191, x: "€4.5mi", f: "Venê Casagrande (compra parcelada, contrato de 4 temporadas)", d: "2026-12-16"},
     {c: "VAS", n: "Cuiabano", p: "LE", st: "encaminhada", f: "@arthursilvav", d: "2026-12-14"},
     {c: "VIL", n: "César Martins", p: "Z", st: "encaminhada", f: "@arthursilvav", d: "2026-12-14"},
     {c: "VIL", n: "Lucas Rodrigues", p: "Z", st: "encaminhada", f: "@arthursilvav", d: "2026-12-14"},

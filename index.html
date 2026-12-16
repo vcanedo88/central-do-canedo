@@ -939,7 +939,7 @@ function entradasMercado(){
     const c = CL[it.c]; if (!c) return;
     const ja = base.find(e => e.c === c.nome && semAc(e.n) === semAc(it.n));
     if (ja) { if (it.st === 'oficial') { ja.of = 1; ja.d = it.d; } return; }
-    base.push({c: c.nome, id: it.pid || 0, n: it.n, p: POSM[it.p] || it.p, i: '', o: it.de || '', t: it.st, x: '', f: it.f, d: it.d});
+    base.push({c: c.nome, id: it.pid || 0, n: it.n, p: POSM[it.p] || it.p, i: '', o: it.de || '', t: it.st, x: it.x || '', f: it.f, d: it.d});
   });
   return ENT_M = base;
 }
@@ -954,7 +954,7 @@ function saidasMercado(){
   return semDuplicadas(s);
 }
 const dataMov = e => e.d || (TT.datas || {})[e.id] || '';
-function acaoHTML(e){ return `<span class="tp ${e.t}">${e.t === 'compra' && e.x ? esc(euro(e.x)) : TIPON[e.t]}</span>`; }
+function acaoHTML(e){ return `<span class="tp ${e.t}">${e.t === 'compra' && e.x ? esc(euro(e.x)) : e.t === 'encaminhada' && e.x ? 'Encaminhada · ' + esc(euro(e.x)) : TIPON[e.t]}</span>`; }
 function renderMercado(){
   const ent = semDuplicadas(entradasMercado()), sai = saidasMercado();
   const contr = ent.filter(e => ['compra','livre','acerto','oficial'].includes(e.t));
