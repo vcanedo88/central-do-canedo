@@ -414,8 +414,13 @@ const MPID = {};         // pid -> item do mercado (oficial ou encaminhada)
 const MSAI = [];         // saídas que o mercado acrescenta (clube de origem conhecido no site)
 (function aplicaMercado(){
   const porCod = {}; TT.clubes.forEach(c => porCod[c.cod] = c);
+  // renovação: atualiza o contrato no elenco e tira o jogador dos Livres (não é movimentação de mercado)
+  MERC.filter(it => it.st === 'renovou' && it.pid).forEach(it => {
+    TT.clubes.forEach(c => c.jog.forEach(r => { if (r[0] === it.pid) r[5] = it.ct || r[5]; }));
+    TT.livres = (TT.livres || []).filter(r => r[0] !== it.pid);
+  });
   MERC.forEach(it => {
-    if (!it.pid) return;
+    if (!it.pid || it.st === 'renovou') return;
     MPID[it.pid] = it;
     let orig = null, idx = -1;
     TT.clubes.forEach(c => { const k = c.jog.findIndex(r => r[0] === it.pid); if (k >= 0) { orig = c; idx = k; } });
@@ -975,7 +980,7 @@ function entradasMercado(){
   const superado = e => { const m = MPID[e.id]; return m && m.st === 'oficial' && CL[m.c] && CL[m.c].nome !== e.c; };
   const base = TT.entradas.filter(e => !superado(e)).map(e => Object.assign({}, e));
   MERC.forEach(it => {
-    const c = CL[it.c]; if (!c) return;
+    const c = CL[it.c]; if (!c || it.st === 'renovou') return;
     const ja = base.find(e => e.c === c.nome && semAc(e.n) === semAc(it.n));
     if (ja) { if (it.st === 'oficial') { ja.of = 1; ja.d = it.d; } return; }
     base.push({c: c.nome, id: it.pid || 0, n: it.n, p: POSM[it.p] || it.p, i: '', o: it.de || '', t: it.st, x: it.x || '', f: it.f, d: it.d});
@@ -989,7 +994,8 @@ function semDuplicadas(arr){
   return Object.values(por);
 }
 function saidasMercado(){
-  const s = TT.saidas.filter(e => { const m = MPID[e.id]; return !(m && m.st === 'oficial' && CL[m.c] && CL[m.c].nome === e.c); }).concat(MSAI.map(e => Object.assign({id: (MERC.find(it => it.n === e.n && it.pid) || {}).pid || 0}, e)));
+  const renov = new Set(MERC.filter(it => it.st === 'renovou').map(it => it.pid));
+  const s = TT.saidas.filter(e => !(renov.has(e.id) && e.t === 'fim')).filter(e => { const m = MPID[e.id]; return !(m && m.st === 'oficial' && CL[m.c] && CL[m.c].nome === e.c); }).concat(MSAI.map(e => Object.assign({id: (MERC.find(it => it.n === e.n && it.pid) || {}).pid || 0}, e)));
   return semDuplicadas(s);
 }
 const dataMov = e => e.d || (TT.datas || {})[e.id] || '';

@@ -1,12 +1,13 @@
 // Contratações acompanhadas além do Transfermarkt. Atualizado à mão ou pela tarefa diária.
-// st: "oficial" (anunciada pelo clube) ou "encaminhada" (acerto noticiado, ainda sem anúncio oficial)
+// st: "oficial" (anunciada pelo clube), "encaminhada" (acerto noticiado, ainda sem anúncio oficial) ou "renovou" (renovação anunciada; c = clube, ct = novo fim de contrato AAAAMMDD)
 // c: código do clube que contrata · n: jogador · p: posição (G, Z, LD, LE, V, M, A, CA) · de: clube de origem (se conhecido)
 // pid: id do Transfermarkt quando o jogador já está nos elencos do site; numa contratação oficial, ele muda de clube no jogo de trocas
-// f: fonte · d: data da informação (AAAA-MM-DD)
+// ct: fim do contrato novo (AAAAMMDD), quando divulgado · f: fonte · d: data da informação (AAAA-MM-DD)
 window.MERCADO = {
   atualizado: "16/12/2026",
   fonte: "Clubes, técnicos e tabela de Arthur Silva (@arthursilvav) de 14/12/2026, conferida com o Transfermarkt e a imprensa",
   itens: [
+    {c: "CRU", n: "Lucas Villalba", p: "Z", st: "renovou", pid: 240913, ct: "20281231", f: "Cruzeiro (renovação até dez/2028)", d: "2026-12-15"},
     {c: "JUV", n: "Edenilson", p: "M", de: "Botafogo", st: "encaminhada", pid: 169052, f: "ge (via Lance)", d: "2026-12-16"},
     {c: "NOV", n: "Marcelo Hermes", p: "LE", de: "Criciúma", st: "oficial", pid: 348769, f: "Novorizontino (X)", d: "2026-12-15"},
     {c: "NOV", n: "Ronald Barcellos", p: "A", de: "Maringá", st: "oficial", pid: 1082968, f: "Novorizontino (X): renovou o vínculo", d: "2026-12-15"},
