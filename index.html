@@ -144,6 +144,13 @@ h2{font-size:17px;margin:4px 0 10px;color:var(--roxo);font-weight:700}
 .escs{display:flex;flex-direction:column;gap:6px;flex-basis:100%}
 .linhaS{display:flex;flex-wrap:wrap;gap:4px;align-items:center}
 .escs button.serieBt{min-width:78px}
+.dJog{display:flex;align-items:center;gap:12px;margin-top:4px;min-width:0}
+.dJog .av,.dJog .ini{width:54px;height:54px;font-size:17px}
+.dJog>div{min-width:0}
+.dNome{font-size:20px;font-weight:800;color:var(--roxo);line-height:1.15;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.dLin{display:flex;align-items:center;gap:8px;font-size:13px;color:var(--txt2);margin-top:5px;flex-wrap:wrap}
+.dLin .dVal{font-weight:700;color:var(--txt)}
+.card h3 .esc2{font-weight:500;text-transform:none;letter-spacing:0;color:var(--roxo)}
 .serieH{grid-column:1/-1;display:flex;align-items:center;gap:10px;margin:8px 0 -2px;font:800 13px Poppins;color:var(--roxo);text-transform:uppercase;letter-spacing:.8px}
 .serieH::after{content:'';flex:1;height:2px;background:var(--roxoClaro)}
 .escs button{border:1px solid transparent;background:#fff;border-radius:8px;padding:3px;cursor:pointer;line-height:0}
@@ -863,7 +870,8 @@ const nomeClubeLimpo = s => String(s || '').replace(/\s+(U\d\d|Sub-?\d\d|B|II)$/
 // escudo de qualquer clube: os 22 do site, o acervo (TT.escudos) ou um escudo genérico com "?"
 function escudoDe(nome){
   const n = nomeClubeLimpo(nome); if (!n || /^(sem clube|fim de carreira|desconhecido|pausa na carreira)$/i.test(n)) return null;
-  const c = TT.clubes.find(k => semAc(k.nome) === semAc(n)); if (c) return escudo(c);
+  const ALI = {'vasco da gama': 'vasco', 'inter limeira': 'inter de limeira'}, nn = ALI[semAc(n)] || semAc(n);
+  const c = TT.clubes.find(k => semAc(k.nome) === nn); if (c) return escudo(c);
   const f = (TT.escudos || {})[semAc(n)]; return f ? 'escudos/outros/' + encodeURIComponent(f) : null;
 }
 function clubeHTML(nome, tam = 18){
@@ -914,6 +922,10 @@ function ordena(arr, modo, info, dir = 1){
   return arr.slice().sort((a, b) => dir * cmp(a, b));
 }
 // barra de escudos em duas linhas (Série A e Série B), com botão para cada série
+// destaque de um jogador nos cards de resumo: foto, nome, escudo do clube e valor
+function destaqueJog(id, nome, clube, valor){
+  return `<div class="dJog">${avatar({id, n: nome})}<div><div class="dNome">${esc(nome)}</div><div class="dLin">${clubeHTML(clube, 22)}<span class="dVal">${esc(valor)}</span></div></div></div>`;
+}
 function barraClubes(box, o){
   box.innerHTML = '';
   ['A', 'B'].forEach(s => {
@@ -970,7 +982,12 @@ function saidasMercado(){
 const dataMov = e => e.d || (TT.datas || {})[e.id] || '';
 function acaoHTML(e){ return `<span class="tp ${e.t}">${e.t === 'compra' && e.x ? esc(euro(e.x)) : e.t === 'encaminhada' && e.x ? 'Encaminhada · ' + esc(euro(e.x)) : TIPON[e.t]}</span>`; }
 function renderMercado(){
-  const ent = semDuplicadas(entradasMercado()), sai = saidasMercado();
+  // os números do resumo seguem o filtro de clube ou de série
+  const noEscopo = nome => { const c = TT.clubes.find(k => k.nome === nome); return c && (!M.clube || c.cod === M.clube) && (!M.serie || c.serie === M.serie); };
+  const entT = semDuplicadas(entradasMercado()), saiT = saidasMercado();
+  const ent = entT.filter(e => noEscopo(e.c)), sai = saiT.filter(e => noEscopo(e.c));
+  const escopo = M.clube ? CL[M.clube].nome : M.serie ? 'Série ' + M.serie : '';
+  const h3 = t => `<h3>${t}${escopo ? ` <span class="esc2">· ${esc(escopo)}</span>` : ''}</h3>`;
   const contr = ent.filter(e => ['compra','livre','acerto','oficial'].includes(e.t));
   const encam = ent.filter(e => e.t === 'encaminhada');
   const compras = ent.filter(e => e.t === 'compra').sort((a,b) => parseFloat(b.x.replace(/[^\d.]/g,'')) - parseFloat(a.x.replace(/[^\d.]/g,'')));
@@ -978,11 +995,12 @@ function renderMercado(){
   const fims = sai.filter(e => e.t === 'fim');
   const maior = compras[0];
   $('#mResumo').innerHTML = `
-   <div class="card"><h3>Contratações</h3><div class="dest">${contr.length}</div><div class="miud">compras, chegadas sem custo e acertos confirmados</div></div>
-   <div class="card"><h3>Maior compra</h3>${maior ? `<div class="dest" style="font-size:22px">${esc(maior.n)}</div><div class="miud">${clubeHTML(maior.c, 16)} · ${esc(euro(maior.x))}</div>` : '<div class="miud">nenhuma ainda</div>'}</div>
-   <div class="card"><h3>Retornos</h3><div class="dest">${voltas.length}</div><div class="miud">voltam de empréstimo ao clube dono</div></div>
-   <div class="card"><h3>Fim de contrato</h3><div class="dest">${fims.length}</div><div class="miud">deixam o clube sem renovar</div></div>`;
-  barraClubes($('#mClubes'), {sel: M.clube, serie: M.serie, onTodos: () => { M.clube = null; M.serie = null; renderMercado(); }, onSerie: s => { M.serie = s; M.clube = null; renderMercado(); }, onClube: c => { M.clube = c; M.serie = null; renderMercado(); }});
+   <div class="card">${h3('Contratações')}<div class="dest">${contr.length}</div><div class="miud">compras, chegadas sem custo e acertos confirmados${encam.length ? ` · mais ${encam.length} ${encam.length === 1 ? 'encaminhada' : 'encaminhadas'}` : ''}</div></div>
+   <div class="card">${h3('Maior compra')}${maior ? destaqueJog(maior.id, maior.n, maior.c, euro(maior.x)) : '<div class="miud">nenhuma ainda</div>'}</div>
+   <div class="card">${h3('Retornos')}<div class="dest">${voltas.length}</div><div class="miud">voltam de empréstimo ao clube dono</div></div>
+   <div class="card">${h3('Fim de contrato')}<div class="dest">${fims.length}</div><div class="miud">deixam o clube sem renovar</div></div>`;
+  // clicar de novo no clube ou na série marcada volta a mostrar todos
+  barraClubes($('#mClubes'), {sel: M.clube, serie: M.serie, onSerie: s => { M.serie = M.serie === s ? null : s; M.clube = null; renderMercado(); }, onClube: c => { M.clube = M.clube === c ? null : c; M.serie = null; renderMercado(); }});
   $('#mTipo').querySelectorAll('button').forEach(b => { b.classList.toggle('on', b.dataset.t === M.tipo); b.onclick = () => { M.tipo = b.dataset.t; renderMercado(); }; });
   const ferr = $('#mFerr');
   if (!ferr.dataset.ok) {
@@ -1052,11 +1070,14 @@ function clube2026(r){
 }
 function renderLivres(){
   const lv = TT.livres || [];
-  const nf = lv.filter(r => r[9] === 'fim').length, nl = lv.length - nf;
-  const top = lv[0];
-  $('#lResumo').innerHTML = `<div class="card"><h3>Contrato até dez/26</h3><div class="dest">${nf}</div><div class="miud">nos 40 clubes, sem renovação registrada</div></div>
+  // quem já acertou oficialmente com outro clube sai da conta dos disponíveis
+  const acertou = r => { const m = MPID[r[0]]; return m && m.st === 'oficial'; };
+  const disp = lv.filter(r => !acertou(r)), nAc = lv.length - disp.length;
+  const nf = disp.filter(r => r[9] === 'fim').length, nl = disp.length - nf;
+  const top = disp.slice().sort((a, b) => (b[8] || 0) - (a[8] || 0))[0];
+  $('#lResumo').innerHTML = `<div class="card"><h3>Contrato até dez/26</h3><div class="dest">${nf}</div><div class="miud">nos 40 clubes, sem renovação registrada${nAc ? (nAc === 1 ? ' · outro já acertou com novo clube' : ` · outros ${nAc} já acertaram com novo clube`) : ''}</div></div>
    <div class="card"><h3>Já sem clube</h3><div class="dest">${nl}</div><div class="miud">livres no mercado</div></div>
-   <div class="card"><h3>Maior valor de mercado</h3>${top ? `<div class="dest" style="font-size:22px">${esc(top[1])}</div><div class="miud">€ ${num(top[8]/1000, top[8] % 1000 ? 1 : 0)} mi${CL[top[6]] ? ' · ' + esc(CL[top[6]].nome) : ''}</div>` : ''}</div>`;
+   <div class="card"><h3>Maior valor de mercado</h3>${top ? destaqueJog(top[0], top[1], clube2026(top), '€ ' + num(top[8]/1000, top[8] % 1000 ? 1 : 0) + ' mi') : ''}</div>`;
   $('#lTipo').querySelectorAll('button').forEach(b => { b.classList.toggle('on', b.dataset.t === L.tipo); b.onclick = () => { L.tipo = b.dataset.t; renderLivres(); }; });
   $('#lSetor').querySelectorAll('button').forEach(b => { b.classList.toggle('on', b.dataset.s === L.setor); b.onclick = () => { L.setor = b.dataset.s; renderLivres(); }; });
   const ferr = $('#lFerr');

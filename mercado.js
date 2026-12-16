@@ -7,6 +7,7 @@ window.MERCADO = {
   atualizado: "16/12/2026",
   fonte: "Clubes, técnicos e tabela de Arthur Silva (@arthursilvav) de 14/12/2026, conferida com o Transfermarkt e a imprensa",
   itens: [
+    {c: "JUV", n: "Edenilson", p: "M", de: "Botafogo", st: "encaminhada", pid: 169052, f: "ge (via Lance)", d: "2026-12-16"},
     {c: "NOV", n: "Marcelo Hermes", p: "LE", de: "Criciúma", st: "oficial", pid: 348769, f: "Novorizontino (X)", d: "2026-12-15"},
     {c: "NOV", n: "Ronald Barcellos", p: "A", de: "Maringá", st: "oficial", pid: 1082968, f: "Novorizontino (X): renovou o vínculo", d: "2026-12-15"},
     {c: "NOV", n: "Lucas Ribeiro", p: "Z", de: "Goiás", st: "oficial", pid: 605893, f: "Novorizontino (X)", d: "2026-12-15"},
@@ -20,7 +21,6 @@ window.MERCADO = {
     {c: "GRE", n: "Mandaca", p: "V", de: "Juventude", st: "encaminhada", pid: 892091, f: "@arthursilvav", d: "2026-12-14"},
     {c: "GRE", n: "Crystopher", p: "V", st: "encaminhada", f: "@arthursilvav", d: "2026-12-14"},
     {c: "JUV", n: "Thiaguinho", p: "A", st: "encaminhada", f: "@arthursilvav", d: "2026-12-14"},
-    {c: "JUV", n: "Edenilson", p: "V", st: "encaminhada", f: "@arthursilvav", d: "2026-12-14"},
     {c: "NOV", n: "Hereda", p: "LD", st: "encaminhada", f: "@arthursilvav", d: "2026-12-14"},
     {c: "NOV", n: "Perotti", p: "CA", st: "encaminhada", f: "@arthursilvav", d: "2026-12-14"},
     {c: "VAS", n: "Carlos Vinícius", p: "CA", de: "Grêmio", st: "encaminhada", pid: 525287, f: "@arthursilvav", d: "2026-12-14"},
