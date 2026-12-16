@@ -1,6 +1,6 @@
-# Troca-Troca
+# Janela Aberta
 
-Monte trocas entre os elencos dos 20 clubes da Série A 2027, Botafogo e Internacional, veja a balança e acompanhe o mercado da janela.
+O mercado de 2027 dos 20 clubes da Série A, mais Botafogo e Internacional: quem chega, quem sai, quem está livre, os elencos e um jogo de trocas entre os clubes com a balança do Canedo.
 
 Por [@vcanedo](https://youtube.com/@vcanedo).
 
@@ -11,3 +11,6 @@ Por [@vcanedo](https://youtube.com/@vcanedo).
 - Fotos: acervo @vcanedo. Bandeiras: [flag-icons](https://github.com/lipis/flag-icons) (licença MIT, em `bandeiras/`).
 
 Se faltam dados, é só uma opinião.
+
+- Estatísticas da ficha do jogador (jogos, titular, gols, assistências, minutos): Transfermarkt, todas as competições oficiais da última temporada, consulta em 15/12/2026.
+- Escudos de clubes de fora dos 22: acervo @vcanedo; sem escudo, aparece um "?".
