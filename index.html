@@ -258,6 +258,14 @@ th.srt i{font-style:normal;font-size:10px;margin-left:4px;color:var(--roxo)}
 .metodo p,.metodo li{color:var(--txt)}
 .metodo table{max-width:520px;margin:6px 0 14px}
 .metodo td,.metodo th{text-align:left}
+.sugBox{max-width:680px}
+.sugBox form{display:flex;flex-direction:column;gap:12px;margin:14px 0}
+.sugL{display:flex;flex-direction:column;gap:5px;font-weight:600;font-size:13px;color:var(--txt)}
+.sugL textarea{border:1px solid var(--linha);border-radius:10px;padding:10px;font:14px Poppins;resize:vertical}
+.sugL .ord,.sugL .busca{max-width:340px;height:38px;flex:none;font-weight:400}
+.sugBox form>.seg{align-self:flex-start}
+.sugBox .acoes{align-items:center}
+.sugL .miud{font-weight:400;align-self:flex-end}
 .rodape{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-top:34px;padding-top:14px;border-top:1px solid var(--linha);font-size:12px;color:var(--txt2)}
 .toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:var(--txt);color:#fff;padding:10px 16px;border-radius:10px;font-size:13px;opacity:0;transition:opacity .2s;pointer-events:none;z-index:50}
 .toast.on{opacity:1}
@@ -296,6 +304,7 @@ th.srt i{font-style:normal;font-size:10px;margin-left:4px;color:var(--roxo)}
   <button class="tab" data-p="elencos">Elencos</button>
   <button class="tab" data-p="ranking">Ranking da torcida</button>
   <button class="tab" data-p="como">Como funciona</button>
+  <button class="tab" data-p="sugestoes">Sugestões</button>
  </nav>
 
  <section class="painel" id="p-troca">
@@ -382,6 +391,27 @@ th.srt i{font-style:normal;font-size:10px;margin-left:4px;color:var(--roxo)}
   <h2>De onde vêm os dados</h2>
   <p>Elencos, posições, datas de nascimento, contratos, valores de mercado e transferências: Transfermarkt, consulta em <span class="dtAtu"></span>. Notas: FotMob (dados Opta), Série A 2026 e 2025, consulta em 15/12/2026. Contratações só entram quando confirmadas. A balança é uma conta simples para provocar o debate. Ela não substitui a avaliação de um clube: salário, lesões e momento de cada um ficam de fora.</p>
   <p class="miud">Se faltam dados, é só uma opinião.</p>
+ </section>
+
+ <section class="painel" id="p-sugestoes">
+  <div class="sugBox">
+   <h2>Ajude a melhorar a Janela Aberta</h2>
+   <p class="miud">Achou um dado errado, uma contratação que faltou, um jogador no clube errado ou tem uma ideia para o site? Conta aqui. Tudo é lido, e as correções entram nas próximas atualizações.</p>
+   <form id="sugForm" autocomplete="off">
+    <div class="seg" id="sugTipo" role="radiogroup" aria-label="Tipo">
+     <button type="button" data-t="erro" class="on">Dado errado</button>
+     <button type="button" data-t="falta">Faltou alguém</button>
+     <button type="button" data-t="ideia">Ideia</button>
+     <button type="button" data-t="critica">Crítica</button>
+    </div>
+    <label class="sugL">Clube (se for sobre um clube)<select id="sugClube" class="ord"><option value="">Nenhum em especial</option></select></label>
+    <label class="sugL">Sua mensagem<textarea id="sugMsg" maxlength="800" rows="5" placeholder="Ex.: o Fulano renovou com o Vasco até 2028 (link da notícia)" required></textarea><span class="miud" id="sugCont">0/800</span></label>
+    <label class="sugL">Seu nome ou @ (opcional)<input id="sugNome" class="busca" maxlength="60" placeholder="Para eu poder te dar o crédito"></label>
+    <input id="sugHp" tabindex="-1" aria-hidden="true" style="position:absolute;left:-9999px" autocomplete="off">
+    <div class="acoes" style="justify-content:flex-start"><button class="btn" id="sugEnviar" type="submit">Enviar</button><span class="miud" id="sugStatus"></span></div>
+   </form>
+   <p class="miud">Não peça para tirar ou pôr jogador sem fonte: o site segue o que clubes e imprensa confirmam. Não deixe telefone, e-mail ou outros dados pessoais na mensagem.</p>
+  </div>
  </section>
 
  <div class="rodape">
@@ -703,6 +733,28 @@ function leHash(){
 }
 
 // ---------- aprovações e votos (Apps Script) ----------
+// ---------- sugestões ----------
+const SG = {tipo: 'erro', enviado: 0};
+function renderSugestoes(){
+  const sel = $('#sugClube');
+  if (sel.options.length < 2) TT.clubes.forEach(c => { const o = document.createElement('option'); o.value = c.cod; o.textContent = c.nome; sel.appendChild(o); });
+  $('#sugTipo').querySelectorAll('button').forEach(b => { b.classList.toggle('on', b.dataset.t === SG.tipo); b.onclick = () => { SG.tipo = b.dataset.t; renderSugestoes(); }; });
+  const msg = $('#sugMsg'); msg.oninput = () => { $('#sugCont').textContent = msg.value.length + '/800'; };
+  const st = $('#sugStatus'), bt = $('#sugEnviar');
+  if (!API) { bt.disabled = true; st.textContent = 'A caixa de sugestões abre em breve.'; }
+  $('#sugForm').onsubmit = e => {
+    e.preventDefault();
+    const m = msg.value.trim();
+    if ($('#sugHp').value) return;                       // robô
+    if (m.length < 10) { st.textContent = 'Escreva um pouco mais (mínimo de 10 letras).'; return; }
+    if (Date.now() - SG.enviado < 30000) { st.textContent = 'Aguarde alguns segundos para mandar outra.'; return; }
+    bt.disabled = true; st.textContent = 'Enviando…';
+    api({a: 'sug', t: SG.tipo, c: sel.value, m, n: $('#sugNome').value.trim()})
+      .then(d => { if (!d.ok) throw 0; SG.enviado = Date.now(); msg.value = ''; $('#sugCont').textContent = '0/800'; st.textContent = 'Recebido, obrigado! Vou ler e corrigir o que for preciso.'; })
+      .catch(() => { st.textContent = 'Não deu para enviar agora. Tente de novo em instantes.'; })
+      .finally(() => { bt.disabled = false; });
+  };
+}
 function api(params){ return fetch(API + '?' + new URLSearchParams(params)).then(r => r.json()); }
 const lerLS = (k) => { try { return JSON.parse(localStorage.getItem(k) || '{}'); } catch(e) { return {}; } };
 const gravarLS = (k, o) => { try { localStorage.setItem(k, JSON.stringify(o)); } catch(e) {} };
@@ -1185,6 +1237,7 @@ document.querySelectorAll('.tab').forEach(t => t.onclick = () => {
   if (t.dataset.p === 'elencos') renderElencos();
   if (t.dataset.p === 'livres') renderLivres();
   if (t.dataset.p === 'ranking') renderRanking();
+  if (t.dataset.p === 'sugestoes') renderSugestoes();
 });
 document.querySelectorAll('.dtAtu').forEach(e => e.textContent = TT.atualizado);
 const HASH0 = location.hash;   // link de troca abre direto na aba Troca; o resto abre no Mercado
