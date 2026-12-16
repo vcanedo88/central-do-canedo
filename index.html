@@ -923,6 +923,17 @@ function ordena(arr, modo, info, dir = 1){
   if (!cmp) return arr;
   return arr.slice().sort((a, b) => dir * cmp(a, b));
 }
+// no Mercado, o fim do "Ordenar" acompanha o fim da linha de escudos (Vitória e Sport)
+function alinhaFerr(){
+  const f = $('#mFerr'), seg = $('#mTipo'), rows = [...document.querySelectorAll('#mClubes .linhaS')];
+  if (!f || !seg || !rows.length || !f.offsetParent) return;
+  f.style.flex = ''; f.style.maxWidth = '';
+  if (Math.abs(f.getBoundingClientRect().top - seg.getBoundingClientRect().top) > 12) return;   // tela estreita: a linha quebrou
+  const fim = Math.max(...rows.map(r => r.lastElementChild.getBoundingClientRect().right));
+  const w = fim - f.getBoundingClientRect().left;
+  if (w > 280) { f.style.flex = '0 0 ' + w + 'px'; f.style.maxWidth = w + 'px'; }
+}
+addEventListener('resize', () => requestAnimationFrame(alinhaFerr));
 // barra de escudos em duas linhas (Série A e Série B), com botão para cada série
 // destaque de um jogador nos cards de resumo: foto, nome, escudo do clube e valor
 function destaqueJog(id, nome, clube, valor){
@@ -1050,6 +1061,7 @@ function renderMercado(){
       ${!['contratacoes', 'voltas'].includes(M.tipo) ? bloco(o, 'out', c) : ''}`);
     L.appendChild(card);
   });
+  requestAnimationFrame(alinhaFerr);
   if (!L.querySelector('.mc')) L.replaceChildren(el('div', 'nada', q ? 'Nenhum jogador com esse nome no mercado.' : 'Nenhuma movimentação nesse filtro.'));
   L.querySelectorAll('.verMais').forEach(b => b.onclick = () => { M.mais.has(b.dataset.k) ? M.mais.delete(b.dataset.k) : M.mais.add(b.dataset.k); renderMercado(); });
   ligaFichas(L);
