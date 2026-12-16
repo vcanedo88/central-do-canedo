@@ -141,7 +141,11 @@ h2{font-size:17px;margin:4px 0 10px;color:var(--roxo);font-weight:700}
 .dest{font-size:28px;font-weight:800;color:var(--roxo);line-height:1.05}
 .dest small{font-size:13px;font-weight:600;color:var(--txt2)}
 .barra{display:flex;flex-wrap:wrap;gap:10px;align-items:center;background:var(--fundo);border:1px solid var(--linha);border-radius:12px;padding:10px 12px;margin-bottom:14px}
-.escs{display:flex;flex-wrap:wrap;gap:4px}
+.escs{display:flex;flex-direction:column;gap:6px;flex-basis:100%}
+.linhaS{display:flex;flex-wrap:wrap;gap:4px;align-items:center}
+.escs button.serieBt{min-width:78px}
+.serieH{grid-column:1/-1;display:flex;align-items:center;gap:10px;margin:8px 0 -2px;font:800 13px Poppins;color:var(--roxo);text-transform:uppercase;letter-spacing:.8px}
+.serieH::after{content:'';flex:1;height:2px;background:var(--roxoClaro)}
 .escs button{border:1px solid transparent;background:#fff;border-radius:8px;padding:3px;cursor:pointer;line-height:0}
 .escs button.on{border-color:var(--roxo);box-shadow:0 0 0 1px var(--roxo)}
 .escs button.todos{font:600 12px Poppins;line-height:1.2;padding:7px 10px;color:var(--roxo)}
@@ -703,7 +707,7 @@ function renderVotos(){
 }
 
 // ---------- ranking da torcida ----------
-const RK = {dados: null, clube: null};
+const RK = {dados: null, clube: null, serie: null};
 function descLado(t, lado){
   const cod = lado === 'a' ? t.a : t.b, ids = lado === 'a' ? t.selA : t.selB, cash = lado === 'a' ? t.cashA : t.cashB;
   return `<div class="rkLado"><img class="esc" src="${escudo(CL[cod])}" width="26" height="26" alt="${esc(CL[cod].nome)}"><div><b>${ids.map(i => esc(J[i].n)).join(', ')}</b>${cash ? `<span class="rkDin">+ ${euroMi(cash)}</span>` : ''}<span class="miud">${esc(CL[cod].nome)} manda</span></div></div>`;
@@ -714,9 +718,8 @@ function abrirTroca(t){
 }
 function renderRanking(){
   const box = $('#rkAprov'), box2 = $('#rkMont');
-  const ec = $('#rkClubes'); ec.innerHTML = '';
-  const bt = el('button', 'todos' + (RK.clube ? '' : ' on'), 'Todos'); bt.onclick = () => { RK.clube = null; renderRanking(); }; ec.appendChild(bt);
-  TT.clubes.forEach((c, i) => { if (c.serie === 'B' && i && TT.clubes[i-1].serie === 'A') ec.appendChild(el('span', 'sepB', 'Série B')); const b = el('button', RK.clube === c.cod ? 'on' : '', `<img class="esc" src="${escudo(c)}" width="26" height="26" alt="${esc(c.nome)}">`); b.title = c.nome; b.onclick = () => { RK.clube = c.cod; renderRanking(); }; ec.appendChild(b); });
+  barraClubes($('#rkClubes'), {sel: RK.clube, serie: RK.serie, onTodos: () => { RK.clube = null; RK.serie = null; renderRanking(); }, onSerie: s => { RK.serie = s; RK.clube = null; renderRanking(); }, onClube: c => { RK.clube = c; RK.serie = null; renderRanking(); }});
+  const naSerie = t => !RK.serie || CL[t.a].serie === RK.serie || CL[t.b].serie === RK.serie;
   if (!API) { box.innerHTML = '<div class="nada">O ranking liga quando o site estiver no ar. Monte uma troca e aperte "Aprovo esta troca": as mais aprovadas aparecem aqui.</div>'; box2.innerHTML = ''; return; }
   if (!RK.dados) {
     box.innerHTML = '<div class="nada">Carregando…</div>';
@@ -726,7 +729,7 @@ function renderRanking(){
   const ja = lerLS('tt_aprov');
   // reconfere cada troca com os dados de hoje: some se algum jogador saiu ou se a balança passou do limite
   const itens = (RK.dados.top || []).map(([k, n]) => { const t = trocaDeChave(k); if (!t || !t.ok) return null; const r = avaliaT(t); return r.ok && r.dif <= LIMITE_RANK ? {k, n, t, r} : null; })
-    .filter(x => x && (!RK.clube || x.t.a === RK.clube || x.t.b === RK.clube)).slice(0, 30);
+    .filter(x => x && naSerie(x.t) && (!RK.clube || x.t.a === RK.clube || x.t.b === RK.clube)).slice(0, 30);
   box.innerHTML = itens.length ? '' : '<div class="nada">' + (RK.clube ? 'Nenhuma troca aprovada com o ' + esc(CL[RK.clube].nome) + ' ainda.' : 'Nenhuma troca aprovada ainda. Seja o primeiro.') + '</div>';
   itens.forEach((x, i) => {
     const it = el('div', 'rkItem', `<span class="rkPos">${i + 1}º</span>${descLado(x.t, 'a')}<span class="rkSeta">⇄</span>${descLado(x.t, 'b')}
@@ -738,7 +741,7 @@ function renderRanking(){
     box.appendChild(it);
   });
   const mont = (RK.dados.mont || []).map(([k, n]) => { const t = trocaDeChave(k); return t && t.ok ? {k, n, t} : null; })
-    .filter(x => x && (!RK.clube || x.t.a === RK.clube || x.t.b === RK.clube)).slice(0, 10);
+    .filter(x => x && naSerie(x.t) && (!RK.clube || x.t.a === RK.clube || x.t.b === RK.clube)).slice(0, 10);
   box2.innerHTML = mont.length ? mont.map((x, i) => `<div class="rkMini" data-i="${i}"><span class="rkPos">${i + 1}º</span>${descLado(x.t, 'a')}<span class="rkSeta">⇄</span>${descLado(x.t, 'b')}<span class="miud" style="margin-left:auto">${x.n} ${x.n === 1 ? 'card' : 'cards'}</span></div>`).join('') : '<div class="nada">Nenhum card gerado ainda.</div>';
   box2.querySelectorAll('.rkMini').forEach(d => d.onclick = () => abrirTroca(mont[+d.dataset.i].t));
 }
@@ -859,14 +862,14 @@ const LIVRE_ID = {}; (TT.livres || []).forEach(r => LIVRE_ID[r[0]] = r);
 const nomeClubeLimpo = s => String(s || '').replace(/\s+(U\d\d|Sub-?\d\d|B|II)$/i, '').trim();
 // escudo de qualquer clube: os 22 do site, o acervo (TT.escudos) ou um escudo genérico com "?"
 function escudoDe(nome){
-  const n = nomeClubeLimpo(nome); if (!n || /^sem clube$/i.test(n)) return null;
+  const n = nomeClubeLimpo(nome); if (!n || /^(sem clube|fim de carreira|desconhecido|pausa na carreira)$/i.test(n)) return null;
   const c = TT.clubes.find(k => semAc(k.nome) === semAc(n)); if (c) return escudo(c);
   const f = (TT.escudos || {})[semAc(n)]; return f ? 'escudos/outros/' + encodeURIComponent(f) : null;
 }
 function clubeHTML(nome, tam = 18){
   if (!nome) return '';
   const src = escudoDe(nome);
-  const ic = src ? `<img class="esc" src="${src}" width="${tam}" height="${tam}" alt="">` : (/^sem clube$/i.test(nome) ? '' : `<span class="escG" style="width:${tam}px;height:${tam}px">?</span>`);
+  const ic = src ? `<img class="esc" src="${src}" width="${tam}" height="${tam}" alt="">` : (/^(sem clube|fim de carreira|desconhecido|pausa na carreira)$/i.test(nome) ? '' : `<span class="escG" style="width:${tam}px;height:${tam}px">?</span>`);
   return `<span class="clb">${ic}<span>${esc(nome)}</span></span>`;
 }
 function bandHTML(pais){ const b = BAND[pais]; return b ? `<img class="band" src="bandeiras/${b}.svg" width="20" height="15" alt="">` : ''; }
@@ -910,6 +913,17 @@ function ordena(arr, modo, info, dir = 1){
   if (!cmp) return arr;
   return arr.slice().sort((a, b) => dir * cmp(a, b));
 }
+// barra de escudos em duas linhas (Série A e Série B), com botão para cada série
+function barraClubes(box, o){
+  box.innerHTML = '';
+  ['A', 'B'].forEach(s => {
+    const row = el('div', 'linhaS');
+    if (s === 'A' && o.onTodos) { const b = el('button', 'todos' + (!o.sel && !o.serie ? ' on' : ''), 'Todos'); b.type = 'button'; b.onclick = o.onTodos; row.appendChild(b); }
+    const sb = el('button', 'todos serieBt' + (o.serie === s ? ' on' : ''), 'Série ' + s); sb.type = 'button'; sb.title = 'Só os clubes da Série ' + s + ' em 2027'; sb.onclick = () => o.onSerie(s); row.appendChild(sb);
+    TT.clubes.filter(c => c.serie === s).forEach(c => { const b = el('button', o.sel === c.cod ? 'on' : '', `<img class="esc" src="${escudo(c)}" width="26" height="26" alt="${esc(c.nome)}">`); b.type = 'button'; b.title = c.nome; b.onclick = () => o.onClube(c.cod); row.appendChild(b); });
+    box.appendChild(row);
+  });
+}
 // cabeçalho de tabela que ordena ao clicar (clicar de novo inverte)
 function thS(rot, k, st, cls = ''){ return `<th class="${cls} srt" data-k="${k}" title="Ordenar por ${rot.replace(/\*/g, '')}">${rot}<i>${st.ord === k ? (st.dir > 0 ? '▼' : '▲') : ''}</i></th>`; }
 function ligaOrdem(raiz, st, sel, fn){
@@ -928,7 +942,7 @@ function ligaFichas(raiz){
 }
 
 // ---------- mercado ----------
-const M = {tipo: 'tudo', clube: null, q: '', ord: 'recentes', mais: new Set()};
+const M = {tipo: 'tudo', clube: null, serie: null, q: '', ord: 'recentes', mais: new Set()};
 let ENT_M = null;
 function entradasMercado(){
   // junta o Transfermarkt com o acompanhamento diário (oficiais e encaminhadas); o que o Transfermarkt já tem não se repete
@@ -968,9 +982,7 @@ function renderMercado(){
    <div class="card"><h3>Maior compra</h3>${maior ? `<div class="dest" style="font-size:22px">${esc(maior.n)}</div><div class="miud">${clubeHTML(maior.c, 16)} · ${esc(euro(maior.x))}</div>` : '<div class="miud">nenhuma ainda</div>'}</div>
    <div class="card"><h3>Retornos</h3><div class="dest">${voltas.length}</div><div class="miud">voltam de empréstimo ao clube dono</div></div>
    <div class="card"><h3>Fim de contrato</h3><div class="dest">${fims.length}</div><div class="miud">deixam o clube sem renovar</div></div>`;
-  const mc = $('#mClubes'); mc.innerHTML = '';
-  const bt = el('button', 'todos' + (M.clube ? '' : ' on'), 'Todos'); bt.onclick = () => { M.clube = null; renderMercado(); }; mc.appendChild(bt);
-  TT.clubes.forEach((c, i) => { if (c.serie === 'B' && i && TT.clubes[i-1].serie === 'A') mc.appendChild(el('span', 'sepB', 'Série B')); const b = el('button', M.clube === c.cod ? 'on' : '', `<img class="esc" src="${escudo(c)}" width="26" height="26" alt="${esc(c.nome)}">`); b.title = c.nome; b.onclick = () => { M.clube = c.cod; renderMercado(); }; mc.appendChild(b); });
+  barraClubes($('#mClubes'), {sel: M.clube, serie: M.serie, onTodos: () => { M.clube = null; M.serie = null; renderMercado(); }, onSerie: s => { M.serie = s; M.clube = null; renderMercado(); }, onClube: c => { M.clube = c; M.serie = null; renderMercado(); }});
   $('#mTipo').querySelectorAll('button').forEach(b => { b.classList.toggle('on', b.dataset.t === M.tipo); b.onclick = () => { M.tipo = b.dataset.t; renderMercado(); }; });
   const ferr = $('#mFerr');
   if (!ferr.dataset.ok) {
@@ -1007,16 +1019,18 @@ function renderMercado(){
       ${lista.length ? mostra.map(e => linha(e, lado)).join('') : `<div class="nada">${lado === 'in' ? 'Nenhuma chegada' : 'Nenhuma saída'} confirmada ainda.</div>`}
       ${lista.length > 3 && !q ? `<button class="verMais" type="button" data-k="${k}">${todos ? 'Ver menos' : 'Ver mais (' + (lista.length - 3) + ')'}</button>` : ''}`;
   };
-  TT.clubes.filter(c => !M.clube || c.cod === M.clube).forEach(c => {
+  let serieAtual = null;
+  TT.clubes.filter(c => (!M.clube || c.cod === M.clube) && (!M.serie || c.serie === M.serie)).forEach(c => {
     const i = ordenar(filtra(ent.filter(e => e.c === c.nome), 'in'));
     const o = ordenar(filtra(sai.filter(e => e.c === c.nome), 'out'));
     if (!i.length && !o.length && (!M.clube || q)) return;
-    const card = el('div', 'card mc', `<h3><img class="esc" src="${escudo(c)}" width="28" height="28" alt="">${esc(c.nome)}${c.serie === 'B' ? ' <span class="miud">Série B</span>' : ''}</h3>
+    if (!M.clube && c.serie !== serieAtual) { L.appendChild(el('div', 'serieH', 'Série ' + c.serie + ' em 2027')); serieAtual = c.serie; }
+    const card = el('div', 'card mc', `<h3><img class="esc" src="${escudo(c)}" width="28" height="28" alt="">${esc(c.nome)}</h3>
       ${M.tipo !== 'saidas' ? bloco(i, 'in', c) : ''}
       ${!['contratacoes', 'voltas'].includes(M.tipo) ? bloco(o, 'out', c) : ''}`);
     L.appendChild(card);
   });
-  if (!L.children.length) L.appendChild(el('div', 'nada', q ? 'Nenhum jogador com esse nome no mercado.' : 'Nenhuma movimentação nesse filtro.'));
+  if (!L.querySelector('.mc')) L.replaceChildren(el('div', 'nada', q ? 'Nenhum jogador com esse nome no mercado.' : 'Nenhuma movimentação nesse filtro.'));
   L.querySelectorAll('.verMais').forEach(b => b.onclick = () => { M.mais.has(b.dataset.k) ? M.mais.delete(b.dataset.k) : M.mais.add(b.dataset.k); renderMercado(); });
   ligaFichas(L);
 }
@@ -1068,10 +1082,9 @@ function renderLivres(){
 
 // ---------- elencos ----------
 let EC = 'FLA';
-const E = {q: '', ord: 'posicao', dir: 1};
+const E = {q: '', ord: 'posicao', dir: 1, serie: null};
 function renderElencos(){
-  const ec = $('#eClubes'); ec.innerHTML = '';
-  TT.clubes.forEach((c, i) => { if (c.serie === 'B' && i && TT.clubes[i-1].serie === 'A') ec.appendChild(el('span', 'sepB', 'Série B')); const b = el('button', EC === c.cod ? 'on' : '', `<img class="esc" src="${escudo(c)}" width="26" height="26" alt="${esc(c.nome)}">`); b.title = c.nome; b.onclick = () => { EC = c.cod; renderElencos(); }; ec.appendChild(b); });
+  barraClubes($('#eClubes'), {sel: E.serie ? null : EC, serie: E.serie, onSerie: s => { E.serie = s; renderElencos(); }, onClube: c => { EC = c; E.serie = null; renderElencos(); }});
   const ferr = $('#eFerr');
   if (!ferr.dataset.ok) {
     ferr.innerHTML = `<input class="busca" type="search" id="eBusca" placeholder="Buscar nos 40 elencos" aria-label="Buscar jogador">${selOrdem('eOrd', E.ord, ['posicao','nome','clube','idade','pais','ct','valor','nota','pts'])}`;
@@ -1079,16 +1092,19 @@ function renderElencos(){
     $('#eOrd').onchange = e => { E.ord = e.target.value; E.dir = 1; renderElencos(); };
     ferr.dataset.ok = 1;
   }
-  const q = semAc(E.q);
+  const q = semAc(E.q), sr = !q && E.serie;
   const c = CL[EC];
+  const largo = q || sr;   // lista com jogadores de vários clubes: mostra a coluna Clube
   const fora = c.lista.filter(j => j.fim);
   // com busca, procura em todos os elencos
-  let lista = q ? TT.clubes.flatMap(k => CL[k.cod].lista).filter(j => !j.fim && semAc(j.n).includes(q)) : c.lista.filter(j => !j.fim);
+  let lista = q ? TT.clubes.flatMap(k => CL[k.cod].lista).filter(j => !j.fim && semAc(j.n).includes(q))
+    : sr ? TT.clubes.filter(k => k.serie === sr).flatMap(k => CL[k.cod].lista).filter(j => !j.fim)
+    : c.lista.filter(j => !j.fim);
   lista = ordena(lista, E.ord, j => ({n: j.n, p: j.p, idade: j.idade, nac: (j.nac || '').split('/')[0], v: j.v, cl: CL[j.clube] ? CL[j.clube].nome : '', ct: j.ct, nota: j.nota, pts: j.pts}), E.dir);
-  const linhas = lista.map((j, k) => `<tr><td class="c"><button class="lnome" type="button" data-ficha="ef${k}" aria-expanded="false">${avatar(j)}<span><b>${esc(j.n)}</b>${tagJ(j)}</span></button></td>${q ? `<td class="c">${clubeHTML(CL[j.clube].nome)}</td>` : ''}<td class="c">${POSN[j.p] || j.p}</td><td class="ctr">${j.idade ?? '–'}</td><td class="ctr">${nacCel(j.nac)}</td><td>${ctFmt(j.ct)}</td><td>${j.v ? '€' + num(j.v/1000, j.v < 1000 ? 2 : 1) + ' mi' : '–'}</td><td>${j.nota ? num(j.nota, 2) + (j.notaAno === 2025 ? '<small> (2025)</small>' : '') : '–'}</td><td><b>${num(j.pts)}</b></td></tr><tr class="fl"><td colspan="${q ? 9 : 8}"><div id="ef${k}" hidden>${fichaHTML(j.id)}</div></td></tr>`).join('');
-  $('#eTabela').innerHTML = `<h2 style="display:flex;align-items:center;gap:8px">${q ? 'Busca em todos os elencos' : `<img class="esc" src="${escudo(c)}" width="30" height="30" alt="">${esc(c.nome)}`} <span class="miud" style="font-weight:500">${lista.length} jogadores</span></h2>
-   <table class="tl"><thead><tr>${thS('Jogador', 'nome', E, 'c')}${q ? thS('Clube', 'clube', E, 'c') : ''}${thS('Posição', 'posicao', E, 'c')}${thS('Idade*', 'idade', E, 'ctr')}${thS('Nacionalidade', 'pais', E, 'ctr')}${thS('Contrato', 'ct', E)}${thS('Valor de mercado', 'valor', E)}${thS('Nota FotMob**', 'nota', E)}${thS('Pontos de troca', 'pts', E)}</tr></thead><tbody>${linhas || `<tr><td colspan="9">Nenhum jogador encontrado.</td></tr>`}</tbody></table>
-   <p class="miud">*Idade em 1º/1/2027. **Nota média na Série A 2026 (ou 2025, se não tem nota em 2026), pelo FotMob; sem nota quando o jogador não atingiu o mínimo de jogos do site. Clique no nome para ver a ficha e no título de uma coluna para ordenar.${!q && fora.length ? ' Fora do jogo de trocas por contrato até dez/26 sem renovação registrada: ' + fora.map(j => esc(j.n)).join(', ') + '.' : ''}</p>`;
+  const linhas = lista.map((j, k) => `<tr><td class="c"><button class="lnome" type="button" data-ficha="ef${k}" aria-expanded="false">${avatar(j)}<span><b>${esc(j.n)}</b>${tagJ(j)}</span></button></td>${largo ? `<td class="c">${clubeHTML(CL[j.clube].nome)}</td>` : ''}<td class="c">${POSN[j.p] || j.p}</td><td class="ctr">${j.idade ?? '–'}</td><td class="ctr">${nacCel(j.nac)}</td><td>${ctFmt(j.ct)}</td><td>${j.v ? '€' + num(j.v/1000, j.v < 1000 ? 2 : 1) + ' mi' : '–'}</td><td>${j.nota ? num(j.nota, 2) + (j.notaAno === 2025 ? '<small> (2025)</small>' : '') : '–'}</td><td><b>${num(j.pts)}</b></td></tr><tr class="fl"><td colspan="${largo ? 9 : 8}"><div id="ef${k}" hidden>${fichaHTML(j.id)}</div></td></tr>`).join('');
+  $('#eTabela').innerHTML = `<h2 style="display:flex;align-items:center;gap:8px">${q ? 'Busca em todos os elencos' : sr ? 'Série ' + sr + ': os 20 elencos' : `<img class="esc" src="${escudo(c)}" width="30" height="30" alt="">${esc(c.nome)}`} <span class="miud" style="font-weight:500">${lista.length} jogadores</span></h2>
+   <table class="tl"><thead><tr>${thS('Jogador', 'nome', E, 'c')}${largo ? thS('Clube', 'clube', E, 'c') : ''}${thS('Posição', 'posicao', E, 'c')}${thS('Idade*', 'idade', E, 'ctr')}${thS('Nacionalidade', 'pais', E, 'ctr')}${thS('Contrato', 'ct', E)}${thS('Valor de mercado', 'valor', E)}${thS('Nota FotMob**', 'nota', E)}${thS('Pontos de troca', 'pts', E)}</tr></thead><tbody>${linhas || `<tr><td colspan="9">Nenhum jogador encontrado.</td></tr>`}</tbody></table>
+   <p class="miud">*Idade em 1º/1/2027. **Nota média na Série A 2026 (ou 2025, se não tem nota em 2026), pelo FotMob; sem nota quando o jogador não atingiu o mínimo de jogos do site. Clique no nome para ver a ficha e no título de uma coluna para ordenar.${!largo && fora.length ? ' Fora do jogo de trocas por contrato até dez/26 sem renovação registrada: ' + fora.map(j => esc(j.n)).join(', ') + '.' : ''}</p>`;
   ligaFichas($('#eTabela')); ligaOrdem($('#eTabela'), E, '#eOrd', renderElencos);
 }
 
