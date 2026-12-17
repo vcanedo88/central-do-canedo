@@ -544,7 +544,7 @@ TT.clubes.forEach(c => {
     const [id,n,p,nasc,nac,ct,v,st,emp,ate] = r;
     const j = {id,n,p,nasc,nac,ct,v,st,emp,ate,clube:c.cod};
     // mod: [rendimento de uma temporada em € mi, nota, ano, série da nota, nota em desvios da posição, convocação]
-    const [rend, nota, notaAno, notaLiga, nz, conv] = (TT.mod || {})[id] || [.05];
+    const [rend, nota, notaAno, notaLiga, nz, conv] = (TT.mod || {})[id] || [Math.max(.05, (v || 0) / 1000 * .15)];   // sem modelo: 15% do valor por temporada
     Object.assign(j, {rend, nota: nota || null, notaAno, notaLiga, nz: +nz || 0, conv});
     j.gringo = !!nac && !nac.split('/').includes('Brasil');
     const dn = dataDe(nasc);
