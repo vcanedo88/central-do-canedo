@@ -258,14 +258,18 @@ th.srt i{font-style:normal;font-size:10px;margin-left:4px;color:var(--roxo)}
 .metodo p,.metodo li{color:var(--txt)}
 .metodo table{max-width:520px;margin:6px 0 14px}
 .metodo td,.metodo th{text-align:left}
-.sugBox{max-width:680px}
+.sugBox{max-width:900px}
 .sugBox form{display:flex;flex-direction:column;gap:12px;margin:14px 0}
 .sugL{display:flex;flex-direction:column;gap:5px;font-weight:600;font-size:13px;color:var(--txt)}
-.sugL textarea{border:1px solid var(--linha);border-radius:10px;padding:10px;font:14px Poppins;resize:vertical}
+.sugL textarea{max-width:760px;border:1px solid var(--linha);border-radius:10px;padding:10px;font:14px Poppins;resize:vertical}
 .sugL .ord,.sugL .busca{max-width:340px;height:38px;flex:none;font-weight:400}
 .sugBox form>.seg{align-self:flex-start}
 .sugBox .acoes{align-items:center}
-.sugL .miud{font-weight:400;align-self:flex-end}
+.sugL #sugCont{font-weight:400;align-self:flex-start;margin-left:auto;max-width:760px;width:100%;text-align:right}
+#sugClubeSel{display:flex;align-items:center;gap:8px;color:var(--txt);font-size:13px}
+.sugLimpa{border:0;background:none;color:var(--txt2);text-decoration:underline;cursor:pointer;font:12px Poppins;padding:0}
+#sugClubes{flex-basis:auto;background:var(--fundo);border:1px solid var(--linha);border-radius:12px;padding:8px}
+.serieTag{font-size:11px;font-weight:700;color:var(--txt2);min-width:58px;text-transform:uppercase;letter-spacing:.5px}
 .rodape{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-top:34px;padding-top:14px;border-top:1px solid var(--linha);font-size:12px;color:var(--txt2)}
 .toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:var(--txt);color:#fff;padding:10px 16px;border-radius:10px;font-size:13px;opacity:0;transition:opacity .2s;pointer-events:none;z-index:50}
 .toast.on{opacity:1}
@@ -404,7 +408,7 @@ th.srt i{font-style:normal;font-size:10px;margin-left:4px;color:var(--roxo)}
      <button type="button" data-t="ideia">Ideia</button>
      <button type="button" data-t="critica">Crítica</button>
     </div>
-    <label class="sugL">Clube (se for sobre um clube)<select id="sugClube" class="ord"><option value="">Nenhum em especial</option></select></label>
+    <div class="sugL">Clube (se for sobre um clube) <span class="miud" id="sugClubeSel" style="align-self:flex-start">Nenhum em especial</span><div class="escs" id="sugClubes"></div></div>
     <label class="sugL">Sua mensagem<textarea id="sugMsg" maxlength="800" rows="5" placeholder="Ex.: o Fulano renovou com o Vasco até 2028 (link da notícia)" required></textarea><span class="miud" id="sugCont">0/800</span></label>
     <label class="sugL">Seu nome ou @ (opcional)<input id="sugNome" class="busca" maxlength="60" placeholder="Para eu poder te dar o crédito"></label>
     <input id="sugHp" tabindex="-1" aria-hidden="true" style="position:absolute;left:-9999px" autocomplete="off">
@@ -734,10 +738,23 @@ function leHash(){
 
 // ---------- aprovações e votos (Apps Script) ----------
 // ---------- sugestões ----------
-const SG = {tipo: 'erro', enviado: 0};
+const SG = {tipo: 'erro', enviado: 0, clube: ''};
 function renderSugestoes(){
-  const sel = $('#sugClube');
-  if (sel.options.length < 2) TT.clubes.forEach(c => { const o = document.createElement('option'); o.value = c.cod; o.textContent = c.nome; sel.appendChild(o); });
+  // clube escolhido pelo escudo (clicar de novo desmarca)
+  const box = $('#sugClubes'); box.innerHTML = '';
+  ['A', 'B'].forEach(s => {
+    const row = el('div', 'linhaS');
+    row.appendChild(el('span', 'serieTag', 'Série ' + s));
+    TT.clubes.filter(c => c.serie === s).forEach(c => {
+      const b = el('button', SG.clube === c.cod ? 'on' : '', `<img class="esc" src="${escudo(c)}" width="26" height="26" alt="${esc(c.nome)}">`);
+      b.type = 'button'; b.title = c.nome; b.setAttribute('aria-pressed', SG.clube === c.cod);
+      b.onclick = () => { SG.clube = SG.clube === c.cod ? '' : c.cod; renderSugestoes(); };
+      row.appendChild(b);
+    });
+    box.appendChild(row);
+  });
+  $('#sugClubeSel').innerHTML = SG.clube ? clubeHTML(CL[SG.clube].nome, 20) + ' <button type="button" class="sugLimpa" id="sugLimpa">trocar ou tirar</button>' : 'Nenhum em especial';
+  if (SG.clube) $('#sugLimpa').onclick = () => { SG.clube = ''; renderSugestoes(); };
   $('#sugTipo').querySelectorAll('button').forEach(b => { b.classList.toggle('on', b.dataset.t === SG.tipo); b.onclick = () => { SG.tipo = b.dataset.t; renderSugestoes(); }; });
   const msg = $('#sugMsg'); msg.oninput = () => { $('#sugCont').textContent = msg.value.length + '/800'; };
   const st = $('#sugStatus'), bt = $('#sugEnviar');
@@ -749,7 +766,7 @@ function renderSugestoes(){
     if (m.length < 10) { st.textContent = 'Escreva um pouco mais (mínimo de 10 letras).'; return; }
     if (Date.now() - SG.enviado < 30000) { st.textContent = 'Aguarde alguns segundos para mandar outra.'; return; }
     bt.disabled = true; st.textContent = 'Enviando…';
-    api({a: 'sug', t: SG.tipo, c: sel.value, m, n: $('#sugNome').value.trim()})
+    api({a: 'sug', t: SG.tipo, c: SG.clube, m, n: $('#sugNome').value.trim()})
       .then(d => { if (!d.ok) throw 0; SG.enviado = Date.now(); msg.value = ''; $('#sugCont').textContent = '0/800'; st.textContent = 'Recebido, obrigado! Vou ler e corrigir o que for preciso.'; })
       .catch(() => { st.textContent = 'Não deu para enviar agora. Tente de novo em instantes.'; })
       .finally(() => { bt.disabled = false; });
