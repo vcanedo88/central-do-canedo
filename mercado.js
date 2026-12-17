@@ -68,7 +68,7 @@ window.MERCADO = {
     {c: "VIL", n: "Cristiano", p: "V", st: "encaminhada", f: "@arthursilvav", d: "2026-12-14"},
     {c: "VIT", n: "Richard", p: "G", de: "Ceará", st: "encaminhada", pid: 159893, f: "Bahia Notícias (pré-contrato assinado)", d: "2026-12-14"},
     {c: "VIT", n: "Carlos Terán", p: "Z", de: "Athletico-PR", st: "encaminhada", pid: 649184, ct: "20271231", f: "Lance (contrato até dez/2027)", d: "2026-12-14"},
-    {c: "VIT", n: "Cacá", p: "Z", de: "Corinthians", st: "encaminhada", pid: 603122, f: "@arthursilvav", d: "2026-12-14"},
+    {c: "VIT", n: "Cacá", p: "Z", de: "Corinthians", st: "oficial", pid: 603122, f: "Sérgio Papellin, diretor do Vitória (via Bahia Notícias): bateu as metas e a compra foi acionada", d: "2026-12-15"},
     {c: "CHA", n: "Zé Ricardo", p: "V", de: "Avaí", st: "oficial", f: "Chapecoense (site oficial): pré-contrato", d: "2026-12-16"},
     {c: "CHA", n: "Reginaldo", p: "LD", de: "Náutico", st: "oficial", pid: 329738, f: "Chapecoense (site oficial): pré-contrato", d: "2026-12-16"},
     {c: "CHA", n: "Guilherme Parede", p: "A", de: "América-MG", st: "oficial", f: "Chapecoense (X): pré-contrato", d: "2026-12-15"},

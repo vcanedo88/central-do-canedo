@@ -12,5 +12,5 @@ Por [@vcanedo](https://youtube.com/@vcanedo). No ar em https://vcanedo88.github.
 
 Se faltam dados, é só uma opinião.
 
-- Estatísticas da ficha do jogador (jogos, titular, gols, assistências, minutos): Transfermarkt, todas as competições oficiais da última temporada, consulta em 15/12/2026.
+- Estatísticas da ficha do jogador (jogos, titular, gols, assistências, minutos): Transfermarkt, todas as competições oficiais da última temporada, só pelo último clube em que o jogador atuou, consulta em 15 e 17/12/2026.
 - Escudos dos clubes da Série B e de outros clubes: acervo @vcanedo e Wikipédia (Ferroviária, Inter de Limeira, Maringá e clubes de fora das Séries A e B).
