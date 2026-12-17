@@ -6,6 +6,16 @@
 window.MERCADO = {
   atualizado: "17/12/2026",
   fonte: "Clubes, técnicos e tabela de Arthur Silva (@arthursilvav) de 15/12/2026, conferida com o Transfermarkt e a imprensa",
+  // preços publicados que substituem o valor do Transfermarkt na Troca · v em € mi · t: "pedida" (quanto o clube quer) ou "recusada" (proposta recusada, vira o mínimo)
+  precos: [
+    {pid: 844797, n: "Flaco López", v: 35, t: "pedida", f: "Verdão Web: recusou € 32 mi do CSKA", d: "2026-12-15"},
+    {pid: 1233473, n: "Arthur Dias", v: 30, t: "pedida", f: "ESPN: recusou € 21 mi do Tottenham", d: "2026-12-07"},
+    {pid: 808509, n: "Danilo", v: 28, t: "recusada", f: "World of Sports, citando a ESPN: oferta do Palmeiras", d: "2026-12-16"},
+    {pid: 1115722, n: "Arthur Gabriel", v: 25, t: "pedida", f: "Terra: recusou € 13 mi da Fiorentina", d: "2026-12-11"},
+    {pid: 354145, n: "Jorge Carrascal", v: 25, t: "pedida", f: "Terra: € 22 mi fixos e € 3 mi em metas; recusou € 20 mi", d: "2026-12-16"},
+    {pid: 815558, n: "Martinelli", v: 22, t: "pedida", f: "Placar, citando o ge", d: "2026-12-15"},
+    {pid: 749559, n: "Victor Hugo", v: 12, t: "recusada", f: "Jornal Cruzeiro do Sul", d: "2026-12-06"}
+  ],
   itens: [
     {c: "CRU", n: "Lucas Villalba", p: "Z", st: "renovou", pid: 240913, ct: "20281231", f: "Cruzeiro (renovação até dez/2028)", d: "2026-12-15"},
     {c: "CRU", n: "William", p: "LD", st: "renovou", pid: 341710, ct: "20271231", f: "Cruzeiro (via O Tempo): renovação até dez/2027", d: "2026-12-10"},
@@ -18,7 +28,6 @@ window.MERCADO = {
     {c: "FLU", n: "Thiago Silva", p: "Z", st: "renovou", pid: 29241, ct: "20271231", f: "Fluminense (X): renovação até dez/2027", d: "2026-11-27"},
     {c: "FLU", n: "Germán Cano", p: "CA", st: "renovou", pid: 54590, ct: "20270630", f: "Fluminense (via Placar): renovação até jun/2027", d: "2026-11-27"},
     {c: "MIR", n: "Reinaldo", p: "LE", st: "renovou", pid: 225617, ct: "20271231", f: "Mirassol (via TMC): renovação até dez/2027", d: "2026-12-11"},
-    {c: "VAS", n: "Euder", p: "V", st: "renovou", pid: 1159259, ct: "20281231", f: "Vasco (site oficial, via NetVasco): renovação até o fim de 2028", d: "2026-12-11"},
     {c: "VAS", n: "Phillipe Gabriel", p: "G", st: "renovou", ct: "20291231", f: "Vasco (site oficial, via NetVasco): renovação até dez/2029", d: "2026-12-11"},
     {c: "VAS", n: "Avellar", p: "LE", st: "renovou", ct: "20301231", f: "Vasco (site oficial, via NetVasco): renovação até dez/2030", d: "2026-12-11"},
     {c: "REM", n: "Ygor Vinhas", p: "G", st: "renovou", pid: 555201, ct: "20281231", f: "Remo (via O Liberal): renovação até o fim de 2028", d: "2026-12-12"},

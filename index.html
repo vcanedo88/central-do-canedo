@@ -85,16 +85,27 @@ h2{font-size:17px;margin:4px 0 10px;color:var(--roxo);font-weight:700}
 .tag.novo{background:var(--verdeClaro);color:#007a33}
 .tag.volta{background:var(--fundo);color:var(--txt2);border:1px solid var(--linha)}
 .tag.emp,.tag.fim{background:var(--amareloClaro);color:var(--amarelo)}
+.bandJ{border-radius:2px;box-shadow:0 0 0 1px rgba(0,0,0,.12);vertical-align:-1px;margin-left:3px}
+.legPts{font-size:11px;color:var(--txt2);margin-top:7px;line-height:1.35}
+.chipJ .modo{display:flex;flex-wrap:wrap;gap:4px;margin-top:5px}
+.chipJ .modo button{border:1px solid var(--linha);background:#fff;border-radius:7px;padding:3px 7px;font:500 10.5px Poppins;color:var(--txt2);cursor:pointer;white-space:nowrap}
+.chipJ .modo button.on{background:var(--roxo);border-color:var(--roxo);color:#fff;font-weight:600}
+.gringos{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:4px 12px;font-size:12px;color:var(--txt2);margin:0 0 12px}
+.gringos b{color:var(--txt);font-weight:600}.gringos b.pior{color:var(--verm)}
+.gringos span{display:inline-flex;align-items:center;gap:4px}
+.gringos small{flex-basis:100%;text-align:center;font-size:11px}
 .mesa{border:2px solid var(--roxo);border-radius:16px;padding:14px;background:#fff;position:sticky;top:10px}
 .mesa h2{margin:0 0 2px}
-.envia{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:10px}
+.envia{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px;margin-top:10px}
 .envia>div{background:var(--fundo);border-radius:12px;padding:10px;min-height:150px}
 .envia h4{margin:0 0 6px;font-size:12px;color:var(--txt2);font-weight:600;display:flex;align-items:center;gap:6px}
-.chipJ{display:flex;align-items:center;gap:7px;background:#fff;border:1px solid var(--linha);border-radius:10px;padding:5px 6px;margin-bottom:6px}
+.chipJ{display:flex;align-items:flex-start;gap:7px;position:relative;background:#fff;border:1px solid var(--linha);border-radius:10px;padding:5px 6px;margin-bottom:6px}
 .chipJ .av,.chipJ .ini{width:30px;height:30px;font-size:11px}
 .chipJ b{font-size:12.5px;display:block;line-height:1.2}
 .chipJ span{font-size:10.5px;color:var(--txt2);display:block}
-.chipJ .x{margin-left:auto;border:0;background:none;color:var(--cinza);cursor:pointer;font-size:16px;line-height:1;padding:2px 4px}
+.chipJ>div{flex:1;min-width:0}
+.chipJ b{padding-right:18px}
+.chipJ .x{position:absolute;top:3px;right:2px;border:0;background:none;color:var(--cinza);cursor:pointer;font-size:16px;line-height:1;padding:2px 4px}
 .chipJ .x:hover{color:var(--verm)}
 .vazio{color:var(--cinza);font-size:12px;text-align:center;padding:22px 4px}
 .soma{font-size:12px;color:var(--txt2);margin-top:4px;text-align:right}
@@ -288,6 +299,10 @@ th.srt i{font-style:normal;font-size:10px;margin-left:4px;color:var(--roxo)}
 @media (max-width:620px){
  .mesaGrid{grid-template-columns:1fr}
  .lista{max-height:420px}
+ .envia>div{padding-left:7px;padding-right:7px}
+ .chipJ{flex-direction:column;gap:4px}
+ .chipJ>div{width:100%}
+ .chipJ .modo button{width:100%;text-align:left}
  .grade .gl{grid-template-columns:repeat(4,1fr)}
  .mercGrid{grid-template-columns:1fr}
  header.topo{padding-top:18px}
@@ -366,20 +381,28 @@ th.srt i{font-style:normal;font-size:10px;margin-left:4px;color:var(--roxo)}
 
  <section class="painel metodo" id="p-como">
   <h2>Como a balança decide</h2>
-  <p>Valor de mercado sozinho não mede quanto um jogador vale numa troca. A balança junta quatro coisas e dá a cada jogador uma conta, os <b>pontos de troca</b>:</p>
-  <p style="font-weight:600">pontos = valor de mercado (em milhões de euros) × peso da idade × peso do contrato × peso do desempenho</p>
+  <p>Um clube só abre mão de um jogador por mais do que ele vale de um destes dois jeitos: <b>vendendo</b> ou <b>ficando com ele em campo</b>. A balança calcula os dois e fica com o maior. É por isso que um veterano que joga bem tem valor aqui, mesmo sem preço de revenda.</p>
+  <p style="font-weight:600">em definitivo = o maior entre preço de mercado e rendimento até o fim do contrato<br>empréstimo de 1 ano = rendimento de uma temporada</p>
+  <p>Tudo é medido em milhões de euros. <b>Cada € 1 milhão vale 1 ponto.</b></p>
+  <p><b>Preço de mercado.</b> É o valor do Transfermarkt, que já leva a idade em conta, com desconto pelo contrato que falta:</p>
   <table>
-   <tr><th>Idade em 1º/1/2027</th><th>Peso</th></tr>
-   <tr><td>até 21 anos</td><td>1,15</td></tr><tr><td>22 a 24</td><td>1,05</td></tr><tr><td>25 a 27</td><td>1,00</td></tr>
-   <tr><td>28 e 29</td><td>0,90</td></tr><tr><td>30 e 31</td><td>0,75</td></tr><tr><td>32 e 33</td><td>0,60</td></tr><tr><td>34 ou mais</td><td>0,45</td></tr>
+   <tr><th>Temporadas de contrato a partir de 2027</th><th>Peso</th></tr>
+   <tr><td>3 ou mais</td><td>1,00</td></tr><tr><td>2</td><td>0,90</td></tr><tr><td>1</td><td>0,75</td></tr><tr><td>menos de 1</td><td>0,55</td></tr><tr><td>não divulgado</td><td>0,75</td></tr>
   </table>
-  <table>
-   <tr><th>Contrato restante em 1º/1/2027</th><th>Peso</th></tr>
-   <tr><td>3 anos ou mais</td><td>1,00</td></tr><tr><td>de 2 a 3 anos</td><td>0,90</td></tr><tr><td>de 1 a 2 anos</td><td>0,75</td></tr><tr><td>menos de 1 ano</td><td>0,55</td></tr><tr><td>não divulgado</td><td>0,90</td></tr>
-  </table>
-  <p><b>Peso do desempenho.</b> Vem da nota média do jogador na Série A pelo FotMob (dados Opta). A nota é comparada só com a de quem joga na mesma posição (goleiro com goleiro, zagueiro com zagueiro, lateral, volante, meia e ataque), porque meia e atacante costumam tirar nota mais alta que zagueiro. A temporada 2026 vale 70% e a de 2025, 30%; quem só tem nota em 2025 recebe metade do efeito. O peso vai de 0,85 (bem abaixo da média da posição) a 1,15 (bem acima) e fica em 1,00 para quem não tem nota, como quem jogou pouco, veio do exterior ou disputou só a Série B. No card, a nota aparece num selo ao lado do nome: verde quando ela puxa os pontos para cima, vermelho quando puxa para baixo.</p>
-  <p><b>Dinheiro na troca.</b> Cada lado pode completar a troca com dinheiro, de € 0,5 milhão em € 0,5 milhão, até € 50 milhões. <b>Cada € 1 milhão vale 1 ponto.</b> É a mesma escala dos jogadores: um jogador de 25 a 27 anos, com três anos ou mais de contrato e desempenho na média da posição vale em pontos exatamente o seu valor de mercado em milhões. O dinheiro não envelhece, não perde contrato e não tem nota, por isso entra sem desconto. A troca precisa de pelo menos um jogador de cada lado: o dinheiro completa, não substitui.</p>
-  <p>Jogador sem valor de mercado registrado entra com o piso de 0,05 milhão. A balança compara a soma dos pontos de cada lado:</p>
+  <p>Quando a imprensa publica quanto o clube pede pelo jogador, esse preço entra no lugar do valor do Transfermarkt. Se o que se sabe é uma proposta recusada, ela vira o mínimo. Quem tem até 23 anos e foi convocado em 2026 ganha 20% (seleção principal) ou 10% (sub-20).</p>
+  <div id="cPrecos"></div>
+  <p><b>Rendimento.</b> Parte do que vale uma temporada de um titular médio da Série A: cerca de € 1,5 milhão. Essa conta vem do próprio mercado: um titular mediano de 26 ou 27 anos vale perto de € 4,5 milhões, ou três temporadas de bola. A partir daí:</p>
+  <ul>
+   <li><b>Nota do FotMob</b> (dados Opta), comparada só com quem joga na mesma posição e na mesma série. A cada desvio-padrão acima da média, o rendimento sobe 70%. A temporada de 2026 pesa 70% e a de 2025, 30%, sempre na proporção dos minutos.</li>
+   <li><b>Série B</b>: a mesma nota vale 25% do que valeria na Série A. O mercado paga só 13% por ela, mas quem troca de série perde em média só 0,2 de nota, e por isso o peso fica no meio do caminho.</li>
+   <li><b>Minutos</b>: quem jogou pouco perde até 60%.</li>
+   <li><b>Mercado</b>: entra com 40% do peso no rendimento, já sem o efeito da idade. A partir dos 33 anos, só conta se for para ajudar.</li>
+   <li><b>Contrato e idade</b>: o rendimento soma até três temporadas. A partir dos 30 anos, cada temporada seguinte vale 15% menos; a partir dos 34, 30% menos. Para goleiros, some quatro anos a essas idades.</li>
+  </ul>
+  <p>No card, a nota aparece num selo ao lado do nome: verde quando está bem acima da média da posição, vermelha quando está bem abaixo.</p>
+  <p><b>Dinheiro na troca.</b> Cada lado pode completar com dinheiro, de € 0,5 milhão em € 0,5 milhão, até € 50 milhões. A troca precisa de pelo menos um jogador de cada lado: o dinheiro completa, não substitui.</p>
+  <p><b>Estrangeiros.</b> A bandeira marca quem não tem nacionalidade brasileira registrada no Transfermarkt. Em 2027, cada time pode relacionar até 8 por jogo (eram 9), e o limite cai até 5 em 2030.</p>
+  <p>Ninguém vale menos de 0,1 ponto. A balança compara a soma dos pontos de cada lado, e a diferença é medida sobre o lado maior:</p>
   <ul>
    <li><b>Troca justa</b>: diferença de até 10%.</li>
    <li><b>Leve vantagem</b>: de 10% a 25%.</li>
@@ -395,7 +418,7 @@ th.srt i{font-style:normal;font-size:10px;margin-left:4px;color:var(--roxo)}
    <li>Os elencos já levam em conta as voltas de empréstimo e as saídas confirmadas.</li>
   </ul>
   <h2>De onde vêm os dados</h2>
-  <p>Elencos, posições, datas de nascimento, contratos, valores de mercado e transferências: Transfermarkt, consulta em <span class="dtAtu"></span>. Notas: FotMob (dados Opta), Série A 2026 e 2025, consulta em 15/12/2026. Contratações só entram quando confirmadas. A balança é uma conta simples para provocar o debate. Ela não substitui a avaliação de um clube: salário, lesões e momento de cada um ficam de fora.</p>
+  <p>Elencos, posições, datas de nascimento, contratos, valores de mercado e transferências: Transfermarkt, consulta em <span class="dtAtu"></span>. Notas: FotMob (dados Opta), Séries A e B de 2026 e 2025, consulta em 17/12/2026. Convocações: Wikipédia. Contratações só entram quando confirmadas. A balança é uma conta simples para provocar o debate. Ela não substitui a avaliação de um clube: salário, lesões e momento de cada um ficam de fora.</p>
   <p class="miud">Se faltam dados, é só uma opinião.</p>
  </section>
 
@@ -495,21 +518,40 @@ const MSAI = [];         // saídas que o mercado acrescenta (clube de origem co
     }
   });
 })();
+// ---------- valor de cada jogador ----------
+// preços de verdade (pedida do clube ou proposta recusada), com fonte, em mercado.js
+const PRECO = {}; ((window.MERCADO && MERCADO.precos) || []).forEach(x => PRECO[x.pid] = x);
+function valorDe(j){
+  const T = j.anos == null ? 1.5 : Math.max(0, j.anos), tem = x => T >= x - .05;   // dez/27 = uma temporada inteira
+  const fc = tem(3) ? 1 : tem(2) ? .9 : tem(1) ? .75 : .55;
+  const fs = j.idade != null && j.idade <= 23 ? (j.conv === 'P' ? 1.2 : j.conv === 'B' ? 1.1 : 1) : 1;
+  let merc = (j.v || 0) / 1000 * fc * fs;
+  const pr = PRECO[j.id];
+  if (pr) merc = pr.t === 'recusada' ? Math.max(merc, pr.v) : pr.v;
+  // rendimento: o que ele entrega em campo até o fim do contrato (no máximo 3 temporadas), com queda depois dos 30
+  let uso = 0, f = 1, t = Math.min(3, Math.max(.5, T)), a = (j.idade || 25) - (j.p === 'GOL' ? 4 : 0);
+  while (t > 0.01) { uso += j.rend * f * Math.min(1, t); t -= 1; a += 1; f *= a < 30 ? 1 : a < 34 ? .85 : .7; }
+  const arr = x => Math.max(.1, Math.round(x * 10) / 10);
+  return {fc, fs, merc, uso, preco: pr, pts: arr(Math.max(merc, uso)), ptsE: arr(j.rend * Math.min(1, Math.max(.5, T)))};
+}
+const contaJ = j => `${j.n}\nEm definitivo: ${num(j.pts)} pts, o maior entre ${j.preco ? 'preço ' + (j.preco.t === 'recusada' ? 'recusado' : 'pedido') : 'mercado'} (€ ${num(j.merc)} mi) e rendimento até o fim do contrato (€ ${num(j.uso)} mi)\nEmpréstimo de 1 ano: ${num(j.ptsE)} pts, o rendimento de uma temporada`;
+const LIMITE_GRINGO = 8;   // estrangeiros relacionados por jogo em 2027 (eram 9)
+const gringos = cod => CL[cod].lista.filter(j => j.gringo && !j.fim).length;
+const flagJ = j => j.gringo && BAND[j.nac.split('/')[0]] ? ` <img class="bandJ" src="bandeiras/${BAND[j.nac.split('/')[0]]}.svg" width="16" height="12" alt="${esc(j.nac.split('/')[0])}" title="${esc(j.nac.split('/')[0])}: ocupa vaga de estrangeiro">` : '';
 TT.clubes.forEach(c => {
   CL[c.cod] = c;
   c.lista = c.jog.map(r => {
-    const [id,n,p,nasc,nac,ct,v,st,emp,ate,n26,n25,fd] = r;
-    const j = {id,n,p,nasc,nac,ct,v,st,emp,ate,n26,n25,clube:c.cod};
-    j.fd = fd || 1;
-    j.nota = n26 || n25 || null; j.notaAno = n26 ? 2026 : n25 ? 2025 : null;
+    const [id,n,p,nasc,nac,ct,v,st,emp,ate] = r;
+    const j = {id,n,p,nasc,nac,ct,v,st,emp,ate,clube:c.cod};
+    // mod: [rendimento de uma temporada em € mi, nota, ano, série da nota, nota em desvios da posição, convocação]
+    const [rend, nota, notaAno, notaLiga, nz, conv] = (TT.mod || {})[id] || [.05];
+    Object.assign(j, {rend, nota: nota || null, notaAno, notaLiga, nz: +nz || 0, conv});
+    j.gringo = !!nac && !nac.split('/').includes('Brasil');
     const dn = dataDe(nasc);
     j.idade = dn ? Math.floor((REF - dn) / 31557600000) : null;
     const dc = dataDe(ct);
     j.anos = dc ? (dc - REF) / 31557600000 : null;
-    j.fi = j.idade == null ? 1 : j.idade <= 21 ? 1.15 : j.idade <= 24 ? 1.05 : j.idade <= 27 ? 1 : j.idade <= 29 ? .9 : j.idade <= 31 ? .75 : j.idade <= 33 ? .6 : .45;
-    j.fc = j.anos == null ? .9 : j.anos >= 3 ? 1 : j.anos >= 2 ? .9 : j.anos >= 1 ? .75 : .55;
-    j.vm = Math.max(v, 50) / 1000;
-    j.pts = Math.round(j.vm * j.fi * j.fc * j.fd * 10) / 10;
+    Object.assign(j, valorDe(j));
     if (st === 'emp') j.bloq = 'Emprestado pelo ' + (emp || 'clube de origem') + ' até ' + fmtData(ate) + ': não pode ser negociado por este clube.';
     if (dc && dc < REF) j.fim = true;   // contrato acaba em 2026: fora do experimento
     J[id] = j;
@@ -519,7 +561,7 @@ TT.clubes.forEach(c => {
 const COD = TT.clubes.map(c => c.cod);
 
 // ---------- estado ----------
-const S = { a:'FLA', b:'VAS', selA:[], selB:[], cashA:0, cashB:0, filtro:{a:'', b:''}, setor:{a:'TUDO', b:'TUDO'}, ordem:{a:'posicao', b:'posicao'}, faixa:{a:'', b:''} };
+const S = { a:'FLA', b:'VAS', selA:[], selB:[], cashA:0, cashB:0, lo:{}, filtro:{a:'', b:''}, setor:{a:'TUDO', b:'TUDO'}, ordem:{a:'posicao', b:'posicao'}, faixa:{a:'', b:''} };
 const FAIXAS = {'': 'Todos os pontos', '0-1': 'Até 1 ponto', '1-3': 'De 1 a 3 pontos', '3-6': 'De 3 a 6 pontos', '6-10': 'De 6 a 10 pontos', '10-999': 'Mais de 10 pontos'};
 const ORD_T = {posicao: 'Ordenar: posição', pmais: 'Ordenar: mais pontos', pmenos: 'Ordenar: menos pontos', nome: 'Ordenar: nome', idade: 'Ordenar: idade'};
 
@@ -529,11 +571,12 @@ function avatar(j, cls='av'){
   const ini = (p[0][0] + (p.length > 1 ? p[p.length-1][0] : (p[0][1]||''))).toUpperCase();
   return `<span class="ini">${esc(ini)}</span>`;
 }
+const notaInf = j => { const x = []; if (j.notaLiga === 'B') x.push('Série B'); if (j.notaAno === 2025) x.push('2025'); return x.length ? ' (' + x.join(' ') + ')' : ''; };
 function subJ(j){
   const a = [j.p];
   if (j.idade != null) a.push(j.idade + ' anos');
   a.push(j.ct ? ctFmt(j.ct) : 'contrato n/d');
-  if (j.nota) a.push('nota ' + num(j.nota, 2) + (j.notaAno === 2025 ? ' (2025)' : ''));
+  if (j.nota) a.push('nota ' + num(j.nota, 2) + notaInf(j));
   return a.join(' · ');
 }
 function tagJ(j){
@@ -557,7 +600,7 @@ function picker(lado){
     if (i === 20) gl.appendChild(el('div', 'sep', 'Série B em 2027'));
     const b = el('button', k.cod === outro ? 'off' : '', `<img class="esc" src="${escudo(k)}" width="30" height="30" alt="">${esc(k.nome)}`);
     b.type = 'button';
-    b.onclick = e => { e.stopPropagation(); S[lado] = k.cod; S[lado === 'a' ? 'selA' : 'selB'] = []; S[lado === 'a' ? 'cashA' : 'cashB'] = 0; g.classList.remove('on'); render(); };
+    b.onclick = e => { e.stopPropagation(); S[lado] = k.cod; S[lado === 'a' ? 'selA' : 'selB'].forEach(id => delete S.lo[id]); S[lado === 'a' ? 'selA' : 'selB'] = []; S[lado === 'a' ? 'cashA' : 'cashB'] = 0; g.classList.remove('on'); render(); };
     gl.appendChild(b);
   });
   g.appendChild(gl); w.appendChild(g);
@@ -578,6 +621,7 @@ function renderLado(lado){
   f.innerHTML = `<input class="busca" type="search" placeholder="Buscar jogador" value="${esc(S.filtro[lado])}"><div class="seg">${['TUDO','GOL','DEF','MEI','ATA'].map(s => `<button data-s="${s}" class="${S.setor[lado]===s?'on':''}">${s==='TUDO'?'Todos':s}</button>`).join('')}</div>
    <div class="filtros2"><select class="ord" data-k="ordem" aria-label="Ordenar jogadores">${Object.entries(ORD_T).map(([k, v]) => `<option value="${k}" ${S.ordem[lado] === k ? 'selected' : ''}>${v}</option>`).join('')}</select><select class="ord" data-k="faixa" aria-label="Filtrar por pontos">${Object.entries(FAIXAS).map(([k, v]) => `<option value="${k}" ${S.faixa[lado] === k ? 'selected' : ''}>${v}</option>`).join('')}</select></div>`;
   topo.appendChild(f);
+  topo.appendChild(el('div', 'legPts', 'O número maior é o valor em definitivo; o menor (emp.), o de um empréstimo de 1 ano.'));
   box.appendChild(topo);
   const lista = el('div', 'lista');
   box.appendChild(lista);
@@ -603,12 +647,12 @@ function renderLado(lado){
       const on = sel.includes(j.id);
       const b = el('button', 'jog' + (on ? ' sel' : '') + (j.bloq ? ' bloq' : ''));
       b.type = 'button';
-      b.title = j.bloq || `${j.n}: €${num(j.vm,2)} mi × ${num(j.fi,2)} (idade) × ${num(j.fc,2)} (contrato) × ${num(j.fd,2)} (desempenho) = ${num(j.pts)} pontos`;
-      b.innerHTML = `${avatar(j)}<span class="jn"><b>${esc(j.n)}${tagJ(j)}</b><span>${subJ(j)}</span></span><span class="pts">${num(j.pts)}<small>pts</small></span>`;
+      b.title = j.bloq || contaJ(j);
+      b.innerHTML = `${avatar(j)}<span class="jn"><b>${esc(j.n)}${flagJ(j)}${tagJ(j)}</b><span>${subJ(j)}</span></span><span class="pts">${num(j.pts)}<small>emp. ${num(j.ptsE)}</small></span>`;
       b.onclick = () => {
         if (j.bloq) { toast(j.bloq); return; }
         const i = sel.indexOf(j.id);
-        if (i >= 0) sel.splice(i, 1);
+        if (i >= 0) { sel.splice(i, 1); delete S.lo[j.id]; }
         else if (sel.length >= MAX) { toast('Até ' + MAX + ' jogadores de cada lado.'); return; }
         else sel.push(j.id);
         render();
@@ -623,8 +667,9 @@ function renderLado(lado){
 // ---------- balança ----------
 const DIN_MAX = 50, LIMITE_RANK = .45;
 const din = x => Math.max(0, Math.min(DIN_MAX, Math.round((+x || 0) * 2) / 2));
+const ptsT = (t, id) => t.lo && t.lo[id] ? J[id].ptsE : J[id].pts;
 function avaliaT(t){
-  const pa = t.selA.reduce((s, id) => s + J[id].pts, 0), pb = t.selB.reduce((s, id) => s + J[id].pts, 0);
+  const pa = t.selA.reduce((s, id) => s + ptsT(t, id), 0), pb = t.selB.reduce((s, id) => s + ptsT(t, id), 0);
   const sa = pa + (t.cashA || 0), sb = pb + (t.cashB || 0);
   const res = {sa, sb, pa, pb, ok: t.selA.length && t.selB.length};
   if (!res.ok) return res;
@@ -634,10 +679,11 @@ function avaliaT(t){
   const ganhaA = sb > sa;   // A recebe o que B manda
   const ganha = CL[ganhaA ? t.a : t.b].nome, perde = CL[ganhaA ? t.b : t.a].nome;
   res.ganha = ganha; res.perde = perde; res.ganhaLado = ganhaA ? 'a' : 'b';
+  const recebe = 'O ' + ganha + ' recebe ' + num(mx, 1) + ' pontos e entrega ' + num(Math.min(sa, sb), 1) + '.';
   if (dif <= .10) { res.txt = 'Troca justa'; res.cls = 'justa'; res.det = 'Diferença de ' + Math.round(dif*100) + '% nos pontos.'; }
-  else if (dif <= .25) { res.txt = 'Leve vantagem para o ' + ganha; res.cls = ''; res.det = 'O ' + ganha + ' recebe ' + Math.round(dif*100) + '% a mais em pontos.'; }
-  else if (dif <= LIMITE_RANK) { res.txt = 'Vantagem clara para o ' + ganha; res.cls = ''; res.det = 'O ' + ganha + ' recebe ' + Math.round(dif*100) + '% a mais em pontos.'; }
-  else { res.txt = 'Desequilibrada: o ' + perde + ' não topa'; res.cls = 'desq'; res.det = 'O ' + ganha + ' recebe ' + Math.round(dif*100) + '% a mais em pontos.'; }
+  else if (dif <= .25) { res.txt = 'Leve vantagem para o ' + ganha; res.cls = ''; res.det = recebe; }
+  else if (dif <= LIMITE_RANK) { res.txt = 'Vantagem clara para o ' + ganha; res.cls = ''; res.det = recebe; }
+  else { res.txt = 'Desequilibrada: o ' + perde + ' não topa'; res.cls = 'desq'; res.det = recebe; }
   return res;
 }
 function avalia(){ return avaliaT(S); }
@@ -662,21 +708,29 @@ function svgBalanca(r){
 }
 
 // ---------- mesa ----------
+// estrangeiros nos dois elencos antes e depois da troca
+function linhaGringos(){
+  const g = ids => ids.filter(id => J[id].gringo).length, ga = g(S.selA), gb = g(S.selB);
+  if (!S.selA.length && !S.selB.length) return '';
+  const lin = (cod, sai, entra) => { const n = gringos(cod), d = n - sai + entra; return `<span><img class="esc" src="${escudo(CL[cod])}" width="16" height="16" alt="${esc(CL[cod].nome)}"> ${n}${d !== n ? ` → <b class="${d > LIMITE_GRINGO ? 'pior' : ''}">${d}</b>` : ''}</span>`; };
+  return `<div class="gringos"><b>Estrangeiros no elenco</b>${lin(S.a, ga, gb)}${lin(S.b, gb, ga)}<small>Em 2027, só ${LIMITE_GRINGO} podem ser relacionados por jogo (eram 9)</small></div>`;
+}
 const euroMi = x => '€ ' + num(x, x % 1 ? 1 : 0) + ' mi';
 function renderMesa(){
   const m = $('#mesa'), ca = CL[S.a], cb = CL[S.b], r = avalia();
   // prato da esquerda (A) recebe os pontos de B: rotação usa sb vs sa
   const rb = Object.assign({}, r, {sa: r.sb, sb: r.sa});
   const col = (lado, c, sel, soma, pj, cash) => `<div><h4><img class="esc" src="${escudo(c)}" width="18" height="18" alt="">${esc(c.nome)} manda</h4>${
-    sel.length ? sel.map(id => { const j = J[id]; return `<div class="chipJ">${avatar(j)}<div><b>${esc(j.n)}</b><span>${subJ(j)} · ${num(j.pts)} pts</span></div><button class="x" data-l="${lado}" data-id="${id}" aria-label="Tirar">×</button></div>`; }).join('')
+    sel.length ? sel.map(id => { const j = J[id]; return `<div class="chipJ" title="${esc(contaJ(j))}">${avatar(j)}<div><b>${esc(j.n)}${flagJ(j)}</b><span>${subJ(j)}</span><span class="modo" role="group" aria-label="Tipo de negócio"><button type="button" data-lo="0" data-id="${id}" class="${S.lo[id] ? '' : 'on'}">Definitivo ${num(j.pts)}</button><button type="button" data-lo="1" data-id="${id}" class="${S.lo[id] ? 'on' : ''}">Empréstimo ${num(j.ptsE)}</button></span></div><button class="x" data-l="${lado}" data-id="${id}" aria-label="Tirar">×</button></div>`; }).join('')
     : '<div class="vazio">Escolha até 3 jogadores na lista do ' + esc(c.nome) + '</div>'}
     <div class="din" data-l="${lado}"><span>+ Dinheiro (€ milhões)</span><div class="dinC"><button type="button" data-d="-1" aria-label="Menos 1 milhão" ${cash ? '' : 'disabled'}>−</button><input type="number" min="0" max="${DIN_MAX}" step="0.5" value="${cash}" inputmode="decimal" aria-label="Dinheiro em milhões de euros"><button type="button" data-d="1" aria-label="Mais 1 milhão" ${cash >= DIN_MAX ? 'disabled' : ''}>+</button></div></div>
     <div class="soma">${sel.length || cash ? 'Total: <b>' + num(soma) + '</b> pts' + (cash ? `<br><span class="miud">${num(pj)} em jogadores + ${num(cash)} em dinheiro</span>` : '') : ''}</div></div>`;
-  m.innerHTML = `<h2>A mesa da troca</h2><div class="miud">Monte a troca, ponha dinheiro se precisar e veja se a torcida do rival aceitaria.</div>
+  m.innerHTML = `<h2>A mesa da troca</h2><div class="miud">Monte a troca, ponha dinheiro se precisar, escolha entre venda e empréstimo e veja se a torcida do rival aceitaria.</div>
    <div class="envia">${col('a', ca, S.selA, r.sa, r.pa, S.cashA)}${col('b', cb, S.selB, r.sb, r.pb, S.cashB)}</div>
    ${svgBalanca(rb)}
    <div class="veredito ${r.ok ? r.cls : ''}">${r.ok ? esc(r.txt) : 'Monte os dois lados'}</div>
-   <div class="detalhe">${r.ok ? esc(r.det) : (S.selA.length || S.selB.length) && (S.cashA || S.cashB) ? 'Precisa de pelo menos um jogador de cada lado: dinheiro só completa a troca.' : 'A balança junta valor de mercado, idade, contrato e desempenho.'}</div>
+   <div class="detalhe">${r.ok ? esc(r.det) : (S.selA.length || S.selB.length) && (S.cashA || S.cashB) ? 'Precisa de pelo menos um jogador de cada lado: dinheiro só completa a troca.' : 'A balança compara o preço de mercado com o rendimento em campo e fica com o maior.'}</div>
+   ${linhaGringos()}
    <div class="acoes">
     <button class="btn" id="btnCard" ${r.ok ? '' : 'disabled'}>Gerar card</button>
     <button class="btn sec" id="btnLink" ${r.ok ? '' : 'disabled'}>Copiar link</button>
@@ -684,7 +738,8 @@ function renderMesa(){
    </div>
    <div id="aprova"></div>
    <div id="votos"></div>`;
-  m.querySelectorAll('.x').forEach(b => b.onclick = () => { const arr = b.dataset.l === 'a' ? S.selA : S.selB; arr.splice(arr.indexOf(+b.dataset.id), 1); render(); });
+  m.querySelectorAll('.x').forEach(b => b.onclick = () => { const arr = b.dataset.l === 'a' ? S.selA : S.selB; arr.splice(arr.indexOf(+b.dataset.id), 1); delete S.lo[b.dataset.id]; render(); });
+  m.querySelectorAll('.modo button').forEach(b => b.onclick = () => { if (b.dataset.lo === '1') S.lo[b.dataset.id] = 1; else delete S.lo[b.dataset.id]; render(); });
   m.querySelectorAll('.din').forEach(d => {
     const k = d.dataset.l === 'a' ? 'cashA' : 'cashB';
     d.querySelectorAll('button').forEach(b => b.onclick = () => { S[k] = din(S[k] + +b.dataset.d); render(); });
@@ -692,7 +747,7 @@ function renderMesa(){
     inp.onchange = () => { S[k] = din(inp.value); render(); };
     inp.onkeydown = e => { if (e.key === 'Enter') inp.blur(); };
   });
-  $('#btnLimpar').onclick = () => { S.selA = []; S.selB = []; S.cashA = 0; S.cashB = 0; render(); };
+  $('#btnLimpar').onclick = () => { S.selA = []; S.selB = []; S.cashA = 0; S.cashB = 0; S.lo = {}; render(); };
   $('#btnLink').onclick = () => { const u = linkTroca(); (navigator.clipboard ? navigator.clipboard.writeText(u) : Promise.reject()).then(() => toast('Link copiado'), () => prompt('Copie o link:', u)); };
   $('#btnCard').onclick = gerarCard;
   if (r.ok) {
@@ -703,14 +758,14 @@ function renderMesa(){
   }
 }
 
-// chave de um lado: COD-ids[_dinheiro], ex. PAL-745191_9 ou FLU-815558
-const ladoStr = (cod, ids, cash, ordena) => cod + '-' + (ordena ? [...ids].sort((x,y)=>x-y) : ids).join('.') + (cash ? '_' + cash : '');
+// chave de um lado: COD-ids[_dinheiro], ex. PAL-745191_9 ou PAL-432953e (o "e" marca empréstimo)
+const ladoStr = (cod, ids, cash, ordena, lo = {}) => cod + '-' + (ordena ? [...ids].sort((x,y)=>x-y) : ids).map(i => i + (lo[i] ? 'e' : '')).join('.') + (cash ? '_' + cash : '');
 function chaveDe(t){
-  const a = ladoStr(t.a, t.selA, t.cashA, true), b = ladoStr(t.b, t.selB, t.cashB, true);
+  const a = ladoStr(t.a, t.selA, t.cashA, true, t.lo), b = ladoStr(t.b, t.selB, t.cashB, true, t.lo);
   return a < b ? a + '~' + b : b + '~' + a;   // mesma troca, mesma chave, qualquer ordem
 }
 function chaveTroca(){ return chaveDe(S); }
-function hashDe(t){ return 't=' + ladoStr(t.a, t.selA, t.cashA) + '~' + ladoStr(t.b, t.selB, t.cashB); }
+function hashDe(t){ return 't=' + ladoStr(t.a, t.selA, t.cashA, false, t.lo) + '~' + ladoStr(t.b, t.selB, t.cashB, false, t.lo); }
 function linkTroca(){ return (SITE || location.href.split('#')[0]) + '#' + hashDe(S); }
 function atualizaHash(){
   const h = (S.selA.length || S.selB.length || S.cashA || S.cashB) ? '#' + hashDe(S) : '#t=' + S.a + '~' + S.b;
@@ -722,21 +777,22 @@ function leLado(p){
   const i = p.indexOf('-'), cod = i < 0 ? p : p.slice(0, i);
   if (!CL[cod]) return null;
   const [ids, cash] = (i < 0 ? '' : p.slice(i + 1)).split('_');
-  const todos = (ids || '').split('.').filter(Boolean).map(Number);
+  const partes = (ids || '').split('.').filter(Boolean), todos = partes.map(x => parseInt(x, 10)), lo = {};
+  partes.forEach(x => { if (/e$/.test(x)) lo[parseInt(x, 10)] = 1; });
   const val = todos.filter(id => J[id] && J[id].clube === cod && !J[id].bloq && !J[id].fim).slice(0, MAX);
-  return {cod, ids: val, cash: din(cash), ok: val.length === todos.length && val.length > 0};
+  return {cod, ids: val, lo, cash: din(cash), ok: val.length === todos.length && val.length > 0};
 }
 function trocaDeChave(k){
   const [pa, pb] = String(k).split('~'), A = leLado(pa), B = leLado(pb);
   if (!A || !B || A.cod === B.cod) return null;
-  return {a: A.cod, b: B.cod, selA: A.ids, selB: B.ids, cashA: A.cash, cashB: B.cash, ok: A.ok && B.ok};
+  return {a: A.cod, b: B.cod, selA: A.ids, selB: B.ids, cashA: A.cash, cashB: B.cash, lo: Object.assign({}, A.lo, B.lo), ok: A.ok && B.ok};
 }
 function leHash(){
   const m = location.hash.match(/^#t=(.+)$/); if (!m) return;
   const [pa, pb] = decodeURIComponent(m[1]).split('~');
   const A = leLado(pa), B = leLado(pb);
-  if (A) { S.a = A.cod; S.selA = A.ids; S.cashA = A.cash; }
-  if (B && (!A || B.cod !== A.cod)) { S.b = B.cod; S.selB = B.ids; S.cashB = B.cash; }
+  if (A) { S.a = A.cod; S.selA = A.ids; S.cashA = A.cash; Object.assign(S.lo, A.lo); }
+  if (B && (!A || B.cod !== A.cod)) { S.b = B.cod; S.selB = B.ids; S.cashB = B.cash; Object.assign(S.lo, B.lo); }
 }
 
 // ---------- aprovações e votos (Apps Script) ----------
@@ -820,10 +876,10 @@ function renderVotos(){
 const RK = {dados: null, clube: null, serie: null};
 function descLado(t, lado){
   const cod = lado === 'a' ? t.a : t.b, ids = lado === 'a' ? t.selA : t.selB, cash = lado === 'a' ? t.cashA : t.cashB;
-  return `<div class="rkLado"><img class="esc" src="${escudo(CL[cod])}" width="26" height="26" alt="${esc(CL[cod].nome)}"><div><b>${ids.map(i => esc(J[i].n)).join(', ')}</b>${cash ? `<span class="rkDin">+ ${euroMi(cash)}</span>` : ''}<span class="miud">${esc(CL[cod].nome)} manda</span></div></div>`;
+  return `<div class="rkLado"><img class="esc" src="${escudo(CL[cod])}" width="26" height="26" alt="${esc(CL[cod].nome)}"><div><b>${ids.map(i => esc(J[i].n) + (t.lo && t.lo[i] ? ' (empréstimo)' : '')).join(', ')}</b>${cash ? `<span class="rkDin">+ ${euroMi(cash)}</span>` : ''}<span class="miud">${esc(CL[cod].nome)} manda</span></div></div>`;
 }
 function abrirTroca(t){
-  Object.assign(S, {a: t.a, b: t.b, selA: [...t.selA], selB: [...t.selB], cashA: t.cashA, cashB: t.cashB});
+  Object.assign(S, {a: t.a, b: t.b, selA: [...t.selA], selB: [...t.selB], cashA: t.cashA, cashB: t.cashB, lo: Object.assign({}, t.lo)});
   document.querySelector('.tab[data-p=troca]').click(); render(); scrollTo({top: 0, behavior: 'smooth'});
 }
 function renderRanking(){
@@ -868,6 +924,8 @@ async function gerarCard(){
   const fotos = {};
   const folhas = {};
   await Promise.all([...S.selA, ...S.selB].map(async id => { if (!FOTOS.has(id)) return; const p = fotoPos(id); folhas[p.src] = folhas[p.src] || carregaImg(p.src); const im = await folhas[p.src]; if (im) fotos[id] = {im, sx: p.x * FTAM, sy: p.y * FTAM}; }));
+  const bandeiras = {};
+  await Promise.all([...S.selA, ...S.selB].map(async id => { const j = J[id], b = j.gringo && BAND[j.nac.split('/')[0]]; if (b) bandeiras[id] = await carregaImg('bandeiras/' + b + '.svg'); }));
   g.fillStyle = '#fff'; g.fillRect(0, 0, W, H);
   g.fillStyle = '#400078'; g.fillRect(0, 0, W, 14);
   // título
@@ -914,12 +972,19 @@ async function gerarCard(){
       const x0 = cx - (wn + (wp ? wp + 10 : 0)) / 2, yn = yy + 2*r0 + fs + 6;
       g.textAlign = 'left'; g.fillStyle = '#1d1b22'; g.font = '700 ' + fs + 'px Poppins'; g.fillText(nome, x0, yn);
       if (wp) {
-        g.fillStyle = j.fd >= 1.05 ? '#00AB48' : j.fd <= .95 ? '#c2281e' : '#5b5765';
+        g.fillStyle = j.nz >= .5 ? '#00AB48' : j.nz <= -.5 ? '#c2281e' : '#5b5765';
         roundRect(g, x0 + wn + 10, yn - fs * .78, wp, fs * .95, fs * .47); g.fill();
         g.fillStyle = '#fff'; g.font = '700 20px Poppins'; g.textAlign = 'center'; g.fillText(txtNota, x0 + wn + 10 + wp / 2, yn - fs * .78 + fs * .95 / 2 + 7);
       }
+      if (bandeiras[id]) { const bw = r0 * .62, bh = bw * .75, bx = cx + r0 * .55, by = yy + 2 * r0 - bh; g.drawImage(bandeiras[id], bx, by, bw, bh); g.strokeStyle = '#fff'; g.lineWidth = 2; g.strokeRect(bx, by, bw, bh); }
       g.textAlign = 'center'; g.fillStyle = '#5b5765'; g.font = '500 ' + (fs - 8) + 'px Poppins';
-      g.fillText(POSN[j.p] + (j.idade != null ? ' · ' + j.idade + ' anos' : '') + (j.ct ? ' · ' + ctFmt(j.ct) : ''), cx, yn + fs - 2);
+      const sub = (POSN[j.p] || j.p) + (j.idade != null ? ' · ' + j.idade + ' anos' : '');
+      if (S.lo[id]) {
+        const t1 = (POSN[j.p] || j.p) + ' · ', t2 = 'empréstimo de 1 ano', w1 = g.measureText(t1).width, f1 = g.font;
+        g.font = '700 ' + (fs - 8) + 'px Poppins'; const x1 = cx - (w1 + g.measureText(t2).width) / 2;
+        g.textAlign = 'left'; g.fillStyle = '#400078'; g.fillText(t2, x1 + w1, yn + fs - 2);
+        g.font = f1; g.fillStyle = '#5b5765'; g.fillText(t1, x1, yn + fs - 2); g.textAlign = 'center';
+      } else g.fillText(sub + (j.ct ? ' · ' + ctFmt(j.ct) : ''), cx, yn + fs - 2);
     });
   };
   desenhaLado(S.selA, S.cashA, ex[0]); desenhaLado(S.selB, S.cashB, ex[1]);
@@ -936,8 +1001,8 @@ async function gerarCard(){
   g.fillStyle = '#1d1b22'; g.font = '600 26px Poppins'; g.textAlign = 'left';
   g.fillText('Monte a sua: ' + (SITE ? SITE.replace(/^https?:\/\//, '').replace(/\/$/, '') : location.host + location.pathname), 70, 1262);
   g.fillStyle = '#5b5765'; g.font = '500 22px Poppins';
-  g.fillText('Valor de mercado, idade e contrato: Transfermarkt, ' + TT.atualizado, 70, 1298);
-  g.fillText('Notas: FotMob (dados Opta), Série A 2026 e 2025', 70, 1328);
+  g.fillText('Valor de mercado e contrato: Transfermarkt, ' + TT.atualizado, 70, 1298);
+  g.fillText('Notas: FotMob (dados Opta), Séries A e B, 2026 e 2025', 70, 1328);
   // marca sem distorção: altura fixa, largura pela proporção da imagem
   const lh = 64, lw = logo ? lh * logo.naturalWidth / logo.naturalHeight : 0;
   g.textAlign = 'right'; g.fillStyle = '#400078'; g.font = '700 30px Poppins'; g.fillText('@vcanedo', W - 70 - lw - 14, 1280);
@@ -1244,10 +1309,10 @@ function renderElencos(){
     : sr ? TT.clubes.filter(k => k.serie === sr).flatMap(k => CL[k.cod].lista)
     : c.lista.slice();
   lista = ordena(lista, E.ord, j => ({n: j.n, p: j.p, idade: j.idade, nac: (j.nac || '').split('/')[0], v: j.v, cl: CL[j.clube] ? CL[j.clube].nome : '', ct: j.ct, nota: j.nota, pts: j.pts}), E.dir);
-  const linhas = lista.map((j, k) => `<tr><td class="c"><button class="lnome" type="button" data-ficha="ef${k}" aria-expanded="false">${avatar(j)}<span><b>${esc(j.n)}</b>${tagJ(j)}</span></button></td>${largo ? `<td class="c" data-l="Clube">${clubeHTML(CL[j.clube].nome)}</td>` : ''}<td class="c" data-l="Posição">${POSN[j.p] || j.p}</td><td class="ctr" data-l="Idade">${j.idade ?? '–'}</td><td class="ctr" data-l="País">${nacCel(j.nac)}</td><td data-l="Contrato">${ctFmt(j.ct)}</td><td data-l="Valor">${j.v ? '€' + num(j.v/1000, j.v < 1000 ? 2 : 1) + ' mi' : '–'}</td><td data-l="Nota FotMob">${j.nota ? num(j.nota, 2) + (j.notaAno === 2025 ? '<small> (2025)</small>' : '') : '–'}</td></tr><tr class="fl"><td colspan="${largo ? 8 : 7}"><div id="ef${k}" hidden>${fichaHTML(j.id)}</div></td></tr>`).join('');
+  const linhas = lista.map((j, k) => `<tr><td class="c"><button class="lnome" type="button" data-ficha="ef${k}" aria-expanded="false">${avatar(j)}<span><b>${esc(j.n)}</b>${tagJ(j)}</span></button></td>${largo ? `<td class="c" data-l="Clube">${clubeHTML(CL[j.clube].nome)}</td>` : ''}<td class="c" data-l="Posição">${POSN[j.p] || j.p}</td><td class="ctr" data-l="Idade">${j.idade ?? '–'}</td><td class="ctr" data-l="País">${nacCel(j.nac)}</td><td data-l="Contrato">${ctFmt(j.ct)}</td><td data-l="Valor">${j.v ? '€' + num(j.v/1000, j.v < 1000 ? 2 : 1) + ' mi' : '–'}</td><td data-l="Nota FotMob">${j.nota ? num(j.nota, 2) + (notaInf(j) ? '<small>' + notaInf(j) + '</small>' : '') : '–'}</td></tr><tr class="fl"><td colspan="${largo ? 8 : 7}"><div id="ef${k}" hidden>${fichaHTML(j.id)}</div></td></tr>`).join('');
   $('#eTabela').innerHTML = `<h2 style="display:flex;align-items:center;gap:8px">${q ? 'Busca em todos os elencos' : sr ? 'Série ' + sr + ': os 20 elencos' : `<img class="esc" src="${escudo(c)}" width="30" height="30" alt="">${esc(c.nome)}`} <span class="miud" style="font-weight:500">${lista.length} jogadores</span></h2>
    <table class="tl cel"><thead><tr>${thS('Jogador', 'nome', E, 'c')}${largo ? thS('Clube', 'clube', E, 'c') : ''}${thS('Posição', 'posicao', E, 'c')}${thS('Idade*', 'idade', E, 'ctr')}${thS('Nacionalidade', 'pais', E, 'ctr')}${thS('Contrato', 'ct', E)}${thS('Valor de mercado', 'valor', E)}${thS('Nota FotMob**', 'nota', E)}</tr></thead><tbody>${linhas || `<tr><td colspan="8">Nenhum jogador encontrado.</td></tr>`}</tbody></table>
-   <p class="miud">*Idade em 1º/1/2027. **Nota média na Série A 2026 (ou 2025, se não tem nota em 2026), pelo FotMob; sem nota quando o jogador não atingiu o mínimo de jogos do site. Clique no nome para ver a ficha e no título de uma coluna para ordenar.${!largo && fora.length ? ' Contrato até dez/26 (' + fora.length + '): ainda são do clube até 31/12, mas ficam fora do jogo de trocas até renovarem.' : ''}</p>`;
+   <p class="miud">*Idade em 1º/1/2027. **Nota média no Brasileirão de 2026, Série A ou B (ou 2025, se não tem nota em 2026), pelo FotMob; sem nota quando o jogador não atingiu o mínimo de jogos do site. Clique no nome para ver a ficha e no título de uma coluna para ordenar.${!largo && fora.length ? ' Contrato até dez/26 (' + fora.length + '): ainda são do clube até 31/12, mas ficam fora do jogo de trocas até renovarem.' : ''}</p>`;
   ligaFichas($('#eTabela')); ligaOrdem($('#eTabela'), E, '#eOrd', renderElencos);
 }
 
@@ -1264,6 +1329,10 @@ document.querySelectorAll('.tab').forEach(t => t.onclick = () => {
   if (t.dataset.p === 'ranking') renderRanking();
   if (t.dataset.p === 'sugestoes') renderSugestoes();
 });
+(() => {   // preços publicados, com a fonte
+  const l = Object.values(PRECO).filter(x => J[x.pid]).sort((a, b) => b.v - a.v);
+  if (l.length) $('#cPrecos').innerHTML = `<table><tr><th>Preço que substitui o Transfermarkt</th><th>€ mi</th><th>Fonte</th></tr>${l.map(x => `<tr><td>${esc(J[x.pid].n)} <span class="miud">${esc(CL[J[x.pid].clube].nome)}, ${x.t === 'recusada' ? 'proposta recusada' : 'pedida'}</span></td><td>${num(x.v, x.v % 1 ? 1 : 0)}</td><td class="miud">${esc(x.f)}</td></tr>`).join('')}</table>`;
+})();
 document.querySelectorAll('.dtAtu').forEach(e => e.textContent = TT.atualizado);
 const HASH0 = location.hash;   // link de troca abre direto na aba Troca; o resto abre no Mercado
 leHash();
