@@ -17,6 +17,8 @@ window.MERCADO = {
     {pid: 749559, n: "Victor Hugo", v: 12, t: "recusada", f: "Jornal Cruzeiro do Sul", d: "2026-12-06"}
   ],
   itens: [
+    {c: "CFC", n: "Josué", p: "M", st: "renovou", pid: 72772, ct: "20271231", f: "Coritiba (via ge): renovação até o fim de 2027", d: "2026-12-18"},
+    {c: "CFC", n: "Bruno Melo", p: "LE", st: "renovou", pid: 538230, ct: "20271231", f: "ge: renovação até o fim de 2027, com opção de mais um ano", d: "2026-12-18"},
     {c: "CRU", n: "Lucas Villalba", p: "Z", st: "renovou", pid: 240913, ct: "20281231", f: "Cruzeiro (renovação até dez/2028)", d: "2026-12-15"},
     {c: "CRU", n: "William", p: "LD", st: "renovou", pid: 341710, ct: "20271231", f: "Cruzeiro (via O Tempo): renovação até dez/2027", d: "2026-12-10"},
     {c: "SAN", n: "Everton Cebolinha", p: "A", st: "renovou", pid: 321239, ct: "20291231", f: "Santos (X): renovação até o fim de 2029", d: "2026-12-17"},
@@ -32,6 +34,7 @@ window.MERCADO = {
     {c: "VAS", n: "Phillipe Gabriel", p: "G", st: "renovou", ct: "20291231", f: "Vasco (site oficial, via NetVasco): renovação até dez/2029", d: "2026-12-11"},
     {c: "VAS", n: "Avellar", p: "LE", st: "renovou", ct: "20301231", f: "Vasco (site oficial, via NetVasco): renovação até dez/2030", d: "2026-12-11"},
     {c: "VAS", n: "Euder", p: "V", st: "renovou", ct: "20281231", f: "Vasco (site oficial, via NetVasco): renovação até o fim de 2028", d: "2026-12-11"},
+    {c: "VAS", n: "Lucas Andrade", p: "G", st: "renovou", ct: "20301231", f: "Vasco (X, @vascobase): renovação até dez/2030", d: "2026-12-18"},
     {c: "VAS", n: "Pablo", p: "G", st: "renovou", pid: 1083887, ct: "20281231", f: "ge e Venê Casagrande: renovação assinada, até dez/2028", d: "2026-12-17"},
     {c: "ACG", n: "Paulinho", p: "G", st: "renovou", pid: 285684, f: "Adson Batista, presidente do Atlético-GO (via O Popular): renovação para 2027", d: "2026-12-17"},
     {c: "REM", n: "Ygor Vinhas", p: "G", st: "renovou", pid: 555201, ct: "20281231", f: "Remo (via O Liberal): renovação até o fim de 2028", d: "2026-12-12"},
@@ -83,6 +86,7 @@ window.MERCADO = {
     {c: "VAS", n: "Lucas Rodrigues", p: "V", de: "Goiás", st: "encaminhada", pid: 1257109, x: "€4mi", f: "Venê Casagrande (clubes trocaram documentos; contrato de 5 anos) e ge", d: "2026-12-17"},
     {c: "VAS", n: "Henry Mosquera", p: "A", de: "Bragantino", st: "encaminhada", pid: 975191, x: "€4.5mi", f: "Venê Casagrande (compra parcelada, contrato de 4 temporadas)", d: "2026-12-16"},
     {c: "VAS", n: "Cuiabano", p: "LE", de: "Nottingham Forest", st: "encaminhada", pid: 891353, x: "€7mi", f: "Lance (acordo com o Nottingham Forest, parcelado)", d: "2026-12-14"},
+    {c: "VIL", n: "Lourenço", p: "M", de: "Goiás", st: "encaminhada", pid: 515068, f: "ge (anúncio previsto para 18/12; rescindiu com o Goiás por salários atrasados)", d: "2026-12-18"},
     {c: "VIL", n: "André Luís", p: "CA", de: "Mirassol", st: "oficial", pid: 539203, f: "Vila Nova (X)", d: "2026-12-17"},
     {c: "VIL", n: "Rafael Santos", p: "LE", de: "St. Louis City", st: "encaminhada", f: "ge (acerto encaminhado, falta fechar) e O Popular", d: "2026-12-17"},
     {c: "VIL", n: "Breno Bora", p: "Z", de: "Foz do Iguaçu", st: "encaminhada", pid: 999803, f: "ge e CBN Goiânia (compra em definitivo; já estava no clube por empréstimo)", d: "2026-12-04"},
@@ -134,7 +138,7 @@ window.MERCADO = {
     {c: "CUI", n: "Claudinho", p: "LD", de: "Vitória", st: "encaminhada", pid: 697845, f: "Lucas Rossafa e Esportes & Notícias (contrato até o fim da Série B de 2027; estava emprestado ao Sport)", d: "2026-12-16"},
     {c: "CUI", n: "Sandry", p: "V", de: "Sem clube", st: "encaminhada", pid: 574768, f: "Lucas Rossafa (contrato até o fim da Série B de 2027; último clube foi o Criciúma)", d: "2026-12-16"},
     {c: "CUI", n: "Luiz Daniel", p: "G", de: "Botafogo-PB", st: "encaminhada", f: "Canaã Notícias (via ge): contrato até o fim da Série B de 2027", d: "2026-12-10"},
-    {c: "FER", n: "Thiago Coelho", p: "G", de: "Santa Cruz", st: "encaminhada", pid: 730935, f: "Folha de Pernambuco e @arthursilvav", d: "2026-12-15"},
+    {c: "FER", n: "Thiago Coelho", p: "G", de: "Santa Cruz", st: "oficial", pid: 730935, ct: "20271130", f: "Ferroviária (via ge): contrato até nov/2027", d: "2026-12-18"},
     {c: "FER", n: "Lucas Lovat", p: "LE", de: "CRB", st: "encaminhada", pid: 391497, f: "@arthursilvav", d: "2026-12-15"},
     {c: "MAR", n: "Yuri Silva", p: "LE", st: "encaminhada", f: "@arthursilvav", d: "2026-12-15"},
     {c: "SBE", n: "Dudu Miraíma", p: "V", de: "Vitória", st: "encaminhada", pid: 740162, f: "Salvador FM (venda por R$ 500 mil)", d: "2026-12-01"},
