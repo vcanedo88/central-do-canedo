@@ -4,7 +4,7 @@
 // pid: id do Transfermarkt quando o jogador já está nos elencos do site; numa contratação oficial, ele muda de clube no jogo de trocas
 // ct: fim do contrato novo (AAAAMMDD), quando divulgado · f: fonte · d: data da informação (AAAA-MM-DD)
 window.MERCADO = {
-  atualizado: "17/12/2026",
+  atualizado: "18/12/2026",
   fonte: "Clubes, técnicos e tabela de Arthur Silva (@arthursilvav) de 15/12/2026, conferida com o Transfermarkt e a imprensa",
   // preços publicados que substituem o valor do Transfermarkt na Troca · v em € mi · t: "pedida" (quanto o clube quer) ou "recusada" (proposta recusada, vira o mínimo)
   precos: [
@@ -19,6 +19,7 @@ window.MERCADO = {
   itens: [
     {c: "CRU", n: "Lucas Villalba", p: "Z", st: "renovou", pid: 240913, ct: "20281231", f: "Cruzeiro (renovação até dez/2028)", d: "2026-12-15"},
     {c: "CRU", n: "William", p: "LD", st: "renovou", pid: 341710, ct: "20271231", f: "Cruzeiro (via O Tempo): renovação até dez/2027", d: "2026-12-10"},
+    {c: "SAN", n: "Everton Cebolinha", p: "A", st: "renovou", pid: 321239, ct: "20291231", f: "Santos (X): renovação até o fim de 2029", d: "2026-12-17"},
     {c: "CAM", n: "Tomás Cuello", p: "A", st: "renovou", pid: 503052, ct: "20291231", f: "Atlético-MG (X): renovação até o fim de 2029", d: "2026-12-14"},
     {c: "CAM", n: "Gabriel Delfim", p: "G", st: "renovou", pid: 978121, ct: "20301231", f: "Atlético-MG (X): renovação até 2030", d: "2026-12-14"},
     {c: "VAS", n: "Mateus Carvalho", p: "V", st: "renovou", pid: 862574, ct: "20291231", f: "Vasco (via Gazeta Esportiva): renovação até dez/2029", d: "2026-12-11"},
@@ -69,6 +70,7 @@ window.MERCADO = {
     {c: "NOV", n: "Léo Naldi", p: "V", de: "Vitória", st: "oficial", pid: 859135, f: "Novorizontino (X): exerceu o direito de compra", d: "2026-12-14"},
     {c: "NOV", n: "Jefferson Maciel", p: "Z", de: "Avaí", st: "oficial", pid: 1012161, ct: "20281231", f: "Novorizontino (X): contrato até 2028", d: "2026-12-14"},
     {c: "MIR", n: "Léo Pelé", p: "Z", de: "Athletico-PR", st: "oficial", pid: 403296, ct: "20271231", f: "Mozart, técnico do Mirassol (via Lance): empréstimo até dez/2027", d: "2026-12-16"},
+    {c: "PAL", n: "Fabiano", p: "A", de: "Karpaty", st: "encaminhada", x: "€0.55mi", f: "Nosso Palestra (via Bolavip) e Sport.ua (via 112.ua): compra de 70% dos direitos após empréstimo, contrato de 5 temporadas", d: "2026-12-16"},
     {c: "VAS", n: "Robert Renan", p: "Z", de: "Zenit", st: "oficial", pid: 958598, f: "@arthursilvav", d: "2026-12-14"},
     {c: "VIT", n: "Ramon", p: "LE", de: "Internacional", st: "oficial", pid: 663578, ct: "20281231", f: "Vitória (via Bahia Notícias): compra por R$ 4,8 mi, contrato até dez/2028", d: "2026-12-11"},
     {c: "CAP", n: "Dantas", p: "Z", de: "Novorizontino", st: "encaminhada", pid: 1093926, x: "€2.5mi", f: "PVC (UOL): compra acertada; estava emprestado desde julho com cláusula de compra", d: "2026-12-17"},
@@ -136,6 +138,7 @@ window.MERCADO = {
     {c: "MAR", n: "Yuri Silva", p: "LE", st: "encaminhada", f: "@arthursilvav", d: "2026-12-15"},
     {c: "SBE", n: "Dudu Miraíma", p: "V", de: "Vitória", st: "encaminhada", pid: 740162, f: "Salvador FM (venda por R$ 500 mil)", d: "2026-12-01"},
     {c: "SBE", n: "Alef Manga", p: "A", de: "Sem clube", st: "encaminhada", pid: 612479, f: "ESPN (via Um Dois Esportes) e @arthursilvav", d: "2026-12-15"},
+    {c: "NAU", n: "Lucas Rian", p: "A", de: "Ceará", st: "encaminhada", pid: 975509, f: "ge (acerto; empréstimo com opção de compra; estava emprestado ao São Bernardo)", d: "2026-12-17"},
     {c: "NAU", n: "Kleiton Pego", p: "A", de: "Paysandu", st: "encaminhada", f: "ge (acerto; pertence ao Tombense)", d: "2026-12-17"},
     {c: "NAU", n: "Caio Dantas", p: "CA", de: "Operário-PR", st: "encaminhada", pid: 628647, f: "@arthursilvav", d: "2026-12-15"},
     {c: "NAU", n: "Anderson Jesus", p: "Z", de: "Vila Nova", st: "encaminhada", pid: 539183, f: "Diário de Goiás", d: "2026-12-07"},
