@@ -17,6 +17,9 @@ window.MERCADO = {
     {pid: 749559, n: "Victor Hugo", v: 12, t: "recusada", f: "Jornal Cruzeiro do Sul", d: "2026-12-06"}
   ],
   itens: [
+    {c: "BAH", n: "Fredi", p: "Z", st: "renovou", pid: 1254082, ct: "20281231", f: "Bahia (X e site oficial): renovação até o fim de 2028", d: "2026-12-19"},
+    {c: "JUV", n: "Felipe Teresa", p: "A", de: "Palmeiras", st: "encaminhada", f: "Venê Casagrande: fechou por 2 temporadas, de graça; Palmeiras mantém 50% dos direitos", d: "2026-12-19"},
+    {c: "CRB", n: "Jean Irmer", p: "V", de: "Criciúma", st: "encaminhada", pid: 349826, f: "@arthursilvav (tabela de 18/12); Gabriel Cabral: negociação com desfecho positivo esperado", d: "2026-12-18"},
     {c: "SPT", n: "Rafael Thyere", p: "Z", de: "Chapecoense", st: "encaminhada", pid: 292152, f: "ge PE: assinou contrato de uma temporada (ainda sem anúncio do clube)", d: "2026-12-18"},
     {c: "CFC", n: "Josué", p: "M", st: "renovou", pid: 72772, ct: "20271231", f: "Coritiba (X) e ge: renovação até o fim de 2027", d: "2026-12-18"},
     {c: "PAL", n: "Larson", p: "M", st: "renovou", pid: 1116605, ct: "20311031", f: "Palmeiras oficializou (via ge); Nosso Palestra: renovação publicada no BID da CBF, até 31/10/2031", d: "2026-12-18"},
@@ -70,7 +73,7 @@ window.MERCADO = {
     {c: "MAR", n: "Ronald Carvalho", p: "Z", st: "renovou", pid: 812937, ct: "20281130", f: "Maringá (X): renovação até nov/2028", d: "2026-12-11"},
     {c: "MAR", n: "Gui Neto", p: "G", st: "renovou", ct: "20281130", f: "Maringá (X): renovação até nov/2028", d: "2026-12-10"},
     {c: "MAR", n: "Jhow Alecxander", p: "Z", st: "renovou", ct: "20281130", f: "Maringá (X): renovação até nov/2028", d: "2026-12-10"},
-    {c: "JUV", n: "Thiaguinho", p: "A", de: "CRB", st: "encaminhada", pid: 638305, f: "Venê Casagrande (CRB liberou; viaja dia 18 para assinar por 3 anos, em definitivo; Abner vai para o CRB)", d: "2026-12-17"},
+    {c: "JUV", n: "Thiaguinho", p: "A", de: "CRB", st: "encaminhada", pid: 638305, f: "Venê Casagrande: assinou contrato de 3 anos, em definitivo (ainda sem anúncio do Juventude); Abner vai para o CRB", d: "2026-12-19"},
     {c: "JUV", n: "Edenilson", p: "M", de: "Botafogo", st: "encaminhada", pid: 169052, f: "ge (via Lance)", d: "2026-12-16"},
     {c: "JUV", n: "Vitor Bueno", p: "M", de: "Remo", st: "encaminhada", pid: 390368, f: "ge, com fala de Lucas Andrino, executivo do Juventude (falta oficializar)", d: "2026-12-15"},
     {c: "NOV", n: "Marcelo Hermes", p: "LE", de: "Criciúma", st: "oficial", pid: 348769, f: "Novorizontino (X)", d: "2026-12-15"},
@@ -93,7 +96,7 @@ window.MERCADO = {
     {c: "NOV", n: "Perotti", p: "CA", de: "Chapecoense", st: "oficial", pid: 432959, ct: "20281231", f: "Novorizontino (X): pré-contrato para 2027 e 2028", d: "2026-12-16"},
     {c: "VAS", n: "Carlos Vinícius", p: "CA", de: "Grêmio", st: "encaminhada", pid: 525287, f: "ge (pré-contrato assinado, falta o anúncio)", d: "2026-12-17"},
     {c: "VAS", n: "Lucas Rodrigues", p: "V", de: "Goiás", st: "encaminhada", pid: 1257109, x: "€4mi", f: "Venê Casagrande (clubes trocaram documentos; contrato de 5 anos) e ge", d: "2026-12-17"},
-    {c: "VAS", n: "Henry Mosquera", p: "A", de: "Bragantino", st: "encaminhada", pid: 975191, x: "€4.5mi", f: "Venê Casagrande (compra parcelada, contrato de 4 temporadas)", d: "2026-12-16"},
+    {c: "VAS", n: "Henry Mosquera", p: "A", de: "Bragantino", st: "encaminhada", pid: 975191, x: "€4.5mi", f: "Venê Casagrande (compra parcelada, contrato de 4 temporadas; assinatura virtual em 19/12, apresentação no dia 28)", d: "2026-12-19"},
     {c: "VAS", n: "Cuiabano", p: "LE", de: "Nottingham Forest", st: "encaminhada", pid: 891353, x: "€7mi", f: "Lance (acordo com o Nottingham Forest, parcelado)", d: "2026-12-14"},
     {c: "VIL", n: "Lourenço", p: "V", de: "Goiás", st: "oficial", pid: 515068, f: "Vila Nova (X); rescindiu com o Goiás por salários atrasados", d: "2026-12-18"},
     {c: "VIL", n: "André Luís", p: "CA", de: "Mirassol", st: "oficial", pid: 539203, f: "Vila Nova (X)", d: "2026-12-17"},
