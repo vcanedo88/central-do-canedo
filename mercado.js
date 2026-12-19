@@ -17,6 +17,7 @@ window.MERCADO = {
     {pid: 749559, n: "Victor Hugo", v: 12, t: "recusada", f: "Jornal Cruzeiro do Sul", d: "2026-12-06"}
   ],
   itens: [
+    {c: "INT", n: "Pedro Raul", p: "CA", de: "Corinthians", st: "encaminhada", pid: 547443, ct: "20271231", f: "Venê Casagrande e ESPN: empréstimo até o fim de 2027, sem opção de compra; Lucas Collar: Corinthians paga 50% do salário", d: "2026-12-19"},
     {c: "BAH", n: "Fredi", p: "Z", st: "renovou", pid: 1254082, ct: "20281231", f: "Bahia (X e site oficial): renovação até o fim de 2028", d: "2026-12-19"},
     {c: "JUV", n: "Felipe Teresa", p: "A", de: "Palmeiras", st: "encaminhada", f: "Venê Casagrande: fechou por 2 temporadas, de graça; Palmeiras mantém 50% dos direitos", d: "2026-12-19"},
     {c: "CRB", n: "Jean Irmer", p: "V", de: "Criciúma", st: "encaminhada", pid: 349826, f: "@arthursilvav (tabela de 18/12); Gabriel Cabral: negociação com desfecho positivo esperado", d: "2026-12-18"},
