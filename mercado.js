@@ -17,6 +17,14 @@ window.MERCADO = {
     {pid: 749559, n: "Victor Hugo", v: 12, t: "recusada", f: "Jornal Cruzeiro do Sul", d: "2026-12-06"}
   ],
   itens: [
+    {c: "INT", n: "Tadeu", p: "G", de: "Goiás", st: "encaminhada", pid: 258367, f: "ge RS e Lucas Collar: contrato de até 3 anos, por metas; depende da quitação dos transfer bans do Inter", d: "2026-12-19"},
+    {c: "INT", n: "Djalma Silva", p: "LE", de: "Goiás", st: "encaminhada", pid: 555672, f: "Márcio, empresário do jogador (via Matheus Taffarel e André Rodrigues), e Lucas Collar; fim de contrato no Goiás", d: "2026-12-19"},
+    {c: "GRE", n: "Bruno Rodrigues", p: "A", de: "Palmeiras", st: "encaminhada", pid: 406766, f: "Venê Casagrande, Samuel Venâncio e Leonardo Barbieri: sem custos, contrato de 3 temporadas; estava emprestado ao Cruzeiro", d: "2026-12-19"},
+    {c: "SAO", n: "Patrick", p: "Z", de: "Novorizontino", st: "encaminhada", pid: 936090, f: "ESPN (André Hernan): venda parcelada em duas vezes, contrato de 3 anos; faltam detalhes burocráticos", d: "2026-12-19"},
+    {c: "GOI", n: "Igor Cariús", p: "LE", de: "Vila Nova", st: "encaminhada", pid: 520480, f: "Yago Vinícius (Rádio Bandeirantes) e André Rodrigues; fim de contrato no Vila Nova", d: "2026-12-19"},
+    {c: "CRB", n: "Breno", p: "V", de: "Figueirense", st: "encaminhada", f: "Lance! (via TNH1): em definitivo, contrato de uma temporada", d: "2026-12-19"},
+    {c: "CHA", n: "Erick Crispim", p: "V", de: "Joinville", st: "encaminhada", f: "@arthursilvav (tabela de 19/12) e Nelson Kichel: em definitivo, Joinville mantém 10% dos direitos", d: "2026-12-19"},
+    {c: "FER", n: "Nicolas", p: "CA", de: "Criciúma", st: "encaminhada", pid: 186408, f: "Lucas Rossafa: contrato até o fim da Série B de 2027", d: "2026-12-19"},
     {c: "INT", n: "Pedro Raul", p: "CA", de: "Corinthians", st: "encaminhada", pid: 547443, ct: "20271231", f: "Venê Casagrande e ESPN: empréstimo até o fim de 2027, sem opção de compra; Lucas Collar: Corinthians paga 50% do salário", d: "2026-12-19"},
     {c: "BAH", n: "Fredi", p: "Z", st: "renovou", pid: 1254082, ct: "20281231", f: "Bahia (X e site oficial): renovação até o fim de 2028", d: "2026-12-19"},
     {c: "JUV", n: "Felipe Teresa", p: "A", de: "Palmeiras", st: "encaminhada", f: "Venê Casagrande: fechou por 2 temporadas, de graça; Palmeiras mantém 50% dos direitos", d: "2026-12-19"},
@@ -106,7 +114,7 @@ window.MERCADO = {
     {c: "VIL", n: "César Martins", p: "Z", de: "Criciúma", st: "oficial", pid: 269467, ct: "20271205", f: "Vila Nova (X): contrato até 05/12/2027", d: "2026-12-16"},
     {c: "VIL", n: "Lucas Rodrigues", p: "Z", de: "Paysandu", st: "encaminhada", f: "@arthursilvav", d: "2026-12-14"},
     {c: "VIL", n: "Eduardo Ribeiro", p: "LD", de: "Paysandu", st: "encaminhada", f: "@arthursilvav", d: "2026-12-14"},
-    {c: "VIL", n: "Kaká", p: "CA", de: "Nacional-PB", st: "encaminhada", ct: "20271231", f: "ge (contrato até o fim de 2027, com opção de renovação)", d: "2026-11-29"},
+    {c: "VIL", n: "Kaká", p: "CA", de: "Santa Rita-PB", st: "oficial", ct: "20271231", f: "Vila Nova (X); contrato até o fim de 2027, com opção de renovação (ge)", d: "2026-12-19"},
     {c: "VIL", n: "Cristiano", p: "V", de: "Noroeste", st: "encaminhada", pid: 902135, f: "ge (acordo com o Noroeste; chega após o Paulistão; estava no Atlético-GO)", d: "2026-12-12"},
     {c: "VIT", n: "Richard", p: "G", de: "Ceará", st: "encaminhada", pid: 159893, f: "Bahia Notícias (pré-contrato assinado)", d: "2026-12-14"},
     {c: "VIT", n: "Carlos Terán", p: "Z", de: "Athletico-PR", st: "encaminhada", pid: 649184, ct: "20271231", f: "Lance (contrato até dez/2027)", d: "2026-12-14"},
