@@ -4,7 +4,7 @@
 // pid: id do Transfermarkt quando o jogador já está nos elencos do site; numa contratação oficial, ele muda de clube no jogo de trocas
 // ct: fim do contrato novo (AAAAMMDD), quando divulgado · f: fonte · d: data da informação (AAAA-MM-DD)
 window.MERCADO = {
-  atualizado: "18/12/2026",
+  atualizado: "19/12/2026",
   fonte: "Clubes, técnicos e tabela de Arthur Silva (@arthursilvav) de 15/12/2026, conferida com o Transfermarkt e a imprensa",
   // preços publicados que substituem o valor do Transfermarkt na Troca · v em € mi · t: "pedida" (quanto o clube quer) ou "recusada" (proposta recusada, vira o mínimo)
   precos: [
@@ -17,6 +17,7 @@ window.MERCADO = {
     {pid: 749559, n: "Victor Hugo", v: 12, t: "recusada", f: "Jornal Cruzeiro do Sul", d: "2026-12-06"}
   ],
   itens: [
+    {c: "SPT", n: "Rafael Thyere", p: "Z", de: "Chapecoense", st: "encaminhada", pid: 292152, f: "ge PE: assinou contrato de uma temporada (ainda sem anúncio do clube)", d: "2026-12-18"},
     {c: "CFC", n: "Josué", p: "M", st: "renovou", pid: 72772, ct: "20271231", f: "Coritiba (X) e ge: renovação até o fim de 2027", d: "2026-12-18"},
     {c: "PAL", n: "Larson", p: "M", st: "renovou", pid: 1116605, ct: "20311031", f: "Palmeiras oficializou (via ge); Nosso Palestra: renovação publicada no BID da CBF, até 31/10/2031", d: "2026-12-18"},
     {c: "PAL", n: "Kauan Lima", p: "G", st: "renovou", ct: "20291031", f: "Palmeiras (via ge): renovação até 31/10/2029", d: "2026-12-18"},
