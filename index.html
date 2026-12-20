@@ -168,6 +168,25 @@ h2{font-size:17px;margin:4px 0 10px;color:var(--roxo);font-weight:700}
 .escs button.on{border-color:var(--roxo);box-shadow:0 0 0 1px var(--roxo)}
 .escs button.todos{font:600 12px Poppins;line-height:1.2;padding:7px 10px;color:var(--roxo)}
 .mc.full{grid-column:1/-1}
+.vistas{margin:0 0 14px}
+.vistas button{font:600 14px Poppins;padding:9px 18px}
+.diaTopo{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 12px;margin:0 0 12px}
+.diaTopo b{font-size:15px;color:var(--roxo)}
+.diaBloco{margin-bottom:14px}
+.diaH{display:flex;align-items:center;gap:10px;padding:0 2px 6px;border-bottom:2px solid var(--roxoClaro);margin-bottom:2px}
+.diaH b{font-size:16px;font-weight:800;color:var(--txt)}
+.diaH span{font-size:12.5px;color:var(--txt2)}
+.diaH .hoje{background:var(--verdeE);color:#fff;font-weight:700;font-size:11px;padding:2px 8px;border-radius:999px;text-transform:uppercase;letter-spacing:.5px}
+.drow{display:grid;grid-template-columns:36px minmax(0,260px) minmax(0,1fr) auto;align-items:center;gap:10px;width:100%;padding:8px 4px;border:0;border-bottom:1px solid #f3f1f6;background:#fff;cursor:pointer;text-align:left;font:inherit;color:inherit}
+.drow:hover,.drow.aberto{background:var(--fundo)}
+.drow .av,.drow .ini{width:36px;height:36px}
+.dRota{display:flex;align-items:center;gap:8px;min-width:0;font-size:13px;color:var(--txt2)}
+.dRota i{font-style:normal;color:var(--verdeE);font-weight:800}
+.dRota .para{color:var(--txt);font-weight:700}
+.drow .dCt{font-size:11.5px;color:var(--txt2);display:block;font-weight:500}
+.drow>:nth-child(4){white-space:nowrap}
+.diaH span{white-space:nowrap}
+@media (max-width:620px){ .drow{grid-template-columns:36px minmax(0,1fr) auto;row-gap:4px} .drow .dRota{grid-column:2/-1;grid-row:2} .drow>:nth-child(4){grid-column:3;grid-row:1} .diaH{flex-wrap:wrap;gap:4px 10px} .diaH b{font-size:15px} }
 .mcCols{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:28px}
 @media (max-width:820px){.mcCols{grid-template-columns:1fr;gap:6px}}
 .mercGrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
@@ -337,6 +356,7 @@ th.srt i{font-style:normal;font-size:10px;margin-left:4px;color:var(--roxo)}
  </section>
 
  <section class="painel on" id="p-mercado">
+  <div class="seg vistas" id="mVista" role="tablist" aria-label="Como ver o mercado"><button data-v="dia" class="on">Dia a dia</button><button data-v="clube">Por clube</button></div>
   <div class="resumo" id="mResumo"></div>
   <div class="barra">
    <div class="seg" id="mTipo">
@@ -348,9 +368,10 @@ th.srt i{font-style:normal;font-size:10px;margin-left:4px;color:var(--roxo)}
    <div class="ferr" id="mFerr"></div>
    <div class="escs" id="mClubes"></div>
   </div>
-  <div class="legenda"><span class="tp oficial">Oficial</span> anunciada pelo clube <span class="tp encaminhada">Encaminhada</span> acerto noticiado, sem anúncio (pode não se confirmar) <span class="tp compra">€ 8 mi</span> compra, com o valor pago <span class="tp acerto">Acerto</span> confirmada sem valor divulgado <span class="tp livre">Sem custo</span> chegou livre <span class="tp emprestimo">Empréstimo</span> <span class="tp base">Base</span> subiu da base <span class="tp volta">Retorno</span> volta de empréstimo ao clube dono <span class="tp fim">Fim de contrato</span> sai sem renovar</div>
+  <div id="mDiaV"></div>
+  <div class="legenda" id="mLeg"><span class="tp oficial">Oficial</span> anunciada pelo clube <span class="tp encaminhada">Encaminhada</span> acerto noticiado, sem anúncio (pode não se confirmar) <span class="tp compra">€ 8 mi</span> compra, com o valor pago <span class="tp acerto">Acerto</span> confirmada sem valor divulgado <span class="tp livre">Sem custo</span> chegou livre <span class="tp emprestimo">Empréstimo</span> <span class="tp base">Base</span> subiu da base <span class="tp volta">Retorno</span> volta de empréstimo ao clube dono <span class="tp fim">Fim de contrato</span> sai sem renovar</div>
   <div class="mercGrid" id="mLista"></div>
-  <p class="miud" style="margin-top:14px">Cada clube mostra as 3 movimentações mais recentes de cada lado, com contratações antes de retornos; "Ver mais" abre o resto. Clique no jogador para ver a ficha. Só as contratações oficiais mudam os elencos do jogo de trocas. Fontes: Transfermarkt, consulta em <span class="dtAtu"></span>; <span id="mFonte"></span>.</p>
+  <p class="miud" id="mNota" style="margin-top:14px">Cada clube mostra as 3 movimentações mais recentes de cada lado, com contratações antes de retornos; "Ver mais" abre o resto. Clique no jogador para ver a ficha. Só as contratações oficiais mudam os elencos do jogo de trocas. Fontes: Transfermarkt, consulta em <span class="dtAtu"></span>; <span id="mFonte"></span>.</p>
  </section>
 
  <section class="painel" id="p-livres">
@@ -1133,7 +1154,7 @@ function ligaFichas(raiz){
 }
 
 // ---------- mercado ----------
-const M = {tipo: 'tudo', clube: null, serie: null, q: '', ord: 'recentes', mais: new Set()};
+const M = {vista: 'dia', tipo: 'tudo', clube: null, serie: null, q: '', ord: 'recentes', mais: new Set()};
 let ENT_M = null;
 // emprestado que o próprio clube está comprando (oficial ou encaminhada) não "volta" ao dono: o retorno some dos dois lados
 const ficaNoClube = (e, atual) => { const m = MPID[e.id]; return !!m && e.t === 'volta' && !!CL[m.c] && CL[m.c].nome === atual; };
@@ -1165,7 +1186,47 @@ const dataMov = e => e.d || (TT.datas || {})[e.id] || '';
 function acaoHTML(e){ return `<span class="tp ${e.t}">${e.t === 'compra' && e.x ? esc(euro(e.x)) : e.t === 'encaminhada' && e.x ? 'Encaminhada · ' + esc(euro(e.x)) : TIPON[e.t]}</span>`; }
 // posição abreviada ao lado do nome (a do elenco quando existe; senão, a do mercado)
 function posAbr(e){ const p = infoJog(e.id, e).p; return p ? `<small title="${esc(POSN[p] || (p === 'ATA' ? 'Atacante' : p))}">${esc(p)}</small>` : ''; }
+// ---------- mercado dia a dia: só anúncios oficiais, do mais recente ao mais antigo ----------
+const DIASEM = ['Domingo', 'Segunda', 'Terça', 'Quarta', 'Quinta', 'Sexta', 'Sábado'];
+const MESESL = ['janeiro','fevereiro','março','abril','maio','junho','julho','agosto','setembro','outubro','novembro','dezembro'];
+const isoHoje = (k = 0) => { const d = new Date(); d.setDate(d.getDate() - k); return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0'); };
+function rotuloDia(iso){
+  const [a, m, d] = iso.split('-').map(Number), dt = new Date(a, m - 1, d);
+  return DIASEM[dt.getDay()] + ', ' + d + ' de ' + MESESL[m - 1];
+}
+function renderDia(){
+  const box = $('#mDiaV'), q = semAc(M.q);
+  const todos = MERC.filter(it => it.st === 'oficial' && it.d && CL[it.c]);
+  const lista = todos.map((it, i) => ({it, i})).filter(({it}) => {
+    if (q && !semAc(it.n).includes(q)) return false;
+    if (M.clube) return it.c === M.clube || semAc(it.de) === semAc(CL[M.clube].nome);
+    if (M.serie) return CL[it.c].serie === M.serie;
+    return true;
+  }).sort((a, b) => (a.it.d < b.it.d ? 1 : a.it.d > b.it.d ? -1 : a.i - b.i));   // no mesmo dia, a ordem do acompanhamento (mais novo primeiro)
+  const dias = [];
+  lista.forEach(({it}) => { const u = dias[dias.length - 1]; if (u && u.d === it.d) u.itens.push(it); else dias.push({d: it.d, itens: [it]}); });
+  const ini = todos.reduce((m, it) => it.d < m ? it.d : m, '9999');
+  const escopo = M.clube ? ' envolvendo o ' + esc(CL[M.clube].nome) : M.serie ? ' na Série ' + M.serie : '';
+  let seq = 0;
+  const linha = it => {
+    const fid = 'df' + (seq++), id = it.pid || 0, ct = it.ct ? 'contrato até ' + ctFmt(it.ct) : '';
+    return `<button class="drow" type="button" data-ficha="${fid}" aria-expanded="false">${avatar({id, n: it.n})}<span class="mn"><b>${esc(it.n)}</b>${posAbr({id, n: it.n, p: POSM[it.p] || it.p})}</span>
+      <span class="dRota">${it.de ? clubeHTML(it.de) : '<span>sem clube</span>'}<i>→</i><span class="para">${clubeHTML(CL[it.c].nome, 22)}</span></span>
+      ${it.x ? `<span class="tp compra">${esc(euro(it.x))}</span>` : ct ? `<span class="miud">${ct}</span>` : '<span></span>'}</button>
+      <div id="${fid}" hidden>${fichaHTML(id, {n: it.n, p: POSM[it.p] || it.p}).replace('<div class="fFonte">', `<div class="fFonte">Anúncio: ${esc(it.f || CL[it.c].nome)}${ct ? ' · ' + ct : ''}</div><div class="fFonte">`)}</div>`;
+  };
+  box.innerHTML = `<div class="diaTopo"><b>${lista.length} ${lista.length === 1 ? 'contratação oficial' : 'contratações oficiais'}${escopo}</b><span class="miud">anunciadas pelos clubes desde ${ini !== '9999' ? fmtData(ini.replace(/-/g, '')).slice(0, 5) : ''}, da mais recente para a mais antiga. Encaminhadas, retornos e saídas ficam em "Por clube".</span></div>`
+    + (dias.length ? dias.map(g => `<div class="card diaBloco"><div class="diaH">${g.d === isoHoje() ? '<span class="hoje">hoje</span>' : g.d === isoHoje(1) ? '<span class="hoje" style="background:var(--roxo2)">ontem</span>' : ''}<b>${rotuloDia(g.d)}</b><span>${g.itens.length} ${g.itens.length === 1 ? 'anúncio' : 'anúncios'}</span></div>${g.itens.map(linha).join('')}</div>`).join('')
+      : `<div class="nada">${q ? 'Nenhuma contratação oficial com esse nome.' : 'Nenhuma contratação oficial nesse filtro ainda.'}</div>`);
+  ligaFichas(box);
+}
+
 function renderMercado(){
+  // dia a dia (padrão) ou por clube
+  const dia = M.vista === 'dia';
+  $('#mVista').querySelectorAll('button').forEach(b => { b.classList.toggle('on', b.dataset.v === M.vista); b.onclick = () => { M.vista = b.dataset.v; renderMercado(); }; });
+  ['#mResumo', '#mTipo', '#mLeg', '#mLista', '#mNota'].forEach(s => { $(s).style.display = dia ? 'none' : ''; });
+  $('#mDiaV').style.display = dia ? '' : 'none';
   // os números do resumo seguem o filtro de clube ou de série
   const noEscopo = nome => { const c = TT.clubes.find(k => k.nome === nome); return c && (!M.clube || c.cod === M.clube) && (!M.serie || c.serie === M.serie); };
   const entT = semDuplicadas(entradasMercado()), saiT = saidasMercado();
@@ -1194,6 +1255,8 @@ function renderMercado(){
     ferr.dataset.ok = 1;
   }
   $('#mFonte').textContent = window.MERCADO ? MERCADO.fonte + ', atualizado em ' + MERCADO.atualizado : '';
+  $('#mOrd').style.display = dia ? 'none' : '';
+  if (dia) { renderDia(); return; }
   const q = semAc(M.q);
   const filtra = (arr, lado) => arr.filter(e => {
     if (q && !semAc(e.n).includes(q)) return false;
