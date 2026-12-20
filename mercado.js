@@ -19,7 +19,7 @@ window.MERCADO = {
   itens: [
     {c: "INT", n: "Tadeu", p: "G", de: "Goiás", st: "encaminhada", pid: 258367, f: "ge RS e Lucas Collar: contrato de até 3 anos, por metas; depende da quitação dos transfer bans do Inter", d: "2026-12-19"},
     {c: "INT", n: "Djalma Silva", p: "LE", de: "Goiás", st: "encaminhada", pid: 555672, f: "Márcio, empresário do jogador (via Matheus Taffarel e André Rodrigues), e Lucas Collar; fim de contrato no Goiás", d: "2026-12-19"},
-    {c: "GRE", n: "Bruno Rodrigues", p: "A", de: "Palmeiras", st: "encaminhada", pid: 406766, f: "Venê Casagrande, Samuel Venâncio e Leonardo Barbieri: sem custos, contrato de 3 temporadas; estava emprestado ao Cruzeiro", d: "2026-12-19"},
+    {c: "GRE", n: "Bruno Rodrigues", p: "A", de: "Palmeiras", st: "encaminhada", pid: 406766, ct: "20291231", f: "Venê Casagrande, Samuel Venâncio e Leonardo Barbieri: sem custos, contrato de 3 temporadas; estava emprestado ao Cruzeiro; Lance!: contrato até o fim de 2029; Jorge Nicola e GZH: Palmeiras mantém 40% dos direitos", d: "2026-12-19"},
     {c: "SAO", n: "Patrick", p: "Z", de: "Novorizontino", st: "encaminhada", pid: 936090, f: "ESPN (André Hernan): venda parcelada em duas vezes, contrato de 3 anos; faltam detalhes burocráticos", d: "2026-12-19"},
     {c: "GOI", n: "Igor Cariús", p: "LE", de: "Vila Nova", st: "encaminhada", pid: 520480, f: "Yago Vinícius (Rádio Bandeirantes) e André Rodrigues; fim de contrato no Vila Nova", d: "2026-12-19"},
     {c: "CRB", n: "Breno", p: "V", de: "Figueirense", st: "encaminhada", f: "Lance! (via TNH1): em definitivo, contrato de uma temporada", d: "2026-12-19"},
