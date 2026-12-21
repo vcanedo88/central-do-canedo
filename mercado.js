@@ -17,6 +17,10 @@ window.MERCADO = {
     {pid: 749559, n: "Victor Hugo", v: 12, t: "recusada", f: "Jornal Cruzeiro do Sul", d: "2026-12-06"}
   ],
   itens: [
+    {c: "GRE", n: "João Klauss", p: "CA", de: "LA Galaxy", st: "encaminhada", f: "GZH: acertado, chega livre no mercado; ge: em vias de ser confirmado; falta o anúncio", d: "2026-12-21"},
+    {c: "NOV", n: "Gui Negão", p: "CA", de: "Corinthians", st: "encaminhada", pid: 1257133, f: "Itatiaia (Iúri Medeiros) e Meu Timão: empréstimo de uma temporada por R$ 1 mi, sem opção de compra; Novorizontino paga o salário", d: "2026-12-21"},
+    {c: "NOV", n: "Matheus Bianqui", p: "M", de: "Coritiba", st: "encaminhada", pid: 634737, ct: "20291231", f: "ge e Lucas Rossafa: em definitivo, até o fim de 2029; Coritiba fica com uma porcentagem (já estava emprestado)", d: "2026-12-21"},
+    {c: "FOR", n: "Netinho", p: "V", de: "Atlético-GO", st: "encaminhada", pid: 978036, f: "Victor Pimenta e @arthursilvav (tabela de 21/12)", d: "2026-12-21"},
     {c: "GRE", n: "Diego Caito", p: "LD", de: "Goiás", st: "encaminhada", pid: 1092620, f: "GZH (Marco Souza) e Correio do Povo: opção de compra exercida por R$ 2 mi, Grêmio chega a 50% dos direitos (R$ 5 mi no total); já estava no clube por empréstimo, falta assinar o contrato definitivo", d: "2026-12-20"},
     {c: "INT", n: "Tadeu", p: "G", de: "Goiás", st: "encaminhada", pid: 258367, f: "ge RS e Lucas Collar: contrato de até 3 anos, por metas; depende da quitação dos transfer bans do Inter", d: "2026-12-19"},
     {c: "INT", n: "Djalma Silva", p: "LE", de: "Goiás", st: "encaminhada", pid: 555672, f: "Márcio, empresário do jogador (via Matheus Taffarel e André Rodrigues), e Lucas Collar; fim de contrato no Goiás", d: "2026-12-19"},
@@ -67,6 +71,7 @@ window.MERCADO = {
     {c: "MIR", n: "Daniel Borges", p: "LD", st: "renovou", pid: 276877, ct: "20271231", f: "Esporte News Mundo, com fala do jogador: renovação até dez/2027", d: "2026-12-15"},
     {c: "MIR", n: "Shaylon", p: "M", st: "renovou", pid: 480274, ct: "20271231", f: "ge: renovação até dez/2027", d: "2026-12-15"},
     {c: "MIR", n: "Chico Kim", p: "M", st: "renovou", pid: 349166, ct: "20271231", f: "ge: renovação até dez/2027", d: "2026-12-15"},
+    {c: "MIR", n: "Lucas Oliveira", p: "Z", st: "renovou", pid: 592373, f: "Mirassol anunciou (via ge); Lucas Rossafa: acordo até o fim do Brasileirão de 2027", d: "2026-12-21"},
     {c: "JUV", n: "Jandrei", p: "G", st: "renovou", pid: 512344, ct: "20291231", f: "Juventude (via ge): contrato até 2029", d: "2026-12-10"},
     {c: "VIL", n: "Dodô", p: "M", st: "renovou", pid: 281837, ct: "20271231", f: "ge: renovação até dez/2027", d: "2026-12-08"},
     {c: "VIL", n: "Tiago Pagnussat", p: "Z", st: "renovou", pid: 346729, f: "ge: renovação automática por metas", d: "2026-12-04"},
@@ -183,7 +188,7 @@ window.MERCADO = {
     {c: "NAU", n: "Caio Dantas", p: "CA", de: "Operário-PR", st: "oficial", pid: 628647, ct: "20271130", f: "Náutico (X): pré-contrato até nov/2027", d: "2026-12-18"},
     {c: "NAU", n: "Anderson Jesus", p: "Z", de: "Vila Nova", st: "encaminhada", pid: 539183, f: "Diário de Goiás", d: "2026-12-07"},
     {c: "NAU", n: "Marco Antônio", p: "V", de: "Vila Nova", st: "encaminhada", pid: 894776, f: "Diário de Goiás (empréstimo)", d: "2026-12-07"},
-    {c: "NAU", n: "Enzo Bizzotto", p: "V", de: "Vila Nova", st: "encaminhada", pid: 1083674, f: "Diário de Goiás (empréstimo)", d: "2026-12-07"},
+    {c: "NAU", n: "Enzo Bizzotto", p: "V", de: "Vila Nova", st: "oficial", pid: 1083674, ct: "20271130", f: "Náutico (X e site oficial) e ge: pré-contrato até 30/11/2027", d: "2026-12-21"},
     {c: "ILI", n: "João Carlos", p: "G", de: "Cuiabá", st: "encaminhada", pid: 68408, f: "Rápido no Ar", d: "2026-12-15"},
     {c: "ILI", n: "Alisson", p: "G", de: "Criciúma", st: "encaminhada", pid: 375532, f: "Rápido no Ar", d: "2026-12-15"},
     {c: "ILI", n: "Luiz Fabiano", p: "G", de: "Barra", st: "encaminhada", f: "Rápido no Ar", d: "2026-12-15"},
