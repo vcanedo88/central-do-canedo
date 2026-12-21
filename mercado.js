@@ -4,7 +4,7 @@
 // pid: id do Transfermarkt quando o jogador já está nos elencos do site; numa contratação oficial, ele muda de clube no jogo de trocas
 // ct: fim do contrato novo (AAAAMMDD), quando divulgado · f: fonte · d: data da informação (AAAA-MM-DD)
 window.MERCADO = {
-  atualizado: "20/12/2026",
+  atualizado: "21/12/2026",
   fonte: "Clubes, técnicos e tabela de Arthur Silva (@arthursilvav) de 15/12/2026, conferida com o Transfermarkt e a imprensa",
   // preços publicados que substituem o valor do Transfermarkt na Troca · v em € mi · t: "pedida" (quanto o clube quer) ou "recusada" (proposta recusada, vira o mínimo)
   precos: [
@@ -28,6 +28,7 @@ window.MERCADO = {
     {c: "FER", n: "Nicolas", p: "CA", de: "Criciúma", st: "encaminhada", pid: 186408, f: "Lucas Rossafa: contrato até o fim da Série B de 2027", d: "2026-12-19"},
     {c: "INT", n: "Pedro Raul", p: "CA", de: "Corinthians", st: "encaminhada", pid: 547443, ct: "20271231", f: "Venê Casagrande e ESPN: empréstimo até o fim de 2027, sem opção de compra; Lucas Collar: Corinthians paga 50% do salário", d: "2026-12-19"},
     {c: "BAH", n: "Fredi", p: "Z", st: "renovou", pid: 1254082, ct: "20281231", f: "Bahia (X e site oficial): renovação até o fim de 2028", d: "2026-12-19"},
+    {c: "BAH", n: "Bruno Gomes", p: "LD", de: "Internacional", st: "encaminhada", pid: 703322, f: "Lucas Collar e ESPN: compra por cerca de US$ 6 mi (R$ 34 mi a R$ 35 mi); faltam exames e assinatura", d: "2026-12-20"},
     {c: "JUV", n: "Felipe Teresa", p: "A", de: "Palmeiras", st: "encaminhada", f: "Venê Casagrande: fechou por 2 temporadas, de graça; Palmeiras mantém 50% dos direitos", d: "2026-12-19"},
     {c: "CRB", n: "Jean Irmer", p: "V", de: "Criciúma", st: "encaminhada", pid: 349826, f: "@arthursilvav (tabela de 18/12); Gabriel Cabral: negociação com desfecho positivo esperado", d: "2026-12-18"},
     {c: "SPT", n: "Rafael Thyere", p: "Z", de: "Chapecoense", st: "encaminhada", pid: 292152, f: "ge PE: assinou contrato de uma temporada (ainda sem anúncio do clube)", d: "2026-12-18"},
@@ -143,6 +144,8 @@ window.MERCADO = {
     {c: "GOI", n: "Jean Lucas", p: "M", de: "Avaí", st: "oficial", f: "Goiás (X)", d: "2026-12-16"},
     {c: "ACG", n: "Elias", p: "LD", de: "Vila Nova", st: "oficial", pid: 525510, ct: "20271231", f: "Adson Batista, presidente do Atlético-GO (via ge): empréstimo até o fim de 2027; estava no Mirassol", d: "2026-12-17"},
     {c: "REM", n: "Tito", p: "Z", de: "Atlético-GO", st: "encaminhada", pid: 867798, f: "ge e O Liberal (empréstimo até o fim da Série B de 2027, com opção de compra; falta o anúncio do Remo)", d: "2026-12-17"},
+    {c: "REM", n: "Marcinho", p: "A", de: "Chapecoense", st: "oficial", pid: 514500, f: "Glauber Gonçalves, presidente do Remo, em evento do clube (vídeo de Magno Fernandes no X)", d: "2026-12-20"},
+    {c: "REM", n: "Reynaldo", p: "Z", de: "Avaí", st: "encaminhada", f: "Magno Fernandes (X): retorno a pedido do técnico Eduardo Baptista", d: "2026-12-20"},
     {c: "GOI", n: "Samuel Jesus", p: "V", de: "Vasco", st: "encaminhada", ct: "20271231", f: "ge e O Dia (empréstimo até o fim de 2027, na negociação de Lucas Rodrigues)", d: "2026-12-17"},
     {c: "CEA", n: "Kaique Rocha", p: "Z", de: "Casa Pia", st: "oficial", ct: "20271231", f: "Ceará (site oficial): contrato até o fim de 2027", d: "2026-12-18"},
     {c: "CEA", n: "Marlon", p: "LE", de: "Remo", st: "oficial", pid: 443721, ct: "20271231", f: "Ceará (site oficial): contrato até o fim de 2027", d: "2026-12-18"},
@@ -170,6 +173,7 @@ window.MERCADO = {
     {c: "SBE", n: "Dudu Miraíma", p: "V", de: "Vitória", st: "encaminhada", pid: 740162, f: "Salvador FM (venda por R$ 500 mil)", d: "2026-12-01"},
     {c: "SBE", n: "Diogo Batista", p: "LD", de: "Athletic", st: "encaminhada", pid: 994588, f: "Lucas Rossafa (acordo fechado para 2027)", d: "2026-12-18"},
     {c: "SBE", n: "Alef Manga", p: "A", de: "Sem clube", st: "encaminhada", pid: 612479, f: "ESPN (via Um Dois Esportes) e @arthursilvav", d: "2026-12-15"},
+    {c: "SBE", n: "Enzo", p: "LE", de: "CSA", st: "encaminhada", pid: 1139255, f: "ge Alagoas (via Jornal Opinião): empréstimo do CSA; estava no Athletic", d: "2026-12-12"},
     {c: "NAU", n: "Lucas Rian", p: "A", de: "Ceará", st: "encaminhada", pid: 975509, f: "ge (acerto; empréstimo com opção de compra; estava emprestado ao São Bernardo)", d: "2026-12-17"},
     {c: "NAU", n: "Kleiton Pego", p: "A", de: "Paysandu", st: "encaminhada", f: "ge (acerto; pertence ao Tombense)", d: "2026-12-17"},
     {c: "NAU", n: "Caio Dantas", p: "CA", de: "Operário-PR", st: "oficial", pid: 628647, ct: "20271130", f: "Náutico (X): pré-contrato até nov/2027", d: "2026-12-18"},
