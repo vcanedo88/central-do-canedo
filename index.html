@@ -85,6 +85,8 @@ h2{font-size:17px;margin:4px 0 10px;color:var(--roxo);font-weight:700}
 .tag.novo{background:var(--verdeClaro);color:#007a33}
 .tag.volta{background:var(--fundo);color:var(--txt2);border:1px solid var(--linha)}
 .tag.emp,.tag.fim{background:var(--amareloClaro);color:var(--amarelo)}
+.tag.susp{background:var(--vermClaro);color:var(--verm)}
+.fObs{margin-top:6px;font-size:12px;line-height:1.4;color:var(--verm);white-space:normal;max-width:820px}
 .bandJ{border-radius:2px;box-shadow:0 0 0 1px rgba(0,0,0,.12);vertical-align:-1px;margin-left:3px}
 .legPts{font-size:11px;color:var(--txt2);margin-top:7px;line-height:1.35}
 .chipJ .modo{display:flex;flex-wrap:wrap;gap:4px;margin-top:5px}
@@ -561,6 +563,9 @@ const MSAI = [];         // saídas que o mercado acrescenta (clube de origem co
 })();
 // ---------- valor de cada jogador ----------
 // preços de verdade (pedida do clube ou proposta recusada), com fonte, em mercado.js
+const OBS = {}; ((window.MERCADO && MERCADO.obs) || []).forEach(x => { if (!x.ate || x.ate >= hojeAAAAMMDD()) OBS[x.pid] = x; });
+function hojeAAAAMMDD(){ const d = new Date(); return '' + d.getFullYear() + String(d.getMonth() + 1).padStart(2, '0') + String(d.getDate()).padStart(2, '0'); }
+const obsTag = id => { const o = OBS[id]; return o ? `<span class="tag susp" title="${esc(o.txt)}">${esc(o.tag)}</span>` : ''; };
 const PRECO = {}; ((window.MERCADO && MERCADO.precos) || []).forEach(x => PRECO[x.pid] = x);
 function valorDe(j){
   const T = j.anos == null ? 1.5 : Math.max(0, j.anos), tem = x => T >= x - .05;   // dez/27 = uma temporada inteira
@@ -620,7 +625,8 @@ function subJ(j){
   if (j.nota) a.push('nota ' + num(j.nota, 2) + notaInf(j));
   return a.join(' · ');
 }
-function tagJ(j){
+function tagJ(j){ return obsTag(j.id) + tagJ0(j); }
+function tagJ0(j){
   if (j.st === 'novo') return '<span class="tag novo">chegou</span>';
   if (j.st === 'volta') return '<span class="tag volta">voltou</span>';
   if (j.st === 'emp') return '<span class="tag emp">emprestado</span>';
@@ -1111,7 +1117,7 @@ function fichaHTML(id, extra = {}){
   let st;
   if (est && est[2]) st = `<div class="fEst"><span class="fT">Temporada ${esc(est[1])} ${clubeHTML(est[0], 16)}</span><span><b>${est[2]}</b> ${est[2] === 1 ? 'jogo' : 'jogos'} (${est[3]} como titular)</span><span><b>${est[4]}</b> ${est[4] === 1 ? 'gol' : 'gols'}</span><span><b>${est[5]}</b> ${est[5] === 1 ? 'assistência' : 'assistências'}</span><span><b>${num(est[6], 0)}</b> min</span></div>`;
   else st = `<div class="fEst"><span class="miud">${id ? 'Sem jogos oficiais registrados na última temporada.' : 'Sem dados no Transfermarkt ainda.'}</span></div>`;
-  return `<div class="ficha"><div class="fInfo">${it.join('<i>·</i>') || '<span class="miud">Sem dados no Transfermarkt ainda.</span>'}</div>${st}<div class="fFonte">Fonte: Transfermarkt, todas as competições oficiais pelo último clube em que jogou.</div></div>`;
+  return `<div class="ficha"><div class="fInfo">${it.join('<i>·</i>') || '<span class="miud">Sem dados no Transfermarkt ainda.</span>'}</div>${OBS[id] ? `<div class="fObs"><b>${esc(OBS[id].tag)}:</b> ${esc(OBS[id].txt)} <span class="miud">Fonte: ${esc(OBS[id].f)}</span></div>` : ''}${st}<div class="fFonte">Fonte: Transfermarkt, todas as competições oficiais pelo último clube em que jogou.</div></div>`;
 }
 const ORDENS = {recentes: 'Mais recentes', nome: 'Nome (A–Z)', posicao: 'Posição (goleiro primeiro)', idade: 'Idade (mais novo primeiro)', pais: 'País', valor: 'Valor de mercado', clube: 'Clube (A–Z)', ct: 'Contrato (mais curto primeiro)', nota: 'Nota FotMob', pts: 'Pontos de troca', destino: 'Destino (com acerto primeiro)'};
 function selOrdem(id, atual, opcoes){ return `<select class="ord" id="${id}" aria-label="Ordenar">${opcoes.map(k => `<option value="${k}" ${k === atual ? 'selected' : ''}>Ordenar: ${ORDENS[k]}</option>`).join('')}</select>`; }

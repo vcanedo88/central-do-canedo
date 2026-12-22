@@ -7,6 +7,11 @@
 window.MERCADO = {
   atualizado: "22/12/2026",
   fonte: "Clubes, técnicos e tabela de Arthur Silva (@arthursilvav) de 15/12/2026, conferida com o Transfermarkt e a imprensa",
+  // obs: aviso sobre um jogador (suspensão, lesão longa), mostrado como etiqueta vermelha nos Elencos, na Troca e na ficha · pid, n, tag (texto curto da etiqueta), txt (frase da ficha), f: fonte, d: data · ate (AAAAMMDD, opcional): some depois dessa data
+  obs: [
+    {pid: 851595, n: "Jefté", tag: "suspenso por doping", txt: "Suspenso por dois anos pelo Tribunal de Justiça Desportiva Antidopagem em 18/12/2026, após exame positivo para furosemida (diurético). Estava afastado desde outubro, período que será descontado da pena. Pode recorrer à Corte Arbitral do Esporte (CAS).", f: "Estadão Conteúdo e Lance", d: "2026-12-18"},
+    {pid: 102017, n: "Jorginho", tag: "suspenso por doping", txt: "Suspenso por quatro meses pela Conmebol em 16/12/2026, após exame positivo para um diurético antes da semifinal da Libertadores. A pena vale para todas as competições e o tira do começo de 2027.", f: "Conmebol, via Estadão Conteúdo e SBT News", d: "2026-12-16"}
+  ],
   // preços publicados que substituem o valor do Transfermarkt na Troca · v em € mi · t: "pedida" (quanto o clube quer) ou "recusada" (proposta recusada, vira o mínimo)
   precos: [
     {pid: 844797, n: "Flaco López", v: 35, t: "pedida", f: "Verdão Web: recusou € 32 mi do CSKA", d: "2026-12-15"},
