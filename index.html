@@ -177,7 +177,7 @@ h2{font-size:17px;margin:4px 0 10px;color:var(--roxo);font-weight:700}
 .diaH b{font-size:16px;font-weight:800;color:var(--txt)}
 .diaH span{font-size:12.5px;color:var(--txt2)}
 .diaH .hoje{background:var(--verdeE);color:#fff;font-weight:700;font-size:11px;padding:2px 8px;border-radius:999px;text-transform:uppercase;letter-spacing:.5px}
-.drow{display:grid;grid-template-columns:36px minmax(0,240px) minmax(0,1fr) 74px 170px;align-items:center;gap:10px;width:100%;padding:8px 4px;border:0;border-bottom:1px solid #f3f1f6;background:#fff;cursor:pointer;text-align:left;font:inherit;color:inherit}
+.drow{display:grid;grid-template-columns:36px 220px 250px 70px 180px;justify-content:center;align-items:center;gap:10px;width:100%;padding:8px 4px;border:0;border-bottom:1px solid #f3f1f6;background:#fff;cursor:pointer;text-align:left;font:inherit;color:inherit}
 .drow:hover,.drow.aberto{background:var(--fundo)}
 .drow .av,.drow .ini{width:36px;height:36px}
 .dRota{display:flex;align-items:center;gap:8px;min-width:0;font-size:13px;color:var(--txt2)}
@@ -191,6 +191,9 @@ h2{font-size:17px;margin:4px 0 10px;color:var(--roxo);font-weight:700}
 .tp.definitivo{background:var(--verdeClaro);color:#007a33}
 .tp.nd{background:#f3f1f6;color:var(--cinza)}
 .dTipo{display:flex;align-items:center;gap:6px}
+.drow>:nth-child(4){text-align:center}
+.diaBloco .diaH,.diaBloco>div[id^=df],.diaBloco .drow{max-width:800px;margin-left:auto;margin-right:auto}
+@media (max-width:980px){ .drow{grid-template-columns:36px minmax(0,1fr) minmax(0,1.2fr) 70px 150px;justify-content:stretch} }
 .diaH span{white-space:nowrap}
 @media (max-width:620px){ .drow{grid-template-columns:36px minmax(0,1fr) auto;row-gap:4px} .drow .dRota{grid-column:2/-1;grid-row:2} .drow>:nth-child(4){grid-column:3;grid-row:1} .drow>:nth-child(5){grid-column:2/-1;grid-row:3} .dCab{display:none} .diaH{flex-wrap:wrap;gap:4px 10px} .diaH b{font-size:15px} }
 .mcCols{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:28px}
@@ -1229,7 +1232,7 @@ function renderDia(){
       <div id="${fid}" hidden>${fichaHTML(id, {n: it.n, p: POSM[it.p] || it.p}).replace('<div class="fFonte">', `<div class="fFonte">Anúncio: ${esc(it.f || CL[it.c].nome)}${ct ? ' · ' + ct : ''}</div><div class="fFonte">`)}</div>`;
   };
   box.innerHTML = `<div class="diaTopo"><b>${lista.length} ${lista.length === 1 ? 'contratação oficial' : 'contratações oficiais'}${escopo}</b><span class="miud">anunciadas pelos clubes desde ${ini !== '9999' ? fmtData(ini.replace(/-/g, '')).slice(0, 5) : ''}, da mais recente para a mais antiga. Encaminhadas, retornos e saídas ficam em "Por clube".</span>${lista.length ? `<span class="miud">${lista.filter(x => modal(x.it) === 'definitivo').length} em definitivo · ${lista.filter(x => modal(x.it) === 'emprestimo').length} por empréstimo · ${lista.filter(x => !modal(x.it)).length} sem modalidade divulgada</span>` : ''}</div>`
-    + (dias.length ? dias.map(g => `<div class="card diaBloco"><div class="diaH">${g.d === isoHoje() ? '<span class="hoje">hoje</span>' : g.d === isoHoje(1) ? '<span class="hoje" style="background:var(--roxo2)">ontem</span>' : ''}<b>${rotuloDia(g.d)}</b><span>${g.itens.length} ${g.itens.length === 1 ? 'anúncio' : 'anúncios'}</span></div><div class="dCab"><span></span><span>Jogador</span><span>De → Para</span><span>Série 2027</span><span>Tipo</span></div>${g.itens.map(linha).join('')}</div>`).join('')
+    + (dias.length ? dias.map(g => `<div class="card diaBloco"><div class="diaH">${g.d === isoHoje() ? '<span class="hoje">hoje</span>' : g.d === isoHoje(1) ? '<span class="hoje" style="background:var(--roxo2)">ontem</span>' : ''}<b>${rotuloDia(g.d)}</b><span>${g.itens.length} ${g.itens.length === 1 ? 'anúncio' : 'anúncios'}</span></div>${g.itens.map(linha).join('')}</div>`).join('')
       : `<div class="nada">${q ? 'Nenhuma contratação oficial com esse nome.' : 'Nenhuma contratação oficial nesse filtro ainda.'}</div>`);
   ligaFichas(box);
 }
