@@ -448,10 +448,10 @@ th.srt i{font-style:normal;font-size:10px;margin-left:4px;color:var(--roxo)}
    <li><b>Troca justa</b>: diferença de até 10%.</li>
    <li><b>Leve vantagem</b>: de 10% a 25%.</li>
    <li><b>Vantagem clara</b>: de 25% a 45%.</li>
-   <li><b>Grande vantagem</b>: mais de 45%.</li>
+   <li><b>Grande desvantagem</b> para quem entrega mais: mais de 45%.</li>
   </ul>
   <h2>Ranking da torcida</h2>
-  <p>Quem gosta de uma troca aperta "Aprovo esta troca". As mais aprovadas sobem na aba Ranking da torcida. Troca com grande vantagem para um lado (diferença acima de 45% nos pontos) não pode ser aprovada nem aparece no ranking, e o site confere de novo cada troca do ranking com os dados do dia: se um jogador saiu do clube ou a balança mudou e a troca passou do limite, ela sai da lista.</p>
+  <p>Quem gosta de uma troca aperta "Aprovo esta troca". As mais aprovadas sobem na aba Ranking da torcida. Troca com grande desvantagem para um lado (diferença acima de 45% nos pontos) não pode ser aprovada nem aparece no ranking, e o site confere de novo cada troca do ranking com os dados do dia: se um jogador saiu do clube ou a balança mudou e a troca passou do limite, ela sai da lista.</p>
   <h2>Regras da troca</h2>
   <ul>
    <li>Até 3 jogadores de cada lado.</li>
@@ -720,11 +720,13 @@ function avaliaT(t){
   const ganhaA = sb > sa;   // A recebe o que B manda
   const ganha = CL[ganhaA ? t.a : t.b].nome, perde = CL[ganhaA ? t.b : t.a].nome;
   res.ganha = ganha; res.perde = perde; res.ganhaLado = ganhaA ? 'a' : 'b';
+  // a linha de baixo fala do outro clube, para não repetir o nome do título
   const recebe = 'O ' + ganha + ' recebe ' + num(mx, 1) + ' pontos e entrega ' + num(Math.min(sa, sb), 1) + '.';
+  const entrega = 'O ' + perde + ' entrega ' + num(mx, 1) + ' pontos e recebe ' + num(Math.min(sa, sb), 1) + '.';
   if (dif <= .10) { res.txt = 'Troca justa'; res.cls = 'justa'; res.det = 'Diferença de ' + Math.round(dif*100) + '% nos pontos.'; }
-  else if (dif <= .25) { res.txt = 'Leve vantagem para o ' + ganha; res.cls = ''; res.det = recebe; }
-  else if (dif <= LIMITE_RANK) { res.txt = 'Vantagem clara para o ' + ganha; res.cls = ''; res.det = recebe; }
-  else { res.txt = 'Grande vantagem para o ' + ganha; res.cls = 'desq'; res.det = recebe; }
+  else if (dif <= .25) { res.txt = 'Leve vantagem para o ' + ganha; res.cls = ''; res.det = entrega; }
+  else if (dif <= LIMITE_RANK) { res.txt = 'Vantagem clara para o ' + ganha; res.cls = ''; res.det = entrega; }
+  else { res.txt = 'Grande desvantagem para o ' + perde; res.cls = 'desq'; res.det = recebe; }
   return res;
 }
 function avalia(){ return avaliaT(S); }
@@ -888,7 +890,7 @@ function renderAprova(r){
   const fora = r.dif > LIMITE_RANK, ja = lerLS('tt_aprov')[k];
   box.innerHTML = `<div class="aprova">
     <button class="btn ${ja ? 'sec' : ''}" id="btnAprova" ${fora || ja || !API ? 'disabled' : ''}>${ja ? '✓ Você aprovou' : '👍 Aprovo esta troca'}</button>
-    <span class="miud" id="apN">${fora ? 'Vantagem grande demais para um lado: não entra no ranking da torcida.' : !API ? 'O ranking da torcida liga quando o site estiver no ar.' : ''}</span></div>`;
+    <span class="miud" id="apN">${fora ? 'Desvantagem grande demais para um lado: não entra no ranking da torcida.' : !API ? 'O ranking da torcida liga quando o site estiver no ar.' : ''}</span></div>`;
   if (!API || fora) return null;
   const b = $('#btnAprova'), n = $('#apN');
   const mostra = d => { if (d && d.ap != null) n.textContent = nAprov(d.ap); };
