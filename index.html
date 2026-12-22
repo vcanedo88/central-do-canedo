@@ -407,7 +407,7 @@ th.srt i{font-style:normal;font-size:10px;margin-left:4px;color:var(--roxo)}
 
  <section class="painel" id="p-ranking">
   <div class="card" style="margin-bottom:14px"><h2 style="margin:0 0 4px">Ranking da torcida</h2>
-   <div class="miud">As trocas que mais gente aprovou. Monte a sua na mesa e aperte "Aprovo esta troca", ou apoie uma daqui. Só entra troca que a balança não considera desequilibrada (diferença de até 45% nos pontos), e cada pessoa aprova uma troca uma vez.</div></div>
+   <div class="miud">As trocas que mais gente aprovou. Monte a sua na mesa e aperte "Aprovo esta troca", ou apoie uma daqui. Só entra troca com diferença de até 45% nos pontos, e cada pessoa aprova uma troca uma vez.</div></div>
   <div class="barra"><div class="escs" id="rkClubes"></div></div>
   <div id="rkAprov"></div>
   <h3 class="rkTit">Mais montadas: viraram card</h3>
@@ -448,10 +448,10 @@ th.srt i{font-style:normal;font-size:10px;margin-left:4px;color:var(--roxo)}
    <li><b>Troca justa</b>: diferença de até 10%.</li>
    <li><b>Leve vantagem</b>: de 10% a 25%.</li>
    <li><b>Vantagem clara</b>: de 25% a 45%.</li>
-   <li><b>Desequilibrada</b>: mais de 45%. Aí a torcida do outro lado dificilmente aceita.</li>
+   <li><b>Grande vantagem</b>: mais de 45%.</li>
   </ul>
   <h2>Ranking da torcida</h2>
-  <p>Quem gosta de uma troca aperta "Aprovo esta troca". As mais aprovadas sobem na aba Ranking da torcida. Troca desequilibrada (diferença acima de 45% nos pontos) não pode ser aprovada nem aparece no ranking, e o site confere de novo cada troca do ranking com os dados do dia: se um jogador saiu do clube ou a balança mudou e a troca passou do limite, ela sai da lista.</p>
+  <p>Quem gosta de uma troca aperta "Aprovo esta troca". As mais aprovadas sobem na aba Ranking da torcida. Troca com grande vantagem para um lado (diferença acima de 45% nos pontos) não pode ser aprovada nem aparece no ranking, e o site confere de novo cada troca do ranking com os dados do dia: se um jogador saiu do clube ou a balança mudou e a troca passou do limite, ela sai da lista.</p>
   <h2>Regras da troca</h2>
   <ul>
    <li>Até 3 jogadores de cada lado.</li>
@@ -724,7 +724,7 @@ function avaliaT(t){
   if (dif <= .10) { res.txt = 'Troca justa'; res.cls = 'justa'; res.det = 'Diferença de ' + Math.round(dif*100) + '% nos pontos.'; }
   else if (dif <= .25) { res.txt = 'Leve vantagem para o ' + ganha; res.cls = ''; res.det = recebe; }
   else if (dif <= LIMITE_RANK) { res.txt = 'Vantagem clara para o ' + ganha; res.cls = ''; res.det = recebe; }
-  else { res.txt = 'Desequilibrada: o ' + perde + ' não topa'; res.cls = 'desq'; res.det = recebe; }
+  else { res.txt = 'Grande vantagem para o ' + ganha; res.cls = 'desq'; res.det = recebe; }
   return res;
 }
 function avalia(){ return avaliaT(S); }
@@ -888,7 +888,7 @@ function renderAprova(r){
   const fora = r.dif > LIMITE_RANK, ja = lerLS('tt_aprov')[k];
   box.innerHTML = `<div class="aprova">
     <button class="btn ${ja ? 'sec' : ''}" id="btnAprova" ${fora || ja || !API ? 'disabled' : ''}>${ja ? '✓ Você aprovou' : '👍 Aprovo esta troca'}</button>
-    <span class="miud" id="apN">${fora ? 'Desequilibrada demais: não entra no ranking da torcida.' : !API ? 'O ranking da torcida liga quando o site estiver no ar.' : ''}</span></div>`;
+    <span class="miud" id="apN">${fora ? 'Vantagem grande demais para um lado: não entra no ranking da torcida.' : !API ? 'O ranking da torcida liga quando o site estiver no ar.' : ''}</span></div>`;
   if (!API || fora) return null;
   const b = $('#btnAprova'), n = $('#apN');
   const mostra = d => { if (d && d.ap != null) n.textContent = nAprov(d.ap); };
