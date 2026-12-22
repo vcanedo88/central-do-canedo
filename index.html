@@ -206,7 +206,7 @@ h2{font-size:17px;margin:4px 0 10px;color:var(--roxo);font-weight:700}
 .secH.in span{background:var(--verdeClaro);color:#007a33}
 .secH.out span{background:var(--vermClaro);color:var(--verm)}
 .secH b{font-size:13px;color:var(--txt2);font-weight:700}
-.mrow{display:grid;grid-template-columns:28px minmax(0,1fr) auto minmax(0,32%);align-items:center;gap:7px;width:100%;padding:6px 4px;border:0;border-bottom:1px solid #f3f1f6;background:#fff;cursor:pointer;text-align:left;font:inherit;color:inherit}
+.mrow{display:grid;grid-template-columns:30px minmax(0,1.6fr) minmax(0,1fr) 64px 126px;align-items:center;gap:6px;width:100%;padding:6px 4px;border:0;border-bottom:1px solid #f3f1f6;background:#fff;cursor:pointer;text-align:left;font:inherit;color:inherit}
 .mrow:hover,.mrow.aberto{background:var(--fundo)}
 .mrow .av,.mrow .ini{width:30px;height:30px;font-size:11px}
 .mn{display:flex;align-items:baseline;gap:6px;min-width:0;font-weight:700;font-size:13px}
@@ -259,7 +259,12 @@ tr.fl td{padding:0 6px;border-bottom:0}
  .tabwrap{overflow-x:visible}
  .lnome,.lnome b{white-space:normal}
 }
-@media (max-width:620px){ .mrow{grid-template-columns:30px minmax(0,1fr) auto} .mrow .mo{grid-column:2/-1} .mercGrid{grid-template-columns:1fr} }
+.mrow .mCt{font-size:12px;color:var(--txt2);white-space:nowrap}
+.mrow .mTp{display:flex;justify-content:flex-start}
+.mrow .mTp .tp{white-space:normal;line-height:1.25}
+.mrow.sai .mo{grid-column:3/5}
+.mo i{font-style:normal;color:var(--verdeE);font-weight:800}
+@media (max-width:620px){ .mrow{grid-template-columns:30px minmax(0,1fr) auto;row-gap:3px} .mrow .mTp{grid-column:3;grid-row:1;justify-content:flex-end} .mrow .mo{grid-column:2;grid-row:2} .mrow .mCt{grid-column:3;grid-row:2;text-align:right} .mrow.sai .mo{grid-column:2/-1} .mercGrid{grid-template-columns:1fr} }
 
 .mc h3 .cont{margin-left:auto;font-size:12px;color:var(--txt2);font-weight:500}
 .mc h5{margin:8px 0 4px;font-size:11px;text-transform:uppercase;letter-spacing:.6px;color:var(--txt2);font-weight:600}
@@ -541,7 +546,7 @@ const MSAI = [];         // saídas que o mercado acrescenta (clube de origem co
     TT.clubes.forEach(c => { const k = c.jog.findIndex(r => r[0] === it.pid); if (k >= 0) { orig = c; idx = k; } });
     const livre = (TT.livres || []).find(r => r[0] === it.pid);
     const de = orig || (livre && porCod[livre[6]]);
-    if (de && de.cod !== it.c) MSAI.push({c: de.nome, n: it.n, p: POSM[it.p] || it.p, o: porCod[it.c] ? porCod[it.c].nome : '', t: it.st});
+    if (de && de.cod !== it.c) MSAI.push({c: de.nome, n: it.n, p: POSM[it.p] || it.p, o: porCod[it.c] ? porCod[it.c].nome : '', t: it.st, md: it.md});
     // contratação oficial: o jogador muda de clube no jogo de trocas (contrato novo não divulgado)
     if (it.st === 'oficial' && orig && orig.cod !== it.c && porCod[it.c]) {
       const r = orig.jog.splice(idx, 1)[0].slice();
@@ -1177,8 +1182,8 @@ function entradasMercado(){
   MERC.forEach(it => {
     const c = CL[it.c]; if (!c || it.st === 'renovou') return;
     const ja = base.find(e => e.c === c.nome && semAc(e.n) === semAc(it.n));
-    if (ja) { if (it.st === 'oficial') { ja.of = 1; ja.d = it.d; } return; }
-    base.push({c: c.nome, id: it.pid || 0, n: it.n, p: POSM[it.p] || it.p, i: '', o: it.de || '', t: it.st, x: it.x || '', f: it.f, d: it.d});
+    if (ja) { if (it.st === 'oficial') { ja.of = 1; ja.d = it.d; ja.md = it.md; ja.ct = it.ct; } return; }
+    base.push({c: c.nome, id: it.pid || 0, n: it.n, p: POSM[it.p] || it.p, i: '', o: it.de || '', t: it.st, x: it.x || '', f: it.f, d: it.d, md: it.md, ct: it.ct});
   });
   return ENT_M = base;
 }
@@ -1194,7 +1199,11 @@ function saidasMercado(){
   return semDuplicadas(s);
 }
 const dataMov = e => e.d || (TT.datas || {})[e.id] || '';
-function acaoHTML(e){ return `<span class="tp ${e.t}">${e.t === 'compra' && e.x ? esc(euro(e.x)) : e.t === 'encaminhada' && e.x ? 'Encaminhada · ' + esc(euro(e.x)) : TIPON[e.t]}</span>`; }
+function acaoHTML(e){
+  const md = e.md || (e.t === 'oficial' && (!e.o || /^sem clube$/i.test(e.o)) ? 'definitivo' : '');
+  const txt = e.t === 'compra' && e.x ? esc(euro(e.x)) : e.t === 'encaminhada' && e.x ? 'Encaminhada · ' + esc(euro(e.x)) : e.t === 'oficial' && md ? 'Oficial · ' + (md === 'emprestimo' ? 'empréstimo' : 'definitivo') : TIPON[e.t];
+  return `<span class="tp ${e.t}">${txt}</span>`;
+}
 // posição abreviada ao lado do nome (a do elenco quando existe; senão, a do mercado)
 function posAbr(e){ const p = infoJog(e.id, e).p; return p ? `<small title="${esc(POSN[p] || (p === 'ATA' ? 'Atacante' : p))}">${esc(p)}</small>` : ''; }
 // ---------- mercado dia a dia: só anúncios oficiais, do mais recente ao mais antigo ----------
@@ -1295,8 +1304,11 @@ function renderMercado(){
   let seq = 0;
   const linha = (e, lado) => {
     const fid = 'mf' + (seq++);
-    const outro = lado === 'in' ? (e.o || '') : (e.o || '');
-    return `<button class="mrow" type="button" data-ficha="${fid}" aria-expanded="false">${avatar({id: e.id, n: e.n}, 'av')}<span class="mn"><b>${esc(e.n)}</b>${posAbr(e)}</span>${acaoHTML(e)}<span class="mo">${lado === 'out' && outro ? '<i>→</i>' : ''}${clubeHTML(outro)}</span></button><div id="${fid}" hidden>${fichaHTML(e.id, e)}</div>`;
+    const outro = e.o || '', idade = infoJog(e.id, e).idade;
+    // contrato: o do anúncio ou, para quem já está no elenco do clube, o do elenco (só para quem chega)
+    const j = J[e.id], ctS = lado === 'in' ? (e.ct || (j && CL[j.clube] && CL[j.clube].nome === e.c ? j.ct : '')) : '';
+    const rota = lado === 'in' ? (outro ? clubeHTML(outro) + ' <i>→</i>' : '<span>sem clube <i>→</i></span>') : (outro ? '<i>→</i> ' + clubeHTML(outro) : '');
+    return `<button class="mrow${lado === 'out' ? ' sai' : ''}" type="button" data-ficha="${fid}" aria-expanded="false">${avatar({id: e.id, n: e.n}, 'av')}<span class="mn"><b>${esc(e.n)}</b>${posAbr(e)}${idade ? `<small>${idade} anos</small>` : ''}</span><span class="mo">${rota}</span>${lado === 'in' ? `<span class="mCt">${ctS ? 'até ' + ctFmt(ctS) : ''}</span>` : ''}<span class="mTp">${acaoHTML(e)}</span></button><div id="${fid}" hidden>${fichaHTML(e.id, e)}</div>`;
   };
   const bloco = (lista, lado, c) => {
     const k = c.cod + lado, todos = !!q || !!M.clube || M.mais.has(k), mostra = todos ? lista : lista.slice(0, 3);
