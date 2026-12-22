@@ -177,7 +177,7 @@ h2{font-size:17px;margin:4px 0 10px;color:var(--roxo);font-weight:700}
 .diaH b{font-size:16px;font-weight:800;color:var(--txt)}
 .diaH span{font-size:12.5px;color:var(--txt2)}
 .diaH .hoje{background:var(--verdeE);color:#fff;font-weight:700;font-size:11px;padding:2px 8px;border-radius:999px;text-transform:uppercase;letter-spacing:.5px}
-.drow{display:grid;grid-template-columns:36px 240px 270px 140px 70px 190px;justify-content:center;align-items:center;gap:14px;width:100%;padding:8px 4px;border:0;border-bottom:1px solid #f3f1f6;background:#fff;cursor:pointer;text-align:left;font:inherit;color:inherit}
+.drow{display:grid;grid-template-columns:36px 280px 340px 130px 70px 190px;justify-content:center;align-items:center;gap:14px;width:100%;padding:8px 4px;border:0;border-bottom:1px solid #f3f1f6;background:#fff;cursor:pointer;text-align:left;font:inherit;color:inherit}
 .drow:hover,.drow.aberto{background:var(--fundo)}
 .drow .av,.drow .ini{width:36px;height:36px}
 .dRota{display:flex;align-items:center;gap:8px;min-width:0;font-size:13px;color:var(--txt2)}
@@ -206,7 +206,7 @@ h2{font-size:17px;margin:4px 0 10px;color:var(--roxo);font-weight:700}
 .secH.in span{background:var(--verdeClaro);color:#007a33}
 .secH.out span{background:var(--vermClaro);color:var(--verm)}
 .secH b{font-size:13px;color:var(--txt2);font-weight:700}
-.mrow{display:grid;grid-template-columns:30px minmax(0,1.6fr) minmax(0,1fr) 64px 126px;align-items:center;gap:6px;width:100%;padding:6px 4px;border:0;border-bottom:1px solid #f3f1f6;background:#fff;cursor:pointer;text-align:left;font:inherit;color:inherit}
+.mrow{display:grid;grid-template-columns:30px minmax(0,1.5fr) minmax(0,1.15fr) 62px 120px;align-items:center;gap:6px 10px;width:100%;padding:6px 4px;border:0;border-bottom:1px solid #f3f1f6;background:#fff;cursor:pointer;text-align:left;font:inherit;color:inherit}
 .mrow:hover,.mrow.aberto{background:var(--fundo)}
 .mrow .av,.mrow .ini{width:30px;height:30px;font-size:11px}
 .mn{display:flex;align-items:baseline;gap:6px;min-width:0;font-weight:700;font-size:13px}
@@ -260,6 +260,10 @@ tr.fl td{padding:0 6px;border-bottom:0}
  .lnome,.lnome b{white-space:normal}
 }
 .mrow .mCt{font-size:12px;color:var(--txt2);white-space:nowrap}
+/* nomes de jogador e de clube sempre inteiros: quebram linha em vez de cortar */
+.mrow .mn,.drow .mn{flex-wrap:wrap;row-gap:0}
+.mrow .mn b,.drow .mn b,.mrow .clb>span,.drow .clb>span{white-space:normal;overflow:visible;text-overflow:clip}
+.mrow .mo,.drow .dRota{flex-wrap:wrap;row-gap:2px}
 .mrow .mTp{display:flex;justify-content:flex-start}
 .mrow .mTp .tp{white-space:normal;line-height:1.25}
 .mrow.sai .mo{grid-column:3/5}
