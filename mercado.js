@@ -5,7 +5,7 @@
 // ct: fim do contrato novo (AAAAMMDD), quando divulgado · f: fonte · d: data da informação (AAAA-MM-DD)
 // md: modalidade da contratação, "emprestimo" ou "definitivo" (pré-contrato e jogador livre contam como definitivo); deixe sem md quando a fonte não disser
 window.MERCADO = {
-  atualizado: "21/12/2026",
+  atualizado: "22/12/2026",
   fonte: "Clubes, técnicos e tabela de Arthur Silva (@arthursilvav) de 15/12/2026, conferida com o Transfermarkt e a imprensa",
   // preços publicados que substituem o valor do Transfermarkt na Troca · v em € mi · t: "pedida" (quanto o clube quer) ou "recusada" (proposta recusada, vira o mínimo)
   precos: [
@@ -18,9 +18,11 @@ window.MERCADO = {
     {pid: 749559, n: "Victor Hugo", v: 12, t: "recusada", f: "Jornal Cruzeiro do Sul", d: "2026-12-06"}
   ],
   itens: [
+    {c: "NOV", n: "Neto Moura", p: "V", de: "Mirassol", st: "oficial", md: "definitivo", pid: 329843, f: "Novorizontino (X): anunciado em 21/12; chega após o fim de contrato no Mirassol (Lucas Rossafa e ge)", d: "2026-12-21"},
+    {c: "CRB", n: "Caio Matheus", p: "A", st: "oficial", f: "CRB (X): \"Bem-vindo, Caio Matheus\", em 21/12; antes na tabela de @arthursilvav", d: "2026-12-21"},
     {c: "SAN", n: "Neymar", p: "M", st: "renovou", pid: 68290, ct: "20271231", f: "Santos (site oficial): renovação até 31/12/2027; ge", d: "2026-12-21"},
     {c: "SAN", n: "Willian Arão", p: "Z", st: "renovou", pid: 210747, ct: "20271231", f: "ge: prorrogação até dezembro de 2027 registrada no BID da CBF em 21/12", d: "2026-12-21"},
-    {c: "BAH", n: "Wagner Leonardo", p: "Z", de: "Grêmio", st: "encaminhada", pid: 671572, f: "Venê Casagrande (X): Bahia acertou com o Grêmio, jogador já comunicado; Tainá Sena: Bahia já pediu os exames", d: "2026-12-21"},
+    {c: "BAH", n: "Wagner Leonardo", p: "Z", de: "Grêmio", st: "encaminhada", pid: 671572, f: "Venê Casagrande (X): Bahia acertou com o Grêmio, jogador já comunicado; Tainá Sena: Bahia já pediu os exames; Rafael Lima, vice de futebol do Grêmio, confirmou a saída para o Bahia em entrevista (Zona Mista)", d: "2026-12-21"},
     {c: "CRB", n: "Riquelme", p: "LE", de: "Vasco", st: "oficial", pid: 643119, f: "CRB (X): lateral de 24 anos, formado no Vasco", d: "2026-12-21"},
     {c: "REM", n: "Alan Empereur", p: "Z", st: "oficial", pid: 169179, f: "Remo (X): apresentado oficialmente em 21/12", d: "2026-12-21"},
     {c: "STC", n: "Renan Henrique", p: "A", de: "Santa Catarina", st: "encaminhada", f: "Gerailton Souza (X): acerto, já treina com o elenco; @arthursilvav (tabela de 21/12); estava emprestado ao Brusque", d: "2026-12-21"},
@@ -151,7 +153,6 @@ window.MERCADO = {
     {c: "OPE", n: "Rodrigo Rodrigues", p: "CA", de: "Cuiabá", st: "oficial", md: "definitivo", pid: 537928, f: "Operário-PR (via Diário dos Campos): pré-contrato", d: "2026-12-08"},
     {c: "JUV", n: "Rezende", p: "V", de: "Qingdao West Coast", st: "encaminhada", f: "Rádio Caxias (já treina com o elenco)", d: "2026-12-15"},
     {c: "JUV", n: "Adriano Amorim", p: "A", de: "Raków", st: "encaminhada", f: "Rádio Caxias (empréstimo; já treina com o elenco)", d: "2026-12-15"},
-    {c: "NOV", n: "Neto Moura", p: "V", de: "Mirassol", st: "encaminhada", pid: 329843, f: "Lucas Rossafa e ge (acordo verbal; Mirassol não renovou)", d: "2026-12-18"},
     {c: "NOV", n: "Eduardo", p: "M", de: "Mirassol", st: "encaminhada", pid: 110078, f: "Lucas Rossafa (fim de contrato no Mirassol)", d: "2026-12-18"},
     {c: "NOV", n: "Yago Felipe", p: "V", de: "Chapecoense", st: "encaminhada", pid: 346935, f: "@arthursilvav", d: "2026-12-15"},
     {c: "BOT", n: "Mateo Peralta", p: "M", de: "Danubio", st: "encaminhada", f: "ge e Venê Casagrande (pré-contrato de 4 anos; o Botafogo tenta a liberação antecipada)", d: "2026-12-16"},
@@ -172,7 +173,6 @@ window.MERCADO = {
     {c: "CRB", n: "Robert", p: "M", de: "Atlético-MG", st: "encaminhada", pid: 1051322, f: "ge (estava emprestado à Chapecoense)", d: "2026-12-11"},
     {c: "CRB", n: "Alejo Cruz", p: "A", de: "Juventud", st: "encaminhada", f: "Esporte Goiano e @arthursilvav", d: "2026-12-15"},
     {c: "CRB", n: "Carlos Hernández", p: "CA", de: "Veraguas United", st: "oficial", f: "CRB (via ge)", d: "2026-12-17"},
-    {c: "CRB", n: "Caio Matheus", p: "A", st: "encaminhada", f: "@arthursilvav", d: "2026-12-15"},
     {c: "CRI", n: "Renato Marques", p: "CA", de: "Mirassol", st: "encaminhada", f: "ge e Lucas Rossafa (em definitivo; estava emprestado ao Coritiba)", d: "2026-12-17"},
     {c: "CRI", n: "Everton", p: "LD", de: "Chapecoense", st: "encaminhada", pid: 856990, f: "SCTodoDia e Venê Casagrande", d: "2026-12-12"},
     {c: "CRI", n: "Gabriel Vasconcelos", p: "G", st: "encaminhada", f: "SCTodoDia", d: "2026-12-12"},
