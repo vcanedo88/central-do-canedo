@@ -159,6 +159,9 @@ h2{font-size:17px;margin:4px 0 10px;color:var(--roxo);font-weight:700}
 .eDest .nomes b{color:var(--txt);font-weight:600}
 .eDest .pior{color:var(--verm)}
 .eComp{margin:0 0 16px}
+#eTabela h2{flex-wrap:wrap}
+.eLink{margin-left:auto;border:1px solid var(--linha);background:#fff;border-radius:999px;padding:5px 12px;font:600 12px Poppins;color:var(--roxo);cursor:pointer;white-space:nowrap}
+.eLink:hover{background:var(--roxoClaro)}
 .eComp table td,.eComp table th{text-align:center}
 .eComp table td.c,.eComp table th.c{text-align:left}
 .eComp th.srtE{cursor:pointer;user-select:none;white-space:nowrap}.eComp th.srtE:hover{color:var(--roxo)}.eComp th.srtE i{font-style:normal;font-size:10px;margin-left:4px;color:var(--roxo)}
@@ -1216,7 +1219,7 @@ function ligaFichas(raiz){
 }
 
 // ---------- mercado ----------
-const M = {vista: 'dia', stat: '', modo: '', tipo: 'tudo', clube: null, serie: null, q: '', ord: 'recentes', mais: new Set()};
+const M = {vista: 'dia', stat: '', modo: '', tipo: 'tudo', clube: null, serie: 'A', q: '', ord: 'recentes', mais: new Set()};
 let ENT_M = null;
 // emprestado que o próprio clube está comprando (oficial ou encaminhada) não "volta" ao dono: o retorno some dos dois lados
 const ficaNoClube = (e, atual) => { const m = MPID[e.id]; return !!m && e.t === 'volta' && !!CL[m.c] && CL[m.c].nome === atual; };
@@ -1300,7 +1303,7 @@ function renderDia(){
 function renderMercado(){
   // dia a dia (padrão) ou por clube
   const dia = M.vista === 'dia';
-  $('#mVista').querySelectorAll('button').forEach(b => { b.classList.toggle('on', b.dataset.v === M.vista); b.onclick = () => { M.vista = b.dataset.v; renderMercado(); }; });
+  $('#mVista').querySelectorAll('button').forEach(b => { b.classList.toggle('on', b.dataset.v === M.vista); b.onclick = () => { M.vista = b.dataset.v; renderMercado(); gravaRota(); }; });
   ['#mResumo', '#mTipo', '#mLeg', '#mLista', '#mNota'].forEach(s => { $(s).style.display = dia ? 'none' : ''; });
   ['#mStatus', '#mSerieF', '#mModo'].forEach(s => { $(s).style.display = dia ? '' : 'none'; });
   $('#mStatus').querySelectorAll('button').forEach(b => { b.classList.toggle('on', M.stat === b.dataset.s); b.onclick = () => { M.stat = b.dataset.s; renderMercado(); }; });
@@ -1494,27 +1497,59 @@ function renderElencos(){
     : c.lista.slice();
   lista = ordena(lista, E.ord, j => ({n: j.n, p: j.p, idade: j.idade, nac: (j.nac || '').split('/')[0], v: j.v, cl: CL[j.clube] ? CL[j.clube].nome : '', ct: j.ct, nota: j.nota, pts: j.pts}), E.dir);
   const linhas = lista.map((j, k) => `<tr><td class="c"><button class="lnome" type="button" data-ficha="ef${k}" aria-expanded="false">${avatar(j)}<span><b>${esc(j.n)}</b>${tagJ(j)}</span></button></td>${largo ? `<td class="c" data-l="Clube">${clubeHTML(CL[j.clube].nome)}</td>` : ''}<td class="c" data-l="Posição">${POSN[j.p] || j.p}</td><td class="ctr" data-l="Idade">${j.idade ?? '–'}</td><td class="ctr" data-l="País">${nacCel(j.nac)}</td><td data-l="Contrato">${ctFmt(j.ct)}</td><td data-l="Valor">${j.v ? '€' + num(j.v/1000, j.v < 1000 ? 2 : 1) + ' mi' : '–'}</td><td data-l="Nota FotMob">${j.nota ? num(j.nota, 2) + (notaInf(j) ? '<small>' + notaInf(j) + '</small>' : '') : '–'}</td></tr><tr class="fl"><td colspan="${largo ? 8 : 7}"><div id="ef${k}" hidden>${fichaHTML(j.id)}</div></td></tr>`).join('');
-  $('#eTabela').innerHTML = `<h2 style="display:flex;align-items:center;gap:8px">${q ? 'Busca em todos os elencos' : sr ? 'Série ' + sr + ': os 20 elencos' : `<img class="esc" src="${escudo(c)}" width="30" height="30" alt="">${esc(c.nome)}`} <span class="miud" style="font-weight:500">${lista.length} jogadores</span></h2>${q ? '' : sr ? comparaSerieHTML(sr) : destaquesHTML(EC)}
+  $('#eTabela').innerHTML = `<h2 style="display:flex;align-items:center;gap:8px">${q ? 'Busca em todos os elencos' : sr ? 'Série ' + sr + ': os 20 elencos' : `<img class="esc" src="${escudo(c)}" width="30" height="30" alt="">${esc(c.nome)}`} <span class="miud" style="font-weight:500">${lista.length} jogadores</span>${q ? '' : `<button class="eLink" id="eLink" type="button" title="${esc(linkDe(rotaElenco()))}">🔗 Link ${sr ? 'da Série ' + sr : 'do elenco'}</button>`}</h2>${q ? '' : sr ? comparaSerieHTML(sr) : destaquesHTML(EC)}
    <table class="tl cel"><thead><tr>${thS('Jogador', 'nome', E, 'c')}${largo ? thS('Clube', 'clube', E, 'c') : ''}${thS('Posição', 'posicao', E, 'c')}${thS('Idade*', 'idade', E, 'ctr')}${thS('Nacionalidade', 'pais', E, 'ctr')}${thS('Contrato', 'ct', E)}${thS('Valor de mercado', 'valor', E)}${thS('Nota FotMob**', 'nota', E)}</tr></thead><tbody>${linhas || `<tr><td colspan="8">Nenhum jogador encontrado.</td></tr>`}</tbody></table>
    <p class="miud">*Idade em 1º/1/2027. **Nota média no Brasileirão de 2026, Série A ou B (ou 2025, se não tem nota em 2026), pelo FotMob; sem nota quando o jogador não atingiu o mínimo de jogos do site. Clique no nome para ver a ficha e no título de uma coluna para ordenar.${!largo && fora.length ? ' Contrato até dez/26 (' + fora.length + '): ainda são do clube até 31/12, mas ficam fora do jogo de trocas até renovarem.' : ''}</p>`;
   ligaFichas($('#eTabela')); ligaOrdem($('#eTabela'), E, '#eOrd', renderElencos);
   $('#eTabela').querySelectorAll('[data-ec]').forEach(b => b.onclick = () => { EC = b.dataset.ec; E.serie = null; renderElencos(); $('#eTabela').scrollIntoView({behavior: 'smooth', block: 'start'}); });
+  const bl = $('#eLink'); if (bl) bl.onclick = () => { const u = linkDe(rotaElenco()); (navigator.clipboard ? navigator.clipboard.writeText(u) : Promise.reject()).then(() => toast('Link do elenco copiado'), () => prompt('Copie o link:', u)); };
+  if (abaAtual() === 'elencos') gravaRota();
   $('#eTabela').querySelectorAll('th[data-ek]').forEach(th => th.onclick = () => { const k = th.dataset.ek; if (EC_ORD.k === k) EC_ORD.dir = -EC_ORD.dir; else { EC_ORD.k = k; EC_ORD.dir = k === 'idade' ? 1 : -1; } renderElencos(); });
 }
 
 // ---------- geral ----------
 function render(){
-  renderLado('a'); renderLado('b'); renderMesa(); atualizaHash();
+  renderLado('a'); renderLado('b'); renderMesa(); if (abaAtual() === 'troca') atualizaHash();
 }
-document.querySelectorAll('.tab').forEach(t => t.onclick = () => {
-  document.querySelectorAll('.tab').forEach(x => x.classList.toggle('on', x === t));
-  document.querySelectorAll('.painel').forEach(p => p.classList.toggle('on', p.id === 'p-' + t.dataset.p));
-  if (t.dataset.p === 'mercado') renderMercado();
-  if (t.dataset.p === 'elencos') renderElencos();
-  if (t.dataset.p === 'livres') renderLivres();
-  if (t.dataset.p === 'ranking') renderRanking();
-  if (t.dataset.p === 'sugestoes') renderSugestoes();
-});
+// ---------- links fixos (#mercado, #elenco/flamengo, #livres...) ----------
+const abaAtual = () => (document.querySelector('.tab.on') || {}).dataset?.p || 'mercado';
+const slugClube = c => semAc(c.nome).replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+const ROTA_ABA = {mercado: 'mercado', livres: 'livres', ranking: 'ranking', como: 'como-funciona', sugestoes: 'sugestoes'};
+const rotaElenco = () => E.serie ? 'elencos/serie-' + E.serie.toLowerCase() : 'elenco/' + slugClube(CL[EC]);
+function rotaAtual(){
+  const a = abaAtual();
+  if (a === 'troca') return null;   // a Troca guarda a troca montada no próprio link (#t=...)
+  if (a === 'elencos') return rotaElenco();
+  if (a === 'mercado' && M.vista === 'clube') return 'mercado/por-clube';
+  return ROTA_ABA[a] || 'mercado';
+}
+function gravaRota(){ const r = rotaAtual(); if (r && location.hash !== '#' + r) history.replaceState(null, '', '#' + r); }
+function linkDe(rota){ return (SITE || location.href.split('#')[0]) + '#' + rota; }
+function abreAba(p){
+  document.querySelectorAll('.tab').forEach(x => x.classList.toggle('on', x.dataset.p === p));
+  document.querySelectorAll('.painel').forEach(x => x.classList.toggle('on', x.id === 'p-' + p));
+  if (p === 'troca') { render(); atualizaHash(); return; }
+  if (p === 'mercado') renderMercado();
+  if (p === 'elencos') renderElencos();
+  if (p === 'livres') renderLivres();
+  if (p === 'ranking') renderRanking();
+  if (p === 'sugestoes') renderSugestoes();
+  gravaRota();
+}
+// lê o link: devolve true se abriu alguma aba
+function abreRota(h){
+  const r = decodeURIComponent(String(h || '').replace(/^#/, '')).toLowerCase();
+  if (!r) return false;
+  if (/^t=/.test(r)) return false;
+  const [a, b] = r.split('/');
+  if (a === 'elenco' && b) { const c = TT.clubes.find(k => slugClube(k) === b || k.cod.toLowerCase() === b); if (c) { EC = c.cod; E.serie = null; E.q = ''; abreAba('elencos'); return true; } }
+  if (a === 'elencos') { E.serie = b === 'serie-b' ? 'B' : b === 'serie-a' ? 'A' : null; abreAba('elencos'); return true; }
+  if (a === 'mercado') { M.vista = b === 'por-clube' ? 'clube' : 'dia'; abreAba('mercado'); return true; }
+  const aba = Object.keys(ROTA_ABA).find(k => ROTA_ABA[k] === a); if (aba) { abreAba(aba); return true; }
+  return false;
+}
+addEventListener('hashchange', () => { if (!/^#t=/.test(location.hash)) abreRota(location.hash); });
+document.querySelectorAll('.tab').forEach(t => t.onclick = () => abreAba(t.dataset.p));
 (() => {   // preços publicados, com a fonte
   const l = Object.values(PRECO).filter(x => J[x.pid]).sort((a, b) => b.v - a.v);
   if (l.length) $('#cPrecos').innerHTML = `<table><tr><th>Preço que substitui o Transfermarkt</th><th>€ mi</th><th>Fonte</th></tr>${l.map(x => `<tr><td>${esc(J[x.pid].n)} <span class="miud">${esc(CL[J[x.pid].clube].nome)}, ${x.t === 'recusada' ? 'proposta recusada' : 'pedida'}</span></td><td>${num(x.v, x.v % 1 ? 1 : 0)}</td><td class="miud">${esc(x.f)}</td></tr>`).join('')}</table>`;
@@ -1523,7 +1558,8 @@ document.querySelectorAll('.dtAtu').forEach(e => e.textContent = TT.atualizado);
 const HASH0 = location.hash;   // link de troca abre direto na aba Troca; o resto abre no Mercado
 leHash();
 render();
-if (/^#t=[A-Z]{3}-\d/.test(HASH0) || /~[A-Z]{3}-\d/.test(HASH0)) document.querySelector('.tab[data-p=troca]').click(); else renderMercado();
+if (/^#t=[A-Z]{3}-\d/.test(HASH0) || /~[A-Z]{3}-\d/.test(HASH0)) abreAba('troca');
+else if (!abreRota(HASH0)) abreAba('mercado');   // link fixo: Mercado > Dia a dia > Série A > oficiais e encaminhadas
 </script>
 </body>
 </html>

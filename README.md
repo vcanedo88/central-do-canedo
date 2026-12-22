@@ -4,6 +4,12 @@ O mercado de 2027 dos 40 clubes das Séries A e B do Brasileirão: quem chega, q
 
 Por [@vcanedo](https://youtube.com/@vcanedo). No ar em https://vcanedo88.github.io/janela-aberta/
 
+## Links fixos
+- Página inicial: https://vcanedo88.github.io/janela-aberta/#mercado (Mercado › Dia a dia › Série A › oficiais e encaminhadas)
+- Mercado por clube: `#mercado/por-clube` · Livres: `#livres` · Ranking: `#ranking` · Como funciona: `#como-funciona` · Sugestões: `#sugestoes`
+- Elenco de um clube: `#elenco/<nome-sem-acento>`, ex.: `#elenco/flamengo`, `#elenco/atletico-mg`, `#elenco/inter-de-limeira`
+- Série inteira: `#elencos/serie-a` e `#elencos/serie-b` · Troca montada: `#t=...` (gerado pela mesa)
+
 ## Fontes
 - Elencos, contratos, valores de mercado e transferências: Transfermarkt.
 - Notas de desempenho: FotMob (dados Opta), Série A 2026 e 2025.
