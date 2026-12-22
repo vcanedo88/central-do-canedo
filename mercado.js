@@ -17,6 +17,9 @@ window.MERCADO = {
     {pid: 749559, n: "Victor Hugo", v: 12, t: "recusada", f: "Jornal Cruzeiro do Sul", d: "2026-12-06"}
   ],
   itens: [
+    {c: "SAN", n: "Neymar", p: "M", st: "renovou", pid: 68290, ct: "20271231", f: "Santos (site oficial): renovação até 31/12/2027; ge", d: "2026-12-21"},
+    {c: "SAN", n: "Willian Arão", p: "Z", st: "renovou", pid: 210747, ct: "20271231", f: "ge: prorrogação até dezembro de 2027 registrada no BID da CBF em 21/12", d: "2026-12-21"},
+    {c: "BAH", n: "Wagner Leonardo", p: "Z", de: "Grêmio", st: "encaminhada", pid: 671572, f: "Venê Casagrande (X): Bahia acertou com o Grêmio, jogador já comunicado; Tainá Sena: Bahia já pediu os exames", d: "2026-12-21"},
     {c: "CRB", n: "Riquelme", p: "LE", de: "Vasco", st: "oficial", pid: 643119, f: "CRB (X): lateral de 24 anos, formado no Vasco", d: "2026-12-21"},
     {c: "REM", n: "Alan Empereur", p: "Z", st: "oficial", pid: 169179, f: "Remo (X): apresentado oficialmente em 21/12", d: "2026-12-21"},
     {c: "STC", n: "Renan Henrique", p: "A", de: "Santa Catarina", st: "encaminhada", f: "Gerailton Souza (X): acerto, já treina com o elenco; @arthursilvav (tabela de 21/12); estava emprestado ao Brusque", d: "2026-12-21"},
@@ -190,7 +193,7 @@ window.MERCADO = {
     {c: "NAU", n: "Kleiton Pego", p: "A", de: "Paysandu", st: "encaminhada", f: "ge (acerto; pertence ao Tombense)", d: "2026-12-17"},
     {c: "NAU", n: "Caio Dantas", p: "CA", de: "Operário-PR", st: "oficial", pid: 628647, ct: "20271130", f: "Náutico (X): pré-contrato até nov/2027", d: "2026-12-18"},
     {c: "NAU", n: "Anderson Jesus", p: "Z", de: "Vila Nova", st: "encaminhada", pid: 539183, f: "Diário de Goiás", d: "2026-12-07"},
-    {c: "NAU", n: "Marco Antônio", p: "V", de: "Vila Nova", st: "encaminhada", pid: 894776, f: "Diário de Goiás (empréstimo)", d: "2026-12-07"},
+    {c: "NAU", n: "Marco Antônio", p: "V", de: "Vila Nova", st: "oficial", pid: 894776, ct: "20271130", f: "Náutico (X): empréstimo do Vila Nova, contrato até novembro de 2027", d: "2026-12-21"},
     {c: "NAU", n: "Enzo Bizzotto", p: "V", de: "Vila Nova", st: "oficial", pid: 1083674, ct: "20271130", f: "Náutico (X e site oficial) e ge: pré-contrato até 30/11/2027", d: "2026-12-21"},
     {c: "ILI", n: "João Carlos", p: "G", de: "Cuiabá", st: "encaminhada", pid: 68408, f: "Rápido no Ar", d: "2026-12-15"},
     {c: "ILI", n: "Alisson", p: "G", de: "Criciúma", st: "encaminhada", pid: 375532, f: "Rápido no Ar", d: "2026-12-15"},
