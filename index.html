@@ -282,7 +282,7 @@ tr.fl td{padding:0 6px;border-bottom:0}
 .tp.livre,.tp.acerto{background:var(--roxoClaro);color:var(--roxo)}
 .tp.emprestimo{background:var(--amareloClaro);color:var(--amarelo)}
 .tp.volta{background:var(--fundo);color:var(--txt2);border:1px solid var(--linha)}
-.tp.fim{background:var(--vermClaro);color:var(--verm)}
+.tp.fim,.tp.saida{background:var(--vermClaro);color:var(--verm)}
 .tp.base{background:var(--verdeClaro);color:#007a33}
 .tp.oficial{background:var(--verdeE);color:#fff}
 .tp.encaminhada{background:var(--amareloClaro);color:var(--amarelo);border:1px dashed var(--amarelo)}
@@ -584,6 +584,19 @@ const contaJ = j => `${j.n}\nEm definitivo: ${num(j.pts)} pts, o maior entre ${j
 const LIMITE_GRINGO = 8;   // estrangeiros relacionados por jogo em 2027 (eram 9)
 const gringos = cod => CL[cod].lista.filter(j => j.gringo && !j.fim).length;
 const flagJ = j => j.gringo && BAND[j.nac.split('/')[0]] ? ` <img class="bandJ" src="bandeiras/${BAND[j.nac.split('/')[0]]}.svg" width="16" height="12" alt="${esc(j.nac.split('/')[0])}" title="${esc(j.nac.split('/')[0])}: ocupa vaga de estrangeiro">` : '';
+// tirados do elenco à mão (mercado.js, fora): somem do elenco e da troca; com destino (para), entram nas saídas do clube
+const FORA = ((window.MERCADO && MERCADO.fora) || []).filter(x => x.pid);
+const FORA_ID = new Set(FORA.map(x => x.pid));
+const FORA_SAI = [];
+(function tiraFora(){
+  const porCod = {}; TT.clubes.forEach(c => porCod[c.cod] = c);
+  FORA.forEach(x => {
+    const c = porCod[x.c]; if (!c) return;
+    const k = c.jog.findIndex(r => r[0] === x.pid); if (k < 0) return;
+    const r = c.jog.splice(k, 1)[0];
+    if (x.para) FORA_SAI.push({c: c.nome, id: x.pid, n: x.n || r[1], p: r[2], o: x.para, t: x.md === 'emprestimo' ? 'emprestimo' : 'saida', f: x.f, d: x.d});
+  });
+})();
 TT.clubes.forEach(c => {
   CL[c.cod] = c;
   c.lista = c.jog.map(r => {
@@ -1077,8 +1090,8 @@ $('#btnShare').onclick = async () => {
 };
 
 // ---------- fichas, escudos e ordenação (Mercado, Livres, Elencos) ----------
-const TIPON = {oficial:'Oficial', encaminhada:'Encaminhada', base:'Base', compra:'Compra', livre:'Sem custo', acerto:'Acerto', emprestimo:'Empréstimo', volta:'Retorno', fim:'Fim de contrato'};
-const PRIO = {oficial:0, compra:1, acerto:2, livre:3, encaminhada:4, emprestimo:5, base:6, volta:7, fim:8};
+const TIPON = {oficial:'Oficial', encaminhada:'Encaminhada', base:'Base', compra:'Compra', livre:'Sem custo', acerto:'Acerto', emprestimo:'Empréstimo', volta:'Retorno', fim:'Fim de contrato', saida:'Saída'};
+const PRIO = {oficial:0, compra:1, acerto:2, livre:3, encaminhada:4, emprestimo:5, base:6, volta:7, fim:8, saida:8};
 const GRUPO_T = t => PRIO[t] <= 4 ? 0 : PRIO[t] <= 6 ? 1 : 2;
 const ORDP = ['GOL','ZAG','LD','LE','VOL','MC','MD','ME','MEI','PD','PE','SA','CA','ATA'];
 const semAc = s => String(s || '').normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase().trim();
@@ -1190,7 +1203,7 @@ function entradasMercado(){
   // junta o Transfermarkt com o acompanhamento diário (oficiais e encaminhadas); o que o Transfermarkt já tem não se repete
   if (ENT_M) return ENT_M;
   const superado = e => { const m = MPID[e.id]; return m && m.st === 'oficial' && CL[m.c] && CL[m.c].nome !== e.c; };
-  const base = TT.entradas.filter(e => !superado(e) && !ficaNoClube(e, e.o)).map(e => Object.assign({}, e));
+  const base = TT.entradas.filter(e => !superado(e) && !ficaNoClube(e, e.o) && !(FORA_ID.has(e.id) && e.t === 'volta')).map(e => Object.assign({}, e));
   MERC.forEach(it => {
     const c = CL[it.c]; if (!c || it.st === 'renovou') return;
     const ja = base.find(e => e.c === c.nome && semAc(e.n) === semAc(it.n));
@@ -1208,7 +1221,7 @@ function semDuplicadas(arr){
 function saidasMercado(){
   const renov = new Set(MERC.filter(it => it.st === 'renovou').map(it => it.pid));
   const s = TT.saidas.filter(e => !(renov.has(e.id) && e.t === 'fim') && !ficaNoClube(e, e.c)).filter(e => { const m = MPID[e.id]; return !(m && m.st === 'oficial' && CL[m.c] && CL[m.c].nome === e.c); }).map(e => { const m = MPID[e.id]; return m && m.st === 'oficial' && e.t === 'fim' && e.o === 'Sem clube' && CL[m.c] ? Object.assign({}, e, {o: CL[m.c].nome}) : e; }).concat(MSAI.map(e => Object.assign({id: (MERC.find(it => it.n === e.n && it.pid) || {}).pid || 0}, e)));
-  return semDuplicadas(s);
+  return semDuplicadas(s.concat(FORA_SAI));
 }
 const dataMov = e => e.d || (TT.datas || {})[e.id] || '';
 function acaoHTML(e){

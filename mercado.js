@@ -7,6 +7,23 @@
 window.MERCADO = {
   atualizado: "22/12/2026",
   fonte: "Clubes, técnicos e tabela de Arthur Silva (@arthursilvav) de 15/12/2026, conferida com o Transfermarkt e a imprensa",
+  // fora: jogadores tirados à mão de um elenco (saíram, foram emprestados ou não fazem parte do grupo) · c: código do clube, pid, n · para (opcional): destino, que entra nas saídas do clube · md: "emprestimo" quando for empréstimo · f: fonte, d: data
+  fora: [
+    {c: "FER", pid: 979154, n: "Léo Wall", f: "Victor Canedo", d: "2026-12-22"},
+    {c: "FER", pid: 1116635, n: "Gadu", f: "Victor Canedo", d: "2026-12-22"},
+    {c: "FER", pid: 1524654, n: "Marcos Vinicius", f: "Victor Canedo", d: "2026-12-22"},
+    {c: "FER", pid: 886688, n: "Edson Lucas", f: "Victor Canedo (encaminhado no Ceará)", d: "2026-12-22"},
+    {c: "FER", pid: 371992, n: "Rhuan", para: "Hercílio Luz", f: "Victor Canedo", d: "2026-12-22"},
+    {c: "FER", pid: 658676, n: "Vinicius Kauê", f: "Victor Canedo", d: "2026-12-22"},
+    {c: "FER", pid: 1430112, n: "Vinicius Silva", f: "Victor Canedo", d: "2026-12-22"},
+    {c: "FER", pid: 1087916, n: "Vinicius Meireles", f: "Victor Canedo", d: "2026-12-22"},
+    {c: "FER", pid: 1361794, n: "Filipi Gabriel", para: "Fortaleza", f: "Victor Canedo", d: "2026-12-22"},
+    {c: "FER", pid: 982551, n: "Allison", para: "Novo Hamburgo", f: "Victor Canedo", d: "2026-12-22"},
+    {c: "FER", pid: 1093870, n: "Victor Silva", para: "Leiria", md: "emprestimo", f: "Victor Canedo", d: "2026-12-22"},
+    {c: "FER", pid: 830981, n: "Luis Henrique", f: "Victor Canedo", d: "2026-12-22"},
+    {c: "FER", pid: 1096516, n: "Pedro Estevam", para: "Marília", md: "emprestimo", f: "Victor Canedo", d: "2026-12-22"},
+    {c: "FER", pid: 834462, n: "David", f: "Victor Canedo (destino a confirmar)", d: "2026-12-22"}
+  ],
   // obs: aviso sobre um jogador (suspensão, lesão longa), mostrado como etiqueta vermelha nos Elencos, na Troca e na ficha · pid, n, tag (texto curto da etiqueta), txt (frase da ficha), f: fonte, d: data · ate (AAAAMMDD, opcional): some depois dessa data
   obs: [
     {pid: 851595, n: "Jefté", tag: "suspenso por doping", txt: "Suspenso por dois anos pelo Tribunal de Justiça Desportiva Antidopagem em 18/12/2026, após exame positivo para furosemida (diurético). Estava afastado desde outubro, período que será descontado da pena. Pode recorrer à Corte Arbitral do Esporte (CAS).", f: "Estadão Conteúdo e Lance", d: "2026-12-18"},
