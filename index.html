@@ -1474,7 +1474,7 @@ function destaquesHTML(cod){
   const x = todosDestaques()[cod], S = 'Série ' + x.sr;
   const tip = l => esc(l.map(j => j.n + (j.ct ? ' (' + ctFmt(j.ct) + ')' : '')).join(', '));
   return `<div class="eDest">
-   <div class="card"><h3>Média de idade</h3><div class="dest">${x.idade != null ? num(x.idade, 1) : '–'}<small> anos</small></div></div>
+   <div class="card" title="Posição na ${S}: 1º = elenco mais jovem, 20º = mais velho"><h3>Média de idade</h3><div class="dest">${x.idade != null ? num(x.idade, 1) : '–'}<small> anos</small></div>${x.idade != null ? `<span class="rk">${x.ri}º da ${S}</span>` : ''}</div>
    <div class="card"><h3>Estrangeiros</h3><div class="dest ${x.gr > LIMITE_GRINGO ? 'pior' : ''}">${x.gr}<small> no elenco</small></div><span class="rk lim">Limite: ${LIMITE_GRINGO} por jogo</span></div>
    <div class="card" title="${esc(x.sub23.map(j => j.n + ' (' + j.idade + ')').join(', '))}"><h3>Brasileiros sub-23</h3><div class="dest">${x.sub23.length}<small> ${x.sub23.length === 1 ? 'jogador' : 'jogadores'}</small></div><span class="rk">${x.rs}º da ${S}</span></div>
    <div class="card" title="${tip(x.ate27)}"><h3>Contrato até dez/27</h3><div class="dest">${x.ate27.length}<small> ${x.ate27.length === 1 ? 'jogador' : 'jogadores'}</small></div></div>
