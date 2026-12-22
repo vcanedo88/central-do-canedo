@@ -150,11 +150,12 @@ h2{font-size:17px;margin:4px 0 10px;color:var(--roxo);font-weight:700}
 @media (max-width:620px){ .rkFim{align-items:flex-start;margin-left:46px} .rkSeta{display:none} .rkSeta + .rkLado{margin-left:46px} }
 
 /* mercado */
-.eDest{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:0 0 14px}
+.eDest{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin:0 0 14px}
 .eDest .card h3{margin-bottom:4px}
 .eDest .dest{font-size:46px;line-height:1.05;margin:2px 0 4px}
 .eDest .dest small{font-size:15px;font-weight:600;color:var(--txt2)}
 .eDest .rk{display:inline-block;font-size:12px;font-weight:700;padding:2px 8px;border-radius:999px;background:var(--roxoClaro);color:var(--roxo);margin-top:6px}
+.eDest .rk.lim{background:var(--fundo);color:var(--txt2);border:1px solid var(--linha)}
 .eDest .nomes{font-size:12px;color:var(--txt2);margin-top:6px;line-height:1.45}
 .eDest .nomes b{color:var(--txt);font-weight:600}
 .eDest .pior{color:var(--verm)}
@@ -168,7 +169,7 @@ h2{font-size:17px;margin:4px 0 10px;color:var(--roxo);font-weight:700}
 .eComp td.pior{color:var(--verm);font-weight:700}
 .eComp .lc{text-align:left;border:0;background:none;padding:0;font:inherit;color:inherit;cursor:pointer;display:inline-flex;align-items:center;gap:6px}
 .eComp .lc:hover span{text-decoration:underline}
-@media (max-width:620px){ .eDest{gap:8px} .eDest .card{padding:10px} .eDest .card h3{font-size:10px;letter-spacing:.3px} .eDest .dest{font-size:32px} .eDest .dest small{display:block;font-size:11.5px;margin-top:2px} .eDest .rk{font-size:10.5px;padding:2px 6px;border-radius:8px} }
+@media (max-width:620px){ .eDest{gap:8px;grid-template-columns:repeat(2,minmax(0,1fr))} .eDest .card{padding:10px} .eDest .card h3{font-size:10px;letter-spacing:.3px} .eDest .dest{font-size:32px} .eDest .dest small{display:block;font-size:11.5px;margin-top:2px} .eDest .rk{font-size:10.5px;padding:2px 6px;border-radius:8px} }
 @media (max-width:620px){ .eComp .tabwrap{overflow-x:auto!important} .eComp table{font-size:12px} .eComp th.srtE{white-space:normal;font-size:11px} .eComp td,.eComp th{padding:5px 3px} .eComp .lc img{display:none} .eComp tr>:nth-child(2){display:none} }
 .resumo{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-bottom:16px}
 .dest{font-size:28px;font-weight:800;color:var(--roxo);line-height:1.05}
@@ -561,11 +562,20 @@ const J = {};            // id -> jogador
 const MERC = (window.MERCADO && MERCADO.itens) || [];
 const POSM = {G:'GOL', Z:'ZAG', LD:'LD', LE:'LE', V:'VOL', M:'MEI', A:'ATA', CA:'CA'};
 const MPID = {};         // pid -> item do mercado (oficial ou encaminhada)
+const RENOV_EMP = {};    // pid -> clube que renovou o empréstimo (o jogador não volta ao dono)
 const MSAI = [];         // saídas que o mercado acrescenta (clube de origem conhecido no site)
 (function aplicaMercado(){
   const porCod = {}; TT.clubes.forEach(c => porCod[c.cod] = c);
   // renovação: atualiza o contrato no elenco e tira o jogador dos Livres (não é movimentação de mercado)
   MERC.filter(it => it.st === 'renovou' && it.pid).forEach(it => {
+    // empréstimo renovado (md "emprestimo" e de = clube dono): o jogador fica no clube que renovou, como emprestado, e não volta ao dono
+    if (it.md === 'emprestimo' && porCod[it.c]) {
+      let orig = null, k = -1;
+      TT.clubes.forEach(c => { const i = c.jog.findIndex(r => r[0] === it.pid); if (i >= 0) { orig = c; k = i; } });
+      RENOV_EMP[it.pid] = it.c;
+      if (orig && orig.cod !== it.c) { const r = orig.jog.splice(k, 1)[0].slice(); r[7] = 'emp'; r[8] = it.de || orig.nome; r[9] = it.ct || ''; porCod[it.c].jog.push(r); }
+      return;
+    }
     TT.clubes.forEach(c => c.jog.forEach(r => { if (r[0] === it.pid) r[5] = it.ct || r[5]; }));
     TT.livres = (TT.livres || []).filter(r => r[0] !== it.pid);
   });
@@ -635,7 +645,7 @@ TT.clubes.forEach(c => {
     const dc = dataDe(ct);
     j.anos = dc ? (dc - REF) / 31557600000 : null;
     Object.assign(j, valorDe(j));
-    if (st === 'emp') j.bloq = 'Emprestado pelo ' + (emp || 'clube de origem') + ' até ' + fmtData(ate) + ': não pode ser negociado por este clube.';
+    if (st === 'emp') j.bloq = 'Emprestado pelo ' + (emp || 'clube de origem') + (ate ? ' até ' + fmtData(ate) : '') + ': não pode ser negociado por este clube.';
     if (dc && dc < REF) j.fim = true;   // contrato acaba em 2026: fora do experimento
     J[id] = j;
     return j;
@@ -1222,7 +1232,7 @@ function ligaFichas(raiz){
 const M = {vista: 'dia', stat: '', modo: '', tipo: 'tudo', clube: null, serie: 'A', q: '', ord: 'recentes', mais: new Set()};
 let ENT_M = null;
 // emprestado que o próprio clube está comprando (oficial ou encaminhada) não "volta" ao dono: o retorno some dos dois lados
-const ficaNoClube = (e, atual) => { const m = MPID[e.id]; return !!m && e.t === 'volta' && !!CL[m.c] && CL[m.c].nome === atual; };
+const ficaNoClube = (e, atual) => { if (e.t === 'volta' && RENOV_EMP[e.id] && CL[RENOV_EMP[e.id]] && CL[RENOV_EMP[e.id]].nome === atual) return true; const m = MPID[e.id]; return !!m && e.t === 'volta' && !!CL[m.c] && CL[m.c].nome === atual; };
 function entradasMercado(){
   // junta o Transfermarkt com o acompanhamento diário (oficiais e encaminhadas); o que o Transfermarkt já tem não se repete
   if (ENT_M) return ENT_M;
@@ -1446,7 +1456,8 @@ function destaquesDe(cod){
   const ids = l.filter(j => j.idade != null);
   const idade = ids.length ? ids.reduce((s, j) => s + j.idade, 0) / ids.length : null;
   const ate27 = l.filter(j => j.ct && j.ct.slice(0, 4) === '2027').sort((a, b) => a.ct.localeCompare(b.ct) || (b.v || 0) - (a.v || 0));
-  return {cod, n: l.length, idade, ate27, gr: l.filter(j => j.gringo).length};
+  const sub23 = l.filter(j => !j.gringo && j.idade != null && j.idade <= 23);
+  return {cod, n: l.length, idade, ate27, gr: l.filter(j => j.gringo).length, sub23};
 }
 let DEST = null;
 function todosDestaques(){
@@ -1456,26 +1467,28 @@ function todosDestaques(){
   pos('i', (a, b) => (a.idade ?? 99) - (b.idade ?? 99));        // 1º = mais jovem
   pos('c', (a, b) => b.ate27.length - a.ate27.length);          // 1º = mais contratos acabando em 2027
   pos('g', (a, b) => b.gr - a.gr);                               // 1º = mais estrangeiros
+  pos('s', (a, b) => b.sub23.length - a.sub23.length);           // 1º = mais brasileiros sub-23
   DEST = {}; d.forEach(x => DEST[x.cod] = x); return DEST;
 }
 function destaquesHTML(cod){
-  const x = todosDestaques()[cod], N = TT.clubes.filter(c => c.serie === x.sr).length, S = 'Série ' + x.sr;
-  const ordI = x.ri <= N / 2 ? x.ri + 'º mais jovem da ' + S : (N + 1 - x.ri) + 'º mais velho da ' + S;
+  const x = todosDestaques()[cod], S = 'Série ' + x.sr;
+  const tip = l => esc(l.map(j => j.n + (j.ct ? ' (' + ctFmt(j.ct) + ')' : '')).join(', '));
   return `<div class="eDest">
-   <div class="card"><h3>Média de idade</h3><div class="dest">${x.idade != null ? num(x.idade, 1) : '–'}<small> anos</small></div><span class="rk">${ordI}</span></div>
-   <div class="card" title="${esc(x.ate27.map(j => j.n + ' (' + ctFmt(j.ct) + ')').join(', '))}"><h3>Contrato até dez/27</h3><div class="dest">${x.ate27.length}<small> ${x.ate27.length === 1 ? 'jogador' : 'jogadores'}</small></div><span class="rk">${x.rc}º da ${S}</span></div>
-   <div class="card"><h3>Estrangeiros</h3><div class="dest ${x.gr > LIMITE_GRINGO ? 'pior' : ''}">${x.gr}<small> no elenco</small></div><span class="rk">${x.rg}º da ${S}</span></div>
+   <div class="card"><h3>Média de idade</h3><div class="dest">${x.idade != null ? num(x.idade, 1) : '–'}<small> anos</small></div></div>
+   <div class="card"><h3>Estrangeiros</h3><div class="dest ${x.gr > LIMITE_GRINGO ? 'pior' : ''}">${x.gr}<small> no elenco</small></div><span class="rk lim">Limite: ${LIMITE_GRINGO} por jogo</span></div>
+   <div class="card" title="${esc(x.sub23.map(j => j.n + ' (' + j.idade + ')').join(', '))}"><h3>Brasileiros sub-23</h3><div class="dest">${x.sub23.length}<small> ${x.sub23.length === 1 ? 'jogador' : 'jogadores'}</small></div><span class="rk">${x.rs}º da ${S}</span></div>
+   <div class="card" title="${tip(x.ate27)}"><h3>Contrato até dez/27</h3><div class="dest">${x.ate27.length}<small> ${x.ate27.length === 1 ? 'jogador' : 'jogadores'}</small></div></div>
   </div>`;
 }
 // comparação dos 20 clubes de uma série
 const EC_ORD = {k: 'idade', dir: 1};
 function comparaSerieHTML(sr){
-  const D = todosDestaques(), v = {idade: x => x.idade ?? 99, ate27: x => x.ate27.length, gr: x => x.gr, n: x => x.n};
+  const D = todosDestaques(), v = {idade: x => x.idade ?? 99, ate27: x => x.ate27.length, gr: x => x.gr, n: x => x.n, s23: x => x.sub23.length};
   const l = TT.clubes.filter(c => c.serie === sr).map(c => D[c.cod]).sort((a, b) => EC_ORD.dir * (v[EC_ORD.k](a) - v[EC_ORD.k](b)) || semAc(CL[a.cod].nome).localeCompare(semAc(CL[b.cod].nome)));
   const th = (rot, k) => `<th class="srtE" data-ek="${k}">${rot}<i>${EC_ORD.k === k ? (EC_ORD.dir > 0 ? '▲' : '▼') : ''}</i></th>`;
-  return `<div class="card eComp"><h3>Série ${sr}: elencos de 2027 lado a lado</h3><div class="tabwrap"><table><thead><tr><th class="c">Clube</th>${th('Jogadores', 'n')}${th('Média de idade', 'idade')}${th('Contrato até dez/27', 'ate27')}${th('Estrangeiros', 'gr')}</tr></thead><tbody>${
-    l.map(x => `<tr><td class="c"><button class="lc" type="button" data-ec="${x.cod}"><img class="esc" src="${escudo(CL[x.cod])}" width="20" height="20" alt=""><span>${esc(CL[x.cod].nome)}</span></button></td><td>${x.n}</td><td>${x.idade != null ? num(x.idade, 1) : '–'}</td><td>${x.ate27.length}</td><td class="${x.gr > LIMITE_GRINGO ? 'pior' : ''}">${x.gr}</td></tr>`).join('')
-  }</tbody></table></div><p class="miud">Sem quem tem contrato até dez/26. Idade em 1º/1/2027. Contrato não divulgado no Transfermarkt não entra na coluna de dez/27. Em 2027, só ${LIMITE_GRINGO} estrangeiros podem ser relacionados por jogo. Clique no clube para abrir o elenco e no título de uma coluna para ordenar.</p></div>`;
+  return `<div class="card eComp"><h3>Série ${sr}: elencos de 2027 lado a lado</h3><div class="tabwrap"><table><thead><tr><th class="c">Clube</th>${th('Jogadores', 'n')}${th('Média de idade', 'idade')}${th('Estrangeiros', 'gr')}${th('Brasileiros sub-23', 's23')}${th('Contrato até dez/27', 'ate27')}</tr></thead><tbody>${
+    l.map(x => `<tr><td class="c"><button class="lc" type="button" data-ec="${x.cod}"><img class="esc" src="${escudo(CL[x.cod])}" width="20" height="20" alt=""><span>${esc(CL[x.cod].nome)}</span></button></td><td>${x.n}</td><td>${x.idade != null ? num(x.idade, 1) : '–'}</td><td class="${x.gr > LIMITE_GRINGO ? 'pior' : ''}">${x.gr}</td><td>${x.sub23.length}</td><td>${x.ate27.length}</td></tr>`).join('')
+  }</tbody></table></div><p class="miud">Sem quem tem contrato até dez/26. Idade em 1º/1/2027. Sub-23: brasileiros com até 23 anos em 1º/1/2027. Contrato não divulgado no Transfermarkt não entra na coluna de dez/27. Em 2027, só ${LIMITE_GRINGO} estrangeiros podem ser relacionados por jogo. Clique no clube para abrir o elenco e no título de uma coluna para ordenar.</p></div>`;
 }
 function renderElencos(){
   barraClubes($('#eClubes'), {sel: E.serie ? null : EC, serie: E.serie, onSerie: s => { E.serie = s; renderElencos(); }, onClube: c => { EC = c; E.serie = null; renderElencos(); }});

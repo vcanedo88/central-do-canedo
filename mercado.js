@@ -1,5 +1,5 @@
 // Contratações acompanhadas além do Transfermarkt. Atualizado à mão ou pela tarefa diária.
-// st: "oficial" (anunciada pelo clube), "encaminhada" (acerto noticiado, ainda sem anúncio oficial) ou "renovou" (renovação anunciada; c = clube, ct = novo fim de contrato AAAAMMDD)
+// st: "oficial" (anunciada pelo clube), "encaminhada" (acerto noticiado, ainda sem anúncio oficial) ou "renovou" (renovação anunciada; c = clube, ct = novo fim de contrato AAAAMMDD; empréstimo renovado: md "emprestimo" e de = clube dono, e o jogador fica no clube c em vez de voltar)
 // c: código do clube que contrata · n: jogador · p: posição (G, Z, LD, LE, V, M, A, CA) · de: clube de origem (se conhecido)
 // pid: id do Transfermarkt quando o jogador já está nos elencos do site; numa contratação oficial, ele muda de clube no jogo de trocas
 // ct: fim do contrato novo (AAAAMMDD), quando divulgado · f: fonte · d: data da informação (AAAA-MM-DD)
@@ -34,6 +34,7 @@ window.MERCADO = {
   ],
   // obs: aviso sobre um jogador (suspensão, lesão longa), mostrado como etiqueta vermelha nos Elencos, na Troca e na ficha · pid, n, tag (texto curto da etiqueta), txt (frase da ficha), f: fonte, d: data · ate (AAAAMMDD, opcional): some depois dessa data
   obs: [
+    {pid: 480686, n: "Gabriel Fuentes", tag: "em recuperação", txt: "Operado no joelho em setembro de 2026, com recuperação mínima de nove meses. Como a lesão passa do fim do empréstimo, o Fortaleza não pode devolvê-lo ao Fluminense e renova o vínculo por força de contrato até ele ficar apto.", f: "ge (via Transferfeed)", d: "2026-12-21"},
     {pid: 851595, n: "Jefté", tag: "suspenso por doping", txt: "Suspenso por dois anos pelo Tribunal de Justiça Desportiva Antidopagem em 18/12/2026, após exame positivo para furosemida (diurético). Estava afastado desde outubro, período que será descontado da pena. Pode recorrer à Corte Arbitral do Esporte (CAS).", f: "Estadão Conteúdo e Lance", d: "2026-12-18"},
     {pid: 102017, n: "Jorginho", tag: "suspenso por doping", txt: "Suspenso por quatro meses pela Conmebol em 16/12/2026, após exame positivo para um diurético antes da semifinal da Libertadores. A pena vale para todas as competições e o tira do começo de 2027.", f: "Conmebol, via Estadão Conteúdo e SBT News", d: "2026-12-16"}
   ],
@@ -48,6 +49,7 @@ window.MERCADO = {
     {pid: 749559, n: "Victor Hugo", v: 12, t: "recusada", f: "Jornal Cruzeiro do Sul", d: "2026-12-06"}
   ],
   itens: [
+    {c: "FOR", n: "Gabriel Fuentes", p: "LE", de: "Fluminense", st: "renovou", md: "emprestimo", pid: 480686, f: "ge (via Transferfeed): empréstimo prorrogado por força de contrato até ele se recuperar da cirurgia no joelho; só volta a jogar em 2027", d: "2026-12-21"},
     {c: "VIL", n: "Renan Peixoto", p: "CA", de: "Athletico-PR", st: "encaminhada", md: "emprestimo", pid: 883623, f: "Venê Casagrande (X, 22/12): tudo apalavrado, empréstimo; Enzo Gabriel e Rayner, da base do Vila, vão para o Athletico; ge PR: Athletico encaminha o empréstimo", d: "2026-12-22"},
     {c: "STC", n: "João Vitor", p: "V", de: "Londrina", st: "encaminhada", f: "Gerailton Souza (X, 22/12): Santa Cruz acertou com o volante de 28 anos, que já está no Recife; em 2026 jogou pelo Londrina", d: "2026-12-22"},
     {c: "REM", n: "Felipe Amaral", p: "V", st: "encaminhada", f: "@arthursilvav (tabela de 22/12)", d: "2026-12-22"},
