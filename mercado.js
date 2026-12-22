@@ -4,25 +4,33 @@
 // pid: id do Transfermarkt quando o jogador já está nos elencos do site; numa contratação oficial, ele muda de clube no jogo de trocas
 // ct: fim do contrato novo (AAAAMMDD), quando divulgado · f: fonte · d: data da informação (AAAA-MM-DD)
 // md: modalidade da contratação, "emprestimo" ou "definitivo" (pré-contrato e jogador livre contam como definitivo); deixe sem md quando a fonte não disser
+// FONTES NO X PARA AS RONDAS (só leitura; perfis conferidos em 22/12/2026, a maioria seguida pelo @vcanedo). Em cada ronda, além dos portais:
+// 1) Abra a busca "Mais recentes" do X com os nomes dos clubes + acertou/encaminhado/reforço/anuncia e leia os perfis abaixo.
+// 2) Gerais e mercado: @venecasagrande @andrehernan @jorgenicola @cahemota @arthursilvav (tabela) · América do Sul: @CLMerlo @AdrianoSavalli @GerGarciaGrova
+// 3) Por clube: Inter @LucasCollar · Cruzeiro @samuelvenancio @Gui_alvesc · Atlético-MG @izabelabaetta @Andre_Frehse · Corinthians @FabioLazaro_ @yago_ruda
+//    Fluminense @lucasvdsribeiro @disarlli @jscmaldonado · Palmeiras @latiflavio @Infos_palestra · Vasco @joaoguerrac @brunomurito
+//    Botafogo @soyyleticia @jotapfragoso @verasthiago · São Paulo @OGabrielSa · Santos @livia_camillo_ · Flamengo @venecasagrande
+//    Interior de SP, Paraná e Série B (Operário, Juventude, Cuiabá, Criciúma, Novorizontino, Mirassol) @lucas_rossafa · Pernambuco (Santa Cruz, Sport, Náutico) @jornalistagera
+//    Remo e Pará @Cf27Magno · Chapecoense @NKichel · e os perfis oficiais dos 40 clubes.
+// 4) Clube sem setorista na lista: ache no X o repórter do ge, da rádio ou do jornal local que deu a notícia, confira a bio (jornalista/repórter) e anote o @ no resumo para entrar aqui.
+// 5) Conta de torcedor, página de "setorista" sem nome ou perfil de fofoca não vale como fonte sozinha: precisa de veículo ou jornalista identificado.
 window.MERCADO = {
   atualizado: "22/12/2026",
   fonte: "Clubes, técnicos e tabela de Arthur Silva (@arthursilvav) de 15/12/2026, conferida com o Transfermarkt e a imprensa",
   // fora: jogadores tirados à mão de um elenco (saíram, foram emprestados ou não fazem parte do grupo) · c: código do clube, pid, n · para (opcional): destino, que entra nas saídas do clube · md: "emprestimo" quando for empréstimo · f: fonte, d: data
   fora: [
-    {c: "FER", pid: 979154, n: "Léo Wall", f: "Victor Canedo", d: "2026-12-22"},
+    {c: "FER", pid: 979154, n: "Léo Wall", para: "Hercílio Luz", f: "Victor Canedo; CBF (cadastro de atletas) aponta o Hercílio Luz como clube atual", d: "2026-12-22"},
     {c: "FER", pid: 1116635, n: "Gadu", f: "Victor Canedo", d: "2026-12-22"},
     {c: "FER", pid: 1524654, n: "Marcos Vinicius", f: "Victor Canedo", d: "2026-12-22"},
     {c: "FER", pid: 886688, n: "Edson Lucas", f: "Victor Canedo (encaminhado no Ceará)", d: "2026-12-22"},
-    {c: "FER", pid: 371992, n: "Rhuan", para: "Hercílio Luz", f: "Victor Canedo", d: "2026-12-22"},
+    {c: "FER", pid: 371992, n: "Rhuan", f: "Victor Canedo; contrato terminou em 30/10/2026 (Flashscore); destino não confirmado", d: "2026-12-22"},
     {c: "FER", pid: 658676, n: "Vinicius Kauê", f: "Victor Canedo", d: "2026-12-22"},
     {c: "FER", pid: 1430112, n: "Vinicius Silva", f: "Victor Canedo", d: "2026-12-22"},
     {c: "FER", pid: 1087916, n: "Vinicius Meireles", f: "Victor Canedo", d: "2026-12-22"},
-    {c: "FER", pid: 1361794, n: "Filipi Gabriel", para: "Fortaleza", f: "Victor Canedo", d: "2026-12-22"},
-    {c: "FER", pid: 982551, n: "Allison", para: "Novo Hamburgo", f: "Victor Canedo", d: "2026-12-22"},
-    {c: "FER", pid: 1093870, n: "Victor Silva", para: "Leiria", md: "emprestimo", f: "Victor Canedo", d: "2026-12-22"},
-    {c: "FER", pid: 830981, n: "Luis Henrique", f: "Victor Canedo", d: "2026-12-22"},
-    {c: "FER", pid: 1096516, n: "Pedro Estevam", para: "Marília", md: "emprestimo", f: "Victor Canedo", d: "2026-12-22"},
-    {c: "FER", pid: 834462, n: "David", f: "Victor Canedo (destino a confirmar)", d: "2026-12-22"}
+    {c: "FER", pid: 1361794, n: "Filipi Gabriel", para: "Fortaleza", f: "Victor Canedo; Soccerway registra a ida para o sub-20 do Fortaleza em 01/07/2026", d: "2026-12-22"},
+    {c: "FER", pid: 1093870, n: "Victor Silva", f: "Victor Canedo; o empréstimo ao Leiria registrado terminou em 30/06/2026, novo empréstimo não confirmado", d: "2026-12-22"},
+    {c: "FER", pid: 830981, n: "Luis Henrique", para: "Sousa", f: "Victor Canedo; Soccerway registra a ida em definitivo para o Sousa em 01/01/2026", d: "2026-12-22"},
+    {c: "FER", pid: 1096516, n: "Pedro Estevam", f: "Victor Canedo; empréstimo ao Marília não confirmado", d: "2026-12-22"}
   ],
   // obs: aviso sobre um jogador (suspensão, lesão longa), mostrado como etiqueta vermelha nos Elencos, na Troca e na ficha · pid, n, tag (texto curto da etiqueta), txt (frase da ficha), f: fonte, d: data · ate (AAAAMMDD, opcional): some depois dessa data
   obs: [

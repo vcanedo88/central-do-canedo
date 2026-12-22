@@ -193,7 +193,10 @@ h2{font-size:17px;margin:4px 0 10px;color:var(--roxo);font-weight:700}
 .tSerie.b{background:#ecebef;color:var(--txt2)}
 .tp.definitivo{background:var(--verdeClaro);color:#007a33}
 .tp.nd{background:#f3f1f6;color:var(--cinza)}
-.dTipo{display:flex;align-items:center;gap:6px}
+.dTipo{display:flex;align-items:center;gap:5px;flex-wrap:wrap}
+.drow.enc{background:#fffdf6}
+.drow.enc:hover,.drow.enc.aberto{background:var(--fundo)}
+.diaTopo .nOf{color:var(--verdeE)}.diaTopo .nEn{color:var(--amarelo)}
 .drow>:nth-child(5){text-align:center}
 @media (max-width:1100px){ .drow{grid-template-columns:36px minmax(0,1fr) minmax(0,1.2fr) 120px 64px 150px;justify-content:stretch;gap:10px} }
 .diaH span{white-space:nowrap}
@@ -386,6 +389,7 @@ th.srt i{font-style:normal;font-size:10px;margin-left:4px;color:var(--roxo)}
     <button data-t="saidas">Saídas</button>
    </div>
    <div class="seg" id="mSerieF" aria-label="Série"><button data-s="">Todas</button><button data-s="A">Série A</button><button data-s="B">Série B</button></div>
+   <div class="seg" id="mStatus" aria-label="Situação"><button data-s="">Oficiais e encaminhadas</button><button data-s="oficial">Só oficiais</button><button data-s="encaminhada">Só encaminhadas</button></div>
    <div class="seg" id="mModo" aria-label="Tipo de contratação"><button data-m="">Todos os tipos</button><button data-m="definitivo">Definitivo</button><button data-m="emprestimo">Empréstimo</button></div>
    <div class="ferr" id="mFerr"></div>
    <div class="escs" id="mClubes"></div>
@@ -1195,7 +1199,7 @@ function ligaFichas(raiz){
 }
 
 // ---------- mercado ----------
-const M = {vista: 'dia', modo: '', tipo: 'tudo', clube: null, serie: null, q: '', ord: 'recentes', mais: new Set()};
+const M = {vista: 'dia', stat: '', modo: '', tipo: 'tudo', clube: null, serie: null, q: '', ord: 'recentes', mais: new Set()};
 let ENT_M = null;
 // emprestado que o próprio clube está comprando (oficial ou encaminhada) não "volta" ao dono: o retorno some dos dois lados
 const ficaNoClube = (e, atual) => { const m = MPID[e.id]; return !!m && e.t === 'volta' && !!CL[m.c] && CL[m.c].nome === atual; };
@@ -1243,9 +1247,10 @@ function rotuloDia(iso){
 const modalDe = it => it.md || (!it.de || /^sem clube$/i.test(it.de) ? 'definitivo' : '');
 function renderDia(){
   const box = $('#mDiaV'), q = semAc(M.q);
-  const todos = MERC.filter(it => it.st === 'oficial' && it.d && CL[it.c]);
+  const todos = MERC.filter(it => (it.st === 'oficial' || it.st === 'encaminhada') && it.d && CL[it.c]);
   const lista = todos.map((it, i) => ({it, i})).filter(({it}) => {
     if (q && !semAc(it.n).includes(q)) return false;
+    if (M.stat && it.st !== M.stat) return false;
     if (M.modo && modalDe(it) !== M.modo) return false;
     if (M.clube) return it.c === M.clube || semAc(it.de) === semAc(CL[M.clube].nome);
     if (M.serie) return CL[it.c].serie === M.serie;
@@ -1259,16 +1264,19 @@ function renderDia(){
   const modal = modalDe;
   const linha = it => {
     const md = modal(it), fid = 'df' + (seq++), id = it.pid || 0, ct = it.ct ? 'contrato até ' + ctFmt(it.ct) : '', idade = infoJog(id, {i: it.i}).idade;
-    return `<button class="drow" type="button" data-ficha="${fid}" aria-expanded="false">${avatar({id, n: it.n})}<span class="mn"><b>${esc(it.n)}</b>${posAbr({id, n: it.n, p: POSM[it.p] || it.p})}${idade ? `<small>${idade} anos</small>` : ''}</span>
+    const enc = it.st === 'encaminhada', stTag = enc ? '<span class="tp encaminhada" title="Acerto noticiado pela imprensa, ainda sem anúncio do clube">Encaminhada</span>' : '<span class="tp oficial">Oficial</span>';
+    return `<button class="drow${enc ? ' enc' : ''}" type="button" data-ficha="${fid}" aria-expanded="false">${avatar({id, n: it.n})}<span class="mn"><b>${esc(it.n)}</b>${posAbr({id, n: it.n, p: POSM[it.p] || it.p})}${idade ? `<small>${idade} anos</small>` : ''}</span>
       <span class="dRota">${it.de ? clubeHTML(it.de) : '<span>sem clube</span>'}<i>→</i><span class="para">${clubeHTML(CL[it.c].nome, 22)}</span></span>
       <span class="dCtC">${ct}</span>
       <span><span class="tSerie${CL[it.c].serie === 'B' ? ' b' : ''}">Série ${CL[it.c].serie}</span></span>
-      <span class="dTipo">${md === 'emprestimo' ? '<span class="tp emprestimo">Empréstimo</span>' : md === 'definitivo' ? '<span class="tp definitivo">Definitivo</span>' : '<span class="tp nd" title="O anúncio não diz se é empréstimo ou definitivo">Não divulgado</span>'}${it.x ? `<span class="tp compra">${esc(euro(it.x))}</span>` : ''}</span></button>
-      <div id="${fid}" hidden>${fichaHTML(id, {n: it.n, p: POSM[it.p] || it.p}).replace('<div class="fFonte">', `<div class="fFonte">Anúncio: ${esc(it.f || CL[it.c].nome)}${ct ? ' · ' + ct : ''}</div><div class="fFonte">`)}</div>`;
+      <span class="dTipo">${stTag}${md === 'emprestimo' ? '<span class="tp emprestimo">Empréstimo</span>' : md === 'definitivo' ? '<span class="tp definitivo">Definitivo</span>' : '<span class="tp nd" title="O anúncio não diz se é empréstimo ou definitivo">Não divulgado</span>'}${it.x ? `<span class="tp compra">${esc(euro(it.x))}</span>` : ''}</span></button>
+      <div id="${fid}" hidden>${fichaHTML(id, {n: it.n, p: POSM[it.p] || it.p}).replace('<div class="fFonte">', `<div class="fFonte">${enc ? 'Fonte' : 'Anúncio'}: ${esc(it.f || CL[it.c].nome)}${ct ? ' · ' + ct : ''}</div><div class="fFonte">`)}</div>`;
   };
-  box.innerHTML = `<div class="diaTopo"><b>${lista.length} ${lista.length === 1 ? 'contratação oficial' : 'contratações oficiais'}${escopo}</b><span class="miud">anunciadas pelos clubes desde ${ini !== '9999' ? fmtData(ini.replace(/-/g, '')).slice(0, 5) : ''}, da mais recente para a mais antiga. Encaminhadas, retornos e saídas ficam em "Por clube".</span>${lista.length ? `<span class="miud">${lista.filter(x => modal(x.it) === 'definitivo').length} em definitivo · ${lista.filter(x => modal(x.it) === 'emprestimo').length} por empréstimo · ${lista.filter(x => !modal(x.it)).length} sem modalidade divulgada</span>` : ''}</div>`
-    + (dias.length ? dias.map(g => `<div class="card diaBloco"><div class="diaH">${g.d === isoHoje() ? '<span class="hoje">hoje</span>' : g.d === isoHoje(1) ? '<span class="hoje" style="background:var(--roxo2)">ontem</span>' : ''}<b>${rotuloDia(g.d)}</b><span>${g.itens.length} ${g.itens.length === 1 ? 'anúncio' : 'anúncios'}</span></div>${g.itens.map(linha).join('')}</div>`).join('')
-      : `<div class="nada">${q ? 'Nenhuma contratação oficial com esse nome.' : 'Nenhuma contratação oficial nesse filtro ainda.'}</div>`);
+  const nOf = lista.filter(x => x.it.st === 'oficial').length, nEn = lista.length - nOf;
+  const titulo = M.stat === 'oficial' ? (nOf === 1 ? 'contratação oficial' : 'contratações oficiais') : M.stat === 'encaminhada' ? (nEn === 1 ? 'negociação encaminhada' : 'negociações encaminhadas') : (lista.length === 1 ? 'negociação' : 'negociações');
+  box.innerHTML = `<div class="diaTopo"><b>${lista.length} ${titulo}${escopo}</b>${!M.stat && lista.length ? `<span class="miud"><b class="nOf">${nOf}</b> ${nOf === 1 ? 'oficial' : 'oficiais'} · <b class="nEn">${nEn}</b> ${nEn === 1 ? 'encaminhada' : 'encaminhadas'}</span>` : ''}<span class="miud">desde ${ini !== '9999' ? fmtData(ini.replace(/-/g, '')).slice(0, 5) : ''}, da mais recente para a mais antiga. Oficial: anunciada pelo clube. Encaminhada: acerto noticiado pela imprensa, ainda sem anúncio (pode não se confirmar). Retornos e saídas ficam em "Por clube".</span>${lista.length ? `<span class="miud">${lista.filter(x => modal(x.it) === 'definitivo').length} em definitivo · ${lista.filter(x => modal(x.it) === 'emprestimo').length} por empréstimo · ${lista.filter(x => !modal(x.it)).length} sem modalidade divulgada</span>` : ''}</div>`
+    + (dias.length ? dias.map(g => `<div class="card diaBloco"><div class="diaH">${g.d === isoHoje() ? '<span class="hoje">hoje</span>' : g.d === isoHoje(1) ? '<span class="hoje" style="background:var(--roxo2)">ontem</span>' : ''}<b>${rotuloDia(g.d)}</b><span>${g.itens.length} ${g.itens.length === 1 ? 'novidade' : 'novidades'}</span></div>${g.itens.map(linha).join('')}</div>`).join('')
+      : `<div class="nada">${q ? 'Nenhuma negociação com esse nome.' : 'Nenhuma negociação nesse filtro ainda.'}</div>`);
   ligaFichas(box);
 }
 
@@ -1277,7 +1285,8 @@ function renderMercado(){
   const dia = M.vista === 'dia';
   $('#mVista').querySelectorAll('button').forEach(b => { b.classList.toggle('on', b.dataset.v === M.vista); b.onclick = () => { M.vista = b.dataset.v; renderMercado(); }; });
   ['#mResumo', '#mTipo', '#mLeg', '#mLista', '#mNota'].forEach(s => { $(s).style.display = dia ? 'none' : ''; });
-  ['#mSerieF', '#mModo'].forEach(s => { $(s).style.display = dia ? '' : 'none'; });
+  ['#mStatus', '#mSerieF', '#mModo'].forEach(s => { $(s).style.display = dia ? '' : 'none'; });
+  $('#mStatus').querySelectorAll('button').forEach(b => { b.classList.toggle('on', M.stat === b.dataset.s); b.onclick = () => { M.stat = b.dataset.s; renderMercado(); }; });
   // filtro de série (o mesmo dos botões "Série A" e "Série B" da barra de escudos) e de tipo
   $('#mSerieF').querySelectorAll('button').forEach(b => { b.classList.toggle('on', !M.clube && (M.serie || '') === b.dataset.s); b.onclick = () => { M.serie = b.dataset.s || null; M.clube = null; renderMercado(); }; });
   $('#mModo').querySelectorAll('button').forEach(b => { b.classList.toggle('on', M.modo === b.dataset.m); b.onclick = () => { M.modo = b.dataset.m; renderMercado(); }; });
