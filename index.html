@@ -371,6 +371,8 @@ th.srt i{font-style:normal;font-size:10px;margin-left:4px;color:var(--roxo)}
     <button data-t="voltas">Retornos</button>
     <button data-t="saidas">Saídas</button>
    </div>
+   <div class="seg" id="mSerieF" aria-label="Série"><button data-s="">Todas</button><button data-s="A">Série A</button><button data-s="B">Série B</button></div>
+   <div class="seg" id="mModo" aria-label="Tipo de contratação"><button data-m="">Todos os tipos</button><button data-m="definitivo">Definitivo</button><button data-m="emprestimo">Empréstimo</button></div>
    <div class="ferr" id="mFerr"></div>
    <div class="escs" id="mClubes"></div>
   </div>
@@ -1160,7 +1162,7 @@ function ligaFichas(raiz){
 }
 
 // ---------- mercado ----------
-const M = {vista: 'dia', tipo: 'tudo', clube: null, serie: null, q: '', ord: 'recentes', mais: new Set()};
+const M = {vista: 'dia', modo: '', tipo: 'tudo', clube: null, serie: null, q: '', ord: 'recentes', mais: new Set()};
 let ENT_M = null;
 // emprestado que o próprio clube está comprando (oficial ou encaminhada) não "volta" ao dono: o retorno some dos dois lados
 const ficaNoClube = (e, atual) => { const m = MPID[e.id]; return !!m && e.t === 'volta' && !!CL[m.c] && CL[m.c].nome === atual; };
@@ -1200,11 +1202,14 @@ function rotuloDia(iso){
   const [a, m, d] = iso.split('-').map(Number), dt = new Date(a, m - 1, d);
   return DIASEM[dt.getDay()] + ', ' + d + ' de ' + MESESL[m - 1];
 }
+// quem chega sem clube só pode chegar em definitivo
+const modalDe = it => it.md || (!it.de || /^sem clube$/i.test(it.de) ? 'definitivo' : '');
 function renderDia(){
   const box = $('#mDiaV'), q = semAc(M.q);
   const todos = MERC.filter(it => it.st === 'oficial' && it.d && CL[it.c]);
   const lista = todos.map((it, i) => ({it, i})).filter(({it}) => {
     if (q && !semAc(it.n).includes(q)) return false;
+    if (M.modo && modalDe(it) !== M.modo) return false;
     if (M.clube) return it.c === M.clube || semAc(it.de) === semAc(CL[M.clube].nome);
     if (M.serie) return CL[it.c].serie === M.serie;
     return true;
@@ -1212,10 +1217,9 @@ function renderDia(){
   const dias = [];
   lista.forEach(({it}) => { const u = dias[dias.length - 1]; if (u && u.d === it.d) u.itens.push(it); else dias.push({d: it.d, itens: [it]}); });
   const ini = todos.reduce((m, it) => it.d < m ? it.d : m, '9999');
-  const escopo = M.clube ? ' envolvendo o ' + esc(CL[M.clube].nome) : M.serie ? ' na Série ' + M.serie : '';
+  const escopo = (M.modo === 'definitivo' ? ' em definitivo' : M.modo === 'emprestimo' ? ' por empréstimo' : '') + (M.clube ? ' envolvendo o ' + esc(CL[M.clube].nome) : M.serie ? ' na Série ' + M.serie : '');
   let seq = 0;
-  // quem chega sem clube só pode chegar em definitivo
-  const modal = it => it.md || (!it.de || /^sem clube$/i.test(it.de) ? 'definitivo' : '');
+  const modal = modalDe;
   const linha = it => {
     const md = modal(it), fid = 'df' + (seq++), id = it.pid || 0, ct = it.ct ? 'contrato até ' + ctFmt(it.ct) : '';
     return `<button class="drow" type="button" data-ficha="${fid}" aria-expanded="false">${avatar({id, n: it.n})}<span><span class="mn"><b>${esc(it.n)}</b>${posAbr({id, n: it.n, p: POSM[it.p] || it.p})}</span>${ct ? `<span class="dCt">${ct}</span>` : ''}</span>
@@ -1235,6 +1239,10 @@ function renderMercado(){
   const dia = M.vista === 'dia';
   $('#mVista').querySelectorAll('button').forEach(b => { b.classList.toggle('on', b.dataset.v === M.vista); b.onclick = () => { M.vista = b.dataset.v; renderMercado(); }; });
   ['#mResumo', '#mTipo', '#mLeg', '#mLista', '#mNota'].forEach(s => { $(s).style.display = dia ? 'none' : ''; });
+  ['#mSerieF', '#mModo'].forEach(s => { $(s).style.display = dia ? '' : 'none'; });
+  // filtro de série (o mesmo dos botões "Série A" e "Série B" da barra de escudos) e de tipo
+  $('#mSerieF').querySelectorAll('button').forEach(b => { b.classList.toggle('on', !M.clube && (M.serie || '') === b.dataset.s); b.onclick = () => { M.serie = b.dataset.s || null; M.clube = null; renderMercado(); }; });
+  $('#mModo').querySelectorAll('button').forEach(b => { b.classList.toggle('on', M.modo === b.dataset.m); b.onclick = () => { M.modo = b.dataset.m; renderMercado(); }; });
   $('#mDiaV').style.display = dia ? '' : 'none';
   // os números do resumo seguem o filtro de clube ou de série
   const noEscopo = nome => { const c = TT.clubes.find(k => k.nome === nome); return c && (!M.clube || c.cod === M.clube) && (!M.serie || c.serie === M.serie); };
