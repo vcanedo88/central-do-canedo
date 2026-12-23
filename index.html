@@ -1399,9 +1399,11 @@ const modalDe = it => it.md || (!it.de || /^sem clube$/i.test(it.de) ? 'definiti
 const COD_NOME = {}; TT.clubes.forEach(c => COD_NOME[semAc(c.nome)] = c.cod); COD_NOME['vasco da gama'] = COD_NOME['vasco'];
 const cod40 = nome => COD_NOME[semAc(nome)] || null;
 // saídas que só existem como saída: vendas para fora dos 40 (VENDAS) e saídas tiradas à mão (fora: rescisão, fim de contrato, empréstimo para fora)
+const INICIO_JANELA = '2026-11-15';   // começo do mercado de 2027 no Por data
 function saidasSoSaida(){
   const l = VENDAS.slice();
-  ((window.MERCADO && MERCADO.fora) || []).filter(x => x.pid && CL[x.c] && (x.para || x.fim) && x.d).forEach(x => {
+  // saídas anteriores à janela de 2027 (elenco desatualizado no Transfermarkt) só saem do elenco: não entram no Por data
+  ((window.MERCADO && MERCADO.fora) || []).filter(x => x.pid && CL[x.c] && (x.para || x.fim) && x.d && x.d >= INICIO_JANELA).forEach(x => {
     const r = FORA_R[x.pid] || [];
     l.push({c: x.c, pid: x.pid, n: x.n || r[1] || '', p: r[2], de: CL[x.c].nome, vai: x.para || 'Sem clube', st: 'oficial', md: x.para ? x.md : '', fim: !x.para, f: x.f, d: x.d});
   });
