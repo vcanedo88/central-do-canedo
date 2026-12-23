@@ -1,11 +1,11 @@
-# Janela Aberta
+# Central do Canedo
 
 O mercado de 2027 dos 40 clubes das Séries A e B do Brasileirão: quem chega, quem sai, quem está livre, os elencos e um jogo de trocas entre os clubes com a balança do Canedo.
 
-Por [@vcanedo](https://youtube.com/@vcanedo). No ar em https://vcanedo88.github.io/janela-aberta/
+Por [@vcanedo](https://youtube.com/@vcanedo). No ar em https://vcanedo88.github.io/central-do-canedo/
 
 ## Links fixos
-- Página inicial: https://vcanedo88.github.io/janela-aberta/#mercado (Mercado › Dia a dia › Série A › oficiais e encaminhadas)
+- Página inicial: https://vcanedo88.github.io/central-do-canedo/#mercado (Mercado › Dia a dia › Série A › oficiais e encaminhadas)
 - Mercado por clube: `#mercado/por-clube` · Livres: `#livres` · Ranking: `#ranking` · Como funciona: `#como-funciona` · Sugestões: `#sugestoes`
 - Elenco de um clube: `#elenco/<nome-sem-acento>`, ex.: `#elenco/flamengo`, `#elenco/atletico-mg`, `#elenco/inter-de-limeira`
 - Série inteira: `#elencos/serie-a` e `#elencos/serie-b` · Troca montada: `#t=...` (gerado pela mesa)
