@@ -160,6 +160,8 @@ h2{font-size:17px;margin:4px 0 10px;color:var(--roxo);font-weight:700}
 .eDest .nomes b{color:var(--txt);font-weight:600}
 .eDest .pior{color:var(--verm)}
 .eComp{margin:0 0 16px}
+.rkRes{grid-template-columns:repeat(auto-fit,minmax(260px,1fr))!important}.rkLin{font-size:13px;margin-top:6px;display:flex;flex-wrap:wrap;align-items:center;gap:4px}
+.tecH{font-size:13px;font-weight:500;opacity:.75}
 #eTabela h2{flex-wrap:wrap}
 .eLink{margin-left:auto;border:1px solid var(--linha);background:#fff;border-radius:999px;padding:5px 12px;font:600 12px Poppins;color:var(--roxo);cursor:pointer;white-space:nowrap}
 .eLink:hover{background:var(--roxoClaro)}
@@ -170,7 +172,7 @@ h2{font-size:17px;margin:4px 0 10px;color:var(--roxo);font-weight:700}
 .eComp .lc{text-align:left;border:0;background:none;padding:0;font:inherit;color:inherit;cursor:pointer;display:inline-flex;align-items:center;gap:6px}
 .eComp .lc:hover span{text-decoration:underline}
 @media (max-width:620px){ .eDest{gap:8px;grid-template-columns:repeat(2,minmax(0,1fr))} .eDest .card{padding:10px} .eDest .card h3{font-size:10px;letter-spacing:.3px} .eDest .dest{font-size:32px} .eDest .dest small{display:block;font-size:11.5px;margin-top:2px} .eDest .rk{font-size:10.5px;padding:2px 6px;border-radius:8px} }
-@media (max-width:620px){ .eComp .tabwrap{overflow-x:auto!important} .eComp table{font-size:12px} .eComp th.srtE{white-space:normal;font-size:11px} .eComp td,.eComp th{padding:5px 3px} .eComp .lc img{display:none} .eComp tr>:nth-child(2){display:none} }
+@media (max-width:620px){ .eComp .tabwrap{overflow-x:auto!important} .eComp table{font-size:12px} .eComp th.srtE{white-space:normal;font-size:11px} .eComp td,.eComp th{padding:5px 3px} .eComp .lc img{display:none} .eComp tr>:nth-child(2){display:none} .eComp .rkTab tr>:nth-child(2){display:table-cell} .eComp .rkTab .lc img{display:inline} .rkTab tr>:nth-child(n+7){min-width:90px} }
 .resumo{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-bottom:16px}
 .dest{font-size:28px;font-weight:800;color:var(--roxo);line-height:1.05}
 .dest small{font-size:13px;font-weight:600;color:var(--txt2)}
@@ -406,7 +408,7 @@ th.srt i{font-style:normal;font-size:10px;margin-left:4px;color:var(--roxo)}
  </section>
 
  <section class="painel on" id="p-mercado">
-  <div class="seg vistas" id="mVista" role="tablist" aria-label="Como ver o mercado"><button data-v="dia" class="on">Por data</button><button data-v="clube">Por clube</button></div>
+  <div class="seg vistas" id="mVista" role="tablist" aria-label="Como ver o mercado"><button data-v="dia" class="on">Por data</button><button data-v="clube">Por clube</button><button data-v="rank">Ranking da janela</button></div>
   <div class="resumo" id="mResumo"></div>
   <div class="barra">
    <div class="seg" id="mTipo">
@@ -422,6 +424,7 @@ th.srt i{font-style:normal;font-size:10px;margin-left:4px;color:var(--roxo)}
    <div class="ferr" id="mFerr"></div>
    <div class="escs" id="mClubes"></div>
   </div>
+  <div id="mRank" style="display:none"></div>
   <div id="mDiaV"></div>
   <div class="legenda" id="mLeg"><span class="tp oficial" title="Oficial"><svg class="ok" viewBox="0 0 16 16" width="12" height="12" aria-hidden="true"><path d="M3 8.6l3.1 3L13 4.6" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span> oficial, anunciada pelo clube <span class="tp encaminhada">Encaminhada</span> acerto noticiado por fonte confiável ou por várias fontes, sem anúncio (pode não se confirmar) <span class="tp compra">€ 8 mi</span> compra, com o valor pago <span class="tp acerto">Acerto</span> confirmada sem valor divulgado <span class="tp livre">Sem custo</span> chegou livre <span class="tp emprestimo">Empréstimo</span> <span class="tp base">Base</span> subiu da base <span class="tp volta">Retorno</span> volta de empréstimo ao clube dono <span class="tp fim">Fim de contrato</span> sai sem renovar</div>
   <div class="mercGrid" id="mLista"></div>
@@ -1374,7 +1377,7 @@ function entradasMercado(){
   MERC.forEach(it => {
     const c = CL[it.c]; if (!c || it.st === 'renovou') return;
     const ja = base.find(e => e.c === c.nome && semAc(e.n) === semAc(it.n));
-    if (ja) { if (it.st === 'oficial') { ja.of = 1; ja.d = it.d; ja.md = it.md; ja.ct = it.ct; } return; }
+    if (ja) { if (it.st === 'oficial') { ja.of = 1; ja.d = it.d; ja.md = it.md; ja.ct = it.ct; } if (it.x && (!ja.x || ja.x === '-')) ja.x = it.x; return; }
     base.push({c: c.nome, id: it.pid || it.foto || 0, n: it.n, p: np(it.p), i: '', o: it.de || '', t: it.st, x: it.x || '', f: it.f, d: it.d, md: it.md, ct: it.ct, nasc: it.nasc, nac: it.nac, v: it.v});
   });
   return ENT_M = base;
@@ -1467,10 +1470,59 @@ function renderDia(){
   box.querySelectorAll('[data-cd]').forEach(b => b.onclick = () => gerarCardDia(b.dataset.cd));
 }
 
+// ---------- ranking da janela: quantos chegaram e quanto custaram, por clube e por série ----------
+const RKJ = {k: 'tot', dir: -1};
+const miDe = x => { const n = parseFloat(String(x || '').replace(/[^\d.]/g, '')); return isNaN(n) ? 0 : /mil/.test(x) ? n / 1000 : n; };
+const CONF_T = ['compra', 'livre', 'acerto', 'oficial'];
+function rankJanela(){
+  const ent = semDuplicadas(entradasMercado());
+  const val = e => miDe(valorDia({x: e.x, pid: e.id}));
+  return TT.clubes.map(c => {
+    const es = ent.filter(e => e.c === c.nome);
+    const conf = es.filter(e => CONF_T.includes(e.t)), enc = es.filter(e => e.t === 'encaminhada');
+    const comV = conf.concat(enc).filter(e => val(e) > 0).sort((a, b) => val(b) - val(a));
+    return {c, n: conf.length, enc: enc.length, tot: conf.length + enc.length, emp: conf.filter(e => e.md === 'emprestimo').length,
+      inv: conf.reduce((s, e) => s + val(e), 0), invE: enc.reduce((s, e) => s + val(e), 0),
+      maior: comV[0] ? {e: comV[0], v: val(comV[0]), enc: comV[0].t === 'encaminhada'} : null};
+  });
+}
+const euroR = v => v ? euroMi(Math.round(v * 10) / 10) : '–';
+function renderRankJanela(){
+  const R = rankJanela();
+  const serieCard = sr => {
+    const l = R.filter(r => r.c.serie === sr), soma = k => l.reduce((s, r) => s + r[k], 0);
+    const mais = l.slice().sort((a, b) => b.tot - a.tot || b.inv - a.inv)[0];
+    const top = l.filter(r => r.maior).sort((a, b) => b.maior.v - a.maior.v)[0];
+    return `<div class="card"><h3>Série ${sr}</h3><div class="dest">${soma('n')}</div><div class="miud">contratações confirmadas${soma('enc') ? ` · mais ${soma('enc')} encaminhada${soma('enc') > 1 ? 's' : ''}` : ''}</div>
+      <div class="rkLin"><b>${euroR(soma('inv'))}</b> investidos${soma('invE') ? ` · ${euroR(soma('invE'))} em negócios encaminhados` : ''}</div>
+      ${mais && mais.tot ? `<div class="rkLin">Quem mais contratou: ${clubeHTML(mais.c.nome, 18)} <b>${mais.tot}</b></div>` : ''}
+      ${top ? `<div class="rkLin">Maior contratação: <b>${esc(top.maior.e.n)}</b> (${esc(top.c.nome)}, ${euroR(top.maior.v)}${top.maior.enc ? ', encaminhada' : ''})</div>` : ''}</div>`;
+  };
+  const v = {n: r => r.n, enc: r => r.enc, tot: r => r.tot, inv: r => r.inv, invE: r => r.invE, maior: r => r.maior ? r.maior.v : 0};
+  const l = R.filter(r => !M.serie || r.c.serie === M.serie).sort((a, b) => RKJ.dir * (v[RKJ.k](a) - v[RKJ.k](b)) || (b.tot - a.tot) || (b.inv - a.inv) || semAc(a.c.nome).localeCompare(semAc(b.c.nome)));
+  const th = (rot, k) => `<th class="srtE" data-rk="${k}">${rot}<i>${RKJ.k === k ? (RKJ.dir > 0 ? '▲' : '▼') : ''}</i></th>`;
+  let pos = 0, ant = null;
+  const linhas = l.map((r, i) => { const chave = v[RKJ.k](r); if (chave !== ant) { pos = i + 1; ant = chave; }
+    return `<tr><td>${pos}º</td><td class="c"><button class="lc" type="button" data-rc="${r.c.cod}"><img class="esc" src="${escudo(r.c)}" width="20" height="20" alt=""><span>${esc(r.c.nome)}</span>${M.serie ? '' : `<small class="miud">&nbsp;${r.c.serie}</small>`}</button></td><td><b>${r.n}</b>${r.emp ? `<small class="miud"> (${r.emp} emp.)</small>` : ''}</td><td>${r.enc || '–'}</td><td>${r.tot}</td><td>${euroR(r.inv)}</td><td>${euroR(r.invE)}</td><td class="c">${r.maior ? `${esc(r.maior.e.n)} <small class="miud">${euroR(r.maior.v)}${r.maior.enc ? ' · enc.' : ''}</small>` : '<span class="miud">–</span>'}</td></tr>`; }).join('');
+  $('#mRank').innerHTML = `<div class="resumo rkRes">${!M.serie || M.serie === 'A' ? serieCard('A') : ''}${!M.serie || M.serie === 'B' ? serieCard('B') : ''}</div>
+   <div class="card eComp"><h3>Ranking da janela${M.serie ? ' · Série ' + M.serie : ': os 40 clubes'}</h3><div class="tabwrap"><table class="rkTab"><thead><tr><th></th><th class="c">Clube</th>${th('Contratações', 'n')}${th('Encaminhadas', 'enc')}${th('Total', 'tot')}${th('Investido', 'inv')}${th('Em negociação', 'invE')}${th('Maior contratação', 'maior')}</tr></thead><tbody>${linhas}</tbody></table></div>
+   <p class="miud">Contratações: oficiais, compras, chegadas sem custo e acertos confirmados para 2027; retornos de empréstimo e jogadores da base não entram. Investido: soma dos valores publicados das contratações confirmadas; muitos negócios não têm valor divulgado, então o número é um piso. Em negociação: valores publicados dos negócios encaminhados. Valores em real ou dólar convertidos pelo câmbio aproximado de dez/2026 (€ 1 = R$ 6,1; US$ 1 = € 0,85); quando a fonte dá uma faixa, vale o meio dela. Clique no clube para ver as movimentações dele.</p></div>`;
+  $('#mRank').querySelectorAll('[data-rk]').forEach(t => t.onclick = () => { const k = t.dataset.rk; RKJ.dir = RKJ.k === k ? -RKJ.dir : -1; RKJ.k = k; renderRankJanela(); });
+  $('#mRank').querySelectorAll('[data-rc]').forEach(b => b.onclick = () => { M.vista = 'clube'; M.clube = b.dataset.rc; M.serie = null; renderMercado(); gravaRota(); scrollTo(0, 0); });
+}
 function renderMercado(){
   // por data (padrão) ou por clube
   const dia = M.vista === 'dia';
   $('#mVista').querySelectorAll('button').forEach(b => { b.classList.toggle('on', b.dataset.v === M.vista); b.onclick = () => { M.vista = b.dataset.v; renderMercado(); gravaRota(); }; });
+  const rk = M.vista === 'rank';
+  $('#mRank').style.display = rk ? '' : 'none';
+  ['#mFerr', '#mClubes'].forEach(s => { $(s).style.display = rk ? 'none' : ''; });
+  if (rk) {
+    ['#mResumo', '#mTipo', '#mLeg', '#mLista', '#mNota', '#mSentido', '#mStatus', '#mModo', '#mDiaV'].forEach(s => { $(s).style.display = 'none'; });
+    $('#mSerieF').style.display = '';
+    $('#mSerieF').querySelectorAll('button').forEach(b => { b.classList.toggle('on', (M.serie || '') === b.dataset.s); b.onclick = () => { M.serie = b.dataset.s || null; M.clube = null; renderMercado(); }; });
+    renderRankJanela(); return;
+  }
   ['#mResumo', '#mTipo', '#mLeg', '#mLista', '#mNota'].forEach(s => { $(s).style.display = dia ? 'none' : ''; });
   ['#mSentido', '#mStatus', '#mSerieF', '#mModo'].forEach(s => { $(s).style.display = dia ? '' : 'none'; });
   $('#mSentido').querySelectorAll('button').forEach(b => { b.classList.toggle('on', M.sentido === b.dataset.d); b.onclick = () => { M.sentido = b.dataset.d; renderMercado(); gravaRota(); }; });
@@ -1647,12 +1699,19 @@ function destaquesHTML(cod){
 }
 // comparação dos 20 clubes de uma série
 const EC_ORD = {k: 'idade', dir: 1};
+// técnico de cada clube (mercado.js, chave tecnicos): [nome, desde]
+const TEC = (window.MERCADO && MERCADO.tecnicos) || {};
+const MES3 = ['jan','fev','mar','abr','mai','jun','jul','ago','set','out','nov','dez'];
+const tecTxt = cod => { const t = TEC[cod]; if (t === undefined) return ''; if (!t) return 'a definir';
+  const [a, m, d] = t[1].split('-').map(Number), hj = isoHoje();
+  return t[0] + (t[1] > hj ? ` · assume em ${d}/${m}/${a}` : ` · desde ${MES3[m - 1]}/${a}`); };
+const tecHTML = cod => { const t = tecTxt(cod); return t ? `<span class="tecH">Técnico: ${esc(t)}</span>` : ''; };
 function comparaSerieHTML(sr){
   const D = todosDestaques(), v = {idade: x => x.idade ?? 99, ate27: x => x.ate27.length, gr: x => x.gr, n: x => x.n, s23: x => x.sub23.length};
   const l = TT.clubes.filter(c => c.serie === sr).map(c => D[c.cod]).sort((a, b) => EC_ORD.dir * (v[EC_ORD.k](a) - v[EC_ORD.k](b)) || semAc(CL[a.cod].nome).localeCompare(semAc(CL[b.cod].nome)));
   const th = (rot, k) => `<th class="srtE" data-ek="${k}">${rot}<i>${EC_ORD.k === k ? (EC_ORD.dir > 0 ? '▲' : '▼') : ''}</i></th>`;
-  return `<div class="card eComp"><h3>Série ${sr}: elencos de 2027 lado a lado</h3><div class="tabwrap"><table><thead><tr><th class="c">Clube</th>${th('Jogadores', 'n')}${th('Média de idade', 'idade')}${th('Estrangeiros', 'gr')}${th('Brasileiros sub-23', 's23')}${th('Contrato até dez/27', 'ate27')}</tr></thead><tbody>${
-    l.map(x => `<tr><td class="c"><button class="lc" type="button" data-ec="${x.cod}"><img class="esc" src="${escudo(CL[x.cod])}" width="20" height="20" alt=""><span>${esc(CL[x.cod].nome)}</span></button></td><td>${x.n}</td><td>${x.idade != null ? num(x.idade, 1) : '–'}</td><td class="${x.gr > LIMITE_GRINGO ? 'pior' : ''}">${x.gr}</td><td>${x.sub23.length}</td><td>${x.ate27.length}</td></tr>`).join('')
+  return `<div class="card eComp"><h3>Série ${sr}: elencos de 2027 lado a lado</h3><div class="tabwrap"><table><thead><tr><th class="c">Clube</th>${th('Jogadores', 'n')}${th('Média de idade', 'idade')}${th('Estrangeiros', 'gr')}${th('Brasileiros sub-23', 's23')}${th('Contrato até dez/27', 'ate27')}<th class="c">Técnico</th></tr></thead><tbody>${
+    l.map(x => `<tr><td class="c"><button class="lc" type="button" data-ec="${x.cod}"><img class="esc" src="${escudo(CL[x.cod])}" width="20" height="20" alt=""><span>${esc(CL[x.cod].nome)}</span></button></td><td>${x.n}</td><td>${x.idade != null ? num(x.idade, 1) : '–'}</td><td class="${x.gr > LIMITE_GRINGO ? 'pior' : ''}">${x.gr}</td><td>${x.sub23.length}</td><td>${x.ate27.length}</td><td class="c"><small>${esc(tecTxt(x.cod))}</small></td></tr>`).join('')
   }</tbody></table></div><p class="miud">Sem quem tem contrato até dez/26 nem quem já tem saída acertada. Idade em 1º/1/2027. Sub-23: brasileiros com até 23 anos em 1º/1/2027. Contrato não divulgado no Transfermarkt não entra na coluna de dez/27. Em 2027, só ${LIMITE_GRINGO} estrangeiros podem ser relacionados por jogo. Clique no clube para abrir o elenco e no título de uma coluna para ordenar.</p></div>`;
 }
 function renderElencos(){
@@ -1675,7 +1734,7 @@ function renderElencos(){
     : c.lista.slice();
   lista = ordena(lista, E.ord, j => ({n: j.n, p: j.p, idade: j.idade, nac: (j.nac || '').split('/')[0], v: vSite(j.id, j.v), cl: CL[j.clube] ? CL[j.clube].nome : '', ct: j.ct, nota: j.nota, pts: j.pts}), E.dir);
   const linhas = lista.map((j, k) => `<tr><td class="c"><button class="lnome" type="button" data-ficha="ef${k}" aria-expanded="false">${avatar(j)}<span><b>${esc(j.n)}</b>${tagJ(j)}</span></button></td>${largo ? `<td class="c" data-l="Clube">${clubeHTML(CL[j.clube].nome)}</td>` : ''}<td class="c" data-l="Posição">${POSN[j.p] || j.p}</td><td class="ctr" data-l="Idade">${j.idade ?? '–'}</td><td class="ctr" data-l="País">${nacCel(j.nac)}</td><td data-l="Contrato">${ctFmt(j.ct)}</td><td data-l="Preço" title="${esc(contaJ(j))}">${j.pts ? '€' + num(j.pts, 1) + ' mi' : '–'}</td><td data-l="Nota FotMob">${j.nota ? num(j.nota, 2) + (notaInf(j) ? '<small>' + notaInf(j) + '</small>' : '') : '–'}</td></tr><tr class="fl"><td colspan="${largo ? 8 : 7}"><div id="ef${k}" hidden>${fichaHTML(j.id)}</div></td></tr>`).join('');
-  $('#eTabela').innerHTML = `<h2 style="display:flex;align-items:center;gap:8px">${q ? 'Busca em todos os elencos' : sr ? 'Série ' + sr + ': os 20 elencos' : `<img class="esc" src="${escudo(c)}" width="30" height="30" alt="">${esc(c.nome)}`} <span class="miud" style="font-weight:500">${lista.length} jogadores</span>${q ? '' : `<button class="eLink" id="eLink" type="button" title="${esc(linkDe(rotaElenco()))}">🔗 Link ${sr ? 'da Série ' + sr : 'do elenco'}</button>`}</h2>${q ? '' : sr ? comparaSerieHTML(sr) : destaquesHTML(EC)}
+  $('#eTabela').innerHTML = `<h2 style="display:flex;align-items:center;gap:8px">${q ? 'Busca em todos os elencos' : sr ? 'Série ' + sr + ': os 20 elencos' : `<img class="esc" src="${escudo(c)}" width="30" height="30" alt="">${esc(c.nome)}${tecHTML(c.cod)}`} <span class="miud" style="font-weight:500">${lista.length} jogadores</span>${q ? '' : `<button class="eLink" id="eLink" type="button" title="${esc(linkDe(rotaElenco()))}">🔗 Link ${sr ? 'da Série ' + sr : 'do elenco'}</button>`}</h2>${q ? '' : sr ? comparaSerieHTML(sr) : destaquesHTML(EC)}
    <table class="tl cel"><thead><tr>${thS('Jogador', 'nome', E, 'c')}${largo ? thS('Clube', 'clube', E, 'c') : ''}${thS('Posição', 'posicao', E, 'c')}${thS('Idade*', 'idade', E, 'ctr')}${thS('Nacionalidade', 'pais', E, 'ctr')}${thS('Contrato', 'ct', E)}${thS('Preço***', 'pts', E)}${thS('Nota FotMob**', 'nota', E)}</tr></thead><tbody>${linhas || `<tr><td colspan="8">Nenhum jogador encontrado.</td></tr>`}</tbody></table>
    <p class="miud">*Idade em 1º/1/2027. **Nota média no Brasileirão de 2026, Série A ou B (ou 2025, se não tem nota em 2026), pelo FotMob; sem nota quando o jogador não atingiu o mínimo de jogos do site. Clique no nome para ver a ficha e no título de uma coluna para ordenar. ***Preço: o valor do jogador na balança de trocas, 60% do rendimento em campo em 3 temporadas e 40% do preço de mercado (metade e metade para quem tem até 21 anos); a conta está em "Como funciona". O valor de mercado (média de Transfermarkt e FotMob) e o valor de compra aparecem na ficha.${!largo && fora.length ? ' Contrato até dez/26 (' + fora.length + '): ainda são do clube até 31/12, mas ficam fora do jogo de trocas até renovarem.' : ''}</p>`;
   ligaFichas($('#eTabela')); ligaOrdem($('#eTabela'), E, '#eOrd', renderElencos);
@@ -1699,6 +1758,7 @@ function rotaAtual(){
   if (a === 'troca') return null;   // a Troca guarda a troca montada no próprio link (#t=...)
   if (a === 'elencos') return rotaElenco();
   if (a === 'mercado' && M.vista === 'clube') return 'mercado/por-clube';
+  if (a === 'mercado' && M.vista === 'rank') return 'mercado/ranking';
   if (a === 'mercado' && M.sentido === 'out') return 'mercado/saidas';
   if (a === 'mercado' && M.sentido === 'in') return 'mercado/chegadas';
   return ROTA_ABA[a] || 'mercado';
@@ -1724,7 +1784,7 @@ function abreRota(h){
   const [a, b] = r.split('/');
   if (a === 'elenco' && b) { const c = TT.clubes.find(k => slugClube(k) === b || k.cod.toLowerCase() === b); if (c) { EC = c.cod; E.serie = null; E.q = ''; abreAba('elencos'); return true; } }
   if (a === 'elencos') { E.serie = b === 'serie-b' ? 'B' : b === 'serie-a' ? 'A' : null; abreAba('elencos'); return true; }
-  if (a === 'mercado') { M.vista = b === 'por-clube' ? 'clube' : 'dia'; M.sentido = b === 'saidas' ? 'out' : b === 'chegadas' ? 'in' : ''; abreAba('mercado'); return true; }
+  if (a === 'mercado') { M.vista = b === 'por-clube' ? 'clube' : b === 'ranking' ? 'rank' : 'dia'; M.sentido = b === 'saidas' ? 'out' : b === 'chegadas' ? 'in' : ''; abreAba('mercado'); return true; }
   const aba = Object.keys(ROTA_ABA).find(k => ROTA_ABA[k] === a); if (aba) { abreAba(aba); return true; }
   return false;
 }
