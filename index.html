@@ -464,7 +464,7 @@ th.srt i{font-style:normal;font-size:10px;margin-left:4px;color:var(--roxo)}
    <tr><th>Temporadas de contrato a partir de 2027</th><th>Peso</th></tr>
    <tr><td>3 ou mais</td><td>1,00</td></tr><tr><td>2</td><td>0,75</td></tr><tr><td>1</td><td>0,55</td></tr><tr><td>menos de 1</td><td>0,35</td></tr><tr><td>não divulgado</td><td>0,55</td></tr>
   </table>
-  <p>Quando a imprensa publica quanto o clube pede pelo jogador, esse preço entra no lugar do valor do Transfermarkt. Se o clube recusou uma proposta nos últimos 12 meses, ela vira o mínimo do preço, sem desconto de contrato: quem recusou € 10 milhões mostrou que o jogador vale pelo menos isso. Quem tem até 23 anos e foi convocado em 2026 ganha 20% (seleção principal) ou 10% (sub-20).</p>
+  <p>Proposta recusada nos últimos 12 meses e preço pedido pelo clube também entram como mais um número na média: servem de baliza para corrigir distorções grandes (como um jovem com valor baixo no Transfermarkt que recusou € 10 milhões), sem passar por cima dos outros números. Quando a venda já está acertada e o valor foi publicado, o valor da venda vira o preço. Quem tem até 23 anos e foi convocado em 2026 ganha 20% (seleção principal) ou 10% (sub-20).</p>
   <div id="cPrecos"></div>
   <p><b>Rendimento.</b> Parte do que vale uma temporada de um titular médio da Série A: cerca de € 1,5 milhão. Essa conta vem do próprio mercado: um titular mediano de 26 ou 27 anos vale perto de € 4,5 milhões, ou três temporadas de bola. A partir daí:</p>
   <ul>
@@ -534,7 +534,7 @@ th.srt i{font-style:normal;font-size:10px;margin-left:4px;color:var(--roxo)}
 </div></div>
 <div class="toast" id="toast"></div>
 
-<script src="dados.js?v=ed7b891f"></script>
+<script src="dados.js?v=44c29bbe"></script>
 <script src="escudos.js"></script>
 <script src="mercado.js"></script>
 <script>
@@ -619,12 +619,14 @@ const OBS = {}; ((window.MERCADO && MERCADO.obs) || []).forEach(x => { if (!x.at
 function hojeAAAAMMDD(){ const d = new Date(); return '' + d.getFullYear() + String(d.getMonth() + 1).padStart(2, '0') + String(d.getDate()).padStart(2, '0'); }
 const obsTag = id => { const o = OBS[id]; return o ? `<span class="tag susp" title="${esc(o.txt)}">${esc(o.tag)}</span>` : ''; };
 const PRECO = {}; ((window.MERCADO && MERCADO.precos) || []).forEach(x => PRECO[x.pid] = x);
+// venda acertada (oficial ou encaminhada) com valor publicado: o valor da venda vira o preço
+const VENDA_V = {}; ((window.MERCADO && MERCADO.vendas) || []).forEach(v => { const m = v.pid && (v.st === 'oficial' || v.st === 'encaminhada') && String(v.x || '').match(/([\d.,]+)\s*m/i); if (m) VENDA_V[v.pid] = {v: parseFloat(m[1].replace(',', '.')), para: v.para}; });
 // valor de mercado do site: média do Transfermarkt com o FotMob (o Sofascore entra só quando falta o Transfermarkt: ele repete o Transfermarkt na maioria dos casos)
 const VFM = TT.vfm || {};
 const vSite = (id, v) => Math.round(vMerc({id, v}));
 // preço da balança: média de Transfermarkt, FotMob e, se o clube atual pagou por ele desde 2024, o valor de compra
 const COMPRA = TT.compra || {};
-function vPreco(j){ const [fm, ss] = VFM[j.id] || [0, 0], a = j.v || ss, c = COMPRA[j.id] ? COMPRA[j.id][0] * 1000 : 0, l = [a, fm, c].filter(x => x > 0); return l.length ? l.reduce((s, x) => s + x, 0) / l.length : 0; }
+function vPreco(j){ const [fm, ss] = VFM[j.id] || [0, 0], a = j.v || ss, c = COMPRA[j.id] ? COMPRA[j.id][0] * 1000 : 0, pr = PRECO[j.id] ? PRECO[j.id].v * 1000 : 0, l = [a, fm, c, pr].filter(x => x > 0); return l.length ? l.reduce((s, x) => s + x, 0) / l.length : 0; }
 const pesoM = j => j.idade != null && j.idade <= 21 ? .5 : .4;   // peso do preço; o resto é rendimento
 function vMerc(j){ const [fm, ss] = VFM[j.id] || [0, 0], a = j.v || ss, l = [a, fm].filter(x => x > 0); return l.length ? l.reduce((s, x) => s + x, 0) / l.length : 0; }
 function valorDe(j){
@@ -632,16 +634,16 @@ function valorDe(j){
   const fc = tem(3) ? 1 : tem(2) ? .75 : tem(1) ? .55 : .35;   // o preço inclui anos depois do contrato, que o clube não leva
   const fs = j.idade != null && j.idade <= 23 ? (j.conv === 'P' ? 1.2 : j.conv === 'B' ? 1.1 : 1) : 1;
   let merc = vPreco(j) / 1000 * fc * fs;
-  const pr = PRECO[j.id];
-  if (pr) merc = pr.t === 'recusada' ? Math.max(merc, pr.v) : pr.v;
+  const pr = PRECO[j.id], vd = VENDA_V[j.id];
+  if (vd) merc = vd.v;
   // rendimento: o que ele entrega em campo até o fim do contrato (no máximo 3 temporadas), com queda depois dos 30
   let uso = 0, f = 1, t = Math.min(3, Math.max(.5, T)), a = (j.idade || 25) - (j.p === 'GOL' ? 4 : 0);
   while (t > 0.01) { uso += j.rend * f * Math.min(1, t); t -= 1; a += 1; f *= a < 30 ? 1 : a < 34 ? .85 : .7; }
   const arr = x => Math.max(.1, Math.round(x * 10) / 10);
   const wM = pesoM(j);
-  return {fc, fs, merc, uso, wM, preco: pr, compra: COMPRA[j.id], pts: arr(wM * merc + (1 - wM) * uso), ptsE: arr(j.rend * Math.min(1, Math.max(.5, T)))};
+  return {fc, fs, merc, uso, wM, preco: pr, venda: vd, compra: COMPRA[j.id], pts: arr(wM * merc + (1 - wM) * uso), ptsE: arr(j.rend * Math.min(1, Math.max(.5, T)))};
 }
-const contaJ = j => `${j.n}\nEm definitivo: € ${num(j.pts)} mi = ${Math.round((1 - j.wM) * 100)}% do rendimento até o fim do contrato (€ ${num(j.uso)} mi) + ${Math.round(j.wM * 100)}% do preço (€ ${num(j.merc)} mi: ${j.preco && (j.preco.t !== 'recusada' || j.merc <= j.preco.v + .05) ? (j.preco.t === 'recusada' ? 'proposta recusada' : 'preço pedido') : (j.compra ? 'média de Transfermarkt, FotMob e valor de compra' : 'média de Transfermarkt e FotMob') + ', com o desconto do contrato'})\nEmpréstimo de 1 ano: € ${num(j.ptsE)} mi, o rendimento de uma temporada`;
+const contaJ = j => `${j.n}\nEm definitivo: € ${num(j.pts)} mi = ${Math.round((1 - j.wM) * 100)}% do rendimento até o fim do contrato (€ ${num(j.uso)} mi) + ${Math.round(j.wM * 100)}% do preço (€ ${num(j.merc)} mi: ${j.venda ? 'valor da venda acertada com o ' + j.venda.para : 'média de ' + ['Transfermarkt', 'FotMob'].concat(j.compra ? ['valor de compra'] : [], j.preco ? [j.preco.t === 'recusada' ? 'proposta recusada' : 'preço pedido'] : []).join(', ').replace(/, ([^,]*)$/, ' e $1') + ', com o desconto do contrato'})\nEmpréstimo de 1 ano: € ${num(j.ptsE)} mi, o rendimento de uma temporada`;
 const LIMITE_GRINGO = 8;   // estrangeiros relacionados por jogo em 2027 (eram 9)
 const gringos = cod => CL[cod].lista.filter(j => j.gringo && !j.fim).length;
 const flagJ = j => j.gringo && BAND[j.nac.split('/')[0]] ? ` <img class="bandJ" src="bandeiras/${BAND[j.nac.split('/')[0]]}.svg" width="16" height="12" alt="${esc(j.nac.split('/')[0])}" title="${esc(j.nac.split('/')[0])}: ocupa vaga de estrangeiro">` : '';
