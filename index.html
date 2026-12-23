@@ -1242,7 +1242,7 @@ function entradasMercado(){
     const c = CL[it.c]; if (!c || it.st === 'renovou') return;
     const ja = base.find(e => e.c === c.nome && semAc(e.n) === semAc(it.n));
     if (ja) { if (it.st === 'oficial') { ja.of = 1; ja.d = it.d; ja.md = it.md; ja.ct = it.ct; } return; }
-    base.push({c: c.nome, id: it.pid || 0, n: it.n, p: POSM[it.p] || it.p, i: '', o: it.de || '', t: it.st, x: it.x || '', f: it.f, d: it.d, md: it.md, ct: it.ct});
+    base.push({c: c.nome, id: it.pid || it.foto || 0, n: it.n, p: POSM[it.p] || it.p, i: '', o: it.de || '', t: it.st, x: it.x || '', f: it.f, d: it.d, md: it.md, ct: it.ct});
   });
   return ENT_M = base;
 }
@@ -1293,7 +1293,7 @@ function renderDia(){
   let seq = 0;
   const modal = modalDe;
   const linha = it => {
-    const md = modal(it), fid = 'df' + (seq++), id = it.pid || 0, ct = it.ct ? 'contrato até ' + ctFmt(it.ct) : '', idade = infoJog(id, {i: it.i}).idade;
+    const md = modal(it), fid = 'df' + (seq++), id = it.pid || it.foto || 0, ct = it.ct ? 'contrato até ' + ctFmt(it.ct) : '', idade = infoJog(id, {i: it.i}).idade;
     const enc = it.st === 'encaminhada', stTag = enc ? '<span class="tp encaminhada" title="Acerto noticiado pela imprensa, ainda sem anúncio do clube">Encaminhada</span>' : '<span class="tp oficial">Oficial</span>';
     return `<button class="drow${enc ? ' enc' : ''}" type="button" data-ficha="${fid}" aria-expanded="false">${avatar({id, n: it.n})}<span class="mn"><b>${esc(it.n)}</b>${posAbr({id, n: it.n, p: POSM[it.p] || it.p})}${idade ? `<small>${idade} anos</small>` : ''}</span>
       <span class="dRota">${it.de ? clubeHTML(it.de) : '<span>sem clube</span>'}<i>→</i><span class="para">${clubeHTML(CL[it.c].nome, 22)}</span></span>
