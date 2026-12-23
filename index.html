@@ -519,7 +519,7 @@ th.srt i{font-style:normal;font-size:10px;margin-left:4px;color:var(--roxo)}
  </section>
 
  <div class="rodape">
-  <span>Fontes: Transfermarkt, consulta em <span class="dtAtu"></span>; notas do FotMob (dados Opta). Fotos: acervo @vcanedo.</span>
+  <span>Fontes: Transfermarkt, consulta em <span class="dtAtu"></span>; notas do FotMob (dados Opta). Valor de mercado: média de Transfermarkt e FotMob. Fotos: acervo @vcanedo.</span>
   <span>Se faltam dados, é só uma opinião · @vcanedo</span>
  </div>
 </main>
@@ -534,7 +534,7 @@ th.srt i{font-style:normal;font-size:10px;margin-left:4px;color:var(--roxo)}
 </div></div>
 <div class="toast" id="toast"></div>
 
-<script src="dados.js?v=7be45f62"></script>
+<script src="dados.js?v=0b0984aa"></script>
 <script src="escudos.js"></script>
 <script src="mercado.js"></script>
 <script>
@@ -621,6 +621,7 @@ const obsTag = id => { const o = OBS[id]; return o ? `<span class="tag susp" tit
 const PRECO = {}; ((window.MERCADO && MERCADO.precos) || []).forEach(x => PRECO[x.pid] = x);
 // valor de mercado do site: média do Transfermarkt com o FotMob (o Sofascore entra só quando falta o Transfermarkt: ele repete o Transfermarkt na maioria dos casos)
 const VFM = TT.vfm || {};
+const vSite = (id, v) => Math.round(vMerc({id, v}));
 function vMerc(j){ const [fm, ss] = VFM[j.id] || [0, 0], a = j.v || ss, l = [a, fm].filter(x => x > 0); return l.length ? l.reduce((s, x) => s + x, 0) / l.length : 0; }
 function valorDe(j){
   const T = j.anos == null ? 1.5 : Math.max(0, j.anos), tem = x => T >= x - .05;   // dez/27 = uma temporada inteira
@@ -690,7 +691,7 @@ const COD = TT.clubes.map(c => c.cod);
 // ---------- estado ----------
 const S = { a:'FLA', b:'VAS', selA:[], selB:[], cashA:0, cashB:0, lo:{}, filtro:{a:'', b:''}, setor:{a:'TUDO', b:'TUDO'}, ordem:{a:'posicao', b:'posicao'}, faixa:{a:'', b:''} };
 const FAIXAS = {'': 'Todos os pontos', '0-1': 'Até 1 ponto', '1-3': 'De 1 a 3 pontos', '3-6': 'De 3 a 6 pontos', '6-10': 'De 6 a 10 pontos', '10-999': 'Mais de 10 pontos'};
-const ORD_T = {posicao: 'Ordenar: posição', pmais: 'Ordenar: mais pontos', pmenos: 'Ordenar: menos pontos', nome: 'Ordenar: nome', idade: 'Ordenar: idade'};
+const ORD_T = {posicao: 'Posição', pmais: 'Mais pontos', pmenos: 'Menos pontos', nome: 'Nome', idade: 'Idade'};
 
 function avatar(j, cls='av'){
   if (FOTOS.has(j.id)) { const p = fotoPos(j.id); return `<span class="${cls}" role="img" aria-label="${esc(j.n)}" style="background-image:url(${p.src});background-position:${p.x / (FCOL - 1) * 100}% ${p.y / (FCOL - 1) * 100}%"></span>`; }
@@ -1278,6 +1279,7 @@ function fichaHTML(id, extra = {}){
   if (o.nac) it.push(`<span class="clb">${bandHTML(o.nac)}<span>${esc(o.nac)}</span></span>`);
   if (o.dupla) it.push(`<span class="clb" title="Não conta como estrangeiro">${bandHTML('Brasil')}<span>também brasileiro: não conta como estrangeiro</span></span>`);
   if (o.ct) it.push('contrato até ' + ctFmt(o.ct));
+  const vs = vSite(id, o.v); if (vs && VFM[id] && VFM[id][0] && o.v) it.push('<b>€ ' + num(vs / 1000, vs < 1000 ? 2 : 1) + ' mi de valor (média)</b>');
   if (o.v) it.push('€ ' + num(o.v / 1000, o.v < 1000 ? 2 : 1) + ' mi' + (VFM[id] && VFM[id][0] ? ' no Transfermarkt' : ''));
   if (VFM[id] && VFM[id][0]) it.push('€ ' + num(VFM[id][0] / 1000, VFM[id][0] < 1000 ? 2 : 1) + ' mi no FotMob');
   let st;
@@ -1286,7 +1288,7 @@ function fichaHTML(id, extra = {}){
   return `<div class="ficha"><div class="fInfo">${it.join('<i>·</i>') || '<span class="miud">Sem dados no Transfermarkt ainda.</span>'}</div>${OBS[id] ? `<div class="fObs"><b>${esc(OBS[id].tag)}:</b> ${esc(OBS[id].txt)} <span class="miud">Fonte: ${esc(OBS[id].f)}</span></div>` : ''}${st}<div class="fFonte">Fonte: Transfermarkt, todas as competições oficiais pelo último clube em que jogou.</div></div>`;
 }
 const ORDENS = {recentes: 'Mais recentes', nome: 'Nome (A–Z)', posicao: 'Posição (goleiro primeiro)', idade: 'Idade (mais novo primeiro)', pais: 'País', valor: 'Valor de mercado', clube: 'Clube (A–Z)', ct: 'Contrato (mais curto primeiro)', nota: 'Nota FotMob', pts: 'Pontos de troca', destino: 'Destino (com acerto primeiro)'};
-function selOrdem(id, atual, opcoes){ return `<select class="ord" id="${id}" aria-label="Ordenar">${opcoes.map(k => `<option value="${k}" ${k === atual ? 'selected' : ''}>Ordenar: ${ORDENS[k]}</option>`).join('')}</select>`; }
+function selOrdem(id, atual, opcoes){ return `<select class="ord" id="${id}" aria-label="Ordenar">${opcoes.map(k => `<option value="${k}" ${k === atual ? 'selected' : ''}>${ORDENS[k]}</option>`).join('')}</select>`; }
 function ordena(arr, modo, info, dir = 1){
   const v = x => info(x);
   const cmp = {
@@ -1566,10 +1568,10 @@ function renderLivres(){
   const acertou = r => { const m = MPID[r[0]] || VPID[r[0]]; return m && m.st === 'oficial'; };
   const disp = lv.filter(r => !acertou(r)), nAc = lv.length - disp.length;
   const nf = disp.filter(r => r[9] === 'fim').length, nl = disp.length - nf;
-  const top = disp.slice().sort((a, b) => (b[8] || 0) - (a[8] || 0))[0];
+  const top = disp.slice().sort((a, b) => vSite(b[0], b[8]) - vSite(a[0], a[8]))[0], vTop = top ? vSite(top[0], top[8]) : 0;
   $('#lResumo').innerHTML = `<div class="card"><h3>Contrato até dez/26</h3><div class="dest">${nf}</div><div class="miud">nos 40 clubes, sem renovação registrada${nAc ? (nAc === 1 ? ' · 1 já anunciado por outro clube saiu da lista' : ` · ${nAc} já anunciados por outros clubes saíram da lista`) : ''}</div></div>
    <div class="card"><h3>Já sem clube</h3><div class="dest">${nl}</div><div class="miud">livres no mercado</div></div>
-   <div class="card"><h3>Maior valor de mercado</h3>${top ? destaqueJog(top[0], top[1], clube2026(top), '€ ' + num(top[8]/1000, top[8] % 1000 ? 1 : 0) + ' mi') : ''}</div>`;
+   <div class="card"><h3>Maior valor de mercado</h3>${top ? destaqueJog(top[0], top[1], clube2026(top), '€ ' + num(vTop/1000, vTop % 1000 ? 1 : 0) + ' mi') : ''}</div>`;
   $('#lTipo').querySelectorAll('button').forEach(b => { b.classList.toggle('on', b.dataset.t === L.tipo); b.onclick = () => { L.tipo = b.dataset.t; renderLivres(); }; });
   $('#lSetor').querySelectorAll('button').forEach(b => { b.classList.toggle('on', b.dataset.s === L.setor); b.onclick = () => { L.setor = b.dataset.s; renderLivres(); }; });
   const ferr = $('#lFerr');
@@ -1582,9 +1584,9 @@ function renderLivres(){
   const q = semAc(L.q);
   // quem já foi anunciado por um clube sai da lista; encaminhado fica, com a marca
   let rows = lv.filter(r => !acertou(r) && (L.tipo === 'tudo' || r[9] === L.tipo) && (L.setor === 'TUDO' || SETOR(r[2]) === L.setor) && (!q || semAc(r[1]).includes(q)));
-  rows = ordena(rows, L.ord, r => Object.assign({}, infoJog(r[0]), {cl: clube2026(r), ct: r[7], v: r[8], dest: (MPID[r[0]] && CL[MPID[r[0]].c]) || VPID[r[0]] ? 1 : 0}), L.dir);
+  rows = ordena(rows, L.ord, r => Object.assign({}, infoJog(r[0]), {cl: clube2026(r), ct: r[7], v: vSite(r[0], r[8]), dest: (MPID[r[0]] && CL[MPID[r[0]].c]) || VPID[r[0]] ? 1 : 0}), L.dir);
   const linhas = rows.map((r, k) => {
-    const [id, n, p, nasc, idade, nac, cl, data, v, tipo] = r;
+    const [id, n, p, nasc, idade, nac, cl, data, vTM, tipo] = r, v = vSite(id, vTM);
     const o = infoJog(id), m = MPID[id];
     const vd = VPID[id], ev = vd && escudoDe(vd.para);
     const destino = m && CL[m.c] ? `<div class="pilha"><img class="esc" src="${escudo(CL[m.c])}" width="24" height="24" alt="${esc(CL[m.c].nome)}">${m.st === 'oficial' ? OK_TAG : '<span class="tp encaminhada">encaminhado</span>'}</div>`
@@ -1592,7 +1594,7 @@ function renderLivres(){
     const fid = 'lf' + k;
     return `<tr><td class="c"><button class="lnome" type="button" data-ficha="${fid}" aria-expanded="false">${avatar({id, n})}<span><b>${esc(n)}</b>${encLivre(id)}</span></button></td><td class="c" data-l="Clube em 2026">${clubeHTML(clube2026(r)) || '–'}</td><td data-l="Posição">${POSN[p] || p}</td><td data-l="Idade">${o.idade || '–'}</td><td data-l="País">${nacCel(nac)}</td><td data-l="Contrato">${tipo === 'fim' ? ctFmt(data) : 'sem clube desde ' + ctFmt(data)}</td><td data-l="Destino">${destino || '–'}</td><td data-l="Valor">${v ? '€' + num(v/1000, v < 1000 ? 2 : 1) + ' mi' : '–'}</td></tr><tr class="fl"><td colspan="8"><div id="${fid}" hidden>${fichaHTML(id)}</div></td></tr>`;
   }).join('');
-  $('#lTabela').innerHTML = `<table class="centro tl cel"><thead><tr>${thS('Jogador', 'nome', L, 'c')}${thS('Clube em 2026', 'clube', L, 'c')}${thS('Posição', 'posicao', L)}${thS('Idade*', 'idade', L)}${thS('Nacionalidade', 'pais', L)}${thS('Contrato', 'ct', L)}${thS('Destino', 'destino', L)}${thS('Valor de mercado', 'valor', L)}</tr></thead><tbody>${linhas || '<tr><td colspan="8">Nenhum jogador nesse filtro.</td></tr>'}</tbody></table><p class="miud">*Idade em 1º/1/2027. Clique no nome para ver a ficha e no título de uma coluna para ordenar. Destino: o escudo aparece quando há acerto noticiado ou anunciado.</p>`;
+  $('#lTabela').innerHTML = `<table class="centro tl cel"><thead><tr>${thS('Jogador', 'nome', L, 'c')}${thS('Clube em 2026', 'clube', L, 'c')}${thS('Posição', 'posicao', L)}${thS('Idade*', 'idade', L)}${thS('Nacionalidade', 'pais', L)}${thS('Contrato', 'ct', L)}${thS('Destino', 'destino', L)}${thS('Valor de mercado', 'valor', L)}</tr></thead><tbody>${linhas || '<tr><td colspan="8">Nenhum jogador nesse filtro.</td></tr>'}</tbody></table><p class="miud">*Idade em 1º/1/2027. Clique no nome para ver a ficha e no título de uma coluna para ordenar. Destino: o escudo aparece quando há acerto noticiado ou anunciado. Valor de mercado: média do valor do Transfermarkt com o do FotMob (quando só um dos dois tem valor, vale esse; sem Transfermarkt, entra o Sofascore). Os dois valores aparecem na ficha.</p>`;
   ligaFichas($('#lTabela')); ligaOrdem($('#lTabela'), L, '#lOrd', renderLivres);
 }
 
@@ -1657,11 +1659,11 @@ function renderElencos(){
   let lista = q ? TT.clubes.flatMap(k => CL[k.cod].lista).filter(j => semAc(j.n).includes(q))
     : sr ? TT.clubes.filter(k => k.serie === sr).flatMap(k => CL[k.cod].lista)
     : c.lista.slice();
-  lista = ordena(lista, E.ord, j => ({n: j.n, p: j.p, idade: j.idade, nac: (j.nac || '').split('/')[0], v: j.v, cl: CL[j.clube] ? CL[j.clube].nome : '', ct: j.ct, nota: j.nota, pts: j.pts}), E.dir);
-  const linhas = lista.map((j, k) => `<tr><td class="c"><button class="lnome" type="button" data-ficha="ef${k}" aria-expanded="false">${avatar(j)}<span><b>${esc(j.n)}</b>${tagJ(j)}</span></button></td>${largo ? `<td class="c" data-l="Clube">${clubeHTML(CL[j.clube].nome)}</td>` : ''}<td class="c" data-l="Posição">${POSN[j.p] || j.p}</td><td class="ctr" data-l="Idade">${j.idade ?? '–'}</td><td class="ctr" data-l="País">${nacCel(j.nac)}</td><td data-l="Contrato">${ctFmt(j.ct)}</td><td data-l="Valor">${j.v ? '€' + num(j.v/1000, j.v < 1000 ? 2 : 1) + ' mi' : '–'}</td><td data-l="Nota FotMob">${j.nota ? num(j.nota, 2) + (notaInf(j) ? '<small>' + notaInf(j) + '</small>' : '') : '–'}</td></tr><tr class="fl"><td colspan="${largo ? 8 : 7}"><div id="ef${k}" hidden>${fichaHTML(j.id)}</div></td></tr>`).join('');
+  lista = ordena(lista, E.ord, j => ({n: j.n, p: j.p, idade: j.idade, nac: (j.nac || '').split('/')[0], v: vSite(j.id, j.v), cl: CL[j.clube] ? CL[j.clube].nome : '', ct: j.ct, nota: j.nota, pts: j.pts}), E.dir);
+  const linhas = lista.map((j, k) => `<tr><td class="c"><button class="lnome" type="button" data-ficha="ef${k}" aria-expanded="false">${avatar(j)}<span><b>${esc(j.n)}</b>${tagJ(j)}</span></button></td>${largo ? `<td class="c" data-l="Clube">${clubeHTML(CL[j.clube].nome)}</td>` : ''}<td class="c" data-l="Posição">${POSN[j.p] || j.p}</td><td class="ctr" data-l="Idade">${j.idade ?? '–'}</td><td class="ctr" data-l="País">${nacCel(j.nac)}</td><td data-l="Contrato">${ctFmt(j.ct)}</td><td data-l="Valor">${(x => x ? '€' + num(x/1000, x < 1000 ? 2 : 1) + ' mi' : '–')(vSite(j.id, j.v))}</td><td data-l="Nota FotMob">${j.nota ? num(j.nota, 2) + (notaInf(j) ? '<small>' + notaInf(j) + '</small>' : '') : '–'}</td></tr><tr class="fl"><td colspan="${largo ? 8 : 7}"><div id="ef${k}" hidden>${fichaHTML(j.id)}</div></td></tr>`).join('');
   $('#eTabela').innerHTML = `<h2 style="display:flex;align-items:center;gap:8px">${q ? 'Busca em todos os elencos' : sr ? 'Série ' + sr + ': os 20 elencos' : `<img class="esc" src="${escudo(c)}" width="30" height="30" alt="">${esc(c.nome)}`} <span class="miud" style="font-weight:500">${lista.length} jogadores</span>${q ? '' : `<button class="eLink" id="eLink" type="button" title="${esc(linkDe(rotaElenco()))}">🔗 Link ${sr ? 'da Série ' + sr : 'do elenco'}</button>`}</h2>${q ? '' : sr ? comparaSerieHTML(sr) : destaquesHTML(EC)}
    <table class="tl cel"><thead><tr>${thS('Jogador', 'nome', E, 'c')}${largo ? thS('Clube', 'clube', E, 'c') : ''}${thS('Posição', 'posicao', E, 'c')}${thS('Idade*', 'idade', E, 'ctr')}${thS('Nacionalidade', 'pais', E, 'ctr')}${thS('Contrato', 'ct', E)}${thS('Valor de mercado', 'valor', E)}${thS('Nota FotMob**', 'nota', E)}</tr></thead><tbody>${linhas || `<tr><td colspan="8">Nenhum jogador encontrado.</td></tr>`}</tbody></table>
-   <p class="miud">*Idade em 1º/1/2027. **Nota média no Brasileirão de 2026, Série A ou B (ou 2025, se não tem nota em 2026), pelo FotMob; sem nota quando o jogador não atingiu o mínimo de jogos do site. Clique no nome para ver a ficha e no título de uma coluna para ordenar.${!largo && fora.length ? ' Contrato até dez/26 (' + fora.length + '): ainda são do clube até 31/12, mas ficam fora do jogo de trocas até renovarem.' : ''}</p>`;
+   <p class="miud">*Idade em 1º/1/2027. **Nota média no Brasileirão de 2026, Série A ou B (ou 2025, se não tem nota em 2026), pelo FotMob; sem nota quando o jogador não atingiu o mínimo de jogos do site. Clique no nome para ver a ficha e no título de uma coluna para ordenar. Valor de mercado: média do valor do Transfermarkt com o do FotMob (quando só um dos dois tem valor, vale esse; sem Transfermarkt, entra o Sofascore). Os dois valores aparecem na ficha.${!largo && fora.length ? ' Contrato até dez/26 (' + fora.length + '): ainda são do clube até 31/12, mas ficam fora do jogo de trocas até renovarem.' : ''}</p>`;
   ligaFichas($('#eTabela')); ligaOrdem($('#eTabela'), E, '#eOrd', renderElencos);
   $('#eTabela').querySelectorAll('[data-ec]').forEach(b => b.onclick = () => { EC = b.dataset.ec; E.serie = null; renderElencos(); $('#eTabela').scrollIntoView({behavior: 'smooth', block: 'start'}); });
   const bl = $('#eLink'); if (bl) bl.onclick = () => { const u = linkDe(rotaElenco()); (navigator.clipboard ? navigator.clipboard.writeText(u) : Promise.reject()).then(() => toast('Link do elenco copiado'), () => prompt('Copie o link:', u)); };
