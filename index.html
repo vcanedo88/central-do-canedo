@@ -161,6 +161,7 @@ h2{font-size:17px;margin:4px 0 10px;color:var(--roxo);font-weight:700}
 .eDest .pior{color:var(--verm)}
 .eComp{margin:0 0 16px}
 .rkRes{grid-template-columns:repeat(auto-fit,minmax(260px,1fr))!important}.rkLin{font-size:13px;margin-top:6px;display:flex;flex-wrap:wrap;align-items:center;gap:4px}
+.tecRow td{border-top:2px solid var(--roxoClaro)}
 .tecH{font-size:13px;font-weight:500;opacity:.75}
 #eTabela h2{flex-wrap:wrap}
 .eLink{margin-left:auto;border:1px solid var(--linha);background:#fff;border-radius:999px;padding:5px 12px;font:600 12px Poppins;color:var(--roxo);cursor:pointer;white-space:nowrap}
@@ -537,7 +538,7 @@ th.srt i{font-style:normal;font-size:10px;margin-left:4px;color:var(--roxo)}
 </div></div>
 <div class="toast" id="toast"></div>
 
-<script src="dados.js?v=69cb1dd6"></script>
+<script src="dados.js?v=497d248d"></script>
 <script src="escudos.js"></script>
 <script src="mercado.js"></script>
 <script>
@@ -1373,7 +1374,8 @@ function entradasMercado(){
   // junta o Transfermarkt com o acompanhamento diário (oficiais e encaminhadas); o que o Transfermarkt já tem não se repete
   if (ENT_M) return ENT_M;
   const superado = e => { const m = MPID[e.id]; return m && m.st === 'oficial' && CL[m.c] && CL[m.c].nome !== e.c; };
-  const base = TT.entradas.filter(e => !superado(e) && !ficaNoClube(e, e.o) && !(e.t === 'volta' && FORA.some(x => x.pid === e.id && CL[x.c] && CL[x.c].nome === e.c))).map(e => Object.assign({}, e));
+  const jaProf = e => { const x = e.t === 'base' && (TT.est || {})[e.id]; return !!x && x[0] === e.c && x[2] > 0; };   // subiu da base mas já jogou pelo profissional em 2026: não é reforço
+  const base = TT.entradas.filter(e => !jaProf(e) && !superado(e) && !ficaNoClube(e, e.o) && !(e.t === 'volta' && FORA.some(x => x.pid === e.id && CL[x.c] && CL[x.c].nome === e.c))).map(e => Object.assign({}, e));
   MERC.forEach(it => {
     const c = CL[it.c]; if (!c || it.st === 'renovou') return;
     const ja = base.find(e => e.c === c.nome && semAc(e.n) === semAc(it.n));
@@ -1705,6 +1707,19 @@ const MES3 = ['jan','fev','mar','abr','mai','jun','jul','ago','set','out','nov',
 const tecTxt = cod => { const t = TEC[cod]; if (t === undefined) return ''; if (!t) return 'a definir';
   const [a, m, d] = t[1].split('-').map(Number), hj = isoHoje();
   return t[0] + (t[1] > hj ? ` · assume em ${d}/${m}/${a}` : ` · desde ${MES3[m - 1]}/${a}`); };
+function tecLinha(cod, cols){
+  const t = TEC[cod]; if (!t) return '';
+  const [n, desde, nasc, nac, ct, jg, ppj] = t, id = 'tec-' + cod, dn = dataDe(nasc), idade = dn ? Math.floor((REF - dn) / 31557600000) : null;
+  const [a, m, d] = desde.split('-').map(Number), futuro = desde > isoHoje();
+  const it = ['Técnico'];
+  if (idade) it.push(idade + ' anos');
+  if (nac) it.push(`<span class="clb">${bandHTML(nac)}<span>${esc(nac)}</span></span>`);
+  it.push(futuro ? `assume em ${d}/${m}/${a}` : `no clube desde ${String(d).padStart(2, '0')}/${String(m).padStart(2, '0')}/${a}`);
+  if (ct) it.push('contrato até ' + ctFmt(ct));
+  const est = jg ? `<div class="fEst"><span class="fT">No cargo ${clubeHTML(CL[cod].nome, 16)}</span><span><b>${jg}</b> ${jg === 1 ? 'jogo' : 'jogos'}</span><span><b>${num(ppj, 2)}</b> pontos por jogo</span><span><b>${Math.round(ppj / 3 * 100)}%</b> de aproveitamento</span></div>`
+    : `<div class="fEst"><span class="miud">${futuro ? 'Ainda não estreou.' : 'Ainda sem jogos registrados nesta passagem.'}</span></div>`;
+  return `<tr class="tecRow"><td class="c"><button class="lnome" type="button" data-ficha="efTec" aria-expanded="false">${avatar({id, n})}<span><b>${esc(n)}</b><span class="tag volta">técnico</span></span></button></td><td class="c" data-l="Posição">Técnico</td><td class="ctr" data-l="Idade">${idade ?? '–'}</td><td class="ctr" data-l="País">${nacCel(nac)}</td><td data-l="Contrato">${ct ? ctFmt(ct) : 'n/d'}</td><td data-l="Preço">–</td><td data-l="Nota FotMob">–</td></tr><tr class="fl"><td colspan="${cols}"><div id="efTec" hidden><div class="ficha"><div class="fInfo">${it.join('<i>·</i>')}</div>${est}<div class="fFonte">Fonte: Transfermarkt (histórico de treinadores do clube), consulta em 23/12/2026.</div></div></div></td></tr>`;
+}
 const tecHTML = cod => { const t = tecTxt(cod); return t ? `<span class="tecH">Técnico: ${esc(t)}</span>` : ''; };
 function comparaSerieHTML(sr){
   const D = todosDestaques(), v = {idade: x => x.idade ?? 99, ate27: x => x.ate27.length, gr: x => x.gr, n: x => x.n, s23: x => x.sub23.length};
@@ -1735,7 +1750,7 @@ function renderElencos(){
   lista = ordena(lista, E.ord, j => ({n: j.n, p: j.p, idade: j.idade, nac: (j.nac || '').split('/')[0], v: vSite(j.id, j.v), cl: CL[j.clube] ? CL[j.clube].nome : '', ct: j.ct, nota: j.nota, pts: j.pts}), E.dir);
   const linhas = lista.map((j, k) => `<tr><td class="c"><button class="lnome" type="button" data-ficha="ef${k}" aria-expanded="false">${avatar(j)}<span><b>${esc(j.n)}</b>${tagJ(j)}</span></button></td>${largo ? `<td class="c" data-l="Clube">${clubeHTML(CL[j.clube].nome)}</td>` : ''}<td class="c" data-l="Posição">${POSN[j.p] || j.p}</td><td class="ctr" data-l="Idade">${j.idade ?? '–'}</td><td class="ctr" data-l="País">${nacCel(j.nac)}</td><td data-l="Contrato">${ctFmt(j.ct)}</td><td data-l="Preço" title="${esc(contaJ(j))}">${j.pts ? '€' + num(j.pts, 1) + ' mi' : '–'}</td><td data-l="Nota FotMob">${j.nota ? num(j.nota, 2) + (notaInf(j) ? '<small>' + notaInf(j) + '</small>' : '') : '–'}</td></tr><tr class="fl"><td colspan="${largo ? 8 : 7}"><div id="ef${k}" hidden>${fichaHTML(j.id)}</div></td></tr>`).join('');
   $('#eTabela').innerHTML = `<h2 style="display:flex;align-items:center;gap:8px">${q ? 'Busca em todos os elencos' : sr ? 'Série ' + sr + ': os 20 elencos' : `<img class="esc" src="${escudo(c)}" width="30" height="30" alt="">${esc(c.nome)}${tecHTML(c.cod)}`} <span class="miud" style="font-weight:500">${lista.length} jogadores</span>${q ? '' : `<button class="eLink" id="eLink" type="button" title="${esc(linkDe(rotaElenco()))}">🔗 Link ${sr ? 'da Série ' + sr : 'do elenco'}</button>`}</h2>${q ? '' : sr ? comparaSerieHTML(sr) : destaquesHTML(EC)}
-   <table class="tl cel"><thead><tr>${thS('Jogador', 'nome', E, 'c')}${largo ? thS('Clube', 'clube', E, 'c') : ''}${thS('Posição', 'posicao', E, 'c')}${thS('Idade*', 'idade', E, 'ctr')}${thS('Nacionalidade', 'pais', E, 'ctr')}${thS('Contrato', 'ct', E)}${thS('Preço***', 'pts', E)}${thS('Nota FotMob**', 'nota', E)}</tr></thead><tbody>${linhas || `<tr><td colspan="8">Nenhum jogador encontrado.</td></tr>`}</tbody></table>
+   <table class="tl cel"><thead><tr>${thS('Jogador', 'nome', E, 'c')}${largo ? thS('Clube', 'clube', E, 'c') : ''}${thS('Posição', 'posicao', E, 'c')}${thS('Idade*', 'idade', E, 'ctr')}${thS('Nacionalidade', 'pais', E, 'ctr')}${thS('Contrato', 'ct', E)}${thS('Preço***', 'pts', E)}${thS('Nota FotMob**', 'nota', E)}</tr></thead><tbody>${linhas || `<tr><td colspan="8">Nenhum jogador encontrado.</td></tr>`}${largo ? '' : tecLinha(EC, 7)}</tbody></table>
    <p class="miud">*Idade em 1º/1/2027. **Nota média no Brasileirão de 2026, Série A ou B (ou 2025, se não tem nota em 2026), pelo FotMob; sem nota quando o jogador não atingiu o mínimo de jogos do site. Clique no nome para ver a ficha e no título de uma coluna para ordenar. ***Preço: o valor do jogador na balança de trocas, 60% do rendimento em campo em 3 temporadas e 40% do preço de mercado (metade e metade para quem tem até 21 anos); a conta está em "Como funciona". O valor de mercado (média de Transfermarkt e FotMob) e o valor de compra aparecem na ficha.${!largo && fora.length ? ' Contrato até dez/26 (' + fora.length + '): ainda são do clube até 31/12, mas ficam fora do jogo de trocas até renovarem.' : ''}</p>`;
   ligaFichas($('#eTabela')); ligaOrdem($('#eTabela'), E, '#eOrd', renderElencos);
   $('#eTabela').querySelectorAll('[data-ec]').forEach(b => b.onclick = () => { EC = b.dataset.ec; E.serie = null; renderElencos(); $('#eTabela').scrollIntoView({behavior: 'smooth', block: 'start'}); });
