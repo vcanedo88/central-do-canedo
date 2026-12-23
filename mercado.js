@@ -16,7 +16,7 @@
 // 4) Clube sem setorista na lista: ache no X o repórter do ge, da rádio ou do jornal local que deu a notícia, confira a bio (jornalista/repórter) e anote o @ no resumo para entrar aqui.
 // 5) Conta de torcedor, página de "setorista" sem nome ou perfil de fofoca não vale como fonte sozinha: precisa de veículo ou jornalista identificado.
 window.MERCADO = {
-  atualizado: "22/12/2026",
+  atualizado: "23/12/2026",
   fonte: "Clubes, técnicos e tabela de Arthur Silva (@arthursilvav) de 15/12/2026, conferida com o Transfermarkt e a imprensa",
   // fora: jogadores tirados à mão de um elenco (saíram, foram emprestados ou não fazem parte do grupo) · c: código do clube, pid, n · para (opcional): destino, que entra nas saídas do clube · md: "emprestimo" quando for empréstimo · f: fonte, d: data
   fora: [
@@ -50,6 +50,10 @@ window.MERCADO = {
     {pid: 749559, n: "Victor Hugo", v: 12, t: "recusada", f: "Jornal Cruzeiro do Sul", d: "2026-12-06"}
   ],
   itens: [
+    {c: "SPT", n: "Daniel Giraldo", p: "V", de: "Deportivo Cali", st: "encaminhada", f: "ge PE (Camila Sousa, 23/12): clube e jogador em fase final para concluir a contratação, com aval do técnico Fábio Matias; ex-Juventude", d: "2026-12-23"},
+    {c: "VIT", n: "Jamerson", p: "LE", de: "Coritiba", st: "encaminhada", md: "definitivo", pid: 613641, f: "ge (confirmando Heider Mota, do Arena Rubro-Negra): Coritiba aceitou a proposta do Vitória, cerca de R$ 2,5 mi; já estava emprestado ao Vitória, falta assinar; @arthursilvav (tabela de 23/12)", d: "2026-12-22"},
+    {c: "SAN", n: "Emerson Palmieri", p: "LE", de: "Olympique de Marseille", st: "encaminhada", md: "definitivo", f: "Diário do Peixe (Lucas Barros, 22/12): pré-contrato encaminhado, salário acertado; o Santos tenta a liberação antecipada e sem custo do Olympique de Marselha, onde tem contrato até junho de 2027; @arthursilvav (tabela de 23/12)", d: "2026-12-22"},
+    {c: "REM", n: "Ítalo", p: "CA", de: "Paysandu", st: "oficial", pid: 669392, ct: "20281231", f: "Remo: apresentado oficialmente no Baenão em 22/12, contrato até dezembro de 2028 (DOL)", d: "2026-12-22"},
     {c: "VIT", n: "Diego Tarzia", p: "A", de: "Independiente", st: "encaminhada", md: "definitivo", pid: 1225755, f: "Germán García Grova (X, 22/12): acordo verbal entre Independiente e Vitória, que compra 50% dos direitos do atacante por US$ 1,6 mi, contrato de três anos; ele já joga no Vitória", d: "2026-12-22"},
     {c: "FOR", n: "Gabriel Fuentes", p: "LE", de: "Fluminense", st: "renovou", md: "emprestimo", pid: 480686, f: "ge (via Transferfeed): empréstimo prorrogado por força de contrato até ele se recuperar da cirurgia no joelho; só volta a jogar em 2027", d: "2026-12-21"},
     {c: "VIL", n: "Renan Peixoto", p: "CA", de: "Athletico-PR", st: "encaminhada", md: "emprestimo", pid: 883623, f: "Venê Casagrande (X, 22/12): tudo apalavrado, empréstimo; Enzo Gabriel e Rayner, da base do Vila, vão para o Athletico; ge PR: Athletico encaminha o empréstimo", d: "2026-12-22"},
@@ -193,7 +197,6 @@ window.MERCADO = {
     {c: "OPE", n: "Raynan", pid: 1090851, p: "V", de: "Figueirense", st: "oficial", md: "definitivo", f: "Operário-PR (via Diário dos Campos): pré-contrato", d: "2026-12-08"},
     {c: "OPE", n: "Clinton", p: "A", de: "Brusque", st: "oficial", md: "definitivo", f: "Operário-PR (via Diário dos Campos): pré-contrato", d: "2026-12-08"},
     {c: "OPE", n: "Rodrigo Rodrigues", p: "CA", de: "Cuiabá", st: "oficial", md: "definitivo", pid: 537928, f: "Operário-PR (via Diário dos Campos): pré-contrato", d: "2026-12-08"},
-    {c: "JUV", n: "Rezende", p: "V", de: "Qingdao West Coast", st: "encaminhada", f: "Rádio Caxias (já treina com o elenco)", d: "2026-12-15"},
     {c: "JUV", n: "Adriano Amorim", pid: 1046580, p: "A", de: "Raków", st: "encaminhada", f: "Rádio Caxias (empréstimo; já treina com o elenco)", d: "2026-12-15"},
     {c: "NOV", n: "Eduardo", p: "M", de: "Mirassol", st: "oficial", md: "definitivo", pid: 110078, f: "Novorizontino (X): anunciado em 22/12; chega após o fim de contrato no Mirassol (Lucas Rossafa)", d: "2026-12-22"},
     {c: "NOV", n: "Yago Felipe", p: "V", de: "Chapecoense", st: "encaminhada", pid: 346935, f: "@arthursilvav", d: "2026-12-15"},
