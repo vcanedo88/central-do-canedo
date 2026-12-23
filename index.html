@@ -459,7 +459,7 @@ th.srt i{font-style:normal;font-size:10px;margin-left:4px;color:var(--roxo)}
   <p>Um clube só abre mão de um jogador por mais do que ele vale de um destes dois jeitos: <b>vendendo</b> ou <b>ficando com ele em campo</b>. A balança calcula os dois e junta: o que ele entrega em campo pesa 60%, e o preço, 40%. Para quem tem até 21 anos, que vale mais pelo que pode ser vendido, os dois pesam metade cada. Assim, quem joga bem não fica preso a um preço de mercado baixo pela idade, e quem tem preço alto sem render em campo não vale só pelo preço.</p>
   <p style="font-weight:600">em definitivo = 60% do rendimento em 3 temporadas + 40% do preço de mercado<br>até 21 anos = 50% de cada<br>empréstimo de 1 ano = rendimento de uma temporada</p>
   <p>Tudo é medido em milhões de euros: <b>o preço de cada jogador na balança</b> sai dessa conta e aparece também na coluna Preço dos elencos.</p>
-  <p><b>Preço de mercado.</b> É a média de dois valores calculados de jeitos diferentes: o do Transfermarkt e o do FotMob. Os dois já levam a idade em conta. Se o clube atual pagou para contratar o jogador desde 2024, o valor da compra entra como um terceiro número na média, pelo Transfermarkt; quem chegou de graça, em fim de contrato, ou subiu da base não tem esse número. Quando o jogador não tem valor no Transfermarkt, entra o do Sofascore, que na maioria dos casos repete o Transfermarkt. Sobre a média, entra um desconto pelo contrato que falta. O preço de mercado inclui os anos depois do fim do contrato, quando o jogador pode sair de graça; quem recebe o jogador numa troca só leva o contrato que resta:</p>
+  <p><b>Preço de mercado.</b> É a média de dois valores calculados de jeitos diferentes: o do Transfermarkt e o do FotMob. Os dois já levam a idade em conta. Se o clube atual pagou para contratar o jogador nos últimos 12 meses, o valor da compra entra como mais um número na média, pelo Transfermarkt (compra mais antiga não entra, porque o jogador pode ter se valorizado ou desvalorizado desde então); quem chegou de graça, em fim de contrato, ou subiu da base não tem esse número. Quando o jogador não tem valor no Transfermarkt, entra o do Sofascore, que na maioria dos casos repete o Transfermarkt. Sobre a média, entra um desconto pelo contrato que falta. O preço de mercado inclui os anos depois do fim do contrato, quando o jogador pode sair de graça; quem recebe o jogador numa troca só leva o contrato que resta:</p>
   <table>
    <tr><th>Temporadas de contrato a partir de 2027</th><th>Peso</th></tr>
    <tr><td>3 ou mais</td><td>1,00</td></tr><tr><td>2</td><td>0,75</td></tr><tr><td>1</td><td>0,55</td></tr><tr><td>menos de 1</td><td>0,35</td></tr><tr><td>não divulgado</td><td>0,55</td></tr>
@@ -624,9 +624,10 @@ const VENDA_V = {}; ((window.MERCADO && MERCADO.vendas) || []).forEach(v => { co
 // valor de mercado do site: média do Transfermarkt com o FotMob (o Sofascore entra só quando falta o Transfermarkt: ele repete o Transfermarkt na maioria dos casos)
 const VFM = TT.vfm || {};
 const vSite = (id, v) => Math.round(vMerc({id, v}));
-// preço da balança: média de Transfermarkt, FotMob e, se o clube atual pagou por ele desde 2024, o valor de compra
+// preço da balança: média de Transfermarkt, FotMob e, se o clube atual pagou por ele nos últimos 12 meses (temporada 2026 em diante), o valor de compra
 const COMPRA = TT.compra || {};
-function vPreco(j){ const [fm, ss] = VFM[j.id] || [0, 0], a = j.v || ss, c = COMPRA[j.id] ? COMPRA[j.id][0] * 1000 : 0, pr = PRECO[j.id] ? PRECO[j.id].v * 1000 : 0, l = [a, fm, c, pr].filter(x => x > 0); return l.length ? l.reduce((s, x) => s + x, 0) / l.length : 0; }
+const COMPRA_REC = id => COMPRA[id] && COMPRA[id][1] >= 2026 ? COMPRA[id] : null;
+function vPreco(j){ const [fm, ss] = VFM[j.id] || [0, 0], a = j.v || ss, c = COMPRA_REC(j.id) ? COMPRA_REC(j.id)[0] * 1000 : 0, pr = PRECO[j.id] ? PRECO[j.id].v * 1000 : 0, l = [a, fm, c, pr].filter(x => x > 0); return l.length ? l.reduce((s, x) => s + x, 0) / l.length : 0; }
 const pesoM = j => j.idade != null && j.idade <= 21 ? .5 : .4;   // peso do preço; o resto é rendimento
 function vMerc(j){ const [fm, ss] = VFM[j.id] || [0, 0], a = j.v || ss, l = [a, fm].filter(x => x > 0); return l.length ? l.reduce((s, x) => s + x, 0) / l.length : 0; }
 function valorDe(j){
@@ -641,7 +642,7 @@ function valorDe(j){
   while (t > 0.01) { uso += j.rend * f * Math.min(1, t); t -= 1; a += 1; f *= a < 30 ? 1 : a < 34 ? .85 : .7; }
   const arr = x => Math.max(.1, Math.round(x * 10) / 10);
   const wM = pesoM(j);
-  return {fc, fs, merc, uso, wM, preco: pr, venda: vd, compra: COMPRA[j.id], pts: arr(wM * merc + (1 - wM) * uso), ptsE: arr(j.rend * Math.min(1, Math.max(.5, T)))};
+  return {fc, fs, merc, uso, wM, preco: pr, venda: vd, compra: COMPRA_REC(j.id), pts: arr(wM * merc + (1 - wM) * uso), ptsE: arr(j.rend * Math.min(1, Math.max(.5, T)))};
 }
 const contaJ = j => `${j.n}\nEm definitivo: € ${num(j.pts)} mi = ${Math.round((1 - j.wM) * 100)}% do rendimento em 3 temporadas (€ ${num(j.uso)} mi) + ${Math.round(j.wM * 100)}% do preço (€ ${num(j.merc)} mi: ${j.venda ? 'valor da venda acertada com o ' + j.venda.para : 'média de ' + ['Transfermarkt', 'FotMob'].concat(j.compra ? ['valor de compra'] : [], j.preco ? [j.preco.t === 'recusada' ? 'proposta recusada' : 'preço pedido'] : []).join(', ').replace(/, ([^,]*)$/, ' e $1') + ', com o desconto do contrato'})\nEmpréstimo de 1 ano: € ${num(j.ptsE)} mi, o rendimento de uma temporada`;
 const LIMITE_GRINGO = 8;   // estrangeiros relacionados por jogo em 2027 (eram 9)
