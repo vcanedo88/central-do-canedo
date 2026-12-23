@@ -25,7 +25,7 @@ window.MERCADO = {
     {c: "FER", pid: 1116635, n: "Gadu", f: "Victor Canedo", d: "2026-12-22"},
     {c: "FER", pid: 1524654, n: "Marcos Vinicius", f: "Victor Canedo", d: "2026-12-22"},
     {c: "FER", pid: 886688, n: "Edson Lucas", f: "Victor Canedo (encaminhado no Ceará)", d: "2026-12-22"},
-    {c: "FER", pid: 371992, n: "Rhuan", f: "Victor Canedo; contrato terminou em 30/10/2026 (Flashscore); destino não confirmado", d: "2026-12-22"},
+    {c: "FER", pid: 371992, n: "Rhuan Ferreira", f: "Victor Canedo; contrato terminou em 30/10/2026 (Flashscore); destino não confirmado", d: "2026-12-22"},
     {c: "FER", pid: 658676, n: "Vinicius Kauê", f: "Victor Canedo", d: "2026-12-22"},
     {c: "FER", pid: 1430112, n: "Vinicius Silva", f: "Victor Canedo", d: "2026-12-22"},
     {c: "FER", pid: 1087916, n: "Vinicius Meireles", f: "Victor Canedo", d: "2026-12-22"},
@@ -130,7 +130,7 @@ window.MERCADO = {
     {c: "ILI", pid: 1221840, n: "Miguel Sampaio", para: "Fluminense", f: "Transfermarkt, consulta em 23/12", d: "2026-12-23"},
     {c: "ILI", pid: 1101134, n: "Fabricio Dias", para: "Guarani", f: "Transfermarkt, consulta em 23/12", d: "2026-12-23"},
     {c: "ILI", pid: 592345, n: "Getulio", para: "Tombense", f: "Transfermarkt, consulta em 23/12", d: "2026-12-23"},
-    {c: "ILI", pid: 265649, n: "Alemão", para: "Náutico", f: "Transfermarkt, consulta em 23/12", d: "2026-12-23"},
+    {c: "ILI", pid: 265649, n: "Fagner Alemão", para: "Náutico", f: "Transfermarkt, consulta em 23/12", d: "2026-12-23"},
     {c: "GOI", pid: 442258, n: "Nicolas", fim: 1, f: "ge: rescisão publicada no BID da CBF", d: "2026-12-17"},
     {c: "ACG", pid: 676034, n: "Ewerthon", fim: 1, f: "ge: quem chega, quem fica e quem vai embora do Atlético-GO", d: "2026-12-22"},
     {c: "ACG", pid: 347090, n: "Leandro Vilela", fim: 1, f: "ge: quem chega, quem fica e quem vai embora do Atlético-GO", d: "2026-12-22"},
@@ -166,7 +166,8 @@ window.MERCADO = {
     {c: "STC", pid: 1220110, n: "Harley", f: "ge (16/12): fora dos cinco remanescentes de 2026 do Santa Cruz; é do sub-20 no Transfermarkt", d: "2026-12-16"},
     {c: "STC", pid: 1224013, n: "Denis", f: "ge (16/12): fora dos cinco remanescentes de 2026 do Santa Cruz; é do sub-20 no Transfermarkt", d: "2026-12-16"},
     {c: "STC", pid: 1361332, n: "David Cabeça", f: "ge (16/12): fora dos cinco remanescentes de 2026 do Santa Cruz; é do sub-20 no Transfermarkt", d: "2026-12-16"},
-    {c: "STC", pid: 1263460, n: "Ryan", f: "ge (16/12): fora dos cinco remanescentes de 2026 do Santa Cruz; é do sub-20 no Transfermarkt", d: "2026-12-16"}
+    {c: "STC", pid: 1263460, n: "Ryan", f: "ge (16/12): fora dos cinco remanescentes de 2026 do Santa Cruz; é do sub-20 no Transfermarkt", d: "2026-12-16"},
+    {c: "MAR", pid: 1103170, n: "Gabriel Travassos", para: "Floresta", md: "emprestimo", f: "GMC Online: emprestado ao Floresta", d: "2026-12-16"}
   ],
   // vendas: jogador de um dos 40 clubes negociado com clube de FORA dos 40 (exterior, Série C). c: clube que vende, pid, n, para: destino, st: "encaminhada" (sai da troca, segue no elenco com aviso) ou "oficial" (sai do elenco), md, x: valor em € ("10.0m"), f, d. Aparece no dia a dia como "Saída"
   vendas: [
@@ -352,7 +353,7 @@ window.MERCADO = {
     {c: "FER", n: "Bernardo", pid: 740294, pos: "VOL", nasc: "20020108", nac: "Brasil", p: "V", de: "Brusque", st: "oficial", ct: "20271130", f: "Ferroviária (via Portal Morada): contrato até nov/2027", d: "2026-12-11"},
     {c: "OPE", n: "Marlon", p: "M", de: "Novorizontino", st: "oficial", md: "definitivo", pid: 538234, f: "Operário-PR (via Diário dos Campos): pré-contrato", d: "2026-12-08"},
     {c: "OPE", n: "Raynan", pos: "VOL", nasc: "20010612", nac: "Brasil", pid: 1090851, p: "V", de: "Figueirense", st: "oficial", md: "definitivo", f: "Operário-PR (via Diário dos Campos): pré-contrato", d: "2026-12-08"},
-    {c: "OPE", n: "Clinton", pos: "PD", nasc: "20020115", nac: "Nigéria", p: "A", de: "Brusque", st: "oficial", md: "definitivo", f: "Operário-PR (via Diário dos Campos): pré-contrato", d: "2026-12-08"},
+    {c: "OPE", n: "Udeh Clinton", pos: "PD", nasc: "20020115", nac: "Nigéria", p: "A", de: "Brusque", st: "oficial", md: "definitivo", f: "Operário-PR (via Diário dos Campos): pré-contrato", d: "2026-12-08"},
     {c: "OPE", n: "Rodrigo Rodrigues", p: "CA", de: "Cuiabá", st: "oficial", md: "definitivo", pid: 537928, f: "Operário-PR (via Diário dos Campos): pré-contrato", d: "2026-12-08"},
     {c: "JUV", n: "Adriano Amorim", pos: "ME", nasc: "20020215", nac: "Brasil", v: 500, pid: 1046580, p: "A", de: "Raków", st: "encaminhada", f: "Rádio Caxias (empréstimo; já treina com o elenco)", d: "2026-12-15"},
     {c: "NOV", n: "Eduardo", p: "M", de: "Mirassol", st: "oficial", md: "definitivo", pid: 110078, f: "Novorizontino (X): anunciado em 22/12; chega após o fim de contrato no Mirassol (Lucas Rossafa)", d: "2026-12-22"},
