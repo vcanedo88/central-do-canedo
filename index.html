@@ -459,10 +459,10 @@ th.srt i{font-style:normal;font-size:10px;margin-left:4px;color:var(--roxo)}
   <p>Um clube só abre mão de um jogador por mais do que ele vale de um destes dois jeitos: <b>vendendo</b> ou <b>ficando com ele em campo</b>. A balança calcula os dois e fica com o maior. É por isso que um veterano que joga bem tem valor aqui, mesmo sem preço de revenda.</p>
   <p style="font-weight:600">em definitivo = o maior entre preço de mercado e rendimento até o fim do contrato<br>empréstimo de 1 ano = rendimento de uma temporada</p>
   <p>Tudo é medido em milhões de euros. <b>Cada € 1 milhão vale 1 ponto.</b></p>
-  <p><b>Preço de mercado.</b> É a média de dois valores calculados de jeitos diferentes: o do Transfermarkt e o do FotMob. Os dois já levam a idade em conta. Quando o jogador não tem valor no Transfermarkt, entra o do Sofascore, que na maioria dos casos repete o Transfermarkt. Sobre a média, entra um desconto pelo contrato que falta:</p>
+  <p><b>Preço de mercado.</b> É a média de dois valores calculados de jeitos diferentes: o do Transfermarkt e o do FotMob. Os dois já levam a idade em conta. Quando o jogador não tem valor no Transfermarkt, entra o do Sofascore, que na maioria dos casos repete o Transfermarkt. Sobre a média, entra um desconto pelo contrato que falta. O preço de mercado inclui os anos depois do fim do contrato, quando o jogador pode sair de graça; quem recebe o jogador numa troca só leva o contrato que resta:</p>
   <table>
    <tr><th>Temporadas de contrato a partir de 2027</th><th>Peso</th></tr>
-   <tr><td>3 ou mais</td><td>1,00</td></tr><tr><td>2</td><td>0,90</td></tr><tr><td>1</td><td>0,75</td></tr><tr><td>menos de 1</td><td>0,55</td></tr><tr><td>não divulgado</td><td>0,75</td></tr>
+   <tr><td>3 ou mais</td><td>1,00</td></tr><tr><td>2</td><td>0,75</td></tr><tr><td>1</td><td>0,55</td></tr><tr><td>menos de 1</td><td>0,35</td></tr><tr><td>não divulgado</td><td>0,55</td></tr>
   </table>
   <p>Quando a imprensa publica quanto o clube pede pelo jogador, esse preço entra no lugar do valor do Transfermarkt. Se o que se sabe é uma proposta recusada, ela vira o mínimo. Quem tem até 23 anos e foi convocado em 2026 ganha 20% (seleção principal) ou 10% (sub-20).</p>
   <div id="cPrecos"></div>
@@ -625,7 +625,7 @@ const vSite = (id, v) => Math.round(vMerc({id, v}));
 function vMerc(j){ const [fm, ss] = VFM[j.id] || [0, 0], a = j.v || ss, l = [a, fm].filter(x => x > 0); return l.length ? l.reduce((s, x) => s + x, 0) / l.length : 0; }
 function valorDe(j){
   const T = j.anos == null ? 1.5 : Math.max(0, j.anos), tem = x => T >= x - .05;   // dez/27 = uma temporada inteira
-  const fc = tem(3) ? 1 : tem(2) ? .9 : tem(1) ? .75 : .55;
+  const fc = tem(3) ? 1 : tem(2) ? .75 : tem(1) ? .55 : .35;   // o preço inclui anos depois do contrato, que o clube não leva
   const fs = j.idade != null && j.idade <= 23 ? (j.conv === 'P' ? 1.2 : j.conv === 'B' ? 1.1 : 1) : 1;
   let merc = vMerc(j) / 1000 * fc * fs;
   const pr = PRECO[j.id];
