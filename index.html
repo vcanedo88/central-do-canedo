@@ -580,6 +580,8 @@ const MSAI = [];         // saídas que o mercado acrescenta (clube de origem co
     TT.clubes.forEach(c => c.jog.forEach(r => { if (r[0] === it.pid) r[5] = it.ct || r[5]; }));
     TT.livres = (TT.livres || []).filter(r => r[0] !== it.pid);
   });
+  // oficial sem id do Transfermarkt: número próprio, só para existir no elenco e na troca
+  MERC.forEach(it => { if (!it.pid && it.st === 'oficial') { let h = 7; for (const x of it.c + it.n) h = (h * 31 + x.charCodeAt(0)) % 99999989; it.pid = 900000000 + h; } });
   MERC.forEach(it => {
     if (!it.pid || it.st === 'renovou') return;
     MPID[it.pid] = it;
@@ -593,6 +595,11 @@ const MSAI = [];         // saídas que o mercado acrescenta (clube de origem co
       const r = orig.jog.splice(idx, 1)[0].slice();
       r[5] = it.ct || ''; r[7] = 'novo'; r[8] = ''; r[9] = '';
       porCod[it.c].jog.push(r);
+    }
+    // oficial que não está em nenhum dos 40 elencos (livre, fim de contrato ou de outro clube): entra no elenco com os dados dos Livres ou do próprio item
+    if (it.st === 'oficial' && !orig && porCod[it.c]) {
+      const l = livre || [];
+      porCod[it.c].jog.push([it.pid, it.n, it.pos || l[2] || POSM[it.p] || it.p, it.nasc || l[3] || '', it.nac || l[5] || '', it.ct || '', it.v || l[8] || 0, 'novo', '', '']);
     }
   });
 })();
@@ -1148,9 +1155,11 @@ function clubeHTML(nome, tam = 18){
 }
 function bandHTML(pais){ const b = BAND[pais]; return b ? `<img class="band" src="bandeiras/${b}.svg" width="20" height="15" alt="">` : ''; }
 // dados de um jogador para a ficha, venha ele dos elencos, dos livres ou só do mercado
+const IDADE_TM = {}; [...(TT.entradas || []), ...(TT.saidas || [])].forEach(e => { if (e.id && e.i) IDADE_TM[e.id] = e.i; });   // idade nas listas de transferências
 function infoJog(id, extra = {}){
   const j = J[id], l = LIVRE_ID[id];
-  const o = {n: extra.n, p: extra.p, idade: extra.i ? +extra.i : null, nac: '', ct: '', v: null};
+  const x = MPID[id] || extra, dx = dataDe(x.nasc);
+  const o = {n: extra.n, p: extra.p, idade: dx ? Math.floor((REF - dx) / 31557600000) : +extra.i || +IDADE_TM[id] || null, nac: (x.nac || '').split('/')[0], ct: '', v: x.v || null};
   if (j) Object.assign(o, {n: j.n, p: j.p, idade: j.idade, nac: (j.nac || '').split('/')[0], ct: j.ct, v: j.v});
   else if (l) { const dn = dataDe(l[3]); Object.assign(o, {n: l[1], p: l[2], idade: dn ? Math.floor((REF - dn) / 31557600000) : +l[4] || null, nac: (l[5] || '').split('/')[0], ct: l[9] === 'fim' ? l[7] : '', v: l[8]}); }
   return o;
@@ -1244,7 +1253,7 @@ function entradasMercado(){
     const c = CL[it.c]; if (!c || it.st === 'renovou') return;
     const ja = base.find(e => e.c === c.nome && semAc(e.n) === semAc(it.n));
     if (ja) { if (it.st === 'oficial') { ja.of = 1; ja.d = it.d; ja.md = it.md; ja.ct = it.ct; } return; }
-    base.push({c: c.nome, id: it.pid || it.foto || 0, n: it.n, p: POSM[it.p] || it.p, i: '', o: it.de || '', t: it.st, x: it.x || '', f: it.f, d: it.d, md: it.md, ct: it.ct});
+    base.push({c: c.nome, id: it.pid || it.foto || 0, n: it.n, p: POSM[it.p] || it.p, i: '', o: it.de || '', t: it.st, x: it.x || '', f: it.f, d: it.d, md: it.md, ct: it.ct, nasc: it.nasc, nac: it.nac, v: it.v});
   });
   return ENT_M = base;
 }
@@ -1295,7 +1304,7 @@ function renderDia(){
   let seq = 0;
   const modal = modalDe;
   const linha = it => {
-    const md = modal(it), fid = 'df' + (seq++), id = it.pid || it.foto || 0, ct = it.ct ? 'contrato até ' + ctFmt(it.ct) : '', idade = infoJog(id, {i: it.i}).idade;
+    const md = modal(it), fid = 'df' + (seq++), id = it.pid || it.foto || 0, ct = it.ct ? 'contrato até ' + ctFmt(it.ct) : '', idade = infoJog(id, it).idade;
     const enc = it.st === 'encaminhada', stTag = enc ? '<span class="tp encaminhada" title="Acerto noticiado pela imprensa, ainda sem anúncio do clube">Encaminhada</span>' : '<span class="tp oficial">Oficial</span>';
     return `<button class="drow${enc ? ' enc' : ''}" type="button" data-ficha="${fid}" aria-expanded="false">${avatar({id, n: it.n})}<span class="mn"><b>${esc(it.n)}</b>${posAbr({id, n: it.n, p: POSM[it.p] || it.p})}${idade ? `<small>${idade} anos</small>` : ''}</span>
       <span class="dRota">${it.de ? clubeHTML(it.de) : '<span>sem clube</span>'}<i>→</i><span class="para">${clubeHTML(CL[it.c].nome, 22)}</span></span>
