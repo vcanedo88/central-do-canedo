@@ -453,7 +453,7 @@ th.srt i{font-style:normal;font-size:10px;margin-left:4px;color:var(--roxo)}
   <p>Um clube só abre mão de um jogador por mais do que ele vale de um destes dois jeitos: <b>vendendo</b> ou <b>ficando com ele em campo</b>. A balança calcula os dois e fica com o maior. É por isso que um veterano que joga bem tem valor aqui, mesmo sem preço de revenda.</p>
   <p style="font-weight:600">em definitivo = o maior entre preço de mercado e rendimento até o fim do contrato<br>empréstimo de 1 ano = rendimento de uma temporada</p>
   <p>Tudo é medido em milhões de euros. <b>Cada € 1 milhão vale 1 ponto.</b></p>
-  <p><b>Preço de mercado.</b> É o valor do Transfermarkt, que já leva a idade em conta, com desconto pelo contrato que falta:</p>
+  <p><b>Preço de mercado.</b> É a média de dois valores calculados de jeitos diferentes: o do Transfermarkt e o do FotMob. Os dois já levam a idade em conta. Quando o jogador não tem valor no Transfermarkt, entra o do Sofascore, que na maioria dos casos repete o Transfermarkt. Sobre a média, entra um desconto pelo contrato que falta:</p>
   <table>
    <tr><th>Temporadas de contrato a partir de 2027</th><th>Peso</th></tr>
    <tr><td>3 ou mais</td><td>1,00</td></tr><tr><td>2</td><td>0,90</td></tr><tr><td>1</td><td>0,75</td></tr><tr><td>menos de 1</td><td>0,55</td></tr><tr><td>não divulgado</td><td>0,75</td></tr>
@@ -468,7 +468,7 @@ th.srt i{font-style:normal;font-size:10px;margin-left:4px;color:var(--roxo)}
    <li><b>Mercado</b>: entra com 40% do peso no rendimento, já sem o efeito da idade. A partir dos 33 anos, só conta se for para ajudar.</li>
    <li><b>Contrato e idade</b>: o rendimento soma até três temporadas. A partir dos 30 anos, cada temporada seguinte vale 15% menos; a partir dos 34, 30% menos. Para goleiros, some quatro anos a essas idades.</li>
   </ul>
-  <p>No card, a nota aparece num selo ao lado do nome: verde quando está bem acima da média da posição, vermelha quando está bem abaixo.</p>
+  <p>No card, estrangeiro aparece com a bandeira ao lado do nome.</p>
   <p><b>Dinheiro na troca.</b> Cada lado pode completar com dinheiro, de € 0,5 milhão em € 0,5 milhão, até € 50 milhões. A troca precisa de pelo menos um jogador de cada lado: o dinheiro completa, não substitui.</p>
   <p><b>Estrangeiros.</b> A bandeira marca quem não tem nacionalidade brasileira registrada no Transfermarkt. Em 2027, cada time pode relacionar até 8 por jogo (eram 9), e o limite cai até 5 em 2030.</p>
   <p>Ninguém vale menos de 0,1 ponto. A balança compara a soma dos pontos de cada lado, e a diferença é medida sobre o lado maior:</p>
@@ -610,11 +610,14 @@ const OBS = {}; ((window.MERCADO && MERCADO.obs) || []).forEach(x => { if (!x.at
 function hojeAAAAMMDD(){ const d = new Date(); return '' + d.getFullYear() + String(d.getMonth() + 1).padStart(2, '0') + String(d.getDate()).padStart(2, '0'); }
 const obsTag = id => { const o = OBS[id]; return o ? `<span class="tag susp" title="${esc(o.txt)}">${esc(o.tag)}</span>` : ''; };
 const PRECO = {}; ((window.MERCADO && MERCADO.precos) || []).forEach(x => PRECO[x.pid] = x);
+// valor de mercado do site: média do Transfermarkt com o FotMob (o Sofascore entra só quando falta o Transfermarkt: ele repete o Transfermarkt na maioria dos casos)
+const VFM = TT.vfm || {};
+function vMerc(j){ const [fm, ss] = VFM[j.id] || [0, 0], a = j.v || ss, l = [a, fm].filter(x => x > 0); return l.length ? l.reduce((s, x) => s + x, 0) / l.length : 0; }
 function valorDe(j){
   const T = j.anos == null ? 1.5 : Math.max(0, j.anos), tem = x => T >= x - .05;   // dez/27 = uma temporada inteira
   const fc = tem(3) ? 1 : tem(2) ? .9 : tem(1) ? .75 : .55;
   const fs = j.idade != null && j.idade <= 23 ? (j.conv === 'P' ? 1.2 : j.conv === 'B' ? 1.1 : 1) : 1;
-  let merc = (j.v || 0) / 1000 * fc * fs;
+  let merc = vMerc(j) / 1000 * fc * fs;
   const pr = PRECO[j.id];
   if (pr) merc = pr.t === 'recusada' ? Math.max(merc, pr.v) : pr.v;
   // rendimento: o que ele entrega em campo até o fim do contrato (no máximo 3 temporadas), com queda depois dos 30
@@ -623,7 +626,7 @@ function valorDe(j){
   const arr = x => Math.max(.1, Math.round(x * 10) / 10);
   return {fc, fs, merc, uso, preco: pr, pts: arr(Math.max(merc, uso)), ptsE: arr(j.rend * Math.min(1, Math.max(.5, T)))};
 }
-const contaJ = j => `${j.n}\nEm definitivo: ${num(j.pts)} pts, o maior entre ${j.preco ? 'preço ' + (j.preco.t === 'recusada' ? 'recusado' : 'pedido') : 'mercado'} (€ ${num(j.merc)} mi) e rendimento até o fim do contrato (€ ${num(j.uso)} mi)\nEmpréstimo de 1 ano: ${num(j.ptsE)} pts, o rendimento de uma temporada`;
+const contaJ = j => `${j.n}\nEm definitivo: ${num(j.pts)} pts, o maior entre ${j.preco ? 'preço ' + (j.preco.t === 'recusada' ? 'recusado' : 'pedido') : 'mercado'} (€ ${num(j.merc)} mi, média de Transfermarkt e FotMob com o desconto do contrato) e rendimento até o fim do contrato (€ ${num(j.uso)} mi)\nEmpréstimo de 1 ano: ${num(j.ptsE)} pts, o rendimento de uma temporada`;
 const LIMITE_GRINGO = 8;   // estrangeiros relacionados por jogo em 2027 (eram 9)
 const gringos = cod => CL[cod].lista.filter(j => j.gringo && !j.fim).length;
 const flagJ = j => j.gringo && BAND[j.nac.split('/')[0]] ? ` <img class="bandJ" src="bandeiras/${BAND[j.nac.split('/')[0]]}.svg" width="16" height="12" alt="${esc(j.nac.split('/')[0])}" title="${esc(j.nac.split('/')[0])}: ocupa vaga de estrangeiro">` : '';
@@ -1081,21 +1084,14 @@ async function gerarCard(){
       else { const p = j.n.split(' '); g.fillStyle = '#400078'; g.font = '700 ' + Math.round(r0 * .72) + 'px Poppins'; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText((p[0][0] + (p.length > 1 ? p[p.length-1][0] : '')).toUpperCase(), cx, yy + r0 + 2); g.textBaseline = 'alphabetic'; }
       g.restore();
       g.strokeStyle = '#e6e3ea'; g.lineWidth = 3; g.beginPath(); g.arc(cx, yy + r0, r0, 0, Math.PI*2); g.stroke();
-      // nome e, ao lado dele, a nota do FotMob (fora do rosto)
+      // nome e, ao lado dele, a bandeira de quem é estrangeiro
       const fs = r0 >= 46 ? 30 : 26;
       g.font = '700 ' + fs + 'px Poppins';
-      let nome = j.n; while (g.measureText(nome).width > 360 && nome.length > 4) nome = nome.slice(0, -2) + '…';
-      const wn = g.measureText(nome).width;
-      let wp = 0, txtNota = '';
-      if (j.nota) { txtNota = num(j.nota, 1); g.font = '700 20px Poppins'; wp = g.measureText(txtNota).width + 22; }
-      const x0 = cx - (wn + (wp ? wp + 10 : 0)) / 2, yn = yy + 2*r0 + fs + 6;
+      let nome = j.n; while (g.measureText(nome).width > 340 && nome.length > 4) nome = nome.slice(0, -2) + '…';
+      const wn = g.measureText(nome).width, bh = Math.round(fs * .72), bw = Math.round(bh * 4 / 3), temB = !!bandeiras[id];
+      const x0 = cx - (wn + (temB ? bw + 10 : 0)) / 2, yn = yy + 2*r0 + fs + 6;
       g.textAlign = 'left'; g.fillStyle = '#1d1b22'; g.font = '700 ' + fs + 'px Poppins'; g.fillText(nome, x0, yn);
-      if (wp) {
-        g.fillStyle = j.nz >= .5 ? '#00AB48' : j.nz <= -.5 ? '#c2281e' : '#5b5765';
-        roundRect(g, x0 + wn + 10, yn - fs * .78, wp, fs * .95, fs * .47); g.fill();
-        g.fillStyle = '#fff'; g.font = '700 20px Poppins'; g.textAlign = 'center'; g.fillText(txtNota, x0 + wn + 10 + wp / 2, yn - fs * .78 + fs * .95 / 2 + 7);
-      }
-      if (bandeiras[id]) { const bw = r0 * .62, bh = bw * .75, bx = cx + r0 * .55, by = yy + 2 * r0 - bh; g.drawImage(bandeiras[id], bx, by, bw, bh); g.strokeStyle = '#fff'; g.lineWidth = 2; g.strokeRect(bx, by, bw, bh); }
+      if (temB) { const bx = x0 + wn + 10, by = yn - fs * .72; g.drawImage(bandeiras[id], bx, by, bw, bh); g.strokeStyle = 'rgba(0,0,0,.18)'; g.lineWidth = 1.5; g.strokeRect(bx, by, bw, bh); }
       g.textAlign = 'center'; g.fillStyle = '#5b5765'; g.font = '500 ' + (fs - 8) + 'px Poppins';
       const sub = (POSN[j.p] || j.p) + (j.idade != null ? ' · ' + j.idade + ' anos' : '');
       if (S.lo[id]) {
@@ -1120,8 +1116,8 @@ async function gerarCard(){
   g.fillStyle = '#1d1b22'; g.font = '600 26px Poppins'; g.textAlign = 'left';
   g.fillText('Monte a sua: ' + (SITE ? SITE.replace(/^https?:\/\//, '').replace(/\/$/, '') : location.host + location.pathname), 70, 1262);
   g.fillStyle = '#5b5765'; g.font = '500 22px Poppins';
-  g.fillText('Valor de mercado e contrato: Transfermarkt, ' + TT.atualizado, 70, 1298);
-  g.fillText('Notas: FotMob (dados Opta), Séries A e B, 2026 e 2025', 70, 1328);
+  g.fillText('Valor: Transfermarkt e FotMob · contrato: Transfermarkt', 70, 1298);
+  g.fillText('Rendimento: notas do FotMob (dados Opta), Séries A e B, 2026 e 2025', 70, 1328);
   // marca sem distorção: altura fixa, largura pela proporção da imagem
   const lh = 64, lw = logo ? lh * logo.naturalWidth / logo.naturalHeight : 0;
   g.textAlign = 'right'; g.fillStyle = '#400078'; g.font = '700 30px Poppins'; g.fillText('@vcanedo', W - 70 - lw - 14, 1280);
@@ -1187,7 +1183,8 @@ function fichaHTML(id, extra = {}){
   if (o.idade) it.push(o.idade + ' anos');
   if (o.nac) it.push(`<span class="clb">${bandHTML(o.nac)}<span>${esc(o.nac)}</span></span>`);
   if (o.ct) it.push('contrato até ' + ctFmt(o.ct));
-  if (o.v) it.push('€ ' + num(o.v / 1000, o.v < 1000 ? 2 : 1) + ' mi');
+  if (o.v) it.push('€ ' + num(o.v / 1000, o.v < 1000 ? 2 : 1) + ' mi' + (VFM[id] && VFM[id][0] ? ' no Transfermarkt' : ''));
+  if (VFM[id] && VFM[id][0]) it.push('€ ' + num(VFM[id][0] / 1000, VFM[id][0] < 1000 ? 2 : 1) + ' mi no FotMob');
   let st;
   if (est && est[2]) st = `<div class="fEst"><span class="fT">Temporada ${esc(est[1])} ${clubeHTML(est[0], 16)}</span><span><b>${est[2]}</b> ${est[2] === 1 ? 'jogo' : 'jogos'} (${est[3]} como titular)</span><span><b>${est[4]}</b> ${est[4] === 1 ? 'gol' : 'gols'}</span><span><b>${est[5]}</b> ${est[5] === 1 ? 'assistência' : 'assistências'}</span><span><b>${num(est[6], 0)}</b> min</span></div>`;
   else st = `<div class="fEst"><span class="miud">${id ? 'Sem jogos oficiais registrados na última temporada.' : 'Sem dados no Transfermarkt ainda.'}</span></div>`;
