@@ -528,6 +528,7 @@ th.srt i{font-style:normal;font-size:10px;margin-left:4px;color:var(--roxo)}
 <div class="toast" id="toast"></div>
 
 <script src="dados.js"></script>
+<script src="escudos.js"></script>
 <script src="mercado.js"></script>
 <script>
 // ---------- configuração ----------
@@ -1132,11 +1133,12 @@ const semAc = s => String(s || '').normalize('NFD').replace(/[̀-ͯ]/g, '').toLo
 const LIVRE_ID = {}; (TT.livres || []).forEach(r => LIVRE_ID[r[0]] = r);
 const nomeClubeLimpo = s => String(s || '').replace(/\s+(U\d\d|Sub-?\d\d|B|II)$/i, '').trim();
 // escudo de qualquer clube: os 22 do site, o acervo (TT.escudos) ou um escudo genérico com "?"
+const ESC_T = Object.assign({}, TT.escudos, window.ESCUDOS); // acervo + os baixados da Wikipédia (escudos.js)
 function escudoDe(nome){
   const n = nomeClubeLimpo(nome); if (!n || /^(sem clube|fim de carreira|desconhecido|pausa na carreira)$/i.test(n)) return null;
   const ALI = {'vasco da gama': 'vasco', 'inter limeira': 'inter de limeira', 'nottingham forest': "nott'm forest"}, nn = ALI[semAc(n)] || semAc(n);
   const c = TT.clubes.find(k => semAc(k.nome) === nn); if (c) return escudo(c);
-  const f = (TT.escudos || {})[nn] || (TT.escudos || {})[semAc(n)]; return f ? 'escudos/outros/' + encodeURIComponent(f) : null;
+  const f = ESC_T[nn] || ESC_T[semAc(n)]; return f ? 'escudos/outros/' + encodeURIComponent(f) : null;
 }
 function clubeHTML(nome, tam = 18){
   if (!nome) return '';
