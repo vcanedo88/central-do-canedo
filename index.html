@@ -216,8 +216,8 @@ h2{font-size:17px;margin:4px 0 10px;color:var(--roxo);font-weight:700}
 .tp.definitivo{background:var(--verdeClaro);color:#007a33}
 .tp.nd{background:#f3f1f6;color:var(--cinza)}
 .dTipo{display:flex;align-items:center;gap:5px;flex-wrap:wrap}
-.drow.enc{background:#fffdf6}
-.drow.enc:hover,.drow.enc.aberto{background:var(--fundo)}
+.drow.of{background:#f2fbf4}
+.drow.of:hover,.drow.of.aberto{background:#e6f6ea}
 .diaTopo .nOf{color:var(--verdeE)}.diaTopo .nEn{color:var(--amarelo)}
 .drow>:nth-child(5){text-align:center}
 @media (max-width:1100px){ .drow{grid-template-columns:36px minmax(0,1fr) minmax(0,1.2fr) 120px 64px 150px;justify-content:stretch;gap:10px} }
@@ -1319,7 +1319,7 @@ function renderDia(){
   const linha = it => {
     const md = modal(it), fid = 'df' + (seq++), id = it.pid || it.foto || 0, ct = it.ct ? 'contrato até ' + ctFmt(it.ct) : '', idade = infoJog(id, it).idade;
     const enc = it.st === 'encaminhada', stTag = enc ? '<span class="tp encaminhada" title="Acerto noticiado pela imprensa, ainda sem anúncio do clube">Encaminhada</span>' : '<span class="tp oficial">Oficial</span>';
-    return `<button class="drow${enc ? ' enc' : ''}" type="button" data-ficha="${fid}" aria-expanded="false">${avatar({id, n: it.n})}<span class="mn"><b>${esc(it.n)}</b>${posAbr({id, n: it.n, p: POSM[it.p] || it.p})}${idade ? `<small>${idade} anos</small>` : ''}</span>
+    return `<button class="drow${enc ? '' : ' of'}" type="button" data-ficha="${fid}" aria-expanded="false">${avatar({id, n: it.n})}<span class="mn"><b>${esc(it.n)}</b>${posAbr({id, n: it.n, p: POSM[it.p] || it.p})}${idade ? `<small>${idade} anos</small>` : ''}</span>
       <span class="dRota">${it.de ? clubeHTML(it.de) : '<span>sem clube</span>'}<i>→</i><span class="para">${clubeHTML(it.vai || CL[it.c].nome, 22)}</span></span>
       <span class="dCtC">${ct}</span>
       <span>${it.vai ? `<span class="tSerie sai" title="Saída de clube da Série ${CL[it.c].serie}">Saída</span>` : `<span class="tSerie${CL[it.c].serie === 'B' ? ' b' : ''}">Série ${CL[it.c].serie}</span>`}</span>
