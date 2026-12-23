@@ -315,6 +315,7 @@ tr.fl td{padding:0 6px;border-bottom:0}
 .tp.oficial .ok{display:block}
 .mrow .mTp{gap:4px;flex-wrap:wrap}
 .tp.encaminhada{background:var(--amareloClaro);color:var(--amarelo);border:1px dashed var(--amarelo)}
+.tp.rumor{background:#f1f1f4;color:#6b6b7b;border:1px dotted #9a9aab}
 .nada{color:var(--cinza);font-size:12px;padding:4px 0}
 
 /* elencos */
@@ -417,13 +418,13 @@ th.srt i{font-style:normal;font-size:10px;margin-left:4px;color:var(--roxo)}
    </div>
    <div class="seg" id="mSerieF" aria-label="Série"><button data-s="">Todas</button><button data-s="A">Série A</button><button data-s="B">Série B</button></div>
    <div class="seg" id="mSentido" aria-label="Chegadas ou saídas"><button data-d="">Chegadas e saídas</button><button data-d="in">Só chegadas</button><button data-d="out">Só saídas</button></div>
-   <div class="seg" id="mStatus" aria-label="Situação"><button data-s="">Oficiais e encaminhadas</button><button data-s="oficial">Só oficiais</button><button data-s="encaminhada">Só encaminhadas</button></div>
+   <div class="seg" id="mStatus" aria-label="Situação"><button data-s="">Oficiais e encaminhadas</button><button data-s="oficial">Só oficiais</button><button data-s="encaminhada">Só encaminhadas</button><button data-s="rumor">Rumores</button></div>
    <div class="seg" id="mModo" aria-label="Tipo de contratação"><button data-m="">Todos os tipos</button><button data-m="definitivo">Definitivo</button><button data-m="emprestimo">Empréstimo</button></div>
    <div class="ferr" id="mFerr"></div>
    <div class="escs" id="mClubes"></div>
   </div>
   <div id="mDiaV"></div>
-  <div class="legenda" id="mLeg"><span class="tp oficial" title="Oficial"><svg class="ok" viewBox="0 0 16 16" width="12" height="12" aria-hidden="true"><path d="M3 8.6l3.1 3L13 4.6" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span> oficial, anunciada pelo clube <span class="tp encaminhada">Encaminhada</span> acerto noticiado, sem anúncio (pode não se confirmar) <span class="tp compra">€ 8 mi</span> compra, com o valor pago <span class="tp acerto">Acerto</span> confirmada sem valor divulgado <span class="tp livre">Sem custo</span> chegou livre <span class="tp emprestimo">Empréstimo</span> <span class="tp base">Base</span> subiu da base <span class="tp volta">Retorno</span> volta de empréstimo ao clube dono <span class="tp fim">Fim de contrato</span> sai sem renovar</div>
+  <div class="legenda" id="mLeg"><span class="tp oficial" title="Oficial"><svg class="ok" viewBox="0 0 16 16" width="12" height="12" aria-hidden="true"><path d="M3 8.6l3.1 3L13 4.6" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span> oficial, anunciada pelo clube <span class="tp encaminhada">Encaminhada</span> acerto noticiado por fonte confiável ou por várias fontes, sem anúncio (pode não se confirmar) <span class="tp rumor">Rumor</span> negociação em andamento noticiada, ainda sem acerto (fica na aba Rumores) <span class="tp compra">€ 8 mi</span> compra, com o valor pago <span class="tp acerto">Acerto</span> confirmada sem valor divulgado <span class="tp livre">Sem custo</span> chegou livre <span class="tp emprestimo">Empréstimo</span> <span class="tp base">Base</span> subiu da base <span class="tp volta">Retorno</span> volta de empréstimo ao clube dono <span class="tp fim">Fim de contrato</span> sai sem renovar</div>
   <div class="mercGrid" id="mLista"></div>
   <p class="miud" id="mNota" style="margin-top:14px">Cada clube mostra as 3 movimentações mais recentes de cada lado, com contratações antes de retornos; "Ver mais" abre o resto. Clique no jogador para ver a ficha. Só as contratações oficiais mudam os elencos do jogo de trocas. Fontes: Transfermarkt, consulta em <span class="dtAtu"></span>; <span id="mFonte"></span>.</p>
  </section>
@@ -493,7 +494,7 @@ th.srt i{font-style:normal;font-size:10px;margin-left:4px;color:var(--roxo)}
    <li>Os elencos já levam em conta as voltas de empréstimo e as saídas confirmadas.</li>
   </ul>
   <h2>De onde vêm os dados</h2>
-  <p>Elencos, posições, datas de nascimento, contratos, valores de mercado e transferências: Transfermarkt, consulta em <span class="dtAtu"></span>. Notas: FotMob (dados Opta), Séries A e B de 2026 e 2025, consulta em 17/12/2026. Convocações: Wikipédia. Contratações só entram quando confirmadas. A balança é uma conta simples para provocar o debate. Ela não substitui a avaliação de um clube: salário, lesões e momento de cada um ficam de fora.</p>
+  <p>Elencos, posições, datas de nascimento, contratos, valores de mercado e transferências: Transfermarkt, consulta em <span class="dtAtu"></span>. Notas: FotMob (dados Opta), Séries A e B de 2026 e 2025, consulta em 17/12/2026. Convocações: Wikipédia. Situação de cada negociação: <b>oficial</b> quando o clube anuncia; <b>encaminhada</b> quando uma fonte confiável, ou várias fontes, noticiam o acerto no mesmo estágio; <b>rumor</b> quando há negociação em andamento noticiada (proposta feita ou conversa entre as partes), sem acerto. Interesse, sondagem ou nome em lista de alvos não entram. Rumores ficam numa lista à parte e não mexem nos elencos nem na balança. A balança é uma conta simples para provocar o debate. Ela não substitui a avaliação de um clube: salário, lesões e momento de cada um ficam de fora.</p>
   <p class="miud">Se faltam dados, é só uma opinião.</p>
  </section>
 
@@ -534,7 +535,7 @@ th.srt i{font-style:normal;font-size:10px;margin-left:4px;color:var(--roxo)}
 </div></div>
 <div class="toast" id="toast"></div>
 
-<script src="dados.js?v=44c29bbe"></script>
+<script src="dados.js?v=e37dc709"></script>
 <script src="escudos.js"></script>
 <script src="mercado.js"></script>
 <script>
@@ -572,6 +573,8 @@ const POSM = {G:'GOL', Z:'ZAG', V:'VOL', M:'MEI', P:'PON', A:'ATA', CA:'ATA', SA
 const np = p => POSM[p] || p;
 // posições antigas (dados em cache ou itens antigos) viram as novas: VOL, MEI, PON, ATA
 TT.clubes.forEach(c => c.jog.forEach(r => { r[2] = np(r[2]); })); (TT.livres || []).forEach(r => { r[2] = np(r[2]); }); [...(TT.entradas || []), ...(TT.saidas || [])].forEach(e => { if (e.p) e.p = np(e.p); });
+// rumores: negociação em andamento noticiada, sem acerto; ficam numa lista à parte e não mexem em elenco, troca, livres ou card
+const RUMORES = ((window.MERCADO && MERCADO.rumores) || []).map(r => Object.assign({st: 'rumor'}, r));
 const MPID = {};         // pid -> item do mercado (oficial ou encaminhada)
 const RENOV_EMP = {};    // pid -> clube que renovou o empréstimo (o jogador não volta ao dono)
 const MSAI = [];         // saídas que o mercado acrescenta (clube de origem conhecido no site)
@@ -1293,7 +1296,7 @@ function fichaHTML(id, extra = {}){
   if (VFM[id] && VFM[id][0]) it.push('€ ' + num(VFM[id][0] / 1000, VFM[id][0] < 1000 ? 2 : 1) + ' mi no FotMob');
   let st;
   if (est && est[2]) st = `<div class="fEst"><span class="fT">Temporada ${esc(est[1])} ${clubeHTML(est[0], 16)}</span><span><b>${est[2]}</b> ${est[2] === 1 ? 'jogo' : 'jogos'} (${est[3]} como titular)</span><span><b>${est[4]}</b> ${est[4] === 1 ? 'gol' : 'gols'}</span><span><b>${est[5]}</b> ${est[5] === 1 ? 'assistência' : 'assistências'}</span><span><b>${num(est[6], 0)}</b> min</span></div>`;
-  else st = `<div class="fEst"><span class="miud">${id ? 'Sem jogos oficiais registrados na última temporada.' : 'Sem dados no Transfermarkt ainda.'}</span></div>`;
+  else st = `<div class="fEst"><span class="miud">${id && id < 900000000 && !String(id).startsWith('x-') ? 'Sem jogos oficiais registrados na última temporada.' : 'Jogador ainda sem ficha do Transfermarkt ligada aqui.'}</span></div>`;
   return `<div class="ficha"><div class="fInfo">${it.join('<i>·</i>') || '<span class="miud">Sem dados no Transfermarkt ainda.</span>'}</div>${OBS[id] ? `<div class="fObs"><b>${esc(OBS[id].tag)}:</b> ${esc(OBS[id].txt)} <span class="miud">Fonte: ${esc(OBS[id].f)}</span></div>` : ''}${st}<div class="fFonte">Fonte: Transfermarkt, todas as competições oficiais pelo último clube em que jogou.</div></div>`;
 }
 const ORDENS = {recentes: 'Mais recentes', nome: 'Nome (A–Z)', posicao: 'Posição (goleiro primeiro)', idade: 'Idade (mais novo primeiro)', pais: 'País', valor: 'Valor de mercado', clube: 'Clube (A–Z)', ct: 'Contrato (mais curto primeiro)', nota: 'Nota FotMob', pts: 'Preço', destino: 'Destino (com acerto primeiro)'};
@@ -1423,10 +1426,11 @@ function saidasSoSaida(){
 // Por data: chegadas e saídas juntas (M.sentido: '' = tudo, 'in' = só chegadas, 'out' = só saídas)
 function renderDia(){
   const box = $('#mDiaV'), q = semAc(M.q), OUT = M.sentido === 'out', IN = M.sentido === 'in';
-  const todos = MERC.filter(it => (it.st === 'oficial' || it.st === 'encaminhada') && it.d && CL[it.c]).concat(saidasSoSaida()).filter(it => it.d && CL[it.c]);
+  const RUM = M.stat === 'rumor';
+  const todos = RUM ? RUMORES.filter(it => it.d && CL[it.c]) : MERC.filter(it => (it.st === 'oficial' || it.st === 'encaminhada') && it.d && CL[it.c]).concat(saidasSoSaida()).filter(it => it.d && CL[it.c]);
   const lista = todos.map((it, i) => ({it, i})).filter(({it}) => {
     if (q && !semAc(it.n).includes(q)) return false;
-    if (M.stat && it.st !== M.stat) return false;
+    if (M.stat && !RUM && it.st !== M.stat) return false;
     if (M.modo && modalDe(it) !== M.modo) return false;
     const origem = it.vai ? it.c : cod40(it.de);                 // clube dos 40 que perde o jogador (ou nenhum)
     if (IN && it.vai) return false;
@@ -1443,16 +1447,16 @@ function renderDia(){
   const modal = modalDe;
   const linha = it => {
     const md = modal(it), fid = 'df' + (seq++), id = it.pid || it.foto || 0, ct = it.ct ? 'contrato até ' + ctFmt(it.ct) : '', idade = infoJog(id, it).idade;
-    const enc = it.st === 'encaminhada', stTag = enc ? '<span class="tp encaminhada" title="Acerto noticiado pela imprensa, ainda sem anúncio do clube">Encaminhada</span>' : OK_TAG;
+    const enc = it.st === 'encaminhada' || it.st === 'rumor', stTag = it.st === 'rumor' ? '<span class="tp rumor" title="Negociação em andamento noticiada, ainda sem acerto">Rumor</span>' : enc ? '<span class="tp encaminhada" title="Acerto noticiado pela imprensa, ainda sem anúncio do clube">Encaminhada</span>' : OK_TAG;
     return `<button class="drow${enc ? '' : ' of'}" type="button" data-ficha="${fid}" aria-expanded="false">${avatar({id, n: it.n})}<span class="mn"><b>${esc(it.n)}</b>${posAbr({id, n: it.n, p: np(it.p)})}${idade ? `<small>${idade} anos</small>` : ''}</span>
       <span class="dRota">${it.de ? clubeHTML(it.de) : '<span>sem clube</span>'}<i>→</i><span class="para">${clubeHTML(it.vai || CL[it.c].nome, 22)}</span></span>
       <span class="dCtC">${ct}</span>
       <span>${it.vai ? `<span class="tSerie sai" title="Saída de clube da Série ${CL[it.c].serie}">Saída</span>` : `<span class="tSerie${CL[it.c].serie === 'B' ? ' b' : ''}">Série ${CL[it.c].serie}</span>`}</span>
       <span class="dTipo">${stTag}${it.fim ? '<span class="tp fim">Fim de contrato ou rescisão</span>' : md === 'emprestimo' ? '<span class="tp emprestimo">Empréstimo</span>' : md === 'definitivo' ? '<span class="tp definitivo">Definitivo</span>' : '<span class="tp nd" title="O anúncio não diz se é empréstimo ou definitivo">Não divulgado</span>'}${it.x ? `<span class="tp compra">${esc(euro(it.x))}</span>` : ''}</span></button>
-      <div id="${fid}" hidden>${fichaHTML(id, {n: it.n, p: np(it.p)}).replace('<div class="fFonte">', `<div class="fFonte">${enc ? 'Fonte' : 'Anúncio'}: ${esc(it.f || CL[it.c].nome)}${ct ? ' · ' + ct : ''}</div><div class="fFonte">`)}</div>`;
+      <div id="${fid}" hidden>${fichaHTML(id, {n: it.n, p: np(it.p), nasc: it.nasc, nac: it.nac, v: it.v}).replace('<div class="fFonte">', `<div class="fFonte">${enc ? 'Fonte' : 'Anúncio'}: ${esc(it.f || CL[it.c].nome)}${ct ? ' · ' + ct : ''}</div><div class="fFonte">`)}</div>`;
   };
   const nOf = lista.filter(x => x.it.st === 'oficial').length, nEn = lista.length - nOf;
-  const titulo = OUT ? (lista.length === 1 ? 'saída' : 'saídas') : IN ? (lista.length === 1 ? 'chegada' : 'chegadas') : M.stat === 'oficial' ? (nOf === 1 ? 'negociação oficial' : 'negociações oficiais') : M.stat === 'encaminhada' ? (nEn === 1 ? 'negociação encaminhada' : 'negociações encaminhadas') : (lista.length === 1 ? 'negociação' : 'negociações');
+  const titulo = RUM ? (lista.length === 1 ? 'rumor' : 'rumores') : OUT ? (lista.length === 1 ? 'saída' : 'saídas') : IN ? (lista.length === 1 ? 'chegada' : 'chegadas') : M.stat === 'oficial' ? (nOf === 1 ? 'negociação oficial' : 'negociações oficiais') : M.stat === 'encaminhada' ? (nEn === 1 ? 'negociação encaminhada' : 'negociações encaminhadas') : (lista.length === 1 ? 'negociação' : 'negociações');
   box.innerHTML = `<div class="diaTopo"><b>${lista.length} ${titulo}${escopo}</b>${!M.stat && lista.length ? `<span class="miud">${OK_TAG} <b class="nOf">${nOf}</b> ${nOf === 1 ? 'oficial' : 'oficiais'} · <b class="nEn">${nEn}</b> ${nEn === 1 ? 'encaminhada' : 'encaminhadas'}</span>` : ''}<span class="miud">desde ${ini !== '9999' ? fmtData(ini.replace(/-/g, '')).slice(0, 5) : ''}, da mais recente para a mais antiga. Chegadas e saídas juntas: vendas e empréstimos entre os 40 clubes e para clubes de fora (do Brasil ou do exterior), rescisões e fins de contrato confirmados; as saídas para fora das Séries A e B e as rescisões aparecem com a marca "Saída". Oficial: anunciada pelo clube. Encaminhada: acerto noticiado pela imprensa, ainda sem anúncio (pode não se confirmar). Retornos de empréstimo ficam em "Por clube".</span>${lista.length ? `<span class="miud">${lista.filter(x => modal(x.it) === 'definitivo').length} em definitivo · ${lista.filter(x => modal(x.it) === 'emprestimo').length} por empréstimo · ${lista.filter(x => !modal(x.it)).length} sem modalidade divulgada</span>` : ''}</div>`
     + (dias.length ? dias.map(g => `<div class="card diaBloco"><div class="diaH">${g.d === isoHoje() ? '<span class="hoje">hoje</span>' : g.d === isoHoje(1) ? '<span class="hoje" style="background:var(--roxo2)">ontem</span>' : ''}<b>${rotuloDia(g.d)}</b><span>${g.itens.length} ${g.itens.length === 1 ? 'novidade' : 'novidades'}</span>${g.itens.some(cardDiaOk) ? `<button class="btnCard" type="button" data-cd="${g.d}" title="Gera uma imagem com todas as transferências deste dia">Card do dia</button>` : ''}</div>${g.itens.map(linha).join('')}</div>`).join('')
       : `<div class="nada">${q ? 'Nenhuma negociação com esse nome.' : 'Nenhuma negociação nesse filtro ainda.'}</div>`);

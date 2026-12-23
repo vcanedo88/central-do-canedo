@@ -210,6 +210,12 @@ window.MERCADO = {
     {pid: 102017, n: "Jorginho", tag: "suspenso por doping", txt: "Suspenso por quatro meses pela Conmebol em 16/12/2026, após exame positivo para um diurético antes da semifinal da Libertadores. A pena vale para todas as competições e o tira do começo de 2027.", f: "Conmebol, via Estadão Conteúdo e SBT News", d: "2026-12-16"}
   ],
   // preços publicados que substituem o valor do Transfermarkt na Troca · v em € mi · t: "pedida" (quanto o clube quer) ou "recusada" (proposta recusada, vira o mínimo)
+  // RUMORES: negociação em andamento noticiada (proposta feita, conversa entre clubes ou com o estafe), ainda sem acerto.
+  // Não entra: interesse, sondagem, nome em lista de alvos. Vira "encaminhada" quando fonte confiável (ou várias fontes) noticia o acerto.
+  // Rumor sem notícia nova em 15 dias sai da lista. Não mexe em elenco, troca, livres nem no card do dia.
+  rumores: [
+    {c: "CFC", pid: 843156, n: "Gastón Benedetti", foto: "x-gaston-benedetti", pos: "LE", nasc: "20010329", nac: "Argentina", v: 2200, p: "LE", de: "Estudiantes", f: "Axel Laurini (X, 23/12; Cielo Sports e Ámbito): salvo imprevisto, o futuro do lateral é o Coritiba; deixa o Estudiantes após 150 jogos", d: "2026-12-23"},
+  ],
   precos: [
     {pid: 1193868, n: "João Victor", v: 10, t: "recusada", f: "Correio do Estado, citando o ge (16/07/2026): Grupo City ofereceu € 10 mi; depois o Parma também (€ 10 mi + 2 mi em metas)", d: "2026-07-16"},
     {pid: 849582, n: "Agustín Giay", v: 13, t: "recusada", f: "Times Brasil, citando Germán García Grova e Gastón Edul: Napoli ofereceu € 13 mi em 31/08/2026", d: "2026-08-31"},
@@ -235,7 +241,6 @@ window.MERCADO = {
   ],
   itens: [
     {c: "VIT", n: "Railan", p: "LD", de: "Cuiabá", st: "encaminhada", pid: 752558, f: "BNews (23/12): Vitória encaminhou o retorno do lateral, a princípio para o Campeonato Baiano; informação de Marcus Guedes (Resenha do Leão 1899), confirmada pelo Canal do Dinâmico", d: "2026-12-23"},
-    {c: "CFC", n: "Gastón Benedetti", foto: "x-gaston-benedetti", pos: "LE", nac: "Argentina", p: "LE", de: "Estudiantes", st: "encaminhada", f: "Axel Laurini (X, 23/12; Cielo Sports e Ámbito): salvo imprevisto, o futuro do lateral é o Coritiba; deixa o Estudiantes após 150 jogos", d: "2026-12-23"},
     {c: "SPT", n: "Daniel Giraldo", pid: 185246, pos: "VOL", nasc: "19920701", nac: "Colômbia", v: 300, p: "V", de: "Deportivo Cali", st: "encaminhada", f: "ge PE (Camila Sousa, 23/12): clube e jogador em fase final para concluir a contratação, com aval do técnico Fábio Matias; ex-Juventude", d: "2026-12-23"},
     {c: "VIT", n: "Jamerson", p: "LE", de: "Coritiba", st: "encaminhada", md: "definitivo", pid: 613641, f: "ge (confirmando Heider Mota, do Arena Rubro-Negra): Coritiba aceitou a proposta do Vitória, cerca de R$ 2,5 mi; já estava emprestado ao Vitória, falta assinar; @arthursilvav (tabela de 23/12)", d: "2026-12-22"},
     {c: "SAN", n: "Emerson Palmieri", pos: "LE", nasc: "19940803", nac: "Brasil/Itália", v: 8000, pid: 181778, p: "LE", de: "Olympique de Marseille", st: "encaminhada", md: "definitivo", f: "Diário do Peixe (Lucas Barros, 22/12): pré-contrato encaminhado, salário acertado; o Santos tenta a liberação antecipada e sem custo do Olympique de Marselha, onde tem contrato até junho de 2027; @arthursilvav (tabela de 23/12)", d: "2026-12-22"},
