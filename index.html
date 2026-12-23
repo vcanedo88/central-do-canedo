@@ -1130,10 +1130,14 @@ async function gerarCard(){
   let v = r.txt; while (g.measureText(v).width > W - 200 && v.length > 6) v = v.slice(0, -2) + '…';
   g.fillText(v, W/2, yv + 96);
   // rodapé
-  g.fillStyle = '#1d1b22'; g.font = '600 26px Poppins'; g.textAlign = 'left';
-  g.fillText('Monte a sua: ' + (SITE ? SITE.replace(/^https?:\/\//, '').replace(/\/$/, '') : location.host + location.pathname), 70, 1262);
   // marca sem distorção: altura fixa, largura pela proporção da imagem
   const lh = 64, lw = logo ? lh * logo.naturalWidth / logo.naturalHeight : 0;
+  // endereço em duas linhas, sem encostar no @vcanedo (a fonte diminui se precisar)
+  g.font = '700 30px Poppins'; const livre = W - 70 - lw - 14 - g.measureText('@vcanedo').width - 40 - 70;
+  const end = SITE ? SITE.replace(/^https?:\/\//, '').replace(/\/$/, '') : location.host + location.pathname;
+  g.textAlign = 'left'; g.fillStyle = '#5b5765'; g.font = '500 22px Poppins'; g.fillText('Monte a sua troca em', 70, 1250);
+  let fz = 26; g.font = `600 ${fz}px Poppins`; while (g.measureText(end).width > livre && fz > 16) { fz--; g.font = `600 ${fz}px Poppins`; }
+  g.fillStyle = '#1d1b22'; g.fillText(end, 70, 1286);
   g.textAlign = 'right'; g.fillStyle = '#400078'; g.font = '700 30px Poppins'; g.fillText('@vcanedo', W - 70 - lw - 14, 1280);
   if (logo) g.drawImage(logo, W - 70 - lw, 1232, lw, lh);
   const url = cv.toDataURL('image/png');
@@ -1211,11 +1215,12 @@ async function gerarCardDia(d){
   });
   if (resto) { g.textAlign = 'center'; g.fillStyle = '#400078'; g.font = '700 32px Poppins'; g.fillText('e mais ' + resto + (resto === 1 ? ' transferência' : ' transferências') + ' no site', W/2, 1186); }
   g.strokeStyle = '#e6e3ea'; g.lineWidth = 2; g.beginPath(); g.moveTo(70, 1212); g.lineTo(W - 70, 1212); g.stroke();
-  g.fillStyle = '#1d1b22'; g.font = '600 26px Poppins'; g.textAlign = 'left';
-  g.fillText('Veja tudo: ' + (SITE ? SITE.replace(/^https?:\/\//, '').replace(/\/$/, '') : location.host + location.pathname), 70, 1262);
-  g.fillStyle = '#5b5765'; g.font = '500 22px Poppins';
-  g.fillText('Oficial: anúncio do clube · encaminhada: imprensa', 70, 1298);
   const lh = 64, lw = lg ? lh * lg.naturalWidth / lg.naturalHeight : 0;
+  g.font = '700 30px Poppins'; const livre = W - 70 - lw - 14 - g.measureText('@vcanedo').width - 40 - 70;
+  const end = SITE ? SITE.replace(/^https?:\/\//, '').replace(/\/$/, '') : location.host + location.pathname;
+  g.textAlign = 'left'; g.fillStyle = '#5b5765'; g.font = '500 22px Poppins'; g.fillText('Veja tudo em', 70, 1250);
+  let fz = 26; g.font = `600 ${fz}px Poppins`; while (g.measureText(end).width > livre && fz > 16) { fz--; g.font = `600 ${fz}px Poppins`; }
+  g.fillStyle = '#1d1b22'; g.fillText(end, 70, 1286);
   g.textAlign = 'right'; g.fillStyle = '#400078'; g.font = '700 30px Poppins'; g.fillText('@vcanedo', W - 70 - lw - 14, 1280);
   if (lg) g.drawImage(lg, W - 70 - lw, 1232, lw, lh);
   $('#cardImg').src = cv.toDataURL('image/png'); $('#modal').classList.add('on');
