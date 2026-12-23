@@ -49,6 +49,7 @@ window.MERCADO = {
     {pid: 749559, n: "Victor Hugo", v: 12, t: "recusada", f: "Jornal Cruzeiro do Sul", d: "2026-12-06"}
   ],
   itens: [
+    {c: "VIT", n: "Diego Tarzia", p: "A", de: "Independiente", st: "encaminhada", md: "definitivo", pid: 1225755, f: "Germán García Grova (X, 22/12): acordo verbal entre Independiente e Vitória, que compra 50% dos direitos do atacante por US$ 1,6 mi, contrato de três anos; ele já joga no Vitória", d: "2026-12-22"},
     {c: "FOR", n: "Gabriel Fuentes", p: "LE", de: "Fluminense", st: "renovou", md: "emprestimo", pid: 480686, f: "ge (via Transferfeed): empréstimo prorrogado por força de contrato até ele se recuperar da cirurgia no joelho; só volta a jogar em 2027", d: "2026-12-21"},
     {c: "VIL", n: "Renan Peixoto", p: "CA", de: "Athletico-PR", st: "encaminhada", md: "emprestimo", pid: 883623, f: "Venê Casagrande (X, 22/12): tudo apalavrado, empréstimo; Enzo Gabriel e Rayner, da base do Vila, vão para o Athletico; ge PR: Athletico encaminha o empréstimo", d: "2026-12-22"},
     {c: "STC", n: "João Vitor", p: "V", de: "Londrina", st: "encaminhada", f: "Gerailton Souza (X, 22/12): Santa Cruz acertou com o volante de 28 anos, que já está no Recife; em 2026 jogou pelo Londrina", d: "2026-12-22"},
@@ -75,7 +76,7 @@ window.MERCADO = {
     {c: "INT", n: "Tadeu", p: "G", de: "Goiás", st: "encaminhada", pid: 258367, f: "ge RS e Lucas Collar: contrato de até 3 anos, por metas; depende da quitação dos transfer bans do Inter", d: "2026-12-19"},
     {c: "INT", n: "Djalma Silva", p: "LE", de: "Goiás", st: "encaminhada", pid: 555672, f: "Márcio, empresário do jogador (via Matheus Taffarel e André Rodrigues), e Lucas Collar; fim de contrato no Goiás", d: "2026-12-19"},
     {c: "GRE", n: "Bruno Rodrigues", p: "A", de: "Palmeiras", st: "oficial", md: "definitivo", pid: 406766, ct: "20291231", f: "Grêmio (X e site oficial): contrato por três temporadas, até o fim de 2029 (ge); estava emprestado ao Cruzeiro; Jorge Nicola e GZH: Palmeiras mantém 40% dos direitos", d: "2026-12-20"},
-    {c: "SAO", n: "Patrick", p: "Z", de: "Novorizontino", st: "encaminhada", pid: 936090, f: "ge: clubes chegaram a acordo em 21/12, cerca de € 1 mi em duas parcelas (março e junho); falta o aval da Portuguesa, dona de 30%; ESPN (André Hernan) falava em € 1,3 mi, parcelas em janeiro e julho, contrato de 3 anos", d: "2026-12-21"},
+    {c: "SAO", n: "Patrick", p: "Z", de: "Novorizontino", st: "encaminhada", pid: 936090, f: "Gabriel Sá (UOL, X, 22/12): negócio fechado em pouco mais de € 1 mi, pagamento parcelado em 2027; primeiro reforço do São Paulo, se apresenta em 2/1; ge: clubes chegaram a acordo em 21/12, cerca de € 1 mi em duas parcelas (março e junho); falta o aval da Portuguesa, dona de 30%; ESPN (André Hernan) falava em € 1,3 mi, parcelas em janeiro e julho, contrato de 3 anos", d: "2026-12-22"},
     {c: "SPT", n: "Rosivan", p: "V", de: "Chapecoense", st: "encaminhada", pid: 939793, f: "ge PE (Camila Sousa): perto de assinar por uma temporada; rescindiu com a Chapecoense", d: "2026-12-20"},
     {c: "GOI", n: "Igor Cariús", p: "LE", de: "Vila Nova", st: "encaminhada", pid: 520480, ct: "20271231", f: "ge: contratação acertada em definitivo, contrato até o fim de 2027, com renovação automática por metas e acesso; falta o anúncio", d: "2026-12-20"},
     {c: "CRB", n: "Breno", p: "V", de: "Figueirense", st: "oficial", md: "definitivo", f: "CRB (X); Lance! (via TNH1): em definitivo, contrato de uma temporada", d: "2026-12-21"},
@@ -235,7 +236,7 @@ window.MERCADO = {
     {c: "NAU", n: "Caio Dantas", p: "CA", de: "Operário-PR", st: "oficial", md: "definitivo", pid: 628647, ct: "20271130", f: "Náutico (X): pré-contrato até nov/2027", d: "2026-12-18"},
     {c: "NAU", n: "Anderson Jesus", p: "Z", de: "Vila Nova", st: "encaminhada", pid: 539183, f: "Diário de Goiás", d: "2026-12-07"},
     {c: "NAU", n: "Marco Antônio", p: "V", de: "Vila Nova", st: "oficial", md: "emprestimo", pid: 894776, ct: "20271130", f: "Náutico (X): empréstimo do Vila Nova, contrato até novembro de 2027", d: "2026-12-21"},
-    {c: "NAU", n: "Enzo Bizzotto", p: "V", de: "Vila Nova", st: "oficial", md: "definitivo", pid: 1083674, ct: "20271130", f: "Náutico (X e site oficial) e ge: pré-contrato até 30/11/2027", d: "2026-12-21"},
+    {c: "NAU", n: "Enzo Bizzotto", p: "V", de: "Vila Nova", st: "oficial", pid: 1083674, ct: "20271130", f: "Náutico (X e site oficial) e ge: pré-contrato até 30/11/2027; Vila Nova (X, 22/12) diz que o cedeu por empréstimo até o fim da temporada (modalidade divergente)", d: "2026-12-21"},
     {c: "ILI", n: "João Carlos", p: "G", de: "Cuiabá", st: "encaminhada", pid: 68408, f: "Rápido no Ar", d: "2026-12-15"},
     {c: "ILI", n: "Alisson", p: "G", de: "Criciúma", st: "encaminhada", pid: 375532, f: "Rápido no Ar", d: "2026-12-15"},
     {c: "ILI", n: "Luiz Fabiano", p: "G", de: "Barra", st: "encaminhada", f: "Rápido no Ar", d: "2026-12-15"},
