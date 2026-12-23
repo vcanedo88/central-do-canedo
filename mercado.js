@@ -210,12 +210,6 @@ window.MERCADO = {
     {pid: 102017, n: "Jorginho", tag: "suspenso por doping", txt: "Suspenso por quatro meses pela Conmebol em 16/12/2026, após exame positivo para um diurético antes da semifinal da Libertadores. A pena vale para todas as competições e o tira do começo de 2027.", f: "Conmebol, via Estadão Conteúdo e SBT News", d: "2026-12-16"}
   ],
   // preços publicados que substituem o valor do Transfermarkt na Troca · v em € mi · t: "pedida" (quanto o clube quer) ou "recusada" (proposta recusada, vira o mínimo)
-  // RUMORES: negociação em andamento noticiada (proposta feita, conversa entre clubes ou com o estafe), ainda sem acerto.
-  // Não entra: interesse, sondagem, nome em lista de alvos. Vira "encaminhada" quando fonte confiável (ou várias fontes) noticia o acerto.
-  // Rumor sem notícia nova em 15 dias sai da lista. Não mexe em elenco, troca, livres nem no card do dia.
-  rumores: [
-    {c: "CFC", pid: 843156, n: "Gastón Benedetti", foto: "x-gaston-benedetti", pos: "LE", nasc: "20010329", nac: "Argentina", v: 2200, p: "LE", de: "Estudiantes", f: "Axel Laurini (X, 23/12; Cielo Sports e Ámbito): salvo imprevisto, o futuro do lateral é o Coritiba; deixa o Estudiantes após 150 jogos", d: "2026-12-23"},
-  ],
   precos: [
     {pid: 1193868, n: "João Victor", v: 10, t: "recusada", f: "Correio do Estado, citando o ge (16/07/2026): Grupo City ofereceu € 10 mi; depois o Parma também (€ 10 mi + 2 mi em metas)", d: "2026-07-16"},
     {pid: 849582, n: "Agustín Giay", v: 13, t: "recusada", f: "Times Brasil, citando Germán García Grova e Gastón Edul: Napoli ofereceu € 13 mi em 31/08/2026", d: "2026-08-31"},
