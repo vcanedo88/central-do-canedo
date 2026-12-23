@@ -1,6 +1,14 @@
 // Escudos baixados da Wikipédia (ferramentas/coletar.js + aplicar.py). nome sem acento e em minúsculas -> arquivo em escudos/outros/
 window.ESCUDOS = {
+ "albion": "albion.png",
+ "birkirkara": "birkirkara.png",
+ "chaves": "chaves.png",
  "deportivo cali": "deportivo-cali.png",
+ "gremio prudente": "gremio-prudente.png",
  "hercilio luz": "hercilio-luz.png",
- "olympique de marseille": "olympique-de-marseille.png"
+ "nantong zhiyun": "nantong-zhiyun.png",
+ "napoli": "napoli.png",
+ "olympique de marseille": "olympique-de-marseille.png",
+ "pacos de ferreira": "pacos-de-ferreira.png",
+ "tochigi city": "tochigi-city.png"
 };

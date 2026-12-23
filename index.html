@@ -211,6 +211,7 @@ h2{font-size:17px;margin:4px 0 10px;color:var(--roxo);font-weight:700}
 .dCtC{font-size:12.5px;color:var(--txt2)}
 .dCab{display:grid;grid-template-columns:36px minmax(0,240px) minmax(0,1fr) 74px 170px;gap:10px;padding:0 4px 4px;font-size:11px;font-weight:600;color:var(--txt2);text-transform:uppercase;letter-spacing:.5px}
 .tSerie{font-size:10.5px;font-weight:700;padding:2px 8px;border-radius:999px;background:var(--roxoClaro);color:var(--roxo)}
+.tSerie.sai{background:var(--vermClaro);color:var(--verm)}
 .tSerie.b{background:#ecebef;color:var(--txt2)}
 .tp.definitivo{background:var(--verdeClaro);color:#007a33}
 .tp.nd{background:#f3f1f6;color:var(--cinza)}
@@ -627,16 +628,27 @@ const LIMITE_GRINGO = 8;   // estrangeiros relacionados por jogo em 2027 (eram 9
 const gringos = cod => CL[cod].lista.filter(j => j.gringo && !j.fim).length;
 const flagJ = j => j.gringo && BAND[j.nac.split('/')[0]] ? ` <img class="bandJ" src="bandeiras/${BAND[j.nac.split('/')[0]]}.svg" width="16" height="12" alt="${esc(j.nac.split('/')[0])}" title="${esc(j.nac.split('/')[0])}: ocupa vaga de estrangeiro">` : '';
 // tirados do elenco à mão (mercado.js, fora): somem do elenco e da troca; com destino (para), entram nas saídas do clube
-const FORA = ((window.MERCADO && MERCADO.fora) || []).filter(x => x.pid);
-const FORA_ID = new Set(FORA.map(x => x.pid));
-const FORA_SAI = [];
+// vendas para clubes de fora dos 40 (mercado.js, vendas): aparecem no dia a dia e nas saídas do clube; encaminhada trava o jogador na troca, oficial tira do elenco
+const VENDAS = ((window.MERCADO && MERCADO.vendas) || []).filter(v => v.pid && v.para);
+const VPID = {}; VENDAS.forEach(v => VPID[v.pid] = v);
+const FORA = ((window.MERCADO && MERCADO.fora) || []).filter(x => x.pid).concat(VENDAS.filter(v => v.st === 'oficial').map(v => Object.assign({venda: 1}, v)));
+const FORA_SAI = [], FORA_R = {};   // FORA_R: idade, país e valor de quem saiu do elenco
 (function tiraFora(){
   const porCod = {}; TT.clubes.forEach(c => porCod[c.cod] = c);
   FORA.forEach(x => {
     const c = porCod[x.c]; if (!c) return;
     const k = c.jog.findIndex(r => r[0] === x.pid); if (k < 0) return;
-    const r = c.jog.splice(k, 1)[0];
-    if (x.para) FORA_SAI.push({c: c.nome, id: x.pid, n: x.n || r[1], p: r[2], o: x.para, t: x.md === 'emprestimo' ? 'emprestimo' : 'saida', f: x.f, d: x.d});
+    const r = c.jog.splice(k, 1)[0]; FORA_R[x.pid] = r;
+    if (x.venda) { VPID[x.pid].r = r; return; }
+    if (x.para || x.fim) FORA_SAI.push({c: c.nome, id: x.pid, n: x.n || r[1], p: r[2], o: x.para || 'Sem clube', t: x.fim ? 'fim' : x.md === 'emprestimo' ? 'emprestimo' : 'saida', f: x.f, d: x.d, nasc: r[3], nac: r[4], v: r[6]});
+  });
+  // contrato que mudou sem ser renovação (rescisão com data marcada, contrato divulgado pelo clube)
+  ((window.MERCADO && MERCADO.contratos) || []).forEach(x => TT.clubes.forEach(c => c.jog.forEach(r => { if (r[0] === x.pid) r[5] = x.ct; })));
+  VENDAS.forEach(v => {
+    const c = porCod[v.c]; if (!c) return;
+    const r = v.r || c.jog.find(r => r[0] === v.pid) || [];
+    Object.assign(v, {de: c.nome, vai: v.para, p: v.p || r[2], nasc: r[3], nac: r[4], v: r[6]});
+    FORA_SAI.push({c: c.nome, id: v.pid, n: v.n, p: v.p, o: v.para, t: v.st, md: v.md, x: v.x || '', f: v.f, d: v.d, nasc: r[3], nac: r[4], v: r[6]});
   });
 })();
 TT.clubes.forEach(c => {
@@ -655,6 +667,8 @@ TT.clubes.forEach(c => {
     Object.assign(j, valorDe(j));
     if (st === 'emp') j.bloq = 'Emprestado pelo ' + (emp || 'clube de origem') + (ate ? ' até ' + fmtData(ate) : '') + ': não pode ser negociado por este clube.';
     if (dc && dc < REF) j.fim = true;   // contrato acaba em 2026: fora do experimento
+    // de saída (vendido para fora dos 40 ou com data marcada para sair): continua no elenco, fora do jogo de trocas
+    if (VPID[id] || (OBS[id] && OBS[id].sai)) { j.vai = true; j.bloq = 'De saída: fora do jogo de trocas.'; }
     J[id] = j;
     return j;
   });
@@ -687,6 +701,7 @@ function tagJ0(j){
   if (j.st === 'emp') return '<span class="tag emp">emprestado</span>';
   const m = MPID[j.id];
   if (m && m.st === 'encaminhada' && m.c !== j.clube && CL[m.c]) return `<span class="tag emp" title="Acerto noticiado com o ${esc(CL[m.c].nome)}, sem anúncio oficial">encaminhado</span>`;
+  if (VPID[j.id]) return `<span class="tag emp" title="Venda para o ${esc(VPID[j.id].para)} noticiada, sem anúncio oficial">encaminhado: ${esc(VPID[j.id].para)}</span>`;
   if (j.fim) return '<span class="tag fim" title="Contrato termina em dezembro de 2026, sem renovação registrada">contrato até dez/26</span>';
   return '';
 }
@@ -737,7 +752,7 @@ function renderLado(lado){
     let ult = '';
     const [fmin, fmax] = S.faixa[lado] ? S.faixa[lado].split('-').map(Number) : [-1, 1e9];
     const ord = S.ordem[lado];
-    let js = c.lista.filter(j => !j.fim && (S.setor[lado] === 'TUDO' || SETOR(j.p) === S.setor[lado]) && j.pts >= fmin && j.pts <= fmax
+    let js = c.lista.filter(j => !j.fim && !j.vai && (S.setor[lado] === 'TUDO' || SETOR(j.p) === S.setor[lado]) && j.pts >= fmin && j.pts <= fmax
       && (!q || j.n.normalize('NFD').replace(/[̀-ͯ]/g,'').toLowerCase().includes(q)));
     if (ord === 'pmais') js.sort((x, y) => y.pts - x.pts);
     else if (ord === 'pmenos') js.sort((x, y) => x.pts - y.pts);
@@ -1157,7 +1172,8 @@ function bandHTML(pais){ const b = BAND[pais]; return b ? `<img class="band" src
 // dados de um jogador para a ficha, venha ele dos elencos, dos livres ou só do mercado
 const IDADE_TM = {}; [...(TT.entradas || []), ...(TT.saidas || [])].forEach(e => { if (e.id && e.i) IDADE_TM[e.id] = e.i; });   // idade nas listas de transferências
 function infoJog(id, extra = {}){
-  const j = J[id], l = LIVRE_ID[id];
+  const fr = FORA_R[id], dfr = fr && dataDe(fr[3]);
+  const j = J[id] || (fr ? {n: fr[1], p: fr[2], idade: dfr ? Math.floor((REF - dfr) / 31557600000) : null, nac: fr[4], ct: '', v: fr[6]} : null), l = LIVRE_ID[id];
   const x = MPID[id] || extra, dx = dataDe(x.nasc);
   const o = {n: extra.n, p: extra.p, idade: dx ? Math.floor((REF - dx) / 31557600000) : +extra.i || +IDADE_TM[id] || null, nac: (x.nac || '').split('/')[0], ct: '', v: x.v || null};
   if (j) Object.assign(o, {n: j.n, p: j.p, idade: j.idade, nac: (j.nac || '').split('/')[0], ct: j.ct, v: j.v});
@@ -1248,7 +1264,7 @@ function entradasMercado(){
   // junta o Transfermarkt com o acompanhamento diário (oficiais e encaminhadas); o que o Transfermarkt já tem não se repete
   if (ENT_M) return ENT_M;
   const superado = e => { const m = MPID[e.id]; return m && m.st === 'oficial' && CL[m.c] && CL[m.c].nome !== e.c; };
-  const base = TT.entradas.filter(e => !superado(e) && !ficaNoClube(e, e.o) && !(FORA_ID.has(e.id) && e.t === 'volta')).map(e => Object.assign({}, e));
+  const base = TT.entradas.filter(e => !superado(e) && !ficaNoClube(e, e.o) && !(e.t === 'volta' && FORA.some(x => x.pid === e.id && CL[x.c] && CL[x.c].nome === e.c))).map(e => Object.assign({}, e));
   MERC.forEach(it => {
     const c = CL[it.c]; if (!c || it.st === 'renovou') return;
     const ja = base.find(e => e.c === c.nome && semAc(e.n) === semAc(it.n));
@@ -1288,7 +1304,7 @@ function rotuloDia(iso){
 const modalDe = it => it.md || (!it.de || /^sem clube$/i.test(it.de) ? 'definitivo' : '');
 function renderDia(){
   const box = $('#mDiaV'), q = semAc(M.q);
-  const todos = MERC.filter(it => (it.st === 'oficial' || it.st === 'encaminhada') && it.d && CL[it.c]);
+  const todos = MERC.concat(VENDAS).filter(it => (it.st === 'oficial' || it.st === 'encaminhada') && it.d && CL[it.c]);
   const lista = todos.map((it, i) => ({it, i})).filter(({it}) => {
     if (q && !semAc(it.n).includes(q)) return false;
     if (M.stat && it.st !== M.stat) return false;
@@ -1307,15 +1323,15 @@ function renderDia(){
     const md = modal(it), fid = 'df' + (seq++), id = it.pid || it.foto || 0, ct = it.ct ? 'contrato até ' + ctFmt(it.ct) : '', idade = infoJog(id, it).idade;
     const enc = it.st === 'encaminhada', stTag = enc ? '<span class="tp encaminhada" title="Acerto noticiado pela imprensa, ainda sem anúncio do clube">Encaminhada</span>' : '<span class="tp oficial">Oficial</span>';
     return `<button class="drow${enc ? ' enc' : ''}" type="button" data-ficha="${fid}" aria-expanded="false">${avatar({id, n: it.n})}<span class="mn"><b>${esc(it.n)}</b>${posAbr({id, n: it.n, p: POSM[it.p] || it.p})}${idade ? `<small>${idade} anos</small>` : ''}</span>
-      <span class="dRota">${it.de ? clubeHTML(it.de) : '<span>sem clube</span>'}<i>→</i><span class="para">${clubeHTML(CL[it.c].nome, 22)}</span></span>
+      <span class="dRota">${it.de ? clubeHTML(it.de) : '<span>sem clube</span>'}<i>→</i><span class="para">${clubeHTML(it.vai || CL[it.c].nome, 22)}</span></span>
       <span class="dCtC">${ct}</span>
-      <span><span class="tSerie${CL[it.c].serie === 'B' ? ' b' : ''}">Série ${CL[it.c].serie}</span></span>
+      <span>${it.vai ? `<span class="tSerie sai" title="Saída de clube da Série ${CL[it.c].serie}">Saída</span>` : `<span class="tSerie${CL[it.c].serie === 'B' ? ' b' : ''}">Série ${CL[it.c].serie}</span>`}</span>
       <span class="dTipo">${stTag}${md === 'emprestimo' ? '<span class="tp emprestimo">Empréstimo</span>' : md === 'definitivo' ? '<span class="tp definitivo">Definitivo</span>' : '<span class="tp nd" title="O anúncio não diz se é empréstimo ou definitivo">Não divulgado</span>'}${it.x ? `<span class="tp compra">${esc(euro(it.x))}</span>` : ''}</span></button>
       <div id="${fid}" hidden>${fichaHTML(id, {n: it.n, p: POSM[it.p] || it.p}).replace('<div class="fFonte">', `<div class="fFonte">${enc ? 'Fonte' : 'Anúncio'}: ${esc(it.f || CL[it.c].nome)}${ct ? ' · ' + ct : ''}</div><div class="fFonte">`)}</div>`;
   };
   const nOf = lista.filter(x => x.it.st === 'oficial').length, nEn = lista.length - nOf;
-  const titulo = M.stat === 'oficial' ? (nOf === 1 ? 'contratação oficial' : 'contratações oficiais') : M.stat === 'encaminhada' ? (nEn === 1 ? 'negociação encaminhada' : 'negociações encaminhadas') : (lista.length === 1 ? 'negociação' : 'negociações');
-  box.innerHTML = `<div class="diaTopo"><b>${lista.length} ${titulo}${escopo}</b>${!M.stat && lista.length ? `<span class="miud"><b class="nOf">${nOf}</b> ${nOf === 1 ? 'oficial' : 'oficiais'} · <b class="nEn">${nEn}</b> ${nEn === 1 ? 'encaminhada' : 'encaminhadas'}</span>` : ''}<span class="miud">desde ${ini !== '9999' ? fmtData(ini.replace(/-/g, '')).slice(0, 5) : ''}, da mais recente para a mais antiga. Oficial: anunciada pelo clube. Encaminhada: acerto noticiado pela imprensa, ainda sem anúncio (pode não se confirmar). Retornos e saídas ficam em "Por clube".</span>${lista.length ? `<span class="miud">${lista.filter(x => modal(x.it) === 'definitivo').length} em definitivo · ${lista.filter(x => modal(x.it) === 'emprestimo').length} por empréstimo · ${lista.filter(x => !modal(x.it)).length} sem modalidade divulgada</span>` : ''}</div>`
+  const titulo = M.stat === 'oficial' ? (nOf === 1 ? 'negociação oficial' : 'negociações oficiais') : M.stat === 'encaminhada' ? (nEn === 1 ? 'negociação encaminhada' : 'negociações encaminhadas') : (lista.length === 1 ? 'negociação' : 'negociações');
+  box.innerHTML = `<div class="diaTopo"><b>${lista.length} ${titulo}${escopo}</b>${!M.stat && lista.length ? `<span class="miud"><b class="nOf">${nOf}</b> ${nOf === 1 ? 'oficial' : 'oficiais'} · <b class="nEn">${nEn}</b> ${nEn === 1 ? 'encaminhada' : 'encaminhadas'}</span>` : ''}<span class="miud">desde ${ini !== '9999' ? fmtData(ini.replace(/-/g, '')).slice(0, 5) : ''}, da mais recente para a mais antiga. Oficial: anunciada pelo clube. Encaminhada: acerto noticiado pela imprensa, ainda sem anúncio (pode não se confirmar). Vendas para clubes de fora das Séries A e B aparecem como "Saída". Retornos e fins de contrato ficam em "Por clube".</span>${lista.length ? `<span class="miud">${lista.filter(x => modal(x.it) === 'definitivo').length} em definitivo · ${lista.filter(x => modal(x.it) === 'emprestimo').length} por empréstimo · ${lista.filter(x => !modal(x.it)).length} sem modalidade divulgada</span>` : ''}</div>`
     + (dias.length ? dias.map(g => `<div class="card diaBloco"><div class="diaH">${g.d === isoHoje() ? '<span class="hoje">hoje</span>' : g.d === isoHoje(1) ? '<span class="hoje" style="background:var(--roxo2)">ontem</span>' : ''}<b>${rotuloDia(g.d)}</b><span>${g.itens.length} ${g.itens.length === 1 ? 'novidade' : 'novidades'}</span></div>${g.itens.map(linha).join('')}</div>`).join('')
       : `<div class="nada">${q ? 'Nenhuma negociação com esse nome.' : 'Nenhuma negociação nesse filtro ainda.'}</div>`);
   ligaFichas(box);
@@ -1463,7 +1479,7 @@ let EC = 'FLA';
 const E = {q: '', ord: 'posicao', dir: 1, serie: null};
 // destaques do elenco para 2027 (sem quem tem contrato até dez/26): idade média, contratos que acabam em 2027 e estrangeiros
 function destaquesDe(cod){
-  const l = CL[cod].lista.filter(j => !j.fim);
+  const l = CL[cod].lista.filter(j => !j.fim && !j.vai);
   const ids = l.filter(j => j.idade != null);
   const idade = ids.length ? ids.reduce((s, j) => s + j.idade, 0) / ids.length : null;
   const ate27 = l.filter(j => j.ct && j.ct.slice(0, 4) === '2027').sort((a, b) => a.ct.localeCompare(b.ct) || (b.v || 0) - (a.v || 0));
@@ -1499,7 +1515,7 @@ function comparaSerieHTML(sr){
   const th = (rot, k) => `<th class="srtE" data-ek="${k}">${rot}<i>${EC_ORD.k === k ? (EC_ORD.dir > 0 ? '▲' : '▼') : ''}</i></th>`;
   return `<div class="card eComp"><h3>Série ${sr}: elencos de 2027 lado a lado</h3><div class="tabwrap"><table><thead><tr><th class="c">Clube</th>${th('Jogadores', 'n')}${th('Média de idade', 'idade')}${th('Estrangeiros', 'gr')}${th('Brasileiros sub-23', 's23')}${th('Contrato até dez/27', 'ate27')}</tr></thead><tbody>${
     l.map(x => `<tr><td class="c"><button class="lc" type="button" data-ec="${x.cod}"><img class="esc" src="${escudo(CL[x.cod])}" width="20" height="20" alt=""><span>${esc(CL[x.cod].nome)}</span></button></td><td>${x.n}</td><td>${x.idade != null ? num(x.idade, 1) : '–'}</td><td class="${x.gr > LIMITE_GRINGO ? 'pior' : ''}">${x.gr}</td><td>${x.sub23.length}</td><td>${x.ate27.length}</td></tr>`).join('')
-  }</tbody></table></div><p class="miud">Sem quem tem contrato até dez/26. Idade em 1º/1/2027. Sub-23: brasileiros com até 23 anos em 1º/1/2027. Contrato não divulgado no Transfermarkt não entra na coluna de dez/27. Em 2027, só ${LIMITE_GRINGO} estrangeiros podem ser relacionados por jogo. Clique no clube para abrir o elenco e no título de uma coluna para ordenar.</p></div>`;
+  }</tbody></table></div><p class="miud">Sem quem tem contrato até dez/26 nem quem já tem saída acertada. Idade em 1º/1/2027. Sub-23: brasileiros com até 23 anos em 1º/1/2027. Contrato não divulgado no Transfermarkt não entra na coluna de dez/27. Em 2027, só ${LIMITE_GRINGO} estrangeiros podem ser relacionados por jogo. Clique no clube para abrir o elenco e no título de uma coluna para ordenar.</p></div>`;
 }
 function renderElencos(){
   barraClubes($('#eClubes'), {sel: E.serie ? null : EC, serie: E.serie, onSerie: s => { E.serie = s; renderElencos(); }, onClube: c => { EC = c; E.serie = null; renderElencos(); }});
