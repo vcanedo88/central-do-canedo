@@ -436,7 +436,7 @@ th.srt i{font-style:normal;font-size:10px;margin-left:4px;color:var(--roxo)}
    <div class="ferr" id="lFerr"></div>
   </div>
   <div class="card"><div class="tabwrap" id="lTabela"></div></div>
-  <p class="miud" style="margin-top:10px">Contrato até dez/26: jogadores dos 40 clubes com contrato terminando em dezembro de 2026, sem renovação registrada, que saem de graça se nada mudar. Já sem clube: jogadores livres no mercado segundo o Transfermarkt, com valor de mercado a partir de € 100 mil para quem jogou a Série A, € 250 mil para quem jogou a Série B e € 500 mil para os demais brasileiros. Fonte: Transfermarkt, consulta em <span class="dtAtu"></span>.</p>
+  <p class="miud" style="margin-top:10px">Só aparece quem ainda não fechou com ninguém: jogador anunciado por um clube sai da lista, e quem tem acerto noticiado (sem anúncio) fica com a marca "encaminhado". Contrato até dez/26: jogadores dos 40 clubes com contrato terminando em dezembro de 2026, sem renovação registrada, que saem de graça se nada mudar. Já sem clube: jogadores livres no mercado segundo o Transfermarkt, com valor de mercado a partir de € 100 mil para quem jogou a Série A, € 250 mil para quem jogou a Série B e € 500 mil para os demais brasileiros. Fonte: Transfermarkt, consulta em <span class="dtAtu"></span>.</p>
  </section>
 
  <section class="painel" id="p-ranking">
@@ -1558,6 +1558,8 @@ function clube2026(r){
   if (r[9] === 'fim') return CL[r[6]] ? CL[r[6]].nome : (r[6] || '');
   const e = (TT.est || {})[r[0]]; return e ? e[0] : '';
 }
+// marca de quem está encaminhado (com clube dos 40 ou de fora)
+function encLivre(id){ const m = MPID[id], v = VPID[id], dest = m && m.st === 'encaminhada' && CL[m.c] ? CL[m.c].nome : v && v.st === 'encaminhada' ? v.para : ''; return dest ? `<span class="tag emp" title="Acerto noticiado com o ${esc(dest)}, sem anúncio oficial">encaminhado: ${esc(dest)}</span>` : ''; }
 function renderLivres(){
   const lv = TT.livres || [];
   // quem já acertou oficialmente com outro clube sai da conta dos disponíveis
@@ -1565,7 +1567,7 @@ function renderLivres(){
   const disp = lv.filter(r => !acertou(r)), nAc = lv.length - disp.length;
   const nf = disp.filter(r => r[9] === 'fim').length, nl = disp.length - nf;
   const top = disp.slice().sort((a, b) => (b[8] || 0) - (a[8] || 0))[0];
-  $('#lResumo').innerHTML = `<div class="card"><h3>Contrato até dez/26</h3><div class="dest">${nf}</div><div class="miud">nos 40 clubes, sem renovação registrada${nAc ? (nAc === 1 ? ' · outro já acertou com novo clube' : ` · outros ${nAc} já acertaram com novo clube`) : ''}</div></div>
+  $('#lResumo').innerHTML = `<div class="card"><h3>Contrato até dez/26</h3><div class="dest">${nf}</div><div class="miud">nos 40 clubes, sem renovação registrada${nAc ? (nAc === 1 ? ' · 1 já anunciado por outro clube saiu da lista' : ` · ${nAc} já anunciados por outros clubes saíram da lista`) : ''}</div></div>
    <div class="card"><h3>Já sem clube</h3><div class="dest">${nl}</div><div class="miud">livres no mercado</div></div>
    <div class="card"><h3>Maior valor de mercado</h3>${top ? destaqueJog(top[0], top[1], clube2026(top), '€ ' + num(top[8]/1000, top[8] % 1000 ? 1 : 0) + ' mi') : ''}</div>`;
   $('#lTipo').querySelectorAll('button').forEach(b => { b.classList.toggle('on', b.dataset.t === L.tipo); b.onclick = () => { L.tipo = b.dataset.t; renderLivres(); }; });
@@ -1578,7 +1580,8 @@ function renderLivres(){
     ferr.dataset.ok = 1;
   }
   const q = semAc(L.q);
-  let rows = lv.filter(r => (L.tipo === 'tudo' || r[9] === L.tipo) && (L.setor === 'TUDO' || SETOR(r[2]) === L.setor) && (!q || semAc(r[1]).includes(q)));
+  // quem já foi anunciado por um clube sai da lista; encaminhado fica, com a marca
+  let rows = lv.filter(r => !acertou(r) && (L.tipo === 'tudo' || r[9] === L.tipo) && (L.setor === 'TUDO' || SETOR(r[2]) === L.setor) && (!q || semAc(r[1]).includes(q)));
   rows = ordena(rows, L.ord, r => Object.assign({}, infoJog(r[0]), {cl: clube2026(r), ct: r[7], v: r[8], dest: (MPID[r[0]] && CL[MPID[r[0]].c]) || VPID[r[0]] ? 1 : 0}), L.dir);
   const linhas = rows.map((r, k) => {
     const [id, n, p, nasc, idade, nac, cl, data, v, tipo] = r;
@@ -1587,7 +1590,7 @@ function renderLivres(){
     const destino = m && CL[m.c] ? `<div class="pilha"><img class="esc" src="${escudo(CL[m.c])}" width="24" height="24" alt="${esc(CL[m.c].nome)}">${m.st === 'oficial' ? OK_TAG : '<span class="tp encaminhada">encaminhado</span>'}</div>`
       : vd ? `<div class="pilha" title="${esc(vd.para)}">${ev ? `<img class="esc" src="${ev}" width="24" height="24" alt="${esc(vd.para)}">` : `<span>${esc(vd.para)}</span>`}${vd.st === 'oficial' ? OK_TAG : '<span class="tp encaminhada">encaminhado</span>'}</div>` : '';
     const fid = 'lf' + k;
-    return `<tr><td class="c"><button class="lnome" type="button" data-ficha="${fid}" aria-expanded="false">${avatar({id, n})}<b>${esc(n)}</b></button></td><td class="c" data-l="Clube em 2026">${clubeHTML(clube2026(r)) || '–'}</td><td data-l="Posição">${POSN[p] || p}</td><td data-l="Idade">${o.idade || '–'}</td><td data-l="País">${nacCel(nac)}</td><td data-l="Contrato">${tipo === 'fim' ? ctFmt(data) : 'sem clube desde ' + ctFmt(data)}</td><td data-l="Destino">${destino || '–'}</td><td data-l="Valor">${v ? '€' + num(v/1000, v < 1000 ? 2 : 1) + ' mi' : '–'}</td></tr><tr class="fl"><td colspan="8"><div id="${fid}" hidden>${fichaHTML(id)}</div></td></tr>`;
+    return `<tr><td class="c"><button class="lnome" type="button" data-ficha="${fid}" aria-expanded="false">${avatar({id, n})}<span><b>${esc(n)}</b>${encLivre(id)}</span></button></td><td class="c" data-l="Clube em 2026">${clubeHTML(clube2026(r)) || '–'}</td><td data-l="Posição">${POSN[p] || p}</td><td data-l="Idade">${o.idade || '–'}</td><td data-l="País">${nacCel(nac)}</td><td data-l="Contrato">${tipo === 'fim' ? ctFmt(data) : 'sem clube desde ' + ctFmt(data)}</td><td data-l="Destino">${destino || '–'}</td><td data-l="Valor">${v ? '€' + num(v/1000, v < 1000 ? 2 : 1) + ' mi' : '–'}</td></tr><tr class="fl"><td colspan="8"><div id="${fid}" hidden>${fichaHTML(id)}</div></td></tr>`;
   }).join('');
   $('#lTabela').innerHTML = `<table class="centro tl cel"><thead><tr>${thS('Jogador', 'nome', L, 'c')}${thS('Clube em 2026', 'clube', L, 'c')}${thS('Posição', 'posicao', L)}${thS('Idade*', 'idade', L)}${thS('Nacionalidade', 'pais', L)}${thS('Contrato', 'ct', L)}${thS('Destino', 'destino', L)}${thS('Valor de mercado', 'valor', L)}</tr></thead><tbody>${linhas || '<tr><td colspan="8">Nenhum jogador nesse filtro.</td></tr>'}</tbody></table><p class="miud">*Idade em 1º/1/2027. Clique no nome para ver a ficha e no título de uma coluna para ordenar. Destino: o escudo aparece quando há acerto noticiado ou anunciado.</p>`;
   ligaFichas($('#lTabela')); ligaOrdem($('#lTabela'), L, '#lOrd', renderLivres);

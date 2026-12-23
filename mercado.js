@@ -7,6 +7,7 @@
 // ct: fim do contrato novo (AAAAMMDD), quando divulgado · f: fonte · d: data da informação (AAAA-MM-DD)
 // md: modalidade da contratação, "emprestimo" ou "definitivo" (pré-contrato e jogador livre contam como definitivo); deixe sem md quando a fonte não disser
 // FONTES NO X PARA AS RONDAS (só leitura; perfis conferidos em 22/12/2026, a maioria seguida pelo @vcanedo). Em cada ronda, além dos portais:
+// 0) Primeiro, em toda ronda: ge AO VIVO do mercado (atualizado durante a janela, abrir pelo Chrome): https://ge.globo.com/futebol/mercado-da-bola/ao-vivo/mercado-da-bola-2027.ghtml
 // 1) Abra a busca "Mais recentes" do X com os nomes dos clubes + acertou/encaminhado/reforço/anuncia e leia os perfis abaixo.
 // 2) Gerais e mercado: @venecasagrande @andrehernan @jorgenicola @cahemota @arthursilvav (tabela) · América do Sul: @CLMerlo @AdrianoSavalli @GerGarciaGrova
 // 3) Por clube: Inter @LucasCollar · Cruzeiro @samuelvenancio @Gui_alvesc · Atlético-MG @izabelabaetta @Andre_Frehse · Corinthians @FabioLazaro_ @yago_ruda
