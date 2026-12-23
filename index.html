@@ -199,6 +199,8 @@ h2{font-size:17px;margin:4px 0 10px;color:var(--roxo);font-weight:700}
 .diaH{display:flex;align-items:center;gap:10px;padding:0 2px 6px;border-bottom:2px solid var(--roxoClaro);margin-bottom:2px}
 .diaH b{font-size:16px;font-weight:800;color:var(--txt)}
 .diaH span{font-size:12.5px;color:var(--txt2)}
+.painel{max-width:520px;width:100%;max-height:86vh;overflow:auto}.painel h3{margin:0 0 6px}.painel input{width:100%;padding:10px;border:1.5px solid #ddd;border-radius:10px;font:inherit}.pTot{display:flex;gap:16px;flex-wrap:wrap;margin:10px 0}.pTot b{font-size:22px;color:var(--roxo)}.pTab{width:100%;border-collapse:collapse;font-size:13px}.pTab td,.pTab th{padding:4px 6px;border-bottom:1px solid #eee;text-align:left}.pBar{width:40%}.pBar i{display:block;height:8px;background:var(--verdeE);border-radius:4px}
+.diaH .btnCard{margin-left:auto;border:1.5px solid var(--roxo);background:#fff;color:var(--roxo);font:700 12px/1 inherit;font-family:inherit;padding:6px 10px;border-radius:999px;cursor:pointer;white-space:nowrap}.diaH .btnCard:hover{background:var(--roxo);color:#fff}
 .diaH .hoje{background:var(--verdeE);color:#fff;font-weight:700;font-size:11px;padding:2px 8px;border-radius:999px;text-transform:uppercase;letter-spacing:.5px}
 .drow{display:grid;grid-template-columns:36px 280px 340px 130px 70px 190px;justify-content:center;align-items:center;gap:14px;width:100%;padding:8px 4px;border:0;border-bottom:1px solid #f3f1f6;background:#fff;cursor:pointer;text-align:left;font:inherit;color:inherit}
 .drow:hover,.drow.aberto{background:var(--fundo)}
@@ -325,6 +327,7 @@ table.centro th,table.centro td{text-align:center;vertical-align:middle}
 table.centro td>span{vertical-align:middle}
 .jgc{display:inline-flex;align-items:center;gap:8px}
 .pilha{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;text-align:center}
+.pilha .bands{display:inline-flex;gap:3px}.pilha small{display:block;font-size:10px;color:var(--txt2);line-height:1.2}
 .pilha .av,.pilha .ini{margin:0 auto}
 .band{width:24px;height:18px;border-radius:2px;box-shadow:0 0 0 1px rgba(0,0,0,.12);flex:none}
 td.ctr,th.ctr{text-align:center}
@@ -521,7 +524,7 @@ th.srt i{font-style:normal;font-size:10px;margin-left:4px;color:var(--roxo)}
 </main>
 
 <div class="modal" id="modal"><div class="box">
- <img id="cardImg" alt="Card da troca">
+ <img id="cardImg" alt="Card para compartilhar">
  <div class="acoes" style="margin-top:10px">
   <button class="btn" id="btnBaixar">Baixar imagem</button>
   <button class="btn sec" id="btnShare">Compartilhar</button>
@@ -549,8 +552,8 @@ const el = (t, c, h) => { const e = document.createElement(t); if (c) e.classNam
 const esc = s => String(s).replace(/[&<>"']/g, m => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]));
 const num = (x, d=1) => x.toLocaleString('pt-BR', {minimumFractionDigits:d, maximumFractionDigits:d});
 const escudo = c => 'escudos/' + encodeURIComponent(c.nome) + '.png';
-const POSN = {GOL:'Goleiro',ZAG:'Zagueiro',LD:'Lateral-direito',LE:'Lateral-esquerdo',VOL:'Volante',MC:'Meia',MD:'Meia',ME:'Meia',MEI:'Meia-atacante',PD:'Ponta-direita',PE:'Ponta-esquerda',SA:'Segundo atacante',CA:'Centroavante'};
-const SETOR = p => p === 'GOL' ? 'GOL' : ['ZAG','LD','LE'].includes(p) ? 'DEF' : ['VOL','MC','MD','ME','MEI'].includes(p) ? 'MEI' : 'ATA';
+const POSN = {GOL:'Goleiro',ZAG:'Zagueiro',LD:'Lateral-direito',LE:'Lateral-esquerdo',VOL:'Volante',MEI:'Meia',PON:'Ponta',ATA:'Atacante'};
+const SETOR = p => p === 'GOL' ? 'GOL' : ['ZAG','LD','LE'].includes(p) ? 'DEF' : ['VOL','MEI'].includes(p) ? 'MEI' : 'ATA';
 const SETORN = {GOL:'Goleiros',DEF:'Defensores',MEI:'Meio-campistas',ATA:'Atacantes'};
 const REF = new Date(2027, 0, 1);
 const dataDe = s => s && s.length === 8 ? new Date(+s.slice(0,4), +s.slice(4,6)-1, +s.slice(6,8)) : null;
@@ -564,7 +567,8 @@ function toast(m){ const t=$('#toast'); t.textContent=m; t.classList.add('on'); 
 const CL = {};           // cod -> clube
 const J = {};            // id -> jogador
 const MERC = (window.MERCADO && MERCADO.itens) || [];
-const POSM = {G:'GOL', Z:'ZAG', LD:'LD', LE:'LE', V:'VOL', M:'MEI', A:'ATA', CA:'CA'};
+const POSM = {G:'GOL', Z:'ZAG', V:'VOL', M:'MEI', P:'PON', A:'ATA', CA:'ATA', SA:'ATA', MC:'VOL', MD:'MEI', ME:'MEI', PD:'PON', PE:'PON'};
+const np = p => POSM[p] || p;
 const MPID = {};         // pid -> item do mercado (oficial ou encaminhada)
 const RENOV_EMP = {};    // pid -> clube que renovou o empréstimo (o jogador não volta ao dono)
 const MSAI = [];         // saídas que o mercado acrescenta (clube de origem conhecido no site)
@@ -592,7 +596,7 @@ const MSAI = [];         // saídas que o mercado acrescenta (clube de origem co
     TT.clubes.forEach(c => { const k = c.jog.findIndex(r => r[0] === it.pid); if (k >= 0) { orig = c; idx = k; } });
     const livre = (TT.livres || []).find(r => r[0] === it.pid);
     const de = orig || (livre && porCod[livre[6]]);
-    if (de && de.cod !== it.c) MSAI.push({c: de.nome, n: it.n, p: POSM[it.p] || it.p, o: porCod[it.c] ? porCod[it.c].nome : '', t: it.st, md: it.md});
+    if (de && de.cod !== it.c) MSAI.push({c: de.nome, n: it.n, p: np(it.p), o: porCod[it.c] ? porCod[it.c].nome : '', t: it.st, md: it.md});
     // contratação oficial: o jogador muda de clube no jogo de trocas (contrato novo não divulgado)
     if (it.st === 'oficial' && orig && orig.cod !== it.c && porCod[it.c]) {
       const r = orig.jog.splice(idx, 1)[0].slice();
@@ -602,7 +606,7 @@ const MSAI = [];         // saídas que o mercado acrescenta (clube de origem co
     // oficial que não está em nenhum dos 40 elencos (livre, fim de contrato ou de outro clube): entra no elenco com os dados dos Livres ou do próprio item
     if (it.st === 'oficial' && !orig && porCod[it.c]) {
       const l = livre || [];
-      porCod[it.c].jog.push([it.pid, it.n, it.pos || l[2] || POSM[it.p] || it.p, it.nasc || l[3] || '', it.nac || l[5] || '', it.ct || '', it.v || l[8] || 0, 'novo', '', '']);
+      porCod[it.c].jog.push([it.pid, it.n, np(it.pos || l[2] || it.p), it.nasc || l[3] || '', it.nac || l[5] || '', it.ct || '', it.v || l[8] || 0, 'novo', '', '']);
     }
   });
 })();
@@ -1126,21 +1130,98 @@ async function gerarCard(){
   if (logo) g.drawImage(logo, W - 70 - lw, 1232, lw, lh);
   const url = cv.toDataURL('image/png');
   $('#cardImg').src = url; $('#modal').classList.add('on');
+  Object.assign($('#modal'), {_nome: '', _txt: '', _link: ''});
   cv.toBlob(b => { $('#modal')._blob = b; });
   if (API) api({a: 'troca', k: chaveTroca()}).catch(() => {});
 }
+// ---------- card do dia: contratações oficiais de um dia ----------
+const DIA_CARD = {dias: {}, escopo: ''};
+const cardDiaOk = it => it.st === 'oficial' && !it.vai;
+async function gerarCardDia(d){
+  const itens = DIA_CARD.dias[d] || []; if (!itens.length) return;
+  await document.fonts.ready;
+  const W = 1080, H = 1350, cv = document.createElement('canvas'); cv.width = W; cv.height = H;
+  const g = cv.getContext('2d');
+  const MAXL = 10, mostra = itens.length > MAXL ? itens.slice(0, MAXL - 1) : itens, resto = itens.length - mostra.length;
+  const ids = mostra.map(it => it.pid || it.foto || 0);
+  const folhas = {}, fotos = {}, escs = {}, bands = {};
+  const logo = carregaImg('marca-c.png');
+  await Promise.all(mostra.map(async (it, k) => {
+    const id = ids[k];
+    if (id && FOTOS.has(id)) { const p = fotoPos(id); folhas[p.src] = folhas[p.src] || carregaImg(p.src); const im = await folhas[p.src]; if (im) fotos[k] = {im, sx: p.x * FTAM, sy: p.y * FTAM}; }
+    const so = it.de && escudoDe(it.de), sd = escudo(CL[it.c]);
+    escs[k] = await Promise.all([so ? carregaImg(so) : null, carregaImg(sd)]);
+    const o = infoJog(id, it), b = o.nac && o.nac !== 'Brasil' && !o.dupla && BAND[o.nac];
+    if (b) bands[k] = await carregaImg('bandeiras/' + b + '.svg');
+  }));
+  const lg = await logo;
+  g.fillStyle = '#fff'; g.fillRect(0, 0, W, H);
+  g.fillStyle = '#400078'; g.fillRect(0, 0, W, 14);
+  g.textAlign = 'center'; g.fillStyle = '#400078'; g.font = '700 30px Poppins';
+  g.fillText('JANELA ABERTA · MERCADO' + (DIA_CARD.escopo ? ' · ' + DIA_CARD.escopo.toUpperCase() : ''), W/2, 84);
+  g.fillStyle = '#1d1b22'; g.font = '700 62px Poppins';
+  g.fillText(itens.length === 1 ? 'Contratação oficial' : itens.length + ' contratações oficiais', W/2, 160);
+  g.fillStyle = '#5b5765'; g.font = '500 30px Poppins';
+  const rot = rotuloDia(d); g.fillText(rot.charAt(0).toUpperCase() + rot.slice(1) + ' de ' + d.slice(0, 4), W/2, 206);
+  const Y0 = 248, AREA = 1180 - Y0 - (resto ? 60 : 0), n = mostra.length, rh = Math.min(170, AREA / n);
+  const y0 = Y0 + (AREA - n * rh) / 2, r = Math.min(62, (rh - 26) / 2), es = Math.min(84, rh - 40);
+  mostra.forEach((it, k) => {
+    const y = y0 + k * rh, cy = y + rh / 2, id = ids[k], o = infoJog(id, it);
+    if (k) { g.strokeStyle = '#eeebf2'; g.lineWidth = 2; g.beginPath(); g.moveTo(70, y); g.lineTo(W - 70, y); g.stroke(); }
+    // foto
+    const cx = 70 + r;
+    g.save(); g.beginPath(); g.arc(cx, cy, r, 0, Math.PI * 2); g.closePath(); g.fillStyle = '#f1eaf8'; g.fill(); g.clip();
+    if (fotos[k]) { const f = fotos[k]; g.drawImage(f.im, f.sx, f.sy, FTAM, FTAM, cx - r, cy - r, 2 * r, 2 * r); }
+    else { const p = it.n.split(' '); g.fillStyle = '#400078'; g.font = '700 ' + Math.round(r * .72) + 'px Poppins'; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText((p[0][0] + (p.length > 1 ? p[p.length - 1][0] : '')).toUpperCase(), cx, cy + 2); g.textBaseline = 'alphabetic'; }
+    g.restore();
+    g.strokeStyle = '#e6e3ea'; g.lineWidth = 3; g.beginPath(); g.arc(cx, cy, r, 0, Math.PI * 2); g.stroke();
+    // escudos: origem → destino
+    const xd = W - 70 - es, xs = xd - 56, xo = xs - 10 - es, [eo, ed] = escs[k] || [];
+    if (ed) g.drawImage(ed, xd, cy - es / 2, es, es);
+    g.fillStyle = '#16DE37'; g.font = '700 ' + Math.round(es * .6) + 'px Poppins'; g.textAlign = 'center'; g.fillText('→', xs + 28, cy + es * .2);
+    if (eo) g.drawImage(eo, xo, cy - es / 2, es, es);
+    else { g.fillStyle = '#9a96a3'; g.font = '600 ' + Math.max(16, Math.round(es * .3)) + 'px Poppins'; g.fillText(it.de ? '?' : 'livre', xo + es / 2, cy + 6); }
+    // nome, bandeira e linha de baixo
+    const tx = 70 + 2 * r + 24, tw = xo - 24 - tx, fs = Math.max(24, Math.min(40, Math.round(rh * .28)));
+    g.textAlign = 'left'; g.fillStyle = '#1d1b22'; g.font = '700 ' + fs + 'px Poppins';
+    const bh = Math.round(fs * .7), bw = Math.round(bh * 4 / 3), temB = !!bands[k];
+    let nome = it.n; while (g.measureText(nome).width > tw - (temB ? bw + 10 : 0) && nome.length > 4) nome = nome.slice(0, -2) + '…';
+    const yn = cy - 4; g.fillText(nome, tx, yn);
+    if (temB) { const bx = tx + g.measureText(nome).width + 10, by = yn - fs * .72; g.drawImage(bands[k], bx, by, bw, bh); g.strokeStyle = 'rgba(0,0,0,.18)'; g.lineWidth = 1.5; g.strokeRect(bx, by, bw, bh); }
+    const md = modalDe(it), pos = POSN[np(o.p || it.p)] || '';
+    const partes = [pos, o.idade ? o.idade + ' anos' : ''].filter(Boolean).join(' · ');
+    const tag = md === 'emprestimo' ? 'Empréstimo' : md === 'definitivo' ? 'Definitivo' : '', val = it.x ? euro(it.x) : '';
+    const fs2 = Math.max(18, fs - 10), y2 = yn + fs2 + 8;
+    g.font = '500 ' + fs2 + 'px Poppins'; g.fillStyle = '#5b5765'; let x = tx;
+    if (partes) { g.fillText(partes, x, y2); x += g.measureText(partes).width; }
+    const extra = [tag, val].filter(Boolean).join(' · ');
+    if (extra) { const t = (partes ? ' · ' : '') + extra; g.font = '700 ' + fs2 + 'px Poppins'; g.fillStyle = md === 'emprestimo' ? '#400078' : '#00AB48'; let tt = t; while (x + g.measureText(tt).width > tx + tw && tt.length > 4) tt = tt.slice(0, -2) + '…'; g.fillText(tt, x, y2); }
+  });
+  if (resto) { g.textAlign = 'center'; g.fillStyle = '#400078'; g.font = '700 32px Poppins'; g.fillText('e mais ' + resto + (resto === 1 ? ' contratação' : ' contratações') + ' no site', W/2, 1186); }
+  g.strokeStyle = '#e6e3ea'; g.lineWidth = 2; g.beginPath(); g.moveTo(70, 1212); g.lineTo(W - 70, 1212); g.stroke();
+  g.fillStyle = '#1d1b22'; g.font = '600 26px Poppins'; g.textAlign = 'left';
+  g.fillText('Veja tudo: ' + (SITE ? SITE.replace(/^https?:\/\//, '').replace(/\/$/, '') : location.host + location.pathname), 70, 1262);
+  g.fillStyle = '#5b5765'; g.font = '500 22px Poppins';
+  g.fillText('Só anúncios oficiais dos clubes · idade e posição: Transfermarkt', 70, 1298);
+  const lh = 64, lw = lg ? lh * lg.naturalWidth / lg.naturalHeight : 0;
+  g.textAlign = 'right'; g.fillStyle = '#400078'; g.font = '700 30px Poppins'; g.fillText('@vcanedo', W - 70 - lw - 14, 1280);
+  if (lg) g.drawImage(lg, W - 70 - lw, 1232, lw, lh);
+  $('#cardImg').src = cv.toDataURL('image/png'); $('#modal').classList.add('on');
+  Object.assign($('#modal'), {_nome: 'contratacoes-' + d + (DIA_CARD.escopo ? '-' + semAc(DIA_CARD.escopo).replace(/\s+/g, '-') : '') + '.png', _txt: 'As contratações oficiais do dia na Janela Aberta do @vcanedo', _link: (SITE || location.href.split('#')[0])});
+  cv.toBlob(b => { $('#modal')._blob = b; });
+}
 function roundRect(g, x, y, w, h, r){ g.beginPath(); g.moveTo(x + r, y); g.arcTo(x + w, y, x + w, y + h, r); g.arcTo(x + w, y + h, x, y + h, r); g.arcTo(x, y + h, x, y, r); g.arcTo(x, y, x + w, y, r); g.closePath(); }
-function nomeArquivo(){ return 'troca-' + CL[S.a].nome + '-' + CL[S.b].nome + '.png'; }
+function nomeArquivo(){ return $('#modal')._nome || 'troca-' + CL[S.a].nome + '-' + CL[S.b].nome + '.png'; }
 $('#btnFechar').onclick = () => $('#modal').classList.remove('on');
 $('#modal').onclick = e => { if (e.target.id === 'modal') $('#modal').classList.remove('on'); };
 $('#btnBaixar').onclick = () => { const a = document.createElement('a'); a.href = $('#cardImg').src; a.download = nomeArquivo(); a.click(); };
 $('#btnShare').onclick = async () => {
-  const b = $('#modal')._blob, txt = 'Topa essa troca? Monte a sua na Janela Aberta do @vcanedo';
+  const b = $('#modal')._blob, txt = $('#modal')._txt || 'Topa essa troca? Monte a sua na Janela Aberta do @vcanedo', lk = $('#modal')._link || linkTroca();
   try {
     if (b && navigator.canShare && navigator.canShare({files: [new File([b], nomeArquivo(), {type: 'image/png'})]})) {
-      await navigator.share({files: [new File([b], nomeArquivo(), {type: 'image/png'})], text: txt + ' ' + linkTroca()});
-    } else if (navigator.share) { await navigator.share({title: 'Janela Aberta', text: txt, url: linkTroca()}); }
-    else { await navigator.clipboard.writeText(linkTroca()); toast('Link copiado'); }
+      await navigator.share({files: [new File([b], nomeArquivo(), {type: 'image/png'})], text: txt + ' ' + lk});
+    } else if (navigator.share) { await navigator.share({title: 'Janela Aberta', text: txt, url: lk}); }
+    else { await navigator.clipboard.writeText(lk); toast('Link copiado'); }
   } catch(e) {}
 };
 
@@ -1149,7 +1230,7 @@ const OK_TAG = '<span class="tp oficial" title="Oficial: anunciada pelo clube" r
 const TIPON = {oficial:'Oficial', encaminhada:'Encaminhada', base:'Base', compra:'Compra', livre:'Sem custo', acerto:'Acerto', emprestimo:'Empréstimo', volta:'Retorno', fim:'Fim de contrato', saida:'Saída'};
 const PRIO = {oficial:0, compra:1, acerto:2, livre:3, encaminhada:4, emprestimo:5, base:6, volta:7, fim:8, saida:8};
 const GRUPO_T = t => PRIO[t] <= 4 ? 0 : PRIO[t] <= 6 ? 1 : 2;
-const ORDP = ['GOL','ZAG','LD','LE','VOL','MC','MD','ME','MEI','PD','PE','SA','CA','ATA'];
+const ORDP = ['GOL','ZAG','LD','LE','VOL','MEI','PON','ATA'];
 const semAc = s => String(s || '').normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase().trim();
 const LIVRE_ID = {}; (TT.livres || []).forEach(r => LIVRE_ID[r[0]] = r);
 const nomeClubeLimpo = s => String(s || '').replace(/\s+(U\d\d|Sub-?\d\d|B|II)$/i, '').trim();
@@ -1177,6 +1258,9 @@ function infoJog(id, extra = {}){
   const o = {n: extra.n, p: extra.p, idade: dx ? Math.floor((REF - dx) / 31557600000) : +extra.i || +IDADE_TM[id] || null, nac: (x.nac || '').split('/')[0], ct: '', v: x.v || null};
   if (j) Object.assign(o, {n: j.n, p: j.p, idade: j.idade, nac: (j.nac || '').split('/')[0], ct: j.ct, v: j.v});
   else if (l) { const dn = dataDe(l[3]); Object.assign(o, {n: l[1], p: l[2], idade: dn ? Math.floor((REF - dn) / 31557600000) : +l[4] || null, nac: (l[5] || '').split('/')[0], ct: l[9] === 'fim' ? l[7] : '', v: l[8]}); }
+  o.p = np(o.p);
+  const nt = ((j && j.nac) || (l && l[5]) || x.nac || '').split('/');
+  o.dupla = !!o.nac && o.nac !== 'Brasil' && nt.includes('Brasil');
   return o;
 }
 function fichaHTML(id, extra = {}){
@@ -1185,6 +1269,7 @@ function fichaHTML(id, extra = {}){
   if (o.p) it.push(POSN[o.p] || o.p);
   if (o.idade) it.push(o.idade + ' anos');
   if (o.nac) it.push(`<span class="clb">${bandHTML(o.nac)}<span>${esc(o.nac)}</span></span>`);
+  if (o.dupla) it.push(`<span class="clb" title="Não conta como estrangeiro">${bandHTML('Brasil')}<span>também brasileiro: não conta como estrangeiro</span></span>`);
   if (o.ct) it.push('contrato até ' + ctFmt(o.ct));
   if (o.v) it.push('€ ' + num(o.v / 1000, o.v < 1000 ? 2 : 1) + ' mi' + (VFM[id] && VFM[id][0] ? ' no Transfermarkt' : ''));
   if (VFM[id] && VFM[id][0]) it.push('€ ' + num(VFM[id][0] / 1000, VFM[id][0] < 1000 ? 2 : 1) + ' mi no FotMob');
@@ -1269,7 +1354,7 @@ function entradasMercado(){
     const c = CL[it.c]; if (!c || it.st === 'renovou') return;
     const ja = base.find(e => e.c === c.nome && semAc(e.n) === semAc(it.n));
     if (ja) { if (it.st === 'oficial') { ja.of = 1; ja.d = it.d; ja.md = it.md; ja.ct = it.ct; } return; }
-    base.push({c: c.nome, id: it.pid || it.foto || 0, n: it.n, p: POSM[it.p] || it.p, i: '', o: it.de || '', t: it.st, x: it.x || '', f: it.f, d: it.d, md: it.md, ct: it.ct, nasc: it.nasc, nac: it.nac, v: it.v});
+    base.push({c: c.nome, id: it.pid || it.foto || 0, n: it.n, p: np(it.p), i: '', o: it.de || '', t: it.st, x: it.x || '', f: it.f, d: it.d, md: it.md, ct: it.ct, nasc: it.nasc, nac: it.nac, v: it.v});
   });
   return ENT_M = base;
 }
@@ -1292,7 +1377,7 @@ function acaoHTML(e){
   return `<span class="tp ${e.t}">${txt}</span>`;
 }
 // posição abreviada ao lado do nome (a do elenco quando existe; senão, a do mercado)
-function posAbr(e){ const p = infoJog(e.id, e).p; return p ? `<small title="${esc(POSN[p] || (p === 'ATA' ? 'Atacante' : p))}">${esc(p)}</small>` : ''; }
+function posAbr(e){ const p = infoJog(e.id, e).p; return p ? `<small title="${esc(POSN[p] || p)}">${esc(p)}</small>` : ''; }
 // ---------- mercado dia a dia: só anúncios oficiais, do mais recente ao mais antigo ----------
 const DIASEM = ['Domingo', 'Segunda', 'Terça', 'Quarta', 'Quinta', 'Sexta', 'Sábado'];
 const MESESL = ['janeiro','fevereiro','março','abril','maio','junho','julho','agosto','setembro','outubro','novembro','dezembro'];
@@ -1323,19 +1408,22 @@ function renderDia(){
   const linha = it => {
     const md = modal(it), fid = 'df' + (seq++), id = it.pid || it.foto || 0, ct = it.ct ? 'contrato até ' + ctFmt(it.ct) : '', idade = infoJog(id, it).idade;
     const enc = it.st === 'encaminhada', stTag = enc ? '<span class="tp encaminhada" title="Acerto noticiado pela imprensa, ainda sem anúncio do clube">Encaminhada</span>' : OK_TAG;
-    return `<button class="drow${enc ? '' : ' of'}" type="button" data-ficha="${fid}" aria-expanded="false">${avatar({id, n: it.n})}<span class="mn"><b>${esc(it.n)}</b>${posAbr({id, n: it.n, p: POSM[it.p] || it.p})}${idade ? `<small>${idade} anos</small>` : ''}</span>
+    return `<button class="drow${enc ? '' : ' of'}" type="button" data-ficha="${fid}" aria-expanded="false">${avatar({id, n: it.n})}<span class="mn"><b>${esc(it.n)}</b>${posAbr({id, n: it.n, p: np(it.p)})}${idade ? `<small>${idade} anos</small>` : ''}</span>
       <span class="dRota">${it.de ? clubeHTML(it.de) : '<span>sem clube</span>'}<i>→</i><span class="para">${clubeHTML(it.vai || CL[it.c].nome, 22)}</span></span>
       <span class="dCtC">${ct}</span>
       <span>${it.vai ? `<span class="tSerie sai" title="Saída de clube da Série ${CL[it.c].serie}">Saída</span>` : `<span class="tSerie${CL[it.c].serie === 'B' ? ' b' : ''}">Série ${CL[it.c].serie}</span>`}</span>
       <span class="dTipo">${stTag}${md === 'emprestimo' ? '<span class="tp emprestimo">Empréstimo</span>' : md === 'definitivo' ? '<span class="tp definitivo">Definitivo</span>' : '<span class="tp nd" title="O anúncio não diz se é empréstimo ou definitivo">Não divulgado</span>'}${it.x ? `<span class="tp compra">${esc(euro(it.x))}</span>` : ''}</span></button>
-      <div id="${fid}" hidden>${fichaHTML(id, {n: it.n, p: POSM[it.p] || it.p}).replace('<div class="fFonte">', `<div class="fFonte">${enc ? 'Fonte' : 'Anúncio'}: ${esc(it.f || CL[it.c].nome)}${ct ? ' · ' + ct : ''}</div><div class="fFonte">`)}</div>`;
+      <div id="${fid}" hidden>${fichaHTML(id, {n: it.n, p: np(it.p)}).replace('<div class="fFonte">', `<div class="fFonte">${enc ? 'Fonte' : 'Anúncio'}: ${esc(it.f || CL[it.c].nome)}${ct ? ' · ' + ct : ''}</div><div class="fFonte">`)}</div>`;
   };
   const nOf = lista.filter(x => x.it.st === 'oficial').length, nEn = lista.length - nOf;
   const titulo = M.stat === 'oficial' ? (nOf === 1 ? 'negociação oficial' : 'negociações oficiais') : M.stat === 'encaminhada' ? (nEn === 1 ? 'negociação encaminhada' : 'negociações encaminhadas') : (lista.length === 1 ? 'negociação' : 'negociações');
   box.innerHTML = `<div class="diaTopo"><b>${lista.length} ${titulo}${escopo}</b>${!M.stat && lista.length ? `<span class="miud">${OK_TAG} <b class="nOf">${nOf}</b> ${nOf === 1 ? 'oficial' : 'oficiais'} · <b class="nEn">${nEn}</b> ${nEn === 1 ? 'encaminhada' : 'encaminhadas'}</span>` : ''}<span class="miud">desde ${ini !== '9999' ? fmtData(ini.replace(/-/g, '')).slice(0, 5) : ''}, da mais recente para a mais antiga. Oficial: anunciada pelo clube. Encaminhada: acerto noticiado pela imprensa, ainda sem anúncio (pode não se confirmar). Vendas para clubes de fora das Séries A e B aparecem como "Saída". Retornos e fins de contrato ficam em "Por clube".</span>${lista.length ? `<span class="miud">${lista.filter(x => modal(x.it) === 'definitivo').length} em definitivo · ${lista.filter(x => modal(x.it) === 'emprestimo').length} por empréstimo · ${lista.filter(x => !modal(x.it)).length} sem modalidade divulgada</span>` : ''}</div>`
-    + (dias.length ? dias.map(g => `<div class="card diaBloco"><div class="diaH">${g.d === isoHoje() ? '<span class="hoje">hoje</span>' : g.d === isoHoje(1) ? '<span class="hoje" style="background:var(--roxo2)">ontem</span>' : ''}<b>${rotuloDia(g.d)}</b><span>${g.itens.length} ${g.itens.length === 1 ? 'novidade' : 'novidades'}</span></div>${g.itens.map(linha).join('')}</div>`).join('')
+    + (dias.length ? dias.map(g => `<div class="card diaBloco"><div class="diaH">${g.d === isoHoje() ? '<span class="hoje">hoje</span>' : g.d === isoHoje(1) ? '<span class="hoje" style="background:var(--roxo2)">ontem</span>' : ''}<b>${rotuloDia(g.d)}</b><span>${g.itens.length} ${g.itens.length === 1 ? 'novidade' : 'novidades'}</span>${g.itens.some(cardDiaOk) ? `<button class="btnCard" type="button" data-cd="${g.d}" title="Gera uma imagem com as contratações oficiais deste dia">Card do dia</button>` : ''}</div>${g.itens.map(linha).join('')}</div>`).join('')
       : `<div class="nada">${q ? 'Nenhuma negociação com esse nome.' : 'Nenhuma negociação nesse filtro ainda.'}</div>`);
   ligaFichas(box);
+  DIA_CARD.dias = Object.fromEntries(dias.map(g => [g.d, g.itens.filter(cardDiaOk)]));
+  DIA_CARD.escopo = M.clube ? CL[M.clube].nome : M.serie ? 'Série ' + M.serie : '';
+  box.querySelectorAll('[data-cd]').forEach(b => b.onclick = () => gerarCardDia(b.dataset.cd));
 }
 
 function renderMercado(){
@@ -1433,10 +1521,12 @@ function codDe(nome){ const c = TT.clubes.find(k => k.nome === nome); return c ?
 const L = {tipo: 'tudo', setor: 'TUDO', q: '', ord: 'valor', dir: 1};
 const BAND = {'Brasil':'br','Argentina':'ar','Uruguai':'uy','Colômbia':'co','Perú':'pe','Peru':'pe','Portugal':'pt','Gana':'gh','Inglaterra':'gb-eng','Paraguai':'py','Itália':'it','Equador':'ec','Chile':'cl','Venezuela':'ve','Angola':'ao','Espanha':'es','Marrocos':'ma','Bolívia':'bo','Guiné':'gn','Holanda':'nl','México':'mx','Croácia':'hr','Cabo Verde':'cv','Dinamarca':'dk','Senegal':'sn','Panamá':'pa','Suécia':'se','Camarões':'cm','Guiné Bissau':'gw','Guiné-Bissau':'gw','Japão':'jp','RD do Congo':'cd','Nigéria':'ng'};
 function nacCel(nac){
-  const pais = (nac || '').split('/')[0];
+  const ps = (nac || '').split('/'), pais = ps[0];
   if (!pais) return '–';
-  const b = BAND[pais];
-  return `<div class="pilha">${b ? `<img class="band" src="bandeiras/${b}.svg" width="24" height="18" alt="">` : ''}<span>${esc(pais)}</span></div>`;
+  const b = BAND[pais], dupla = pais !== 'Brasil' && ps.includes('Brasil');
+  const img = c => `<img class="band" src="bandeiras/${c}.svg" width="24" height="18" alt="">`;
+  if (dupla) return `<div class="pilha dupla" title="${esc(pais)} e Brasil: tem nacionalidade brasileira, não conta como estrangeiro"><span class="bands">${b ? img(b) : ''}${img('br')}</span><span>${esc(pais)}<small>também brasileiro</small></span></div>`;
+  return `<div class="pilha">${b ? img(b) : ''}<span>${esc(pais)}</span></div>`;
 }
 function clube2026(r){
   if (r[9] === 'fim') return CL[r[6]] ? CL[r[6]].nome : (r[6] || '');
@@ -1601,6 +1691,41 @@ leHash();
 render();
 if (/^#t=[A-Z]{3}-\d/.test(HASH0) || /~[A-Z]{3}-\d/.test(HASH0)) abreAba('troca');
 else if (!abreRota(HASH0)) abreAba('mercado');   // link fixo: Mercado > Dia a dia > Série A > oficiais e encaminhadas
+
+// ---------- contagem de acessos (só o dono vê, em #painel com a chave) ----------
+const lsGet = k => { try { return localStorage.getItem(k); } catch(e) { return null; } };
+const lsSet = (k, v) => { try { localStorage.setItem(k, v); } catch(e) {} };
+(() => {
+  if (!API || lsGet('ja_dono')) return;                     // visitas do dono não contam
+  try { if (sessionStorage.getItem('ja_visita')) return; sessionStorage.setItem('ja_visita', '1'); } catch(e) {}
+  const hoje = isoHoje(), novo = lsGet('ja_dia') !== hoje;   // 1ª visita do dia neste navegador = visitante do dia
+  lsSet('ja_dia', hoje);
+  api({a: 'hit', u: novo ? 1 : 0}).catch(() => {});
+})();
+async function abrePainel(){
+  let box = $('#painel');
+  if (!box) { box = el('div', 'modal on'); box.id = 'painel'; document.body.appendChild(box); box.onclick = e => { if (e.target === box) box.remove(); }; }
+  box.classList.add('on');
+  const chave = lsGet('ja_chave');
+  const form = msg => { box.innerHTML = `<div class="box painel"><h3>Acessos</h3>${msg ? `<p class="miud">${msg}</p>` : ''}<input id="pChave" type="password" placeholder="Chave do painel" autocomplete="off"><div class="acoes" style="margin-top:10px"><button class="btn" id="pEntra">Ver</button><button class="btn sec" id="pFecha">Fechar</button></div></div>`;
+    $('#pEntra').onclick = () => { lsSet('ja_chave', $('#pChave').value.trim()); abrePainel(); }; $('#pFecha').onclick = () => box.remove(); };
+  if (!API) return form('O contador ainda não está ligado: falta publicar o Apps Script e colocar a URL no site.');
+  if (!chave) return form('');
+  box.innerHTML = '<div class="box painel"><p class="miud">Carregando…</p></div>';
+  let r; try { r = await api({a: 'stats', s: chave}); } catch(e) { r = null; }
+  if (!r || !r.ok) { lsSet('ja_chave', ''); return form(r ? 'Chave errada.' : 'Não consegui falar com o Apps Script.'); }
+  lsSet('ja_dono', '1');
+  const dias = r.dias || [], mx = Math.max(1, ...dias.map(x => x[1]));
+  const tot = dias.reduce((a, x) => [a[0] + x[1], a[1] + x[2]], [0, 0]);
+  box.innerHTML = `<div class="box painel"><h3>Acessos</h3><p class="miud">Visitas = abertura da página (uma por sessão do navegador). Visitantes = navegadores diferentes no dia. Suas visitas, depois de abrir este painel, não contam.</p>
+    <div class="pTot"><span><b>${num(tot[0], 0)}</b> visitas</span><span><b>${num(tot[1], 0)}</b> visitantes/dia somados</span><span><b>${dias.length}</b> dias</span></div>
+    <table class="pTab"><tr><th>Dia</th><th>Visitas</th><th>Visitantes</th><th></th></tr>${dias.slice().reverse().map(x => `<tr><td>${esc(x[0].slice(8, 10) + '/' + x[0].slice(5, 7))}</td><td>${num(x[1], 0)}</td><td>${num(x[2], 0)}</td><td class="pBar"><i style="width:${Math.round(x[1] / mx * 100)}%"></i></td></tr>`).join('')}</table>
+    <div class="acoes" style="margin-top:10px"><button class="btn sec" id="pSai">Esquecer a chave</button><button class="btn" id="pFecha">Fechar</button></div></div>`;
+  $('#pFecha').onclick = () => box.remove();
+  $('#pSai').onclick = () => { lsSet('ja_chave', ''); try { localStorage.removeItem('ja_dono'); } catch(e) {} box.remove(); };
+}
+if (HASH0 === '#painel') abrePainel();
+addEventListener('hashchange', () => { if (location.hash === '#painel') abrePainel(); });
 </script>
 </body>
 </html>
