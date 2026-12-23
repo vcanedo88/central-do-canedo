@@ -334,7 +334,7 @@ window.MERCADO = {
     {c: "VAS", n: "Cuiabano", pos: "LE", nasc: "20030216", nac: "Brasil", p: "LE", de: "Nottingham Forest", st: "encaminhada", pid: 891353, x: "€7mi", f: "Lance (acordo com o Nottingham Forest, parcelado)", d: "2026-12-14"},
     {c: "VIL", n: "Lourenço", p: "V", de: "Goiás", st: "oficial", md: "definitivo", pid: 515068, f: "Vila Nova (X); rescindiu com o Goiás por salários atrasados", d: "2026-12-18"},
     {c: "VIL", n: "André Luís", p: "CA", de: "Mirassol", st: "oficial", pid: 539203, f: "Vila Nova (X)", d: "2026-12-17"},
-    {c: "VIL", n: "Rafael Santos", pos: "LE", nasc: "19980205", nac: "Brasil", p: "LE", de: "St. Louis City", st: "encaminhada", f: "ge (acerto encaminhado, falta fechar) e O Popular", d: "2026-12-17"},
+    {c: "VIL", n: "Rafael Santos", foto: "x-rafael-santos", pos: "LE", nasc: "19980205", nac: "Brasil", p: "LE", de: "St. Louis City", st: "encaminhada", f: "ge (acerto encaminhado, falta fechar) e O Popular", d: "2026-12-17"},
     {c: "VIL", n: "Breno Bora", pos: "ZAG", nasc: "20020522", nac: "Brasil", v: 200, p: "Z", de: "Foz do Iguaçu", st: "encaminhada", pid: 999803, f: "ge e CBN Goiânia (compra em definitivo; já estava no clube por empréstimo)", d: "2026-12-04"},
     {c: "VIL", n: "César Martins", p: "Z", de: "Criciúma", st: "oficial", pid: 269467, ct: "20271205", f: "Vila Nova (X): contrato até 05/12/2027", d: "2026-12-16"},
     {c: "VIL", n: "Lucas Rodrigues", pos: "ZAG", nasc: "20020225", nac: "Brasil", p: "Z", de: "América-RN", st: "oficial", md: "emprestimo", f: "Vila Nova (X): empréstimo do Santa Cruz-RN até o fim da temporada, com opção de compra; em 2026 jogou por Paysandu e América-RN", d: "2026-12-21"},
