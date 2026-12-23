@@ -534,7 +534,7 @@ th.srt i{font-style:normal;font-size:10px;margin-left:4px;color:var(--roxo)}
 </div></div>
 <div class="toast" id="toast"></div>
 
-<script src="dados.js?v=e37dc709"></script>
+<script src="dados.js?v=69cb1dd6"></script>
 <script src="escudos.js"></script>
 <script src="mercado.js"></script>
 <script>
@@ -1296,8 +1296,8 @@ function fichaHTML(id, extra = {}){
   if (VFM[id] && VFM[id][0]) it.push('€ ' + num(VFM[id][0] / 1000, VFM[id][0] < 1000 ? 2 : 1) + ' mi no FotMob');
   let st;
   if (est && est[2]) st = `<div class="fEst"><span class="fT">Temporada ${esc(est[1])} ${clubeHTML(est[0], 16)}</span><span><b>${est[2]}</b> ${est[2] === 1 ? 'jogo' : 'jogos'} (${est[3]} como titular)</span><span><b>${est[4]}</b> ${est[4] === 1 ? 'gol' : 'gols'}</span><span><b>${est[5]}</b> ${est[5] === 1 ? 'assistência' : 'assistências'}</span><span><b>${num(est[6], 0)}</b> min</span></div>`;
-  else st = `<div class="fEst"><span class="miud">${id && id < 900000000 && !String(id).startsWith('x-') ? 'Sem jogos oficiais registrados na última temporada.' : 'Jogador ainda sem ficha do Transfermarkt ligada aqui.'}</span></div>`;
-  return `<div class="ficha"><div class="fInfo">${it.join('<i>·</i>') || '<span class="miud">Sem dados no Transfermarkt ainda.</span>'}</div>${OBS[id] ? `<div class="fObs"><b>${esc(OBS[id].tag)}:</b> ${esc(OBS[id].txt)} <span class="miud">Fonte: ${esc(OBS[id].f)}</span></div>` : ''}${st}<div class="fFonte">Fonte: Transfermarkt, todas as competições oficiais pelo último clube em que jogou.</div></div>`;
+  else st = `<div class="fEst"><span class="miud">${id && id < 900000000 && !String(id).startsWith('x-') ? 'Sem jogos oficiais registrados na última temporada.' : 'Ainda sem os números da última temporada.'}</span></div>`;
+  return `<div class="ficha"><div class="fInfo">${it.join('<i>·</i>') || '<span class="miud">Ainda sem dados.</span>'}</div>${OBS[id] ? `<div class="fObs"><b>${esc(OBS[id].tag)}:</b> ${esc(OBS[id].txt)} <span class="miud">Fonte: ${esc(OBS[id].f)}</span></div>` : ''}${st}<div class="fFonte">Fonte: Transfermarkt, todas as competições oficiais pelo último clube em que jogou.</div></div>`;
 }
 const ORDENS = {recentes: 'Mais recentes', nome: 'Nome (A–Z)', posicao: 'Posição (goleiro primeiro)', idade: 'Idade (mais novo primeiro)', pais: 'País', valor: 'Valor de mercado', clube: 'Clube (A–Z)', ct: 'Contrato (mais curto primeiro)', nota: 'Nota FotMob', pts: 'Preço', destino: 'Destino (com acerto primeiro)'};
 function selOrdem(id, atual, opcoes){ return `<select class="ord" id="${id}" aria-label="Ordenar">${opcoes.map(k => `<option value="${k}" ${k === atual ? 'selected' : ''}>${ORDENS[k]}</option>`).join('')}</select>`; }
