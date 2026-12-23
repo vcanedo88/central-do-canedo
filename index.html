@@ -1205,7 +1205,7 @@ async function gerarCardDia(d){
     if (temB) { const bx = tx + g.measureText(nome).width + 10, by = yn - fs * .72; g.drawImage(bands[k], bx, by, bw, bh); g.strokeStyle = 'rgba(0,0,0,.18)'; g.lineWidth = 1.5; g.strokeRect(bx, by, bw, bh); }
     const md = modalDe(it), pos = POSN[np(o.p || it.p)] || '';
     const partes = [pos, o.idade ? o.idade + ' anos' : ''].filter(Boolean).join(' · ');
-    const tag = md === 'emprestimo' ? 'Empréstimo' : md === 'definitivo' ? 'Definitivo' : '', val = it.x ? euro(it.x) : '';
+    const tag = md === 'emprestimo' ? 'Empréstimo' : md === 'definitivo' ? 'Definitivo' : '', val = valorDia(it) ? euro(valorDia(it)) : '';
     const fs2 = Math.max(18, fs - 10), y2 = yn + fs2 + 8;
     g.font = '500 ' + fs2 + 'px Poppins'; g.fillStyle = '#5b5765'; let x = tx;
     if (partes) { g.fillText(partes, x, y2); x += g.measureText(partes).width; }
@@ -1408,7 +1408,9 @@ function rotuloDia(iso){
   return DIASEM[dt.getDay()] + ', ' + d + ' de ' + MESESL[m - 1];
 }
 // quem chega sem clube só pode chegar em definitivo
-const modalDe = it => it.md || (!it.de || /^sem clube$/i.test(it.de) ? 'definitivo' : '');
+const COMPRA_TM = {}; (TT.entradas || []).forEach(e => { if (e.t === 'compra' && e.id) COMPRA_TM[e.id] = e; });
+const modalDe = it => it.md || (it.pid && COMPRA_TM[it.pid] ? 'definitivo' : '') || (!it.de || /^sem clube$/i.test(it.de) ? 'definitivo' : '');
+const valorDia = it => { const x = it.x || (it.pid && COMPRA_TM[it.pid] ? COMPRA_TM[it.pid].x : ''); return x && !/^-$/.test(x) ? x : ''; };
 // clube dos 40 pelo nome (para saber se a origem de uma transferência é um dos 40)
 const COD_NOME = {}; TT.clubes.forEach(c => COD_NOME[semAc(c.nome)] = c.cod); COD_NOME['vasco da gama'] = COD_NOME['vasco'];
 const cod40 = nome => COD_NOME[semAc(nome)] || null;
@@ -1451,7 +1453,7 @@ function renderDia(){
       <span class="dRota">${it.de ? clubeHTML(it.de) : '<span>sem clube</span>'}<i>→</i><span class="para">${clubeHTML(it.vai || CL[it.c].nome, 22)}</span></span>
       <span class="dCtC">${ct}</span>
       <span>${it.vai ? `<span class="tSerie sai" title="Saída de clube da Série ${CL[it.c].serie}">Saída</span>` : `<span class="tSerie${CL[it.c].serie === 'B' ? ' b' : ''}">Série ${CL[it.c].serie}</span>`}</span>
-      <span class="dTipo">${stTag}${it.fim ? '<span class="tp fim">Fim de contrato</span>' : md === 'emprestimo' ? '<span class="tp emprestimo">Empréstimo</span>' : md === 'definitivo' ? '<span class="tp definitivo">Definitivo</span>' : '<span class="tp nd" title="O anúncio não diz se é empréstimo ou definitivo">Não divulgado</span>'}${it.x ? `<span class="tp compra">${esc(euro(it.x))}</span>` : ''}</span></button>
+      <span class="dTipo">${stTag}${it.fim ? '<span class="tp fim">Fim de contrato</span>' : md === 'emprestimo' ? '<span class="tp emprestimo">Empréstimo</span>' : md === 'definitivo' ? '<span class="tp definitivo">Definitivo</span>' : '<span class="tp nd" title="O anúncio não diz se é empréstimo ou definitivo">Não divulgado</span>'}${valorDia(it) ? `<span class="tp compra">${esc(euro(valorDia(it)))}</span>` : ''}</span></button>
       <div id="${fid}" hidden>${fichaHTML(id, {n: it.n, p: np(it.p), nasc: it.nasc, nac: it.nac, v: it.v}).replace('<div class="fFonte">', `<div class="fFonte">${enc ? 'Fonte' : 'Anúncio'}: ${esc(it.f || CL[it.c].nome)}${ct ? ' · ' + ct : ''}</div><div class="fFonte">`)}</div>`;
   };
   const nOf = lista.filter(x => x.it.st === 'oficial').length, nEn = lista.length - nOf;
