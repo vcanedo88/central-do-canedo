@@ -16,6 +16,7 @@
 //    Interior de SP, Paraná e Série B (Operário, Juventude, Cuiabá, Criciúma, Novorizontino, Mirassol) @lucas_rossafa · Pernambuco (Santa Cruz, Sport, Náutico) @jornalistagera
 //    Remo e Pará @Cf27Magno · Chapecoense @NKichel · e os perfis oficiais dos 40 clubes.
 //    Indicados pelo Victor em 23/12/2026: @PedroMaranhao13 · @diogodantas · @itatiaiaesporte (Atlético-MG, Cruzeiro e futebol mineiro) · @latiflavio (Palmeiras) · @FabioLazaro_ (Corinthians) · @OGabrielSa (São Paulo)
+//    Achados nas rondas de 23/12/2026: @miilasousa_ (Camila Sousa, repórter do ge Pernambuco: Sport e Santa Cruz) · @alaurini (Axel Laurini, jornalista de La Plata: Estudiantes e Gimnasia)
 //    Perfis que compilam notícias (servem de pista, a fonte é o veículo ou jornalista que eles citam): @futebol_info (dá o crédito com o @ do autor) · @onossopalestra (Palmeiras) · @diariodopeixe (Santos) · @AVascainos (Vasco)
 // 4) Clube sem setorista na lista: ache no X o repórter do ge, da rádio ou do jornal local que deu a notícia, confira a bio (jornalista/repórter) e anote o @ no resumo para entrar aqui.
 // 5) Conta de torcedor, página de "setorista" sem nome ou perfil de fofoca não vale como fonte sozinha: precisa de veículo ou jornalista identificado.
@@ -169,10 +170,16 @@ window.MERCADO = {
     {c: "STC", pid: 1224013, n: "Denis", f: "ge (16/12): fora dos cinco remanescentes de 2026 do Santa Cruz; é do sub-20 no Transfermarkt", d: "2026-12-16"},
     {c: "STC", pid: 1361332, n: "David Cabeça", f: "ge (16/12): fora dos cinco remanescentes de 2026 do Santa Cruz; é do sub-20 no Transfermarkt", d: "2026-12-16"},
     {c: "STC", pid: 1263460, n: "Ryan", f: "ge (16/12): fora dos cinco remanescentes de 2026 do Santa Cruz; é do sub-20 no Transfermarkt", d: "2026-12-16"},
-    {c: "MAR", pid: 1103170, n: "Gabriel Travassos", para: "Floresta", md: "emprestimo", f: "GMC Online: emprestado ao Floresta", d: "2026-12-16"}
+    {c: "MAR", pid: 1103170, n: "Gabriel Travassos", para: "Floresta", md: "emprestimo", f: "GMC Online: emprestado ao Floresta", d: "2026-12-16"},
+    {c: "GOI", pid: 940124, n: "Brayann", fim: 1, f: "ge GO (23/12): conseguiu a rescisão na CNRD por falta de pagamento e não faz mais parte do elenco", d: "2026-12-23"},
+    {c: "SPT", pid: 520467, n: "Juan Alano", fim: 1, f: "Folha de Pernambuco (23/12): o executivo Guilherme Souza anunciou a saída; em processo de rescisão, já não treina com o grupo (Pedro Maranhão)", d: "2026-12-23"},
+    {c: "BSP", pid: 407654, n: "Matheus Sales", fim: 1, f: "Botafogo-SP (comunicado oficial, 23/12): rescisão de contrato; ACidade ON e Tribuna Ribeirão", d: "2026-12-23"}
   ],
   // vendas: jogador de um dos 40 clubes negociado com clube de FORA dos 40 (exterior, Série C ou D), inclusive quem sai no fim do contrato para clube já definido. c: clube que vende, pid, n, para: destino, st: "encaminhada" (sai da troca, segue no elenco com aviso) ou "oficial" (sai do elenco), md, x: valor em € ("10.0m"), f, d. Aparece no dia a dia como "Saída"
   vendas: [
+    {c: "CEA", pid: 248030, n: "Renzo López", para: "Albion", st: "oficial", md: "definitivo", f: "Albion (X oficial, 22/12): anunciado para 2027, chega livre após rescindir com o Ceará; contrato de um ano (En el VAR)", d: "2026-12-22"},
+    {c: "VIL", pid: 868885, n: "Emerson Urso", para: "Noroeste", st: "oficial", f: "ge (22/12): Noroeste anunciou o atacante para o Paulistão de 2027", d: "2026-12-22"},
+    {c: "SBE", pid: 787269, n: "Fabrício Daniel", para: "Noroeste", st: "encaminhada", md: "definitivo", f: "Lucas Rossafa (X, 22/12): Noroeste fecha acordo em definitivo por duas temporadas, até o fim de 2028; em 23/12 o atacante já estava em Bauru", d: "2026-12-22"},
     {c: "COR", pid: 1221818, n: "André", para: "Napoli", st: "encaminhada", md: "definitivo", x: "10.0m", f: "ESPN: venda acertada em 17/12 por € 10 mi; em 22/12 o agente confirmou os detalhes finais, com contrato de cinco anos e exames depois do Natal", d: "2026-12-22"},
     {c: "OPE", pid: 288496, n: "Gabriel Boschilia", para: "Nantong Zhiyun", st: "encaminhada", md: "definitivo", f: "ge: aceitou a proposta do clube chinês; o Operário fica com 40% dos direitos", d: "2026-12-22"},
     {c: "GRE", pid: 373170, n: "Cristian Pavón", para: "Talleres", st: "oficial", md: "definitivo", f: "Talleres anunciou a contratação em 20/12 (contrato com o Grêmio termina em dez/26), via Revista Oeste e 442/Perfil", d: "2026-12-20"},
@@ -213,6 +220,8 @@ window.MERCADO = {
     {pid: 749559, n: "Victor Hugo", v: 12, t: "recusada", f: "Jornal Cruzeiro do Sul", d: "2026-12-06"}
   ],
   itens: [
+    {c: "VIT", n: "Railan", p: "LD", de: "Cuiabá", st: "encaminhada", pid: 752558, f: "BNews (23/12): Vitória encaminhou o retorno do lateral, a princípio para o Campeonato Baiano; informação de Marcus Guedes (Resenha do Leão 1899), confirmada pelo Canal do Dinâmico", d: "2026-12-23"},
+    {c: "CFC", n: "Gastón Benedetti", pos: "LE", nac: "Argentina", p: "LE", de: "Estudiantes", st: "encaminhada", f: "Axel Laurini (X, 23/12; Cielo Sports e Ámbito): salvo imprevisto, o futuro do lateral é o Coritiba; deixa o Estudiantes após 150 jogos", d: "2026-12-23"},
     {c: "SPT", n: "Daniel Giraldo", pid: 185246, pos: "VOL", nasc: "19920701", nac: "Colômbia", v: 300, p: "V", de: "Deportivo Cali", st: "encaminhada", f: "ge PE (Camila Sousa, 23/12): clube e jogador em fase final para concluir a contratação, com aval do técnico Fábio Matias; ex-Juventude", d: "2026-12-23"},
     {c: "VIT", n: "Jamerson", p: "LE", de: "Coritiba", st: "encaminhada", md: "definitivo", pid: 613641, f: "ge (confirmando Heider Mota, do Arena Rubro-Negra): Coritiba aceitou a proposta do Vitória, cerca de R$ 2,5 mi; já estava emprestado ao Vitória, falta assinar; @arthursilvav (tabela de 23/12)", d: "2026-12-22"},
     {c: "SAN", n: "Emerson Palmieri", pos: "LE", nasc: "19940803", nac: "Brasil/Itália", v: 8000, pid: 181778, p: "LE", de: "Olympique de Marseille", st: "encaminhada", md: "definitivo", f: "Diário do Peixe (Lucas Barros, 22/12): pré-contrato encaminhado, salário acertado; o Santos tenta a liberação antecipada e sem custo do Olympique de Marselha, onde tem contrato até junho de 2027; @arthursilvav (tabela de 23/12)", d: "2026-12-22"},

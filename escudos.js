@@ -4,6 +4,7 @@ window.ESCUDOS = {
  "birkirkara": "birkirkara.png",
  "chaves": "chaves.png",
  "deportivo cali": "deportivo-cali.png",
+ "estudiantes": "estudiantes.png",
  "gremio prudente": "gremio-prudente.png",
  "hercilio luz": "hercilio-luz.png",
  "inter miami": "inter-miami.png",
@@ -12,5 +13,6 @@ window.ESCUDOS = {
  "olympique de marseille": "olympique-de-marseille.png",
  "pacos de ferreira": "pacos-de-ferreira.png",
  "talleres": "talleres.png",
- "tochigi city": "tochigi-city.png"
+ "tochigi city": "tochigi-city.png",
+ "uniao sao joao": "uniao-sao-joao.png"
 };
