@@ -17,18 +17,22 @@
 //    Remo e Pará @Cf27Magno · Chapecoense @NKichel · e os perfis oficiais dos 40 clubes.
 //    Indicados pelo Victor em 23/12/2026: @PedroMaranhao13 · @diogodantas · @itatiaiaesporte (Atlético-MG, Cruzeiro e futebol mineiro) · @latiflavio (Palmeiras) · @FabioLazaro_ (Corinthians) · @OGabrielSa (São Paulo)
 //    Achados nas rondas de 23/12/2026: @miilasousa_ (Camila Sousa, repórter do ge Pernambuco: Sport e Santa Cruz) · @alaurini (Axel Laurini, jornalista de La Plata: Estudiantes e Gimnasia)
+//    Achados na ronda de 24/12/2026: @EderTraskini (ge, São Paulo) · @fernandovm5 (Fernando Vasconcelos) e @nathfreitasjor (Nathália Freitas), do ge Goiás: Vila Nova, Goiás e Atlético-GO
 //    CRB (23/12/2026): Emerson Júnior, diretor de esportes da CBN Maceió e apresentador na TVPV/SBT, no Instagram @emersonjuniorf5 (o @PortalRegatiano, no X, reproduz com crédito)
 //    Perfis que compilam notícias (servem de pista, a fonte é o veículo ou jornalista que eles citam): @futebol_info (dá o crédito com o @ do autor) · @onossopalestra (Palmeiras) · @diariodopeixe (Santos) · @AVascainos (Vasco)
 // 4) Clube sem setorista na lista: ache no X o repórter do ge, da rádio ou do jornal local que deu a notícia, confira a bio (jornalista/repórter) e anote o @ no resumo para entrar aqui.
 // 5) Conta de torcedor, página de "setorista" sem nome ou perfil de fofoca não vale como fonte sozinha: precisa de veículo ou jornalista identificado.
 window.MERCADO = {
   atualizado: "24/12/2026",
-  hora: "2026-12-24T11:22",   // data e hora da última ronda (AAAA-MM-DDTHH:MM, horário de Brasília): aparece no topo do site
+  hora: "2026-12-24T14:21",   // data e hora da última ronda (AAAA-MM-DDTHH:MM, horário de Brasília): aparece no topo do site
   video: null,   // vídeo do canal para a chamada do topo: {t: "título", u: "https://youtu.be/..."}; null = link do canal
   creditos: [],   // quem ajudou pela aba Sugestões: {n: "@fulano", o: "avisou da renovação do Fulano"}
   fonte: "Clubes, técnicos e tabela de Arthur Silva (@arthursilvav) de 15/12/2026, conferida com o Transfermarkt e a imprensa",
   // fora: jogadores tirados à mão de um elenco (saíram, foram emprestados ou não fazem parte do grupo) · c: código do clube, pid, n · para (opcional): destino, que entra nas saídas do clube · md: "emprestimo" quando for empréstimo · fim: 1 quando foi dispensado ou não renovou e o destino não é conhecido (entra nas saídas como fim de contrato) · f: fonte, d: data
   fora: [
+    {c: "MIR", pid: 234538, n: "Victor Luís", fim: 1, f: "ge (24/12): não renovou com o Mirassol e se despediu nas redes em 23/12", d: "2026-12-23"},
+    {c: "MIR", pid: 277743, n: "Alex Muralha", fim: 1, f: "ge: quem chega, quem fica e quem sai do Mirassol; Placar (via SpaceMoney, 11/12): clube confirmou a saída", d: "2026-12-11"},
+    {c: "MIR", pid: 442818, n: "Fernandinho", fim: 1, f: "ge: quem chega, quem fica e quem sai do Mirassol; Placar (via SpaceMoney, 11/12): clube confirmou a saída", d: "2026-12-11"},
     {c: "FER", pid: 979154, n: "Léo Wall", para: "Hercílio Luz", f: "Transfermarkt: transferência registrada em 27/08/2026; CBF (cadastro de atletas) aponta o Hercílio Luz como clube atual", d: "2026-08-27"},
     {c: "FER", pid: 1116635, n: "Gadu", f: "Victor Canedo", d: "2026-12-22"},
     {c: "FER", pid: 1524654, n: "Marcos Vinicius", f: "Victor Canedo", d: "2026-12-22"},
@@ -181,6 +185,7 @@ window.MERCADO = {
   ],
   // vendas: jogador de um dos 40 clubes negociado com clube de FORA dos 40 (exterior, Série C ou D), inclusive quem sai no fim do contrato para clube já definido. c: clube que vende, pid, n, para: destino, st: "encaminhada" (sai da troca, segue no elenco com aviso) ou "oficial" (sai do elenco), md, x: valor em € ("10.0m"), f, d. Aparece no dia a dia como "Saída"
   vendas: [
+    {c: "MIR", pid: 258369, n: "Georgemy", para: "Uberlândia", st: "oficial", md: "definitivo", f: "Uberlândia (X oficial, 16/12): anunciado para 2027; chega após o fim do contrato com o Mirassol", d: "2026-12-16"},
     {c: "SAN", pid: 816149, n: "Andrey Quintino", para: "Botafogo-PB", st: "encaminhada", md: "emprestimo", f: "ge PB (24/12): Botafogo-PB acertou o empréstimo até o fim da Série C de 2027; já treina no clube e o Santos renova o contrato antes de oficializar", d: "2026-12-24"},
     {c: "SAO", pid: 540458, n: "Enzo Díaz", para: "Racing", st: "encaminhada", md: "definitivo", f: "Germán García Grova (X, 23/12): acordo verbal, contratos em troca, chega livre por dois anos; Gabriel Sá (UOL): acerto entre o jogador e o Racing por contrato até 2029, falta concluir a liberação do São Paulo", d: "2026-12-23"},
     {c: "NAU", pid: 518080, n: "Júnior Todinho", para: "Guarani", st: "oficial", md: "definitivo", f: "Lucas Rossafa (X, 23/12): Guarani oficializou a contratação, em definitivo até o fim da Série C de 2027", d: "2026-12-23"},
@@ -296,9 +301,11 @@ window.MERCADO = {
     {pid: 749559, n: "Victor Hugo", v: 12, t: "recusada", f: "Jornal Cruzeiro do Sul", d: "2026-12-06"}
   ],
   itens: [
+    {c: "VIL", n: "Maílton", p: "LD", de: "São Paulo", st: "encaminhada", md: "emprestimo", pid: 607210, f: "ge GO (Fernando Vasconcelos e Nathália Freitas, com Eder Traskini, 24/12): empréstimo encaminhado, com opção de compra se o Vila ficar na Série A; o contrato com o São Paulo será renovado até o fim de 2028; em 2026 jogou emprestado ao Fortaleza", d: "2026-12-24"},
+    {c: "OPE", n: "Cássio", p: "G", de: "América-MG", st: "encaminhada", pid: 983979, pos: "GOL", nasc: "20020208", nac: "Brasil", v: 50, f: "ge PR (Kadu Mendes, 24/12): Operário encaminhou a contratação do goleiro, indicado por Alberto Valentim; Lucas Rossafa (X, 24/12): fechado verbalmente, até o fim da Série B", d: "2026-12-24"},
     {c: "MIR", n: "Nicolas", p: "LE", de: "Goiás", st: "encaminhada", md: "definitivo", pid: 442258, f: "Lucas Rossafa (X, 24/12): Mirassol encaminhou a contratação, acordo até o fim do Brasileirão de 2027; rescindiu com o Goiás", d: "2026-12-24"},
     {c: "SAO", n: "Kanu", p: "Z", de: "Bahia", st: "encaminhada", md: "definitivo", pid: 524446, f: "Venê Casagrande (X, 24/12): São Paulo acertou a contratação em definitivo, clubes já trocaram documentos e o Bahia mantém percentual; ge (23/12): encaminhada, contrato de dois anos", d: "2026-12-24"},
-    {c: "GRE", n: "Jajá", p: "P", de: "Remo", st: "encaminhada", md: "emprestimo", pid: 726092, f: "Venê Casagrande (X, 24/12): Grêmio acertou o empréstimo, empresário finalizou tudo com o Remo; Jorge Nicola (X, 24/12): por uma temporada, falta a assinatura", d: "2026-12-24"},
+    {c: "GRE", n: "Jajá", p: "P", de: "Remo", st: "encaminhada", md: "emprestimo", pid: 726092, f: "Venê Casagrande (X, 24/12): Grêmio acertou o empréstimo, empresário finalizou tudo com o Remo; ge RS (24/12): acertado, até o fim de 2027, faltam os últimos detalhes", d: "2026-12-24"},
     {c: "CRB", n: "Diego Gonçalves", p: "P", de: "Criciúma", st: "encaminhada", md: "definitivo", pid: 405720, f: "Emerson Júnior (diretor de esportes da CBN Maceió) e Gabriel Cabral (Instagram, 23/12): negócio fechado; estava livre após deixar o Criciúma", d: "2026-12-23"},
     {c: "SAN", n: "Arthur Melo", p: "V", st: "renovou", pid: 362842, ct: "20281231", f: "Santos (X oficial, 23/12): contrato estendido até o fim de 2028", d: "2026-12-23"},
     {c: "VIT", n: "Railan", p: "LD", de: "Cuiabá", st: "encaminhada", pid: 752558, f: "BNews (23/12): Vitória encaminhou o retorno do lateral, a princípio para o Campeonato Baiano; informação de Marcus Guedes (Resenha do Leão 1899), confirmada pelo Canal do Dinâmico", d: "2026-12-23"},
@@ -326,7 +333,7 @@ window.MERCADO = {
     {c: "REM", n: "Alan Empereur", p: "Z", st: "oficial", pid: 169179, f: "Remo (X): apresentado oficialmente em 21/12", d: "2026-12-21"},
     {c: "STC", n: "Renan Henrique", pos: "PON", nasc: "19970405", nac: "Brasil", pid: 984088, p: "A", de: "Santa Catarina", st: "oficial", f: "Santa Cruz (X oficial, 23/12): anunciado como reforço para 2027, chega após defender Brusque e Figueirense em 2026; acerto antes noticiado por Gerailton Souza", d: "2026-12-23"},
     {c: "ILI", n: "Enzo Munerato", foto: "x-enzo-munerato", p: "A", de: "Fluminense", st: "encaminhada", f: "Rápido no Ar: último reforço da Inter de Limeira para o início de 2027", d: "2026-12-21"},
-    {c: "GRE", n: "João Klauss", pos: "ATA", nasc: "19970301", nac: "Brasil/Itália", pid: 498862, p: "A", de: "LA Galaxy", st: "encaminhada", f: "GZH: acertado, chega livre no mercado; ge: em vias de ser confirmado; falta o anúncio", d: "2026-12-21"},
+    {c: "GRE", n: "João Klauss", pos: "ATA", nasc: "19970301", nac: "Brasil/Itália", pid: 498862, p: "A", de: "LA Galaxy", st: "encaminhada", f: "GZH: acertado, chega livre no mercado, contrato de dois anos (24/12); ge: negociação avançada; falta o anúncio", d: "2026-12-21"},
     {c: "NOV", n: "Matheus Bianqui", p: "M", de: "Coritiba", st: "encaminhada", pid: 634737, ct: "20291231", f: "ge e Lucas Rossafa: em definitivo, até o fim de 2029; Coritiba fica com uma porcentagem (já estava emprestado)", d: "2026-12-21"},
     {c: "FOR", n: "Netinho", p: "V", de: "Atlético-GO", st: "encaminhada", pid: 978036, f: "Victor Pimenta e @arthursilvav (tabela de 21/12)", d: "2026-12-21"},
     {c: "GRE", n: "Diego Caito", x: "€0.33mi", p: "LD", de: "Goiás", st: "encaminhada", pid: 1092620, f: "GZH (Marco Souza) e Correio do Povo: opção de compra exercida por R$ 2 mi, Grêmio chega a 50% dos direitos (R$ 5 mi no total); já estava no clube por empréstimo, falta assinar o contrato definitivo", d: "2026-12-20"},
@@ -423,7 +430,7 @@ window.MERCADO = {
     {c: "NOV", n: "Hereda", p: "LD", de: "CRB", st: "encaminhada", pid: 634139, f: "@arthursilvav", d: "2026-12-14"},
     {c: "NOV", n: "Perotti", p: "A", de: "Chapecoense", st: "oficial", md: "definitivo", pid: 432959, ct: "20281231", f: "Novorizontino (X): pré-contrato para 2027 e 2028", d: "2026-12-16"},
     {c: "VAS", n: "Carlos Vinícius", p: "A", de: "Grêmio", st: "encaminhada", pid: 525287, f: "ge (pré-contrato assinado, falta o anúncio)", d: "2026-12-17"},
-    {c: "VAS", n: "Lucas Rodrigues", p: "V", de: "Goiás", st: "encaminhada", pid: 1257109, x: "€4mi", f: "Venê Casagrande: tudo fechado, clubes assinando (21/12); pagamento de R$ 5 mi até 28/02/2027, R$ 5 mi até 30/09/2027 e 24 parcelas de R$ 750 mil (2028-2029); contrato de 5 anos (ge); em 23/12 travou nas garantias bancárias: o Vasco diz que entregou tudo e o Goiás pede garantias melhores (Venê Casagrande e ESPN), com propostas de Athletico-PR e Bragantino na mesa", d: "2026-12-21"},
+    {c: "VAS", n: "Lucas Rodrigues", p: "V", de: "Goiás", st: "encaminhada", pid: 1257109, x: "€4mi", f: "Venê Casagrande: tudo fechado, clubes assinando (21/12); pagamento de R$ 5 mi até 28/02/2027, R$ 5 mi até 30/09/2027 e 24 parcelas de R$ 750 mil (2028-2029); contrato de 5 anos (ge); em 23/12 travou nas garantias bancárias: o Vasco diz que entregou tudo e o Goiás pede garantias melhores (Venê Casagrande e ESPN), com propostas de Athletico-PR e Bragantino na mesa; ge (24/12): tudo acordado com o Vasco, mas o Goiás tenta mudar os termos; o jogador quer o Vasco", d: "2026-12-21"},
     {c: "VAS", n: "Henry Mosquera", p: "A", de: "Bragantino", st: "encaminhada", pid: 975191, x: "€4.5mi", f: "Venê Casagrande (X, 22/12): já assinou tudo com o Vasco, chega ao Rio no dia 27 e se apresenta no CT no dia 28; compra parcelada, contrato de 4 temporadas", d: "2026-12-22"},
     {c: "VAS", n: "Cuiabano", pos: "LE", nasc: "20030216", nac: "Brasil", p: "LE", de: "Nottingham Forest", st: "encaminhada", md: "definitivo", pid: 891353, x: "€7mi", f: "Lance (acordo com o Nottingham Forest, parcelado)", d: "2026-12-14"},
     {c: "VIL", n: "Lourenço", p: "V", de: "Goiás", st: "oficial", md: "definitivo", pid: 515068, f: "Vila Nova (X); rescindiu com o Goiás por salários atrasados", d: "2026-12-18"},
@@ -434,7 +441,7 @@ window.MERCADO = {
     {c: "VIL", n: "Lucas Rodrigues", pid: 992997, pos: "ZAG", nasc: "20020225", nac: "Brasil", p: "Z", de: "América-RN", st: "oficial", md: "emprestimo", f: "Vila Nova (X): empréstimo do Santa Cruz-RN até o fim da temporada, com opção de compra; em 2026 jogou por Paysandu e América-RN", d: "2026-12-21"},
     {c: "VIL", n: "Eduardo Ribeiro", pid: 1084367, pos: "LD", nasc: "20010805", nac: "Brasil", p: "LD", de: "Paysandu", st: "oficial", f: "Vila Nova (X)", d: "2026-12-20"},
     {c: "VIL", n: "Kaká", pid: 1094235, pos: "ATA", nasc: "20040512", nac: "Brasil", p: "A", de: "Santa Rita-PB", st: "oficial", ct: "20271231", f: "Vila Nova (X); contrato até o fim de 2027, com opção de renovação (ge)", d: "2026-12-19"},
-    {c: "VIL", n: "Cristiano", pos: "VOL", nasc: "20000222", nac: "Brasil", v: 400, p: "V", de: "Noroeste", st: "encaminhada", pid: 902135, f: "ge (acordo com o Noroeste; chega após o Paulistão; estava no Atlético-GO)", d: "2026-12-12"},
+    {c: "VIL", n: "Cristiano", pos: "VOL", nasc: "20000222", nac: "Brasil", v: 400, p: "V", de: "Noroeste", st: "oficial", pid: 902135, f: "Hugo Jorge Bravo, vice-presidente do Vila Nova, confirmou o acerto (Diário de Goiás, 24/12); chega após o Paulistão, que disputa pelo Noroeste; estava no Atlético-GO", d: "2026-12-24"},
     {c: "VIT", n: "Richard", p: "G", de: "Ceará", st: "encaminhada", pid: 159893, f: "Bahia Notícias (pré-contrato assinado)", d: "2026-12-14"},
     {c: "VIT", n: "Carlos Terán", p: "Z", de: "Athletico-PR", st: "encaminhada", pid: 649184, ct: "20271231", f: "Lance (contrato até dez/2027)", d: "2026-12-14"},
     {c: "VIT", n: "Cacá", p: "Z", de: "Corinthians", st: "oficial", md: "definitivo", pid: 603122, f: "Sérgio Papellin, diretor do Vitória (via Bahia Notícias): bateu as metas e a compra foi acionada", d: "2026-12-15"},
