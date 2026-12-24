@@ -24,7 +24,7 @@
 // 5) Conta de torcedor, página de "setorista" sem nome ou perfil de fofoca não vale como fonte sozinha: precisa de veículo ou jornalista identificado.
 window.MERCADO = {
   atualizado: "24/12/2026",
-  hora: "2026-12-24T16:25",   // data e hora da última ronda (AAAA-MM-DDTHH:MM, horário de Brasília): aparece no topo do site
+  hora: "2026-12-24T18:19",   // data e hora da última ronda (AAAA-MM-DDTHH:MM, horário de Brasília): aparece no topo do site
   video: null,   // vídeo do canal para a chamada do topo: {t: "título", u: "https://youtu.be/..."}; null = link do canal
   creditos: [],   // quem ajudou pela aba Sugestões: {n: "@fulano", o: "avisou da renovação do Fulano"}
   fonte: "Clubes, técnicos e tabela de Arthur Silva (@arthursilvav) de 15/12/2026, conferida com o Transfermarkt e a imprensa",
@@ -309,7 +309,7 @@ window.MERCADO = {
     {c: "GRE", n: "Jajá", p: "P", de: "Remo", st: "encaminhada", md: "emprestimo", pid: 726092, f: "Venê Casagrande (X, 24/12): Grêmio acertou o empréstimo, empresário finalizou tudo com o Remo; ge RS (24/12): acertado, até o fim de 2027, faltam os últimos detalhes", d: "2026-12-24"},
     {c: "CRB", n: "Diego Gonçalves", p: "P", de: "Criciúma", st: "encaminhada", md: "definitivo", pid: 405720, f: "Emerson Júnior (diretor de esportes da CBN Maceió) e Gabriel Cabral (Instagram, 23/12): negócio fechado; estava livre após deixar o Criciúma", d: "2026-12-23"},
     {c: "SAN", n: "Arthur Melo", p: "V", st: "renovou", pid: 362842, ct: "20281231", f: "Santos (X oficial, 23/12): contrato estendido até o fim de 2028", d: "2026-12-23"},
-    {c: "VIT", n: "Railan", p: "LD", de: "Cuiabá", st: "encaminhada", pid: 752558, f: "BNews (23/12): Vitória encaminhou o retorno do lateral, a princípio para o Campeonato Baiano; informação de Marcus Guedes (Resenha do Leão 1899), confirmada pelo Canal do Dinâmico", d: "2026-12-23"},
+    {c: "VIT", n: "Railan", p: "LD", de: "Cuiabá", st: "encaminhada", pid: 752558, f: "BNews (23/12): Vitória encaminhou o retorno do lateral, a princípio para o Campeonato Baiano; informação de Marcus Guedes (Resenha do Leão 1899), confirmada pelo Canal do Dinâmico; A Tarde (24/12): negociação concretizada, falta o anúncio", d: "2026-12-23"},
     {c: "SPT", n: "Daniel Giraldo", pid: 185246, pos: "VOL", nasc: "19920701", nac: "Colômbia", v: 300, p: "V", de: "Deportivo Cali", st: "encaminhada", f: "ge PE (Camila Sousa, 23/12): clube e jogador em fase final para concluir a contratação, com aval do técnico Fábio Matias; ex-Juventude", d: "2026-12-23"},
     {c: "VIT", n: "Jamerson", x: "€0.41mi", p: "LE", de: "Coritiba", st: "encaminhada", md: "definitivo", pid: 613641, f: "ge (confirmando Heider Mota, do Arena Rubro-Negra): Coritiba aceitou a proposta do Vitória, cerca de R$ 2,5 mi; já estava emprestado ao Vitória, falta assinar; @arthursilvav (tabela de 23/12)", d: "2026-12-22"},
     {c: "SAN", n: "Emerson Palmieri", pos: "LE", nasc: "19940803", nac: "Brasil/Itália", v: 8000, pid: 181778, p: "LE", de: "Olympique de Marseille", st: "encaminhada", md: "definitivo", f: "Diário do Peixe (Lucas Barros, 22/12): pré-contrato encaminhado, salário acertado; o Santos tenta a liberação antecipada e sem custo do Olympique de Marselha, onde tem contrato até junho de 2027; @arthursilvav (tabela de 23/12)", d: "2026-12-22"},
@@ -351,7 +351,7 @@ window.MERCADO = {
     {c: "BAH", n: "Bruno Gomes", x: "€5.1mi", p: "LD", de: "Internacional", st: "encaminhada", pid: 703322, f: "Lucas Collar e ESPN: compra por cerca de US$ 6 mi (R$ 34 mi a R$ 35 mi); faltam exames e assinatura", d: "2026-12-20"},
     {c: "JUV", n: "Felipe Teresa", pos: "PON", nasc: "20060102", nac: "Brasil", pid: 1220446, p: "A", de: "Palmeiras", st: "encaminhada", f: "Venê Casagrande: fechou por 2 temporadas, de graça; Palmeiras mantém 50% dos direitos", d: "2026-12-19"},
     {c: "CRB", n: "Jean Irmer", p: "V", de: "Criciúma", st: "encaminhada", pid: 349826, f: "@arthursilvav (tabela de 18/12); Gabriel Cabral: negociação com desfecho positivo esperado", d: "2026-12-18"},
-    {c: "SPT", n: "Rafael Thyere", p: "Z", de: "Chapecoense", st: "encaminhada", pid: 292152, f: "ge PE: assinou contrato de uma temporada (ainda sem anúncio do clube)", d: "2026-12-18"},
+    {c: "SPT", n: "Rafael Thyere", p: "Z", de: "Chapecoense", st: "oficial", pid: 292152, f: "técnico Fábio Matias confirmou na apresentação, em 23/12, que o zagueiro já está contratado (ge PE, 24/12); contrato de uma temporada", d: "2026-12-23"},
     {c: "CFC", n: "Josué", p: "M", st: "renovou", pid: 72772, ct: "20271231", f: "Coritiba (X) e ge: renovação até o fim de 2027", d: "2026-12-18"},
     {c: "PAL", n: "Larson", p: "M", st: "renovou", pid: 1116605, ct: "20311031", f: "Palmeiras oficializou (via ge); Nosso Palestra: renovação publicada no BID da CBF, até 31/10/2031", d: "2026-12-18"},
     {c: "PAL", n: "Kauan Lima", p: "G", st: "renovou", ct: "20291031", f: "Palmeiras (via ge): renovação até 31/10/2029", d: "2026-12-18"},
