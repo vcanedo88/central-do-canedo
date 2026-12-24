@@ -23,7 +23,7 @@
 // 5) Conta de torcedor, página de "setorista" sem nome ou perfil de fofoca não vale como fonte sozinha: precisa de veículo ou jornalista identificado.
 window.MERCADO = {
   atualizado: "24/12/2026",
-  hora: "2026-12-24T08:18",   // data e hora da última ronda (AAAA-MM-DDTHH:MM, horário de Brasília): aparece no topo do site
+  hora: "2026-12-24T11:22",   // data e hora da última ronda (AAAA-MM-DDTHH:MM, horário de Brasília): aparece no topo do site
   video: null,   // vídeo do canal para a chamada do topo: {t: "título", u: "https://youtu.be/..."}; null = link do canal
   creditos: [],   // quem ajudou pela aba Sugestões: {n: "@fulano", o: "avisou da renovação do Fulano"}
   fonte: "Clubes, técnicos e tabela de Arthur Silva (@arthursilvav) de 15/12/2026, conferida com o Transfermarkt e a imprensa",
@@ -181,6 +181,7 @@ window.MERCADO = {
   ],
   // vendas: jogador de um dos 40 clubes negociado com clube de FORA dos 40 (exterior, Série C ou D), inclusive quem sai no fim do contrato para clube já definido. c: clube que vende, pid, n, para: destino, st: "encaminhada" (sai da troca, segue no elenco com aviso) ou "oficial" (sai do elenco), md, x: valor em € ("10.0m"), f, d. Aparece no dia a dia como "Saída"
   vendas: [
+    {c: "SAN", pid: 816149, n: "Andrey Quintino", para: "Botafogo-PB", st: "encaminhada", md: "emprestimo", f: "ge PB (24/12): Botafogo-PB acertou o empréstimo até o fim da Série C de 2027; já treina no clube e o Santos renova o contrato antes de oficializar", d: "2026-12-24"},
     {c: "SAO", pid: 540458, n: "Enzo Díaz", para: "Racing", st: "encaminhada", md: "definitivo", f: "Germán García Grova (X, 23/12): acordo verbal, contratos em troca, chega livre por dois anos; Gabriel Sá (UOL): acerto entre o jogador e o Racing por contrato até 2029, falta concluir a liberação do São Paulo", d: "2026-12-23"},
     {c: "NAU", pid: 518080, n: "Júnior Todinho", para: "Guarani", st: "oficial", md: "definitivo", f: "Lucas Rossafa (X, 23/12): Guarani oficializou a contratação, em definitivo até o fim da Série C de 2027", d: "2026-12-23"},
     {c: "CHA", pid: 813108, n: "Vinicius Balieiro", para: "Guarani", st: "oficial", md: "definitivo", f: "Guarani (X oficial, 21/12): contrato até o fim da Série C de 2027; estava na Chapecoense", d: "2026-12-21"},
@@ -188,7 +189,7 @@ window.MERCADO = {
     {c: "SBE", pid: 98511, n: "Felipe Garcia", para: "Guarani", st: "encaminhada", md: "definitivo", f: "Lucas Rossafa (X, 15/12): negociação concretizada, em definitivo até o fim da Série C de 2027; Futebol Interior (23/12): falta o anúncio", d: "2026-12-15"},
     {c: "SBE", pid: 1362355, n: "Galdino", para: "Guarani", st: "encaminhada", md: "emprestimo", f: "Lucas Rossafa (X, 10/12): empréstimo do São Bernardo até o fim da Série C de 2027; Futebol Interior (23/12): falta o anúncio", d: "2026-12-10"},
     {c: "CAP", pid: 869007, n: "Renan Viana", para: "Operário-MS", st: "oficial", md: "emprestimo", f: "UmDois Esportes (10/12): Operário-MS anunciou o atacante, emprestado pelo Athletico; Monique Vilela (X, 09/12): já se apresentou", d: "2026-12-09"},
-    {c: "VIL", pid: 670940, n: "Janderson", para: "Shanghai Port", st: "encaminhada", md: "definitivo", f: "Venê Casagrande (X, 23/12): vendido ao Shanghai Port, clubes já trocaram documentos e anunciam em breve; valor não divulgado (também no Diário de Goiás)", d: "2026-12-23"},
+    {c: "VIL", pid: 670940, n: "Janderson", para: "Shanghai Port", st: "encaminhada", md: "definitivo", x: "0.84m", f: "Venê Casagrande (X, 23/12): vendido ao Shanghai Port, clubes já trocaram documentos e anunciam em breve; (X, 24/12): Vila Nova recebe US$ 900 mil (cerca de € 0,84 mi)", d: "2026-12-23"},
     {c: "VIT", pid: 1100071, n: "Pablo Alcântara", para: "América-MG", st: "oficial", md: "emprestimo", f: "América-MG anunciou em 23/12 (Itatiaia e Bahia Notícias): empréstimo até o fim da Série C de 2027; em 2026 jogou emprestado ao Paysandu", d: "2026-12-23"},
     {c: "VAS", pid: 438682, n: "Daniel Fuzato", para: "Portuguesa", st: "encaminhada", md: "definitivo", f: "Lance, Tupi e Jorge Nicola (21/12): acertou para 2027 após o fim do contrato com o Vasco; Alex Bourgeois, presidente da SAF da Portuguesa, confirmou em vídeo (NetLusa, 23/12), falta o anúncio do clube", d: "2026-12-21"},
     {c: "SBE", pid: 688896, n: "Echaporã", para: "Portuguesa", st: "oficial", md: "definitivo", f: "ge e Itatiaia (23/12): Portuguesa anunciou a contratação para o Paulistão e a Série D de 2027; chega após o fim do contrato com o São Bernardo", d: "2026-12-23"},
@@ -295,8 +296,9 @@ window.MERCADO = {
     {pid: 749559, n: "Victor Hugo", v: 12, t: "recusada", f: "Jornal Cruzeiro do Sul", d: "2026-12-06"}
   ],
   itens: [
-    {c: "SAO", n: "Kanu", p: "Z", de: "Bahia", st: "encaminhada", md: "definitivo", pid: 524446, f: "Venê Casagrande (X, 24/12): São Paulo acertou a contratação em definitivo, clubes já trocaram documentos e o Bahia mantém percentual; Gabriel Sá (UOL): encaminhada, contrato deve ser de duas temporadas", d: "2026-12-24"},
-    {c: "GRE", n: "Jajá", p: "P", de: "Remo", st: "encaminhada", md: "emprestimo", pid: 726092, f: "Jorge Nicola (X, 24/12): empréstimo do Remo por uma temporada, falta apenas a assinatura do contrato", d: "2026-12-24"},
+    {c: "MIR", n: "Nicolas", p: "LE", de: "Goiás", st: "encaminhada", md: "definitivo", pid: 442258, f: "Lucas Rossafa (X, 24/12): Mirassol encaminhou a contratação, acordo até o fim do Brasileirão de 2027; rescindiu com o Goiás", d: "2026-12-24"},
+    {c: "SAO", n: "Kanu", p: "Z", de: "Bahia", st: "encaminhada", md: "definitivo", pid: 524446, f: "Venê Casagrande (X, 24/12): São Paulo acertou a contratação em definitivo, clubes já trocaram documentos e o Bahia mantém percentual; ge (23/12): encaminhada, contrato de dois anos", d: "2026-12-24"},
+    {c: "GRE", n: "Jajá", p: "P", de: "Remo", st: "encaminhada", md: "emprestimo", pid: 726092, f: "Venê Casagrande (X, 24/12): Grêmio acertou o empréstimo, empresário finalizou tudo com o Remo; Jorge Nicola (X, 24/12): por uma temporada, falta a assinatura", d: "2026-12-24"},
     {c: "CRB", n: "Diego Gonçalves", p: "P", de: "Criciúma", st: "encaminhada", md: "definitivo", pid: 405720, f: "Emerson Júnior (diretor de esportes da CBN Maceió) e Gabriel Cabral (Instagram, 23/12): negócio fechado; estava livre após deixar o Criciúma", d: "2026-12-23"},
     {c: "SAN", n: "Arthur Melo", p: "V", st: "renovou", pid: 362842, ct: "20281231", f: "Santos (X oficial, 23/12): contrato estendido até o fim de 2028", d: "2026-12-23"},
     {c: "VIT", n: "Railan", p: "LD", de: "Cuiabá", st: "encaminhada", pid: 752558, f: "BNews (23/12): Vitória encaminhou o retorno do lateral, a princípio para o Campeonato Baiano; informação de Marcus Guedes (Resenha do Leão 1899), confirmada pelo Canal do Dinâmico", d: "2026-12-23"},
@@ -427,7 +429,7 @@ window.MERCADO = {
     {c: "VIL", n: "Lourenço", p: "V", de: "Goiás", st: "oficial", md: "definitivo", pid: 515068, f: "Vila Nova (X); rescindiu com o Goiás por salários atrasados", d: "2026-12-18"},
     {c: "VIL", n: "André Luís", p: "A", de: "Mirassol", st: "oficial", pid: 539203, f: "Vila Nova (X)", d: "2026-12-17"},
     {c: "VIL", n: "Rafael Santos", pid: 625617, foto: "x-rafael-santos", pos: "LE", nasc: "19980205", nac: "Brasil", p: "LE", de: "St. Louis City", st: "encaminhada", f: "ge (acerto encaminhado, falta fechar) e O Popular", d: "2026-12-17"},
-    {c: "VIL", n: "Breno Bora", pos: "ZAG", nasc: "20020522", nac: "Brasil", v: 200, p: "Z", de: "Foz do Iguaçu", st: "encaminhada", pid: 999803, ct: "20281231", f: "ge e CBN Goiânia (compra em definitivo; já estava no clube por empréstimo); CBN Goiânia (23/12): assinou contrato definitivo até 2028", d: "2026-12-04"},
+    {c: "VIL", n: "Breno Bora", pos: "ZAG", nasc: "20020522", nac: "Brasil", v: 200, p: "Z", de: "Foz do Iguaçu", st: "oficial", md: "definitivo", pid: 999803, ct: "20281231", f: "Vila Nova (X oficial, 22/12): exerceu a compra e o zagueiro, que estava emprestado, fica até o fim de 2028", d: "2026-12-22"},
     {c: "VIL", n: "César Martins", p: "Z", de: "Criciúma", st: "oficial", pid: 269467, ct: "20271205", f: "Vila Nova (X): contrato até 05/12/2027", d: "2026-12-16"},
     {c: "VIL", n: "Lucas Rodrigues", pid: 992997, pos: "ZAG", nasc: "20020225", nac: "Brasil", p: "Z", de: "América-RN", st: "oficial", md: "emprestimo", f: "Vila Nova (X): empréstimo do Santa Cruz-RN até o fim da temporada, com opção de compra; em 2026 jogou por Paysandu e América-RN", d: "2026-12-21"},
     {c: "VIL", n: "Eduardo Ribeiro", pid: 1084367, pos: "LD", nasc: "20010805", nac: "Brasil", p: "LD", de: "Paysandu", st: "oficial", f: "Vila Nova (X)", d: "2026-12-20"},
