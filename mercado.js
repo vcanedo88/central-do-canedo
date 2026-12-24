@@ -22,6 +22,9 @@
 // 5) Conta de torcedor, página de "setorista" sem nome ou perfil de fofoca não vale como fonte sozinha: precisa de veículo ou jornalista identificado.
 window.MERCADO = {
   atualizado: "23/12/2026",
+  hora: "2026-12-23T20:35",   // data e hora da última ronda (AAAA-MM-DDTHH:MM, horário de Brasília): aparece no topo do site
+  video: null,   // vídeo do canal para a chamada do topo: {t: "título", u: "https://youtu.be/..."}; null = link do canal
+  creditos: [],   // quem ajudou pela aba Sugestões: {n: "@fulano", o: "avisou da renovação do Fulano"}
   fonte: "Clubes, técnicos e tabela de Arthur Silva (@arthursilvav) de 15/12/2026, conferida com o Transfermarkt e a imprensa",
   // fora: jogadores tirados à mão de um elenco (saíram, foram emprestados ou não fazem parte do grupo) · c: código do clube, pid, n · para (opcional): destino, que entra nas saídas do clube · md: "emprestimo" quando for empréstimo · fim: 1 quando foi dispensado ou não renovou e o destino não é conhecido (entra nas saídas como fim de contrato) · f: fonte, d: data
   fora: [
