@@ -22,8 +22,8 @@
 // 4) Clube sem setorista na lista: ache no X o repórter do ge, da rádio ou do jornal local que deu a notícia, confira a bio (jornalista/repórter) e anote o @ no resumo para entrar aqui.
 // 5) Conta de torcedor, página de "setorista" sem nome ou perfil de fofoca não vale como fonte sozinha: precisa de veículo ou jornalista identificado.
 window.MERCADO = {
-  atualizado: "23/12/2026",
-  hora: "2026-12-23T21:24",   // data e hora da última ronda (AAAA-MM-DDTHH:MM, horário de Brasília): aparece no topo do site
+  atualizado: "24/12/2026",
+  hora: "2026-12-24T08:18",   // data e hora da última ronda (AAAA-MM-DDTHH:MM, horário de Brasília): aparece no topo do site
   video: null,   // vídeo do canal para a chamada do topo: {t: "título", u: "https://youtu.be/..."}; null = link do canal
   creditos: [],   // quem ajudou pela aba Sugestões: {n: "@fulano", o: "avisou da renovação do Fulano"}
   fonte: "Clubes, técnicos e tabela de Arthur Silva (@arthursilvav) de 15/12/2026, conferida com o Transfermarkt e a imprensa",
@@ -181,6 +181,13 @@ window.MERCADO = {
   ],
   // vendas: jogador de um dos 40 clubes negociado com clube de FORA dos 40 (exterior, Série C ou D), inclusive quem sai no fim do contrato para clube já definido. c: clube que vende, pid, n, para: destino, st: "encaminhada" (sai da troca, segue no elenco com aviso) ou "oficial" (sai do elenco), md, x: valor em € ("10.0m"), f, d. Aparece no dia a dia como "Saída"
   vendas: [
+    {c: "SAO", pid: 540458, n: "Enzo Díaz", para: "Racing", st: "encaminhada", md: "definitivo", f: "Germán García Grova (X, 23/12): acordo verbal, contratos em troca, chega livre por dois anos; Gabriel Sá (UOL): acerto entre o jogador e o Racing por contrato até 2029, falta concluir a liberação do São Paulo", d: "2026-12-23"},
+    {c: "NAU", pid: 518080, n: "Júnior Todinho", para: "Guarani", st: "oficial", md: "definitivo", f: "Lucas Rossafa (X, 23/12): Guarani oficializou a contratação, em definitivo até o fim da Série C de 2027", d: "2026-12-23"},
+    {c: "CHA", pid: 813108, n: "Vinicius Balieiro", para: "Guarani", st: "oficial", md: "definitivo", f: "Guarani (X oficial, 21/12): contrato até o fim da Série C de 2027; estava na Chapecoense", d: "2026-12-21"},
+    {c: "BSP", pid: 555017, n: "Ericson", para: "Guarani", st: "oficial", md: "definitivo", f: "Guarani (X oficial, 21/12): contrato até o fim da Série C de 2027; estava no Botafogo-SP", d: "2026-12-21"},
+    {c: "SBE", pid: 98511, n: "Felipe Garcia", para: "Guarani", st: "encaminhada", md: "definitivo", f: "Lucas Rossafa (X, 15/12): negociação concretizada, em definitivo até o fim da Série C de 2027; Futebol Interior (23/12): falta o anúncio", d: "2026-12-15"},
+    {c: "SBE", pid: 1362355, n: "Galdino", para: "Guarani", st: "encaminhada", md: "emprestimo", f: "Lucas Rossafa (X, 10/12): empréstimo do São Bernardo até o fim da Série C de 2027; Futebol Interior (23/12): falta o anúncio", d: "2026-12-10"},
+    {c: "CAP", pid: 869007, n: "Renan Viana", para: "Operário-MS", st: "oficial", md: "emprestimo", f: "UmDois Esportes (10/12): Operário-MS anunciou o atacante, emprestado pelo Athletico; Monique Vilela (X, 09/12): já se apresentou", d: "2026-12-09"},
     {c: "VIL", pid: 670940, n: "Janderson", para: "Shanghai Port", st: "encaminhada", md: "definitivo", f: "Venê Casagrande (X, 23/12): vendido ao Shanghai Port, clubes já trocaram documentos e anunciam em breve; valor não divulgado (também no Diário de Goiás)", d: "2026-12-23"},
     {c: "VIT", pid: 1100071, n: "Pablo Alcântara", para: "América-MG", st: "oficial", md: "emprestimo", f: "América-MG anunciou em 23/12 (Itatiaia e Bahia Notícias): empréstimo até o fim da Série C de 2027; em 2026 jogou emprestado ao Paysandu", d: "2026-12-23"},
     {c: "VAS", pid: 438682, n: "Daniel Fuzato", para: "Portuguesa", st: "encaminhada", md: "definitivo", f: "Lance, Tupi e Jorge Nicola (21/12): acertou para 2027 após o fim do contrato com o Vasco; Alex Bourgeois, presidente da SAF da Portuguesa, confirmou em vídeo (NetLusa, 23/12), falta o anúncio do clube", d: "2026-12-21"},
@@ -288,6 +295,8 @@ window.MERCADO = {
     {pid: 749559, n: "Victor Hugo", v: 12, t: "recusada", f: "Jornal Cruzeiro do Sul", d: "2026-12-06"}
   ],
   itens: [
+    {c: "SAO", n: "Kanu", p: "Z", de: "Bahia", st: "encaminhada", md: "definitivo", pid: 524446, f: "Venê Casagrande (X, 24/12): São Paulo acertou a contratação em definitivo, clubes já trocaram documentos e o Bahia mantém percentual; Gabriel Sá (UOL): encaminhada, contrato deve ser de duas temporadas", d: "2026-12-24"},
+    {c: "GRE", n: "Jajá", p: "P", de: "Remo", st: "encaminhada", md: "emprestimo", pid: 726092, f: "Jorge Nicola (X, 24/12): empréstimo do Remo por uma temporada, falta apenas a assinatura do contrato", d: "2026-12-24"},
     {c: "CRB", n: "Diego Gonçalves", p: "P", de: "Criciúma", st: "encaminhada", md: "definitivo", pid: 405720, f: "Emerson Júnior (diretor de esportes da CBN Maceió) e Gabriel Cabral (Instagram, 23/12): negócio fechado; estava livre após deixar o Criciúma", d: "2026-12-23"},
     {c: "SAN", n: "Arthur Melo", p: "V", st: "renovou", pid: 362842, ct: "20281231", f: "Santos (X oficial, 23/12): contrato estendido até o fim de 2028", d: "2026-12-23"},
     {c: "VIT", n: "Railan", p: "LD", de: "Cuiabá", st: "encaminhada", pid: 752558, f: "BNews (23/12): Vitória encaminhou o retorno do lateral, a princípio para o Campeonato Baiano; informação de Marcus Guedes (Resenha do Leão 1899), confirmada pelo Canal do Dinâmico", d: "2026-12-23"},
