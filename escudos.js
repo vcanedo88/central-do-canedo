@@ -13,6 +13,7 @@ window.ESCUDOS = {
  "olympique de marseille": "olympique-de-marseille.png",
  "pacos de ferreira": "pacos-de-ferreira.png",
  "serra branca": "serra-branca.png",
+ "shanghai port": "shanghai-port.png",
  "talleres": "talleres.png",
  "tochigi city": "tochigi-city.png",
  "uniao sao joao": "uniao-sao-joao.png"
