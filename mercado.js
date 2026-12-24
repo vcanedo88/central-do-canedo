@@ -24,7 +24,7 @@
 // 5) Conta de torcedor, página de "setorista" sem nome ou perfil de fofoca não vale como fonte sozinha: precisa de veículo ou jornalista identificado.
 window.MERCADO = {
   atualizado: "24/12/2026",
-  hora: "2026-12-24T18:19",   // data e hora da última ronda (AAAA-MM-DDTHH:MM, horário de Brasília): aparece no topo do site
+  hora: "2026-12-24T20:21",   // data e hora da última ronda (AAAA-MM-DDTHH:MM, horário de Brasília): aparece no topo do site
   video: null,   // vídeo do canal para a chamada do topo: {t: "título", u: "https://youtu.be/..."}; null = link do canal
   creditos: [],   // quem ajudou pela aba Sugestões: {n: "@fulano", o: "avisou da renovação do Fulano"}
   fonte: "Clubes, técnicos e tabela de Arthur Silva (@arthursilvav) de 15/12/2026, conferida com o Transfermarkt e a imprensa",
@@ -262,7 +262,7 @@ window.MERCADO = {
     BSP: ["Claudio Tencati", "2025-11-24", "19731209", "Brasil", "", 45, 1.36],
     CEA: ["Alex", "2026-11-26", "19770914", "Brasil", "", 0, null],
     CHA: ["Vinícius Bergantin", "2026-11-15", "19800731", "Brasil", "20271130", 4, 1.0],
-    CRB: null,
+    CRB: ["Luizinho Lopes", "2026-12-24", "19811008", "Brasil", "", 0, null],
     CRI: ["Umberto Louzer", "2026-09-24", "19800224", "Brasil", "20271130", 11, 1.64],
     CUI: ["Eduardo Barros", "2025-08-13", "19850308", "Brasil", "", 65, 1.26],
     FER: ["Rogério Corrêa", "2025-12-05", "19810327", "Brasil", "20271231", 24, 1.63],
@@ -334,7 +334,7 @@ window.MERCADO = {
     {c: "REM", n: "Alan Empereur", p: "Z", st: "oficial", pid: 169179, f: "Remo (X): apresentado oficialmente em 21/12", d: "2026-12-21"},
     {c: "STC", n: "Renan Henrique", pos: "PON", nasc: "19970405", nac: "Brasil", pid: 984088, p: "A", de: "Santa Catarina", st: "oficial", f: "Santa Cruz (X oficial, 23/12): anunciado como reforço para 2027, chega após defender Brusque e Figueirense em 2026; acerto antes noticiado por Gerailton Souza", d: "2026-12-23"},
     {c: "ILI", n: "Enzo Munerato", foto: "x-enzo-munerato", p: "A", de: "Fluminense", st: "encaminhada", f: "Rápido no Ar: último reforço da Inter de Limeira para o início de 2027", d: "2026-12-21"},
-    {c: "GRE", n: "João Klauss", pos: "ATA", nasc: "19970301", nac: "Brasil/Itália", pid: 498862, p: "A", de: "LA Galaxy", st: "encaminhada", f: "GZH: acertado, chega livre no mercado, contrato de dois anos (24/12); ge: negociação avançada; falta o anúncio", d: "2026-12-21"},
+    {c: "GRE", n: "João Klauss", pos: "ATA", nasc: "19970301", nac: "Brasil/Itália", pid: 498862, p: "A", de: "LA Galaxy", st: "encaminhada", md: "definitivo", f: "ge RS (Rafael Favero, 24/12 18h56): Grêmio acertou a contratação, contrato de dois anos; GZH (Eduardo Gabardo, 24/12): sem custo de transferência, chega em fim de contrato; falta o anúncio", d: "2026-12-24"},
     {c: "NOV", n: "Matheus Bianqui", p: "M", de: "Coritiba", st: "encaminhada", pid: 634737, ct: "20291231", f: "ge e Lucas Rossafa: em definitivo, até o fim de 2029; Coritiba fica com uma porcentagem (já estava emprestado)", d: "2026-12-21"},
     {c: "FOR", n: "Netinho", p: "V", de: "Atlético-GO", st: "encaminhada", pid: 978036, f: "Victor Pimenta e @arthursilvav (tabela de 21/12)", d: "2026-12-21"},
     {c: "GRE", n: "Diego Caito", x: "€0.33mi", p: "LD", de: "Goiás", st: "encaminhada", pid: 1092620, f: "GZH (Marco Souza) e Correio do Povo: opção de compra exercida por R$ 2 mi, Grêmio chega a 50% dos direitos (R$ 5 mi no total); já estava no clube por empréstimo, falta assinar o contrato definitivo", d: "2026-12-20"},
