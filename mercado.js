@@ -17,14 +17,14 @@
 //    Remo e Pará @Cf27Magno · Chapecoense @NKichel · e os perfis oficiais dos 40 clubes.
 //    Indicados pelo Victor em 23/12/2026: @PedroMaranhao13 · @diogodantas · @itatiaiaesporte (Atlético-MG, Cruzeiro e futebol mineiro) · @latiflavio (Palmeiras) · @FabioLazaro_ (Corinthians) · @OGabrielSa (São Paulo)
 //    Achados nas rondas de 23/12/2026: @miilasousa_ (Camila Sousa, repórter do ge Pernambuco: Sport e Santa Cruz) · @alaurini (Axel Laurini, jornalista de La Plata: Estudiantes e Gimnasia)
-//    Achados na ronda de 24/12/2026: @EderTraskini (ge, São Paulo) · @fernandovm5 (Fernando Vasconcelos) e @nathfreitasjor (Nathália Freitas), do ge Goiás: Vila Nova, Goiás e Atlético-GO
+//    Achados na ronda de 24/12/2026: @EderTraskini (ge, São Paulo) · @fernandovm5 (Fernando Vasconcelos) e @nathfreitasjor (Nathália Freitas), do ge Goiás: Vila Nova, Goiás e Atlético-GO · @brennoreboucas (Brenno Rebouças, TV Verdes Mares e Diário do Nordeste): Ceará e Fortaleza · @mateusmastella (Mateus Mastella, repórter do Engeplus e da 92FM) e, fora do X, o blog do Enio Biz no 4oito: Criciúma
 //    CRB (23/12/2026): Emerson Júnior, diretor de esportes da CBN Maceió e apresentador na TVPV/SBT, no Instagram @emersonjuniorf5 (o @PortalRegatiano, no X, reproduz com crédito)
 //    Perfis que compilam notícias (servem de pista, a fonte é o veículo ou jornalista que eles citam): @futebol_info (dá o crédito com o @ do autor) · @onossopalestra (Palmeiras) · @diariodopeixe (Santos) · @AVascainos (Vasco)
 // 4) Clube sem setorista na lista: ache no X o repórter do ge, da rádio ou do jornal local que deu a notícia, confira a bio (jornalista/repórter) e anote o @ no resumo para entrar aqui.
 // 5) Conta de torcedor, página de "setorista" sem nome ou perfil de fofoca não vale como fonte sozinha: precisa de veículo ou jornalista identificado.
 window.MERCADO = {
   atualizado: "24/12/2026",
-  hora: "2026-12-24T14:21",   // data e hora da última ronda (AAAA-MM-DDTHH:MM, horário de Brasília): aparece no topo do site
+  hora: "2026-12-24T16:25",   // data e hora da última ronda (AAAA-MM-DDTHH:MM, horário de Brasília): aparece no topo do site
   video: null,   // vídeo do canal para a chamada do topo: {t: "título", u: "https://youtu.be/..."}; null = link do canal
   creditos: [],   // quem ajudou pela aba Sugestões: {n: "@fulano", o: "avisou da renovação do Fulano"}
   fonte: "Clubes, técnicos e tabela de Arthur Silva (@arthursilvav) de 15/12/2026, conferida com o Transfermarkt e a imprensa",
@@ -301,6 +301,7 @@ window.MERCADO = {
     {pid: 749559, n: "Victor Hugo", v: 12, t: "recusada", f: "Jornal Cruzeiro do Sul", d: "2026-12-06"}
   ],
   itens: [
+    {c: "CRI", n: "Vinicius Ferrari", pos: "GOL", nasc: "20030218", nac: "Brasil", pid: 986954, p: "G", de: "Ponte Preta", st: "encaminhada", md: "definitivo", ct: "20271231", f: "Enio Biz (4oito) e Mateus Mastella (Engeplus), 24/12: Criciúma acertou a contratação, contrato até o fim de 2027, faltam exames e assinatura; deixou a Ponte Preta por liminar na Justiça em 23/12", d: "2026-12-24"},
     {c: "VIL", n: "Maílton", p: "LD", de: "São Paulo", st: "encaminhada", md: "emprestimo", pid: 607210, f: "ge GO (Fernando Vasconcelos e Nathália Freitas, com Eder Traskini, 24/12): empréstimo encaminhado, com opção de compra se o Vila ficar na Série A; o contrato com o São Paulo será renovado até o fim de 2028; em 2026 jogou emprestado ao Fortaleza", d: "2026-12-24"},
     {c: "OPE", n: "Cássio", p: "G", de: "América-MG", st: "encaminhada", pid: 983979, pos: "GOL", nasc: "20020208", nac: "Brasil", v: 50, f: "ge PR (Kadu Mendes, 24/12): Operário encaminhou a contratação do goleiro, indicado por Alberto Valentim; Lucas Rossafa (X, 24/12): fechado verbalmente, até o fim da Série B", d: "2026-12-24"},
     {c: "MIR", n: "Nicolas", p: "LE", de: "Goiás", st: "encaminhada", md: "definitivo", pid: 442258, f: "Lucas Rossafa (X, 24/12): Mirassol encaminhou a contratação, acordo até o fim do Brasileirão de 2027; rescindiu com o Goiás", d: "2026-12-24"},
