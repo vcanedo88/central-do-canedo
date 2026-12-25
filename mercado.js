@@ -23,8 +23,8 @@
 // 4) Clube sem setorista na lista: ache no X o repórter do ge, da rádio ou do jornal local que deu a notícia, confira a bio (jornalista/repórter) e anote o @ no resumo para entrar aqui.
 // 5) Conta de torcedor, página de "setorista" sem nome ou perfil de fofoca não vale como fonte sozinha: precisa de veículo ou jornalista identificado.
 window.MERCADO = {
-  atualizado: "24/12/2026",
-  hora: "2026-12-24T22:20",   // data e hora da última ronda (AAAA-MM-DDTHH:MM, horário de Brasília): aparece no topo do site
+  atualizado: "25/12/2026",
+  hora: "2026-12-25T08:21",   // data e hora da última ronda (AAAA-MM-DDTHH:MM, horário de Brasília): aparece no topo do site
   video: null,   // vídeo do canal para a chamada do topo: {t: "título", u: "https://youtu.be/..."}; null = link do canal
   creditos: [],   // quem ajudou pela aba Sugestões: {n: "@fulano", o: "avisou da renovação do Fulano"}
   fonte: "Clubes, técnicos e tabela de Arthur Silva (@arthursilvav) de 15/12/2026, conferida com o Transfermarkt e a imprensa",
@@ -185,6 +185,7 @@ window.MERCADO = {
   ],
   // vendas: jogador de um dos 40 clubes negociado com clube de FORA dos 40 (exterior, Série C ou D), inclusive quem sai no fim do contrato para clube já definido. c: clube que vende, pid, n, para: destino, st: "encaminhada" (sai da troca, segue no elenco com aviso) ou "oficial" (sai do elenco), md, x: valor em € ("10.0m"), f, d. Aparece no dia a dia como "Saída"
   vendas: [
+    {c: "COR", pid: 708723, n: "Matheus Donelli", para: "Shabab Al-Ahli", st: "oficial", md: "definitivo", f: "Nota oficial do Corinthians (07/12, via NC News) e Lance (07/12): o clube de Dubai acionou a cláusula e fica com o goleiro em definitivo; o Corinthians mantém 50% dos direitos; estava emprestado", d: "2026-12-07"},
     {c: "MIR", pid: 258369, n: "Georgemy", para: "Uberlândia", st: "oficial", md: "definitivo", f: "Uberlândia (X oficial, 16/12): anunciado para 2027; chega após o fim do contrato com o Mirassol", d: "2026-12-16"},
     {c: "SAN", pid: 816149, n: "Andrey Quintino", para: "Botafogo-PB", st: "encaminhada", md: "emprestimo", f: "ge PB (24/12): Botafogo-PB acertou o empréstimo até o fim da Série C de 2027; já treina no clube e o Santos renova o contrato antes de oficializar", d: "2026-12-24"},
     {c: "SAO", pid: 540458, n: "Enzo Díaz", para: "Racing", st: "encaminhada", md: "definitivo", f: "Germán García Grova (X, 23/12): acordo verbal, contratos em troca, chega livre por dois anos; Gabriel Sá (UOL): acerto entre o jogador e o Racing por contrato até 2029, falta concluir a liberação do São Paulo", d: "2026-12-23"},
@@ -245,7 +246,7 @@ window.MERCADO = {
     CRU: ["Artur Jorge", "2026-03-23", "19720101", "Portugal", "20301231", 44, 2.02],
     FLA: ["Joaquín Papa", "2027-01-01", "19861024", "Uruguai", "20271231", 0, null],
     FLU: ["Marcão", "2026-08-14", "19720722", "Brasil", "", 0, null],
-    FOR: ["Juan Pablo Vojvoda", "2026-11-10", "19750513", "Argentina", "20281231", 3, 2.0],
+    FOR: ["Juan Pablo Vojvoda", "2026-11-10", "19750513", "Argentina", "20271231", 3, 2.0],
     GRE: ["Renato Gaúcho", "2026-09-14", "19620909", "Brasil", "20271231", 14, 1.43],
     JUV: ["Maurício Barbieri", "2025-12-11", "19810930", "Brasil", "", 54, 1.74],
     MIR: ["Mozart", "2026-12-08", "19791108", "Brasil", "", 0, null],
