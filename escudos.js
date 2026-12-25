@@ -25,5 +25,6 @@ window.ESCUDOS = {
  "talleres": "talleres.png",
  "tochigi city": "tochigi-city.png",
  "tottenham": "tottenham.png",
+ "trabzonspor": "trabzonspor.png",
  "uniao sao joao": "uniao-sao-joao.png"
 };
