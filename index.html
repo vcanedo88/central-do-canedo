@@ -1166,7 +1166,7 @@ async function gerarCard(){
       const j = J[id], yy = y + k * passo;
       g.save(); g.beginPath(); g.arc(cx, yy + r0, r0, 0, Math.PI*2); g.closePath();
       g.fillStyle = '#f1eaf8'; g.fill(); g.clip();
-      if (fotos[id]) { const f = fotos[id]; g.drawImage(f.im, f.sx, f.sy, FTAM, FTAM, cx - r0, yy, 2*r0, 2*r0); }
+      if (fotos[id]) { const f = fotos[id]; fotoNoCirculo(g, f, cx, yy + r0, r0); }
       else { const p = j.n.split(' '); g.fillStyle = '#400078'; g.font = '700 ' + Math.round(r0 * .72) + 'px Poppins'; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText((p[0][0] + (p.length > 1 ? p[p.length-1][0] : '')).toUpperCase(), cx, yy + r0 + 2); g.textBaseline = 'alphabetic'; }
       g.restore();
       g.strokeStyle = '#e6e3ea'; g.lineWidth = 3; g.beginPath(); g.arc(cx, yy + r0, r0, 0, Math.PI*2); g.stroke();
@@ -1217,6 +1217,12 @@ async function gerarCard(){
 }
 // ---------- card do dia: contratações oficiais de um dia ----------
 const DIA_CARD = {dias: {}, escopo: ''};
+// foto dentro do círculo dos cards: um pouco menor e apoiada embaixo, para o círculo não cortar cabelo, orelha e barba (as fotos têm fundo branco)
+function fotoNoCirculo(g, f, cx, cy, r){
+  const t = 2 * r * .86;
+  g.fillStyle = '#fff'; g.fillRect(cx - r, cy - r, 2 * r, 2 * r);
+  g.drawImage(f.im, f.sx + 3, f.sy + 3, FTAM - 6, FTAM - 6, cx - t / 2, cy + r - t, t, t);   // 3 px para dentro: não pega a borda da foto vizinha
+}
 const cardDiaOk = it => it.st === 'oficial' || it.st === 'encaminhada';   // todas as transferências do dia, inclusive saídas para fora
 async function gerarCardDia(d){
   const itens = DIA_CARD.dias[d] || []; if (!itens.length) return;
@@ -1247,13 +1253,24 @@ async function gerarCardDia(d){
   const rot = rotuloDia(d); g.fillText(rot.charAt(0).toUpperCase() + rot.slice(1) + ' de ' + d.slice(0, 4) + ' · ' + [nOf ? nOf + (nOf === 1 ? ' oficial' : ' oficiais') : '', nEn ? nEn + (nEn === 1 ? ' encaminhada' : ' encaminhadas') : ''].filter(Boolean).join(' e '), W/2, 206);
   const Y0 = 248, AREA = 1180 - Y0 - (resto ? 60 : 0), n = mostra.length, rh = Math.min(170, AREA / n);
   const y0 = Y0 + (AREA - n * rh) / 2, r = Math.min(62, (rh - 26) / 2), es = Math.min(84, rh - 40);
+  // linha de baixo de cada jogador: a situação (oficial ou encaminhada) sempre aparece; depois saída, modalidade e valor. A letra diminui, igual em todas as linhas, até caber; se ainda assim não couber, saem os últimos pedaços
+  const linhas = mostra.map((it, k) => {
+    const o = infoJog(ids[k], it), md = modalDe(it), pos = POSN[np(o.p || it.p)] || '', val = valorDia(it) ? euro(valorDia(it)) : '';
+    return {partes: [pos, o.idade ? o.idade + ' anos' : ''].filter(Boolean).join(' · '),
+      pedacos: [[it.st === 'oficial' ? '✓ Oficial' : 'Encaminhada', it.st === 'oficial' ? '#00AB48' : '#a66b00'], [it.vai ? 'Saída' : '', '#c2281e'], [md === 'emprestimo' ? 'Empréstimo' : md === 'definitivo' ? 'Definitivo' : '', md === 'emprestimo' ? '#400078' : '#00AB48'], [val, '#1d1b22']].filter(q => q[0])};
+  });
+  let fs2 = Math.max(18, Math.max(24, Math.min(40, Math.round(rh * .28))) - 10);
+  const cabe = (W - 70 - es - 56 - 10 - es) - 24 - (70 + 2 * r + 24);
+  const larg = l => { g.font = '500 ' + fs2 + 'px Poppins'; let w = g.measureText(l.partes).width; g.font = '700 ' + fs2 + 'px Poppins'; l.pedacos.forEach(([t], i) => { w += g.measureText((l.partes || i ? ' · ' : '') + t).width; }); return w; };
+  while (fs2 > 20 && linhas.some(l => larg(l) > cabe)) fs2--;
+  linhas.forEach(l => { while (l.pedacos.length > 1 && larg(l) > cabe) l.pedacos.pop(); });
   mostra.forEach((it, k) => {
     const y = y0 + k * rh, cy = y + rh / 2, id = ids[k], o = infoJog(id, it);
     if (k) { g.strokeStyle = '#eeebf2'; g.lineWidth = 2; g.beginPath(); g.moveTo(70, y); g.lineTo(W - 70, y); g.stroke(); }
     // foto
     const cx = 70 + r;
     g.save(); g.beginPath(); g.arc(cx, cy, r, 0, Math.PI * 2); g.closePath(); g.fillStyle = '#f1eaf8'; g.fill(); g.clip();
-    if (fotos[k]) { const f = fotos[k]; g.drawImage(f.im, f.sx, f.sy, FTAM, FTAM, cx - r, cy - r, 2 * r, 2 * r); }
+    if (fotos[k]) { const f = fotos[k]; fotoNoCirculo(g, f, cx, cy, r); }
     else { const p = it.n.split(' '); g.fillStyle = '#400078'; g.font = '700 ' + Math.round(r * .72) + 'px Poppins'; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText((p[0][0] + (p.length > 1 ? p[p.length - 1][0] : '')).toUpperCase(), cx, cy + 2); g.textBaseline = 'alphabetic'; }
     g.restore();
     g.strokeStyle = '#e6e3ea'; g.lineWidth = 3; g.beginPath(); g.arc(cx, cy, r, 0, Math.PI * 2); g.stroke();
@@ -1271,16 +1288,11 @@ async function gerarCardDia(d){
     let nome = it.n; while (g.measureText(nome).width > tw - (temB ? bw + 10 : 0) && nome.length > 4) nome = nome.slice(0, -2) + '…';
     const yn = cy - 4; g.fillText(nome, tx, yn);
     if (temB) { const bx = tx + g.measureText(nome).width + 10, by = yn - fs * .72; g.drawImage(bands[k], bx, by, bw, bh); g.strokeStyle = 'rgba(0,0,0,.18)'; g.lineWidth = 1.5; g.strokeRect(bx, by, bw, bh); }
-    const md = modalDe(it), pos = POSN[np(o.p || it.p)] || '';
-    const partes = [pos, o.idade ? o.idade + ' anos' : ''].filter(Boolean).join(' · ');
-    const tag = md === 'emprestimo' ? 'Empréstimo' : md === 'definitivo' ? 'Definitivo' : '', val = valorDia(it) ? euro(valorDia(it)) : '';
-    const fs2 = Math.max(18, fs - 10), y2 = yn + fs2 + 8;
+    const {partes, pedacos} = linhas[k], y2 = yn + fs2 + 8;
     g.font = '500 ' + fs2 + 'px Poppins'; g.fillStyle = '#5b5765'; let x = tx;
     if (partes) { g.fillText(partes, x, y2); x += g.measureText(partes).width; }
-    // situação (oficial ou encaminhada), depois modalidade e valor
-    const pedacos = [[it.st === 'oficial' ? '✓ Oficial' : 'Encaminhada', it.st === 'oficial' ? '#00AB48' : '#a66b00'], [it.vai ? 'Saída' : '', '#c2281e'], [tag, md === 'emprestimo' ? '#400078' : '#00AB48'], [val, '#1d1b22']].filter(q => q[0]);
     g.font = '700 ' + fs2 + 'px Poppins';
-    pedacos.forEach(([t, cor], i) => { const tt = (partes || i ? ' · ' : '') + t; if (x + g.measureText(tt).width > tx + tw) return; g.fillStyle = cor; g.fillText(tt, x, y2); x += g.measureText(tt).width; });
+    pedacos.forEach(([t, cor], i) => { const tt = (partes || i ? ' · ' : '') + t; g.fillStyle = cor; g.fillText(tt, x, y2); x += g.measureText(tt).width; });
   });
   if (resto) { g.textAlign = 'center'; g.fillStyle = '#400078'; g.font = '700 32px Poppins'; g.fillText('e mais ' + resto + (resto === 1 ? ' transferência' : ' transferências') + ' no site', W/2, 1186); }
   g.strokeStyle = '#e6e3ea'; g.lineWidth = 2; g.beginPath(); g.moveTo(70, 1212); g.lineTo(W - 70, 1212); g.stroke();
@@ -1641,9 +1653,10 @@ async function gerarCardClube(cod){
     const rh = 86; lista.forEach((e, i) => {
       const y = 420 + i * rh, cx = x0 + 30, cy = y + 34, r = 30;
       g.save(); g.beginPath(); g.arc(cx, cy, r, 0, Math.PI * 2); g.closePath(); g.fillStyle = '#f1eaf8'; g.fill(); g.clip();
-      const f = fotos[pre + i]; if (f) g.drawImage(f.im, f.sx, f.sy, FTAM, FTAM, cx - r, cy - r, 2 * r, 2 * r);
+      const f = fotos[pre + i]; if (f) fotoNoCirculo(g, f, cx, cy, r);
       else { const q = e.n.split(' '); g.fillStyle = '#400078'; g.font = '700 20px Poppins'; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText((q[0][0] + (q.length > 1 ? q[q.length - 1][0] : '')).toUpperCase(), cx, cy + 1); g.textBaseline = 'alphabetic'; g.textAlign = 'left'; }
       g.restore();
+      g.strokeStyle = '#e6e3ea'; g.lineWidth = 2; g.beginPath(); g.arc(cx, cy, r, 0, Math.PI * 2); g.stroke();
       g.fillStyle = '#1d1b22'; g.font = '700 26px Poppins'; let nm = e.n; while (g.measureText(nm).width > 380 && nm.length > 4) nm = nm.slice(0, -2) + '…'; g.fillText(nm, x0 + 74, cy - 2);
       const outro = e.o || (pre === 'l' ? 'sem clube' : ''), st = e.t === 'encaminhada' ? 'encaminhada' : e.t === 'fim' ? 'fim de contrato' : '';
       g.font = '500 20px Poppins'; g.fillStyle = '#5b5765'; let sub = (pre === 'l' ? 'de ' : 'para ') + (outro || '?'); if (e.t === 'fim') sub = 'fim de contrato';
