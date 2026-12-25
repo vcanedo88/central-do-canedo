@@ -25,7 +25,7 @@
 // 5) Conta de torcedor, página de "setorista" sem nome ou perfil de fofoca não vale como fonte sozinha: precisa de veículo ou jornalista identificado.
 window.MERCADO = {
   atualizado: "25/12/2026",
-  hora: "2026-12-25T14:09",   // data e hora da última ronda (AAAA-MM-DDTHH:MM, horário de Brasília): aparece no topo do site
+  hora: "2026-12-25T16:28",   // data e hora da última ronda (AAAA-MM-DDTHH:MM, horário de Brasília): aparece no topo do site
   video: null,   // vídeo do canal para a chamada do topo: {t: "título", u: "https://youtu.be/..."}; null = link do canal
   creditos: [],   // quem ajudou pela aba Sugestões: {n: "@fulano", o: "avisou da renovação do Fulano"}
   fonte: "Clubes, técnicos e tabela de Arthur Silva (@arthursilvav) de 15/12/2026, conferida com o Transfermarkt e a imprensa",
@@ -148,7 +148,7 @@ window.MERCADO = {
     {c: "ACG", pid: 676034, n: "Ewerthon", fim: 1, f: "ge (04/12): contratações do Atlético-GO para 2027, quem chega, quem fica e quem vai embora", d: "2026-12-04"},
     {c: "ACG", pid: 347090, n: "Leandro Vilela", fim: 1, f: "ge (04/12): contratações do Atlético-GO para 2027, quem chega, quem fica e quem vai embora", d: "2026-12-04"},
     {c: "CUI", pid: 218115, n: "Marcos Júnior", fim: 1, f: "ge: quem chega, quem fica e quem vai embora do Cuiabá", d: "2026-12-16"},
-    {c: "CUI", pid: 1100070, n: "Eric", para: "Ceará", f: "ge: quem chega, quem fica e quem vai embora do Cuiabá", d: "2026-12-16"},
+    {c: "CUI", pid: 1100070, n: "Eric", fim: 1, f: "ge: quem chega, quem fica e quem vai embora do Cuiabá (dizia que voltaria ao Ceará; em 25/12 acertou com o Noroeste)", d: "2026-12-16"},
     {c: "CEA", pid: 145573, n: "Richardson", fim: 1, f: "O Povo (17/12): o departamento de futebol decidiu que não integra os planos de 2027", d: "2026-12-17"},
     {c: "CEA", pid: 265693, n: "Luiz Otávio", fim: 1, f: "O Povo (17/12): o departamento de futebol decidiu que não integra os planos de 2027", d: "2026-12-17"},
     {c: "CEA", pid: 553727, n: "Saulo Mineiro", fim: 1, f: "O Povo (19/12): Lucca é o único centroavante do elenco de 2026 que ficou no Ceará", d: "2026-12-19"},
@@ -186,6 +186,7 @@ window.MERCADO = {
   ],
   // vendas: jogador de um dos 40 clubes negociado com clube de FORA dos 40 (exterior, Série C ou D), inclusive quem sai no fim do contrato para clube já definido. c: clube que vende, pid, n, para: destino, st: "encaminhada" (sai da troca, segue no elenco com aviso) ou "oficial" (sai do elenco), md, x: valor em € ("10.0m"), f, d. Aparece no dia a dia como "Saída"
   vendas: [
+    {c: "CUI", pid: 1100070, n: "Eric", para: "Noroeste", st: "encaminhada", p: "LE", f: "Lucas Rossafa (X, 25/12): Noroeste acertou a contratação do lateral (Eric Melo) até o fim do Paulistão de 2027; deixou o Cuiabá, e o ge (16/12) registrava a volta ao Ceará", d: "2026-12-25"},
     {c: "NAU", pid: 203323, n: "Victor Andrade", para: "Avaí", st: "oficial", md: "definitivo", f: "Avaí (X oficial, 20/12): anunciado para 2027; Lucas Rossafa (X, 20/12): acordo até o fim da Série C; chega após deixar o Náutico", d: "2026-12-20"},
     {c: "NAU", pid: 53019, n: "Paulo Sérgio", para: "Juventus-SP", st: "oficial", md: "definitivo", f: "Diario de Pernambuco (20/12) e Itatiaia (21/12): anunciado pelo Juventus-SP para o Paulistão de 2027; chega após deixar o Náutico", d: "2026-12-20"},
     {c: "CRI", pid: 1083250, n: "Matheus Streit", para: "Anapolina", st: "oficial", md: "definitivo", f: "Criciúma (comunicado oficial, 18/12, via Engeplus e TN Sul): rescisão em comum acordo, o clube mantém percentual dos direitos; Enio Biz (4oito): segue para a Anapolina", d: "2026-12-18"},
@@ -223,9 +224,19 @@ window.MERCADO = {
   ],
   // negocia: jogador em negociação, SEM acerto (selo "Negociando" no Por data) · c: clube atual, pid, n, com: clubes com proposta ou conversa aberta, f: fonte, d: data da última notícia · some sozinho 7 dias depois de d
   negocia: [
-    {c: "FLU", pid: 198250, n: "Samuel Xavier", com: ["Vitória", "Botafogo", "Internacional"], f: "Venê Casagrande (X, 25/12): o Vitória apresentou proposta; o clube tem a informação de que Botafogo e Inter também fizeram; a decisão é do jogador", d: "2026-12-25"},
-    {c: "CEA", pid: 1096082, n: "Melk", com: ["Grêmio"], f: "ge, Diário do Nordeste e O Povo (24/12): negociação avançada, sem contrato assinado; Felipe Silva (ESPN, X, 24/12): situação travada; a troca incluía o volante Camilo, do Grêmio, mas O Povo diz que a ida dele ao Ceará está descartada", d: "2026-12-24"},
-    {c: "SAN", pid: 788361, n: "Moisés", com: ["Mirassol", "Juventude"], f: "Lucas Rossafa (X, 24/12): Mirassol negocia e está otimista; Juventude apresentou proposta", d: "2026-12-24"}
+    {c: "CEA", pid: 1096082, n: "Melk", com: ["Grêmio"], f: "Esporte News Mundo (Terra, 25/12), com O Povo e Diário do Nordeste: perto do acerto, falta assinar; o Ceará receberia compensação e manteria ao menos 20%; ge CE e RS (24/12) tratam como encaminhado, e Felipe Silva (ESPN, X, 24/12) como travado; O Povo descarta Camilo na troca", d: "2026-12-25"},
+    {c: "COR", pid: 1257133, n: "Gui Negão", com: ["Novorizontino", "Erzurumspor", "Internacional"], f: "Iuri Medeiros (Itatiaia, X, 24/12): três propostas na mesa, e o Corinthians pesa que ele é o único centroavante do elenco; ge (23/12): Novorizontino oferece R$ 1 mi por um ano de empréstimo, com termos alinhados; Erzurumspor, seis meses com opção de compra de € 3,5 mi", d: "2026-12-24"},
+    {c: "BOT", pid: 808509, n: "Danilo", com: ["Palmeiras", "Dínamo Moscou", "Besiktas"], f: "ge (24/12): quatro propostas, nenhuma nos € 25 mi pedidos: Palmeiras (€ 15 mi + Rômulo), Dínamo Moscou (€ 19 mi), Besiktas (€ 18,5 mi) e um clube inglês não identificado (€ 17 mi + 2 mi em metas); o jogador prefere o Palmeiras", d: "2026-12-24"},
+    {c: "SAN", pid: 788361, n: "Moisés", com: ["Mirassol", "Juventude"], f: "Lucas Rossafa (X, 24/12): Mirassol negocia e está otimista; Juventude apresentou proposta; Felipe Silva (ESPN, X, 24/12): Fortaleza, Novorizontino e Inter também procuraram, entre ofertas e consultas", d: "2026-12-24"},
+    {c: "CAP", pid: 1233473, n: "Arthur Dias", com: ["Newcastle", "Tottenham"], f: "ge (Cahê Mota, 23/12): Newcastle ofereceu € 24 mi + 5 mi em bônus; Tottenham voltou à disputa e manda representantes ao Brasil; um clube italiano promete proposta; Al-Hilal foi recusado; o Athletico pede € 30 mi por 80%", d: "2026-12-23"},
+    {c: "CFC", pid: 593382, n: "Jacy", com: ["Santos"], f: "ge (Nadja Mauad, 23/12): Santos formalizou proposta; o Coritiba avalia e espera a resposta do zagueiro sobre a renovação", d: "2026-12-23"},
+    {c: "CRU", pid: 244275, n: "Gabriel Barbosa", com: ["Santos"], f: "ge (23/12): Santos quer a permanência e o Cruzeiro, dono do contrato até 2028, pede compensação; definição pode ficar para 2027; o empréstimo termina em 31/12", d: "2026-12-23"},
+    {c: "GRE", pid: 959092, n: "Ronald", com: ["Fortaleza"], f: "ge RS (23/12): Grêmio negocia a permanência no Fortaleza, onde estava emprestado; compra em definitivo por € 500 mil ou rescisão amigável", d: "2026-12-23"},
+    {c: "VIT", pid: 544464, n: "Willean Lepo", com: ["Juventude"], f: "BNews (Alex Torres, 22/12): praticamente acertado por empréstimo de R$ 400 mil até o fim de 2027; Rádio Caxias (22/12): negociação em curso; o Inter também tentou", d: "2026-12-22"},
+    {c: "CRI", pid: 1151724, n: "Guilherme Lobo", com: ["Chapecoense", "Ceará"], f: "Lucas Rossafa (X, 22/12): Chapecoense e Ceará apresentaram proposta", d: "2026-12-22"},
+    {c: "FLA", pid: 435485, n: "Luiz Araújo", com: ["Grêmio"], f: "ge RS (21/12): clubes negociam troca, com Pedro Gabriel indo para o Flamengo; o atacante deu sinal positivo", d: "2026-12-21"},
+    {c: "GRE", pid: 1253927, n: "Pedro Gabriel", com: ["Flamengo"], f: "ge RS (21/12): envolvido na negociação de troca por Luiz Araújo", d: "2026-12-21"},
+    {c: "CUI", pid: 1268054, n: "Lorenzo", com: ["Cruzeiro"], f: "Venê Casagrande (X, 21/12): Cuiabá recusou a segunda oferta do Cruzeiro, US$ 3,5 mi por 80%; aceita o valor, mas por 60%; ge (24/12) confirma a proposta", d: "2026-12-21"}
   ],
   // contratos: fim de contrato corrigido sem ser renovação (ct AAAAMMDD; "" = tem contrato, data não divulgada) · pid, n, ct, f, d
   contratos: [
@@ -319,8 +330,12 @@ window.MERCADO = {
     {pid: 749559, n: "Victor Hugo", v: 12, t: "recusada", f: "Jornal Cruzeiro do Sul", d: "2026-12-06"}
   ],
   itens: [
+    {c: "INT", n: "Lyncon", p: "Z", de: "Vasco", st: "encaminhada", md: "emprestimo", pid: 1083889, f: "Lucas Collar (X, 25/12): Inter fechou a contratação, empréstimo de uma temporada; pertence ao Vasco e jogou a Série B de 2026 pelo CRB", d: "2026-12-25"},
+    {c: "VIT", n: "Samuel Xavier", p: "LD", de: "Fluminense", st: "encaminhada", md: "definitivo", pid: 198250, f: "Venê Casagrande (X, 25/12): negócio fechado, o Fluminense libera o jogador; contrato de um ano, com mais um por meta de jogos em 2027; minutas trocadas, falta assinar", d: "2026-12-25"},
+    {c: "VIL", n: "Fabinho", p: "P", de: "Coritiba", st: "encaminhada", pid: 704558, f: "ge GO (25/12): apalavrado, falta o anúncio; Mais Goiás (21/12): contratação encaminhada, a pedido de Guto Ferreira", d: "2026-12-25"},
+    {c: "VIT", n: "Marcelinho Braz", p: "M", de: "Bragantino", st: "encaminhada", md: "emprestimo", pid: 1084073, f: "A Tarde (João Grassi, 24/12): encaminhado por empréstimo, a princípio para o Campeonato Baiano; BNews (24/12): perto do anúncio, mas sem confirmar se vem emprestado ou livre", d: "2026-12-24"},
     {c: "CRI", n: "Vinicius Ferrari", pos: "GOL", nasc: "20030218", nac: "Brasil", pid: 986954, p: "G", de: "Ponte Preta", st: "encaminhada", md: "definitivo", ct: "20271231", f: "Enio Biz (4oito) e Mateus Mastella (Engeplus), 24/12: Criciúma acertou a contratação, contrato até o fim de 2027, faltam exames e assinatura; deixou a Ponte Preta por liminar na Justiça em 23/12", d: "2026-12-24"},
-    {c: "VIL", n: "Maílton", p: "LD", de: "São Paulo", st: "encaminhada", md: "emprestimo", pid: 607210, f: "ge GO (Fernando Vasconcelos e Nathália Freitas, com Eder Traskini, 24/12): empréstimo encaminhado, com opção de compra se o Vila ficar na Série A; o contrato com o São Paulo será renovado até o fim de 2028; em 2026 jogou emprestado ao Fortaleza", d: "2026-12-24"},
+    {c: "VIL", n: "Maílton", p: "LD", de: "São Paulo", st: "encaminhada", md: "emprestimo", pid: 607210, f: "ge GO (Fernando Vasconcelos e Nathália Freitas, com Eder Traskini, 24/12): empréstimo encaminhado, com opção de compra se o Vila ficar na Série A; o contrato com o São Paulo será renovado até o fim de 2028; em 2026 jogou emprestado ao Fortaleza; Gabriel Sá (UOL, X, 24/12): até o fim de 2027; Ana Lívia Dias (Futebol 62, X, 25/12): contrato assinado, falta o anúncio", d: "2026-12-24"},
     {c: "OPE", n: "Cássio", p: "G", de: "América-MG", st: "encaminhada", pid: 983979, pos: "GOL", nasc: "20020208", nac: "Brasil", v: 50, f: "ge PR (Kadu Mendes, 24/12): Operário encaminhou a contratação do goleiro, indicado por Alberto Valentim; Lucas Rossafa (X, 24/12): fechado verbalmente, até o fim da Série B", d: "2026-12-24"},
     {c: "MIR", n: "Nicolas", p: "LE", de: "Goiás", st: "encaminhada", md: "definitivo", pid: 442258, f: "Lucas Rossafa (X, 24/12): Mirassol encaminhou a contratação, acordo até o fim do Brasileirão de 2027; rescindiu com o Goiás", d: "2026-12-24"},
     {c: "SAO", n: "Kanu", p: "Z", de: "Bahia", st: "encaminhada", md: "definitivo", pid: 524446, f: "Venê Casagrande (X, 24/12): São Paulo acertou a contratação em definitivo, clubes já trocaram documentos e o Bahia mantém percentual; ge (23/12): encaminhada, contrato de dois anos", d: "2026-12-24"},
