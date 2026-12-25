@@ -221,6 +221,12 @@ window.MERCADO = {
     {c: "PAL", pid: 867847, n: "Micael", para: "Inter Miami", st: "encaminhada", md: "definitivo", f: "Times Brasil/CNBC: Palmeiras acertou a venda em definitivo (US$ 5,5 mi); estava emprestado ao Inter Miami", d: "2026-12-10"},
     {c: "PAL", pid: 1158001, n: "Luighi", para: "New York City", st: "encaminhada", md: "definitivo", f: "Jornal Cruzeiro: NYCFC encaminha compra de 80% por US$ 6 mi ao fim do empréstimo, desfecho até 31/12", d: "2026-12-13"}
   ],
+  // negocia: jogador em negociação, SEM acerto (selo "Negociando" no Por data) · c: clube atual, pid, n, com: clubes com proposta ou conversa aberta, f: fonte, d: data da última notícia · some sozinho 7 dias depois de d
+  negocia: [
+    {c: "FLU", pid: 198250, n: "Samuel Xavier", com: ["Vitória", "Botafogo", "Internacional"], f: "Venê Casagrande (X, 25/12): o Vitória apresentou proposta; o clube tem a informação de que Botafogo e Inter também fizeram; a decisão é do jogador", d: "2026-12-25"},
+    {c: "CEA", pid: 1096082, n: "Melk", com: ["Grêmio"], f: "ge, Diário do Nordeste e O Povo (24/12): negociação avançada, sem contrato assinado; Felipe Silva (ESPN, X, 24/12): situação travada; a troca incluía o volante Camilo, do Grêmio, mas O Povo diz que a ida dele ao Ceará está descartada", d: "2026-12-24"},
+    {c: "SAN", pid: 788361, n: "Moisés", com: ["Mirassol", "Juventude"], f: "Lucas Rossafa (X, 24/12): Mirassol negocia e está otimista; Juventude apresentou proposta", d: "2026-12-24"}
+  ],
   // contratos: fim de contrato corrigido sem ser renovação (ct AAAAMMDD; "" = tem contrato, data não divulgada) · pid, n, ct, f, d
   contratos: [
     {pid: 489893, n: "Yuri Alberto", ct: "20270104", f: "Nota do Corinthians: contrato até 4/1/2027", d: "2026-12-20"},
