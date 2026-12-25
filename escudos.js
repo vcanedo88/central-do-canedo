@@ -1,6 +1,7 @@
 // Escudos baixados da Wikipédia (ferramentas/coletar.js + aplicar.py). nome sem acento e em minúsculas -> arquivo em escudos/outros/
 window.ESCUDOS = {
  "albion": "albion.png",
+ "alianza lima": "alianza-lima.png",
  "besiktas": "besiktas.png",
  "birkirkara": "birkirkara.png",
  "chaves": "chaves.png",

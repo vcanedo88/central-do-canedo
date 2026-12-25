@@ -25,7 +25,7 @@
 // 5) Conta de torcedor, página de "setorista" sem nome ou perfil de fofoca não vale como fonte sozinha: precisa de veículo ou jornalista identificado.
 window.MERCADO = {
   atualizado: "25/12/2026",
-  hora: "2026-12-25T16:28",   // data e hora da última ronda (AAAA-MM-DDTHH:MM, horário de Brasília): aparece no topo do site
+  hora: "2026-12-25T18:32",   // data e hora da última ronda (AAAA-MM-DDTHH:MM, horário de Brasília): aparece no topo do site
   video: null,   // vídeo do canal para a chamada do topo: {t: "título", u: "https://youtu.be/..."}; null = link do canal
   creditos: [],   // quem ajudou pela aba Sugestões: {n: "@fulano", o: "avisou da renovação do Fulano"}
   fonte: "Clubes, técnicos e tabela de Arthur Silva (@arthursilvav) de 15/12/2026, conferida com o Transfermarkt e a imprensa",
@@ -186,6 +186,7 @@ window.MERCADO = {
   ],
   // vendas: jogador de um dos 40 clubes negociado com clube de FORA dos 40 (exterior, Série C ou D), inclusive quem sai no fim do contrato para clube já definido. c: clube que vende, pid, n, para: destino, st: "encaminhada" (sai da troca, segue no elenco com aviso) ou "oficial" (sai do elenco), md, x: valor em € ("10.0m"), f, d. Aparece no dia a dia como "Saída"
   vendas: [
+    {c: "COR", pid: 135057, n: "André Carrillo", para: "Alianza Lima", st: "encaminhada", md: "definitivo", f: "Kevin Pacheco (DSports), RPP e ESPN Perú (23/12): acordo verbal para 2027, falta assinar; o contrato com o Corinthians termina em 31/12/2026; a duração diverge entre as fontes (dois anos, com um terceiro por metas, ou três)", d: "2026-12-23"},
     {c: "CUI", pid: 1100070, n: "Eric", para: "Noroeste", st: "encaminhada", p: "LE", f: "Lucas Rossafa (X, 25/12): Noroeste acertou a contratação do lateral (Eric Melo) até o fim do Paulistão de 2027; deixou o Cuiabá, e o ge (16/12) registrava a volta ao Ceará", d: "2026-12-25"},
     {c: "NAU", pid: 203323, n: "Victor Andrade", para: "Avaí", st: "oficial", md: "definitivo", f: "Avaí (X oficial, 20/12): anunciado para 2027; Lucas Rossafa (X, 20/12): acordo até o fim da Série C; chega após deixar o Náutico", d: "2026-12-20"},
     {c: "NAU", pid: 53019, n: "Paulo Sérgio", para: "Juventus-SP", st: "oficial", md: "definitivo", f: "Diario de Pernambuco (20/12) e Itatiaia (21/12): anunciado pelo Juventus-SP para o Paulistão de 2027; chega após deixar o Náutico", d: "2026-12-20"},
@@ -225,7 +226,7 @@ window.MERCADO = {
   // negocia: jogador em negociação, SEM acerto (selo "Negociando" no Por data) · c: clube atual, pid, n, com: clubes com proposta ou conversa aberta, f: fonte, d: data da última notícia · some sozinho 7 dias depois de d
   negocia: [
     {c: "CEA", pid: 1096082, n: "Melk", com: ["Grêmio"], f: "Esporte News Mundo (Terra, 25/12), com O Povo e Diário do Nordeste: perto do acerto, falta assinar; o Ceará receberia compensação e manteria ao menos 20%; ge CE e RS (24/12) tratam como encaminhado, e Felipe Silva (ESPN, X, 24/12) como travado; O Povo descarta Camilo na troca", d: "2026-12-25"},
-    {c: "COR", pid: 1257133, n: "Gui Negão", com: ["Novorizontino", "Erzurumspor", "Internacional"], f: "Iuri Medeiros (Itatiaia, X, 24/12): três propostas na mesa, e o Corinthians pesa que ele é o único centroavante do elenco; ge (23/12): Novorizontino oferece R$ 1 mi por um ano de empréstimo, com termos alinhados; Erzurumspor, seis meses com opção de compra de € 3,5 mi", d: "2026-12-24"},
+    {c: "COR", pid: 1257133, n: "Gui Negão", com: ["Novorizontino", "Erzurumspor", "Internacional"], f: "Lucas Collar (X, 25/12): negociação com o Inter travada, porque Seedorf estuda manter o atacante depois das saídas de Pedro Raul e Yuri Alberto; o Inter deve tentar de novo durante os Estaduais; Iuri Medeiros (Itatiaia, X, 24/12): três propostas na mesa; ge (23/12): Novorizontino oferece R$ 1 mi por um ano de empréstimo, com termos alinhados; Erzurumspor, seis meses com opção de compra de € 3,5 mi", d: "2026-12-25"},
     {c: "BOT", pid: 808509, n: "Danilo", com: ["Palmeiras", "Dínamo Moscou", "Besiktas"], f: "ge (24/12): quatro propostas, nenhuma nos € 25 mi pedidos: Palmeiras (€ 15 mi + Rômulo), Dínamo Moscou (€ 19 mi), Besiktas (€ 18,5 mi) e um clube inglês não identificado (€ 17 mi + 2 mi em metas); o jogador prefere o Palmeiras", d: "2026-12-24"},
     {c: "SAN", pid: 788361, n: "Moisés", com: ["Mirassol", "Juventude"], f: "Lucas Rossafa (X, 24/12): Mirassol negocia e está otimista; Juventude apresentou proposta; Felipe Silva (ESPN, X, 24/12): Fortaleza, Novorizontino e Inter também procuraram, entre ofertas e consultas", d: "2026-12-24"},
     {c: "CAP", pid: 1233473, n: "Arthur Dias", com: ["Newcastle", "Tottenham"], f: "ge (Cahê Mota, 23/12): Newcastle ofereceu € 24 mi + 5 mi em bônus; Tottenham voltou à disputa e manda representantes ao Brasil; um clube italiano promete proposta; Al-Hilal foi recusado; o Athletico pede € 30 mi por 80%", d: "2026-12-23"},
@@ -330,7 +331,7 @@ window.MERCADO = {
     {pid: 749559, n: "Victor Hugo", v: 12, t: "recusada", f: "Jornal Cruzeiro do Sul", d: "2026-12-06"}
   ],
   itens: [
-    {c: "INT", n: "Lyncon", p: "Z", de: "Vasco", st: "encaminhada", md: "emprestimo", pid: 1083889, f: "Lucas Collar (X, 25/12): Inter fechou a contratação, empréstimo de uma temporada; pertence ao Vasco e jogou a Série B de 2026 pelo CRB", d: "2026-12-25"},
+    {c: "INT", n: "Lyncon", p: "Z", de: "Vasco", st: "encaminhada", md: "emprestimo", pid: 1083889, ct: "20271231", f: "Lucas Collar (X, 25/12): Inter fechou a contratação, empréstimo de uma temporada com opção de compra, anúncio nos primeiros dias de janeiro; ge RJ (25/12): encaminhado, faltam exames e assinatura, até o fim de 2027; Venê Casagrande confirma; jogou a Série B de 2026 pelo CRB", d: "2026-12-25"},
     {c: "VIT", n: "Samuel Xavier", p: "LD", de: "Fluminense", st: "encaminhada", md: "definitivo", pid: 198250, f: "Venê Casagrande (X, 25/12): negócio fechado, o Fluminense libera o jogador; contrato de um ano, com mais um por meta de jogos em 2027; minutas trocadas, falta assinar", d: "2026-12-25"},
     {c: "VIL", n: "Fabinho", p: "P", de: "Coritiba", st: "encaminhada", pid: 704558, f: "ge GO (25/12): apalavrado, falta o anúncio; Mais Goiás (21/12): contratação encaminhada, a pedido de Guto Ferreira", d: "2026-12-25"},
     {c: "VIT", n: "Marcelinho Braz", p: "M", de: "Bragantino", st: "encaminhada", md: "emprestimo", pid: 1084073, f: "A Tarde (João Grassi, 24/12): encaminhado por empréstimo, a princípio para o Campeonato Baiano; BNews (24/12): perto do anúncio, mas sem confirmar se vem emprestado ou livre", d: "2026-12-24"},
@@ -493,7 +494,7 @@ window.MERCADO = {
     {c: "JUV", n: "Adriano Amorim", pos: "MEI", nasc: "20020215", nac: "Brasil", v: 500, pid: 1046580, p: "A", de: "Raków", st: "encaminhada", f: "Rádio Caxias (empréstimo; já treina com o elenco)", d: "2026-12-15"},
     {c: "NOV", n: "Eduardo", p: "M", de: "Mirassol", st: "oficial", md: "definitivo", pid: 110078, f: "Novorizontino (X): anunciado em 22/12; chega após o fim de contrato no Mirassol (Lucas Rossafa)", d: "2026-12-22"},
     {c: "NOV", n: "Yago Felipe", p: "V", de: "Chapecoense", st: "encaminhada", pid: 346935, f: "@arthursilvav", d: "2026-12-15"},
-    {c: "BOT", n: "Mateo Peralta", pos: "MEI", nasc: "20060408", nac: "Uruguai", pid: 997829, p: "M", de: "Danubio", st: "encaminhada", f: "ge e Venê Casagrande (pré-contrato de 4 anos; o Botafogo tenta a liberação antecipada)", d: "2026-12-16"},
+    {c: "BOT", n: "Mateo Peralta", pos: "MEI", nasc: "20060408", nac: "Uruguai", pid: 997829, p: "M", de: "Danubio", st: "encaminhada", md: "definitivo", f: "César Luis Merlo (X, 25/12): o Danubio vendeu 70% dos direitos, contrato de quatro anos; faltam exames e assinatura; antes, ge e Venê Casagrande (16/12) davam pré-contrato, com o Botafogo tentando a liberação antecipada", d: "2026-12-25"},
     {c: "INT", n: "Praxedes", p: "M", de: "Sem clube", st: "encaminhada", pid: 574765, f: "Bolavip (Lucas Collar) e @arthursilvav", d: "2026-12-15"},
     {c: "GOI", n: "Fábio Alemão", p: "Z", de: "CRB", st: "oficial", pid: 544254, ct: "20281231", f: "Goiás (X): anunciado em 21/12; contrato até o fim de 2028 (Mais Goiás e Diário de Goiás)", d: "2026-12-21"},
     {c: "GOI", n: "Jean Lucas", pid: 532828, pos: "MEI", nasc: "19950321", nac: "Brasil", v: 150, p: "M", de: "Avaí", st: "oficial", f: "Goiás (X)", d: "2026-12-16"},
@@ -523,7 +524,7 @@ window.MERCADO = {
     {c: "CUI", n: "Luiz Daniel", pos: "GOL", nasc: "19930329", nac: "Brasil", pid: 555564, p: "G", de: "Botafogo-PB", st: "encaminhada", f: "Canaã Notícias (via ge): contrato até o fim da Série B de 2027", d: "2026-12-10"},
     {c: "FER", n: "Thiago Coelho", p: "G", de: "Santa Cruz", st: "oficial", pid: 730935, ct: "20271130", f: "Ferroviária (via ge): contrato até nov/2027", d: "2026-12-18"},
     {c: "FER", n: "Lucas Lovat", p: "LE", de: "CRB", st: "oficial", pid: 391497, f: "Ferroviária anunciou em 19/12 (via @arthursilvav, tabela de 21/12, e Fut do BR no X)", d: "2026-12-19"},
-    {c: "MAR", n: "Yuri Silva", foto: "x-yuri-silva", p: "LE", st: "encaminhada", f: "@arthursilvav", d: "2026-12-15"},
+    {c: "MAR", n: "Yuri Silva", foto: "x-yuri-silva", pid: 476337, p: "LE", de: "Atlético-GO", st: "encaminhada", md: "definitivo", ct: "20281231", f: "Lucas Rossafa (X, 15/12): negócio apalavrado, em definitivo, com assinatura até o fim de 2028; (X, 25/12): segue a caminho do Maringá; @arthursilvav", d: "2026-12-15"},
     {c: "SBE", n: "Dudu Miraíma", p: "V", de: "Vitória", st: "encaminhada", pid: 740162, f: "Salvador FM (venda por R$ 500 mil)", d: "2026-12-01"},
     {c: "SBE", n: "Diogo Batista", p: "LD", de: "Athletic", st: "oficial", pid: 994588, f: "São Bernardo anunciou (via Futebol Interior)", d: "2026-12-18"},
     {c: "SBE", n: "Alef Manga", p: "A", de: "Sem clube", st: "oficial", md: "definitivo", pid: 612479, f: "São Bernardo (Instagram, via Mais Goiás e Diário do Grande ABC); último clube foi o Remo", d: "2026-12-20"},
