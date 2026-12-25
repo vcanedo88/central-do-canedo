@@ -235,8 +235,6 @@ window.MERCADO = {
     {c: "GRE", pid: 959092, n: "Ronald", com: ["Fortaleza"], f: "ge RS (23/12): Grêmio negocia a permanência no Fortaleza, onde estava emprestado; compra em definitivo por € 500 mil ou rescisão amigável", d: "2026-12-23"},
     {c: "VIT", pid: 544464, n: "Willean Lepo", com: ["Juventude"], f: "BNews (Alex Torres, 22/12): praticamente acertado por empréstimo de R$ 400 mil até o fim de 2027; Rádio Caxias (22/12): negociação em curso; o Inter também tentou", d: "2026-12-22"},
     {c: "CRI", pid: 1151724, n: "Guilherme Lobo", com: ["Chapecoense", "Ceará"], f: "Lucas Rossafa (X, 22/12): Chapecoense e Ceará apresentaram proposta", d: "2026-12-22"},
-    {c: "FLA", pid: 435485, n: "Luiz Araújo", com: ["Grêmio"], f: "ge RS (21/12): clubes negociam troca, com Pedro Gabriel indo para o Flamengo; o atacante deu sinal positivo", d: "2026-12-21"},
-    {c: "GRE", pid: 1253927, n: "Pedro Gabriel", com: ["Flamengo"], f: "ge RS (21/12): envolvido na negociação de troca por Luiz Araújo", d: "2026-12-21"},
     {c: "CUI", pid: 1268054, n: "Lorenzo", com: ["Cruzeiro"], f: "Venê Casagrande (X, 21/12): Cuiabá recusou a segunda oferta do Cruzeiro, US$ 3,5 mi por 80%; aceita o valor, mas por 60%; ge (24/12) confirma a proposta", d: "2026-12-21"}
   ],
   // contratos: fim de contrato corrigido sem ser renovação (ct AAAAMMDD; "" = tem contrato, data não divulgada) · pid, n, ct, f, d
