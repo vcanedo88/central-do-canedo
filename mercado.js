@@ -25,7 +25,7 @@
 // 5) Conta de torcedor, página de "setorista" sem nome ou perfil de fofoca não vale como fonte sozinha: precisa de veículo ou jornalista identificado.
 window.MERCADO = {
   atualizado: "25/12/2026",
-  hora: "2026-12-25T12:33",   // data e hora da última ronda (AAAA-MM-DDTHH:MM, horário de Brasília): aparece no topo do site
+  hora: "2026-12-25T14:09",   // data e hora da última ronda (AAAA-MM-DDTHH:MM, horário de Brasília): aparece no topo do site
   video: null,   // vídeo do canal para a chamada do topo: {t: "título", u: "https://youtu.be/..."}; null = link do canal
   creditos: [],   // quem ajudou pela aba Sugestões: {n: "@fulano", o: "avisou da renovação do Fulano"}
   fonte: "Clubes, técnicos e tabela de Arthur Silva (@arthursilvav) de 15/12/2026, conferida com o Transfermarkt e a imprensa",
@@ -443,7 +443,7 @@ window.MERCADO = {
     {c: "NOV", n: "Hereda", p: "LD", de: "CRB", st: "encaminhada", pid: 634139, f: "@arthursilvav", d: "2026-12-14"},
     {c: "NOV", n: "Perotti", p: "A", de: "Chapecoense", st: "oficial", md: "definitivo", pid: 432959, ct: "20281231", f: "Novorizontino (X): pré-contrato para 2027 e 2028", d: "2026-12-16"},
     {c: "VAS", n: "Carlos Vinícius", p: "A", de: "Grêmio", st: "encaminhada", pid: 525287, f: "ge (pré-contrato assinado, falta o anúncio)", d: "2026-12-17"},
-    {c: "VAS", n: "Lucas Rodrigues", p: "V", de: "Goiás", st: "encaminhada", pid: 1257109, x: "€4mi", f: "Venê Casagrande: tudo fechado, clubes assinando (21/12); pagamento de R$ 5 mi até 28/02/2027, R$ 5 mi até 30/09/2027 e 24 parcelas de R$ 750 mil (2028-2029); contrato de 5 anos (ge); em 23/12 travou nas garantias bancárias: o Vasco diz que entregou tudo e o Goiás pede garantias melhores (Venê Casagrande e ESPN), com propostas de Athletico-PR e Bragantino na mesa; ge (24/12): tudo acordado com o Vasco, mas o Goiás tenta mudar os termos; o jogador quer o Vasco", d: "2026-12-21"},
+    {c: "VAS", n: "Lucas Rodrigues", p: "V", de: "Goiás", st: "encaminhada", pid: 1257109, x: "€4mi", f: "Venê Casagrande: tudo fechado, clubes assinando (21/12); pagamento de R$ 5 mi até 28/02/2027, R$ 5 mi até 30/09/2027 e 24 parcelas de R$ 750 mil (2028-2029); contrato de 5 anos (ge); em 23/12 travou nas garantias bancárias: o Vasco diz que entregou tudo e o Goiás pede garantias melhores (Venê Casagrande e ESPN), com propostas de Athletico-PR e Bragantino na mesa; ge (24/12): tudo acordado com o Vasco, mas o Goiás tenta mudar os termos; o jogador quer o Vasco; Venê Casagrande (X, 25/12): segue sem desfecho, o Vasco tenta antecipar R$ 5 mi à vista, o Goiás dá preferência ao Vasco e tem o Bragantino como segunda opção", d: "2026-12-21"},
     {c: "VAS", n: "Henry Mosquera", p: "A", de: "Bragantino", st: "encaminhada", pid: 975191, x: "€4.5mi", f: "Venê Casagrande (X, 22/12): já assinou tudo com o Vasco, chega ao Rio no dia 27 e se apresenta no CT no dia 28; compra parcelada, contrato de 4 temporadas", d: "2026-12-22"},
     {c: "VAS", n: "Cuiabano", pos: "LE", nasc: "20030216", nac: "Brasil", p: "LE", de: "Nottingham Forest", st: "encaminhada", md: "definitivo", pid: 891353, x: "€7mi", f: "Lance (acordo com o Nottingham Forest, parcelado)", d: "2026-12-14"},
     {c: "VIL", n: "Lourenço", p: "V", de: "Goiás", st: "oficial", md: "definitivo", pid: 515068, f: "Vila Nova (X); rescindiu com o Goiás por salários atrasados", d: "2026-12-18"},
@@ -480,21 +480,21 @@ window.MERCADO = {
     {c: "REM", n: "Tito", p: "Z", de: "Atlético-GO", st: "encaminhada", pid: 867798, f: "ge e O Liberal (empréstimo até o fim da Série B de 2027, com opção de compra; falta o anúncio do Remo)", d: "2026-12-17"},
     {c: "REM", n: "Marcinho", p: "A", de: "Chapecoense", st: "oficial", pid: 514500, f: "Glauber Gonçalves, presidente do Remo, em evento do clube (vídeo de Magno Fernandes no X)", d: "2026-12-20"},
     {c: "REM", n: "Reynaldo", pos: "ZAG", nasc: "19970103", nac: "Brasil", p: "Z", pid: 514297, de: "Avaí", st: "encaminhada", f: "Magno Fernandes (X): retorno a pedido do técnico Eduardo Baptista", d: "2026-12-20"},
-    {c: "GOI", n: "Samuel Jesus", foto: "x-samuel-jesus", p: "V", de: "Vasco", st: "encaminhada", ct: "20271231", f: "ge e O Dia (empréstimo até o fim de 2027, na negociação de Lucas Rodrigues); Venê Casagrande: já voltou ao Rio para buscar as coisas e seguir para Goiânia", d: "2026-12-21"},
+    {c: "GOI", n: "Samuel Jesus", foto: "x-samuel-jesus", p: "V", de: "Vasco", st: "encaminhada", ct: "20271231", f: "ge e O Dia (empréstimo até o fim de 2027, na negociação de Lucas Rodrigues); Venê Casagrande: já voltou ao Rio para buscar as coisas e seguir para Goiânia; (X, 25/12): espera no Rio a liberação, que depende do acerto por Lucas Rodrigues", d: "2026-12-21"},
     {c: "CEA", n: "Kaique Rocha", pos: "ZAG", nasc: "20010228", nac: "Brasil", v: 800, p: "Z", pid: 633377, de: "Casa Pia", st: "oficial", ct: "20271231", f: "Ceará (site oficial): contrato até o fim de 2027", d: "2026-12-18"},
     {c: "CEA", n: "Marlon", p: "LE", de: "Remo", st: "oficial", pid: 443721, ct: "20271231", f: "Ceará (site oficial): contrato até o fim de 2027", d: "2026-12-18"},
     {c: "CEA", n: "Carlinhos", p: "A", de: "Flamengo", st: "oficial", pid: 363173, ct: "20271231", f: "Ceará (X) e O Povo: contrato até o fim de 2027; estava emprestado ao Athletic", d: "2026-12-16"},
     {c: "CEA", n: "Edson Lucas", pos: "LE", nasc: "20000730", nac: "Brasil", v: 200, p: "LE", de: "Ferroviária", st: "encaminhada", pid: 886688, f: "@arthursilvav", d: "2026-12-15"},
     {c: "CRB", n: "Abner", pid: 1086632, pos: "ZAG", nasc: "20040419", nac: "Brasil", v: 700, p: "Z", de: "Juventude", st: "encaminhada", f: "Venê Casagrande (assina com o CRB por 3 anos, na negociação de Thiaguinho)", d: "2026-12-17"},
     {c: "CRB", n: "Biel", pid: 867139, pos: "MEI", nasc: "20020319", nac: "Brasil", v: 500, p: "V", de: "Brusque", st: "oficial", md: "definitivo", f: "CRB (X): \"Negócio fechado\", assina em definitivo para 2027; em 2026 jogou por Brusque e Sport", d: "2026-12-22"},
-    {c: "CRB", n: "Robert", p: "M", de: "Atlético-MG", st: "encaminhada", pid: 1051322, f: "ge (estava emprestado à Chapecoense)", d: "2026-12-11"},
+    {c: "CRB", n: "Robert", p: "M", de: "Atlético-MG", st: "encaminhada", pid: 1051322, f: "ge (estava emprestado à Chapecoense); ge (25/12): Atlético negocia novo empréstimo do meia, sem citar o destino", d: "2026-12-11"},
     {c: "CRB", n: "Alejo Cruz", pos: "PON", nasc: "20000901", nac: "Uruguai", pid: 868491, p: "A", de: "Juventud", st: "encaminhada", f: "Esporte Goiano e @arthursilvav", d: "2026-12-15"},
     {c: "CRB", n: "Carlos Hernández", pid: 1225213, pos: "ATA", nasc: "20050507", nac: "Panamá", v: 500, p: "A", de: "Veraguas United", st: "oficial", f: "CRB (via ge)", d: "2026-12-17"},
     {c: "CRI", n: "Renato Marques", pos: "ATA", nasc: "20031209", nac: "Brasil", pid: 985351, p: "A", de: "Mirassol", st: "encaminhada", f: "ge e Lucas Rossafa (em definitivo; estava emprestado ao Coritiba)", d: "2026-12-17"},
     {c: "CRI", n: "Everton", p: "LD", de: "Chapecoense", st: "encaminhada", pid: 856990, f: "SCTodoDia e Venê Casagrande", d: "2026-12-12"},
     {c: "CRI", n: "Gabriel Vasconcelos", pid: 79242, p: "G", st: "encaminhada", f: "SCTodoDia", d: "2026-12-12"},
     {c: "CRI", n: "Douglas Teixeira", pid: 973499, pos: "LE", nasc: "20010329", nac: "Brasil", v: 300, p: "LE", de: "Avaí", st: "oficial", md: "emprestimo", f: "Criciúma (X): DG anunciado em 22/12, empréstimo do Barra até o fim da temporada de 2027; estava no Avaí", d: "2026-12-22"},
-    {c: "CRI", n: "Paulo Vitor", p: "V", de: "Atlético-MG", st: "encaminhada", pid: 1116366, f: "SCTodoDia (estava emprestado ao Avaí)", d: "2026-12-12"},
+    {c: "CRI", n: "Paulo Vitor", p: "V", de: "Atlético-MG", st: "encaminhada", pid: 1116366, f: "SCTodoDia (estava emprestado ao Avaí); ge (25/12): Atlético negocia o empréstimo e ele deve voltar ao Criciúma", d: "2026-12-12"},
     {c: "CUI", n: "Mancha", p: "LE", de: "Chapecoense", st: "encaminhada", pid: 871650, f: "Olhar Esportivo (contrato até o fim da Série B de 2027)", d: "2026-12-15"},
     {c: "CUI", n: "Luiz Felipe", p: "V", de: "Náutico", st: "encaminhada", pid: 877578, f: "Olhar Esportivo (contrato até o fim da Série B de 2027)", d: "2026-12-15"},
     {c: "CUI", n: "Claudinho", p: "LD", de: "Vitória", st: "encaminhada", pid: 697845, f: "Lucas Rossafa e Esportes & Notícias (contrato até o fim da Série B de 2027; estava emprestado ao Sport)", d: "2026-12-16"},
