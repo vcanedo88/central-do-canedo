@@ -18,13 +18,14 @@
 //    Indicados pelo Victor em 23/12/2026: @PedroMaranhao13 · @diogodantas · @itatiaiaesporte (Atlético-MG, Cruzeiro e futebol mineiro) · @latiflavio (Palmeiras) · @FabioLazaro_ (Corinthians) · @OGabrielSa (São Paulo)
 //    Achados nas rondas de 23/12/2026: @miilasousa_ (Camila Sousa, repórter do ge Pernambuco: Sport e Santa Cruz) · @alaurini (Axel Laurini, jornalista de La Plata: Estudiantes e Gimnasia)
 //    Achados na ronda de 24/12/2026: @EderTraskini (ge, São Paulo) · @fernandovm5 (Fernando Vasconcelos) e @nathfreitasjor (Nathália Freitas), do ge Goiás: Vila Nova, Goiás e Atlético-GO · @brennoreboucas (Brenno Rebouças, TV Verdes Mares e Diário do Nordeste): Ceará e Fortaleza · @mateusmastella (Mateus Mastella, repórter do Engeplus e da 92FM) e, fora do X, o blog do Enio Biz no 4oito: Criciúma
+//    Achados na ronda de 25/12/2026: @felipee_sil (Felipe Silva, ESPN) e @victorpadilhas (Victor Padilha, jornalista, com a ESPN): Grêmio
 //    CRB (23/12/2026): Emerson Júnior, diretor de esportes da CBN Maceió e apresentador na TVPV/SBT, no Instagram @emersonjuniorf5 (o @PortalRegatiano, no X, reproduz com crédito)
 //    Perfis que compilam notícias (servem de pista, a fonte é o veículo ou jornalista que eles citam): @futebol_info (dá o crédito com o @ do autor) · @onossopalestra (Palmeiras) · @diariodopeixe (Santos) · @AVascainos (Vasco)
 // 4) Clube sem setorista na lista: ache no X o repórter do ge, da rádio ou do jornal local que deu a notícia, confira a bio (jornalista/repórter) e anote o @ no resumo para entrar aqui.
 // 5) Conta de torcedor, página de "setorista" sem nome ou perfil de fofoca não vale como fonte sozinha: precisa de veículo ou jornalista identificado.
 window.MERCADO = {
   atualizado: "25/12/2026",
-  hora: "2026-12-25T08:21",   // data e hora da última ronda (AAAA-MM-DDTHH:MM, horário de Brasília): aparece no topo do site
+  hora: "2026-12-25T12:33",   // data e hora da última ronda (AAAA-MM-DDTHH:MM, horário de Brasília): aparece no topo do site
   video: null,   // vídeo do canal para a chamada do topo: {t: "título", u: "https://youtu.be/..."}; null = link do canal
   creditos: [],   // quem ajudou pela aba Sugestões: {n: "@fulano", o: "avisou da renovação do Fulano"}
   fonte: "Clubes, técnicos e tabela de Arthur Silva (@arthursilvav) de 15/12/2026, conferida com o Transfermarkt e a imprensa",
@@ -185,6 +186,16 @@ window.MERCADO = {
   ],
   // vendas: jogador de um dos 40 clubes negociado com clube de FORA dos 40 (exterior, Série C ou D), inclusive quem sai no fim do contrato para clube já definido. c: clube que vende, pid, n, para: destino, st: "encaminhada" (sai da troca, segue no elenco com aviso) ou "oficial" (sai do elenco), md, x: valor em € ("10.0m"), f, d. Aparece no dia a dia como "Saída"
   vendas: [
+    {c: "NAU", pid: 203323, n: "Victor Andrade", para: "Avaí", st: "oficial", md: "definitivo", f: "Avaí (X oficial, 20/12): anunciado para 2027; Lucas Rossafa (X, 20/12): acordo até o fim da Série C; chega após deixar o Náutico", d: "2026-12-20"},
+    {c: "NAU", pid: 53019, n: "Paulo Sérgio", para: "Juventus-SP", st: "oficial", md: "definitivo", f: "Diario de Pernambuco (20/12) e Itatiaia (21/12): anunciado pelo Juventus-SP para o Paulistão de 2027; chega após deixar o Náutico", d: "2026-12-20"},
+    {c: "CRI", pid: 1083250, n: "Matheus Streit", para: "Anapolina", st: "oficial", md: "definitivo", f: "Criciúma (comunicado oficial, 18/12, via Engeplus e TN Sul): rescisão em comum acordo, o clube mantém percentual dos direitos; Enio Biz (4oito): segue para a Anapolina", d: "2026-12-18"},
+    {c: "CRI", pid: 1222016, n: "Kaik Viçoza", para: "Santa Catarina", st: "oficial", md: "emprestimo", f: "Criciúma (comunicado oficial, 18/12, via Engeplus e Enio Biz, do 4oito): emprestado até a metade de 2027", d: "2026-12-18"},
+    {c: "NAU", pid: 266070, n: "Gastón Guruceaga", para: "Deportivo Pasto", st: "oficial", md: "definitivo", f: "Deportivo Pasto (X oficial, 17/12) e Win Sports: anunciado para 2027; chega após deixar o Náutico", d: "2026-12-17"},
+    {c: "OPE", pid: 544469, n: "Charles Raphael", para: "Brasil Pelotas", st: "oficial", md: "definitivo", f: "Brasil de Pelotas (X oficial, 17/12): anunciado para 2027; Lucas Rossafa: em definitivo; chega após deixar o Operário", d: "2026-12-17"},
+    {c: "OPE", pid: 594650, n: "Neto Paraíba", para: "Avaí", st: "oficial", md: "definitivo", f: "Avaí (X oficial, 15/12): anunciado para 2027; Lucas Rossafa: em definitivo até o fim da Série C; chega após deixar o Operário", d: "2026-12-15"},
+    {c: "VIT", pid: 323850, n: "Zé Marcos", para: "Juventus-SP", st: "oficial", md: "emprestimo", f: "BNews (11/12): Juventus-SP anunciou o zagueiro, emprestado pelo Vitória, para o Paulistão de 2027", d: "2026-12-11"},
+    {c: "NAU", pid: 550891, n: "Wanderson", para: "Juventus-SP", st: "oficial", md: "definitivo", f: "BNews (11/12): anunciado pelo Juventus-SP; Diario de Pernambuco (23/12) lista a ida do ex-zagueiro do Náutico", d: "2026-12-11"},
+    {c: "NAU", pid: 883285, n: "Patricio Núñez", para: "Volta Redonda", st: "oficial", md: "definitivo", f: "Diário do Vale e Agência Razão (09/12): Volta Redonda anunciou o meia, em definitivo até o fim da Série C de 2027; chega após deixar o Náutico", d: "2026-12-09"},
     {c: "COR", pid: 708723, n: "Matheus Donelli", para: "Shabab Al-Ahli", st: "oficial", md: "definitivo", f: "Nota oficial do Corinthians (07/12, via NC News) e Lance (07/12): o clube de Dubai acionou a cláusula e fica com o goleiro em definitivo; o Corinthians mantém 50% dos direitos; estava emprestado", d: "2026-12-07"},
     {c: "MIR", pid: 258369, n: "Georgemy", para: "Uberlândia", st: "oficial", md: "definitivo", f: "Uberlândia (X oficial, 16/12): anunciado para 2027; chega após o fim do contrato com o Mirassol", d: "2026-12-16"},
     {c: "SAN", pid: 816149, n: "Andrey Quintino", para: "Botafogo-PB", st: "encaminhada", md: "emprestimo", f: "ge PB (24/12): Botafogo-PB acertou o empréstimo até o fim da Série C de 2027; já treina no clube e o Santos renova o contrato antes de oficializar", d: "2026-12-24"},
@@ -203,7 +214,7 @@ window.MERCADO = {
     {c: "ACG", pid: 742120, n: "Thayllon", para: "América-MG", st: "encaminhada", md: "definitivo", f: "Itatiaia (Filipe Sodré e Lucas Sanches, 23/12): América já tem acertada a contratação; o contrato com o Atlético-GO termina em 31/12/2026 (estava emprestado ao Paysandu)", d: "2026-12-23"},
     {c: "CEA", pid: 248030, n: "Renzo López", para: "Albion", st: "oficial", md: "definitivo", f: "Albion (X oficial, 22/12): anunciado para 2027, chega livre após rescindir com o Ceará; contrato de um ano (En el VAR)", d: "2026-12-22"},
     {c: "VIL", pid: 868885, n: "Emerson Urso", para: "Noroeste", st: "oficial", f: "ge (22/12): Noroeste anunciou o atacante para o Paulistão de 2027", d: "2026-12-22"},
-    {c: "SBE", pid: 787269, n: "Fabrício Daniel", para: "Noroeste", st: "encaminhada", md: "definitivo", f: "Lucas Rossafa (X, 22/12): Noroeste fecha acordo em definitivo por duas temporadas, até o fim de 2028; em 23/12 o atacante já estava em Bauru", d: "2026-12-22"},
+    {c: "SBE", pid: 787269, n: "Fabrício Daniel", para: "Noroeste", st: "encaminhada", md: "definitivo", f: "Lucas Rossafa (X, 22/12): Noroeste fecha acordo em definitivo por duas temporadas, até o fim de 2028; em 23/12 o atacante já estava em Bauru; ge (25/12) confirma o acerto; o contrato com o São Bernardo termina no fim do ano", d: "2026-12-22"},
     {c: "COR", pid: 1221818, n: "André", para: "Napoli", st: "encaminhada", md: "definitivo", x: "10.0m", f: "ESPN: venda acertada em 17/12 por € 10 mi; em 22/12 o agente confirmou os detalhes finais, com contrato de cinco anos e exames depois do Natal", d: "2026-12-22"},
     {c: "OPE", pid: 288496, n: "Gabriel Boschilia", para: "Nantong Zhiyun", st: "encaminhada", md: "definitivo", f: "ge: aceitou a proposta do clube chinês; o Operário fica com 40% dos direitos", d: "2026-12-22"},
     {c: "GRE", pid: 373170, n: "Cristian Pavón", para: "Talleres", st: "oficial", md: "definitivo", f: "Talleres anunciou a contratação em 20/12 (contrato com o Grêmio termina em dez/26), via Revista Oeste e 442/Perfil", d: "2026-12-20"},
