@@ -21,6 +21,7 @@ window.ESCUDOS = {
  "operario-ms": "operario-ms.png",
  "pacos de ferreira": "pacos-de-ferreira.png",
  "racing": "racing.png",
+ "santos laguna": "santos-laguna.png",
  "serra branca": "serra-branca.png",
  "shanghai port": "shanghai-port.png",
  "talleres": "talleres.png",
