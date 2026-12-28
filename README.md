@@ -7,6 +7,8 @@ Por [@vcanedo](https://youtube.com/@vcanedo). No ar em https://vcanedo88.github.
 ## Links fixos
 - Página inicial: https://vcanedo88.github.io/central-do-canedo/#mercado (Mercado › Por data)
 - Mercado por clube: `#mercado/por-clube` · Só saídas: `#mercado/saidas` · Só chegadas: `#mercado/chegadas` · Livres: `#livres` · Ranking da janela: `#mercado/ranking` · Vende ou não?: `#vende` · Como funciona: `#como-funciona` · Sugestões: `#sugestoes`
+- Um clube: `time/<nome-sem-acento>/`, ex.: `time/flamengo/`, com escudo e nome na prévia do link; o elenco dele: `time/flamengo/#elenco/flamengo`. As páginas são geradas por `python3 ferramentas/paginas.py` (só rodar de novo se um clube entrar, sair ou mudar de nome ou escudo)
+- Renovações: `#mercado/renovacoes`
 - Elenco de um clube: `#elenco/<nome-sem-acento>`, ex.: `#elenco/flamengo`, `#elenco/atletico-mg`, `#elenco/inter-de-limeira`
 - Série inteira: `#elencos/serie-a` e `#elencos/serie-b` · Troca montada: `#t=...` (gerado pela mesa)
 
@@ -25,3 +27,5 @@ Se faltam dados, é só uma opinião.
 ## Votos do público (Vende ou não? e trocas mais feitas)
 - Servidor: `ferramentas/votos.gs`, no Apps Script de dentro de uma planilha do @vcanedo (só enxerga essa planilha). As instruções para ligar estão no topo do arquivo; a URL vai em `PUB_URL`, no `index.html`. Sem URL, a aba fica escondida (dá para testar em `#vende`).
 - Guarda só o voto e um número aleatório do navegador. Porcentagens só aparecem com 20 votos ou mais no jogador; os totais se refazem a cada 10 minutos.
+
+- Sugestões dos visitantes: mesmo servidor (`doPost` do `votos.gs`), na aba `sugestoes` da planilha; só o @vcanedo lê. A aba do site aparece com `SUG = true` no `index.html`, depois de publicar a versão nova do script.

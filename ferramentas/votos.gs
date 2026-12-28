@@ -1,7 +1,7 @@
 /**
  * @OnlyCurrentDoc
  *
- * Central do Canedo: guarda os votos do "Vende ou não?" e conta as trocas mais feitas.
+ * Central do Canedo: guarda os votos do "Vende ou não?", conta as trocas mais feitas e recebe as sugestões dos visitantes.
  * Fica dentro de uma planilha do Victor e só enxerga essa planilha (linha acima: não apague, é ela que limita a permissão).
  * Como ligar: 1) crie uma planilha nova (sheets.new) e abra Extensões > Apps Script; 2) apague o que estiver lá, cole este arquivo e salve;
  * 3) rode a função "configurar" e autorize; 4) Implantar > Nova implantação > App da Web, executar como "Eu", acesso "Qualquer pessoa";
@@ -14,7 +14,7 @@ var RE_UID = /^[a-z0-9]{12,32}$/, RE_VOTOS = /^\d{1,9}:[012](,\d{1,9}:[012]){0,6
 var RE_LADO = '[A-Z]{3}-\\d{1,9}e?(\\.\\d{1,9}e?){0,9}(_\\d{1,2}(\\.5)?)?', RE_TROCA = new RegExp('^' + RE_LADO + '~' + RE_LADO + '$');
 
 function configurar() {
-  var ss = SpreadsheetApp.getActiveSpreadsheet(), cab = {votos: ['quando', 'pessoa', 'clube', 'votos', 'rivais'], trocas: ['quando', 'pessoa', 'troca'], totais: ['chave', 'dados']};
+  var ss = SpreadsheetApp.getActiveSpreadsheet(), cab = {votos: ['quando', 'pessoa', 'clube', 'votos', 'rivais'], trocas: ['quando', 'pessoa', 'troca'], totais: ['chave', 'dados'], sugestoes: ['quando', 'pessoa', 'tipo', 'clube', 'mensagem', 'nome']};
   Object.keys(cab).forEach(function (n) { if (!ss.getSheetByName(n)) ss.insertSheet(n).appendRow(cab[n]); });
   recalcular();
 }
@@ -39,6 +39,21 @@ function doGet(e) {
   } catch (err) { return json_({ok: false}); }
   return json_({ok: false});
 }
+// caixa de sugestões (POST): só o Victor lê, na aba "sugestoes" da planilha; nada volta para o site. Até 5 por pessoa e 300 no total por dia
+function doPost(e) {
+  try {
+    var p = JSON.parse((e && e.postData && e.postData.contents) || '{}'), T = {erro: 'Dado errado', falta: 'Faltou alguém', ideia: 'Ideia', critica: 'Crítica'};
+    var msg = String(p.msg || '').trim(), nome = String(p.nome || '').trim().slice(0, 60);
+    if (p.a !== 'sug' || !RE_UID.test(p.u || '') || !T[p.tipo] || (p.clube && CLUBES.indexOf(p.clube) < 0) || msg.length < 10 || msg.length > 800) return json_({ok: false});
+    if (!aba_('sugestoes')) SpreadsheetApp.getActiveSpreadsheet().insertSheet('sugestoes').appendRow(['quando', 'pessoa', 'tipo', 'clube', 'mensagem', 'nome']);
+    var C = CacheService.getScriptCache(), dia = new Date().toISOString().slice(0, 10), kp = 's_' + dia + p.u, kt = 's_' + dia, n = +C.get(kp) || 0, tot = +C.get(kt) || 0;
+    if (n >= 5 || tot >= 300) return json_({ok: false, erro: 'limite'});
+    var ok = grava_('sugestoes', [new Date(), p.u, T[p.tipo], p.clube || '', texto_(msg), texto_(nome)]);
+    if (ok) { C.put(kp, String(n + 1), 21600); C.put(kt, String(tot + 1), 21600); }
+    return json_({ok: ok});
+  } catch (err) { return json_({ok: false}); }
+}
+function texto_(x) { return /^[=+\-]/.test(x) ? "'" + x : x; }   // texto do público nunca vira fórmula na planilha
 function grava_(aba, linha) {
   var L = LockService.getScriptLock();
   if (!L.tryLock(10000)) return false;   // fila cheia: o site guarda e manda de novo depois

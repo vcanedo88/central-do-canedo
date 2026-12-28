@@ -15,6 +15,7 @@
 <link rel="icon" href="marca-c.png">
 <meta name="theme-color" content="#ffffff">
 <script>try{if(localStorage.getItem("cc_tema")==="escuro")document.documentElement.dataset.tema="escuro"}catch(e){}</script>
+<script>/* o endereço muda para time/<clube>/ sem recarregar: as imagens continuam saindo da raiz do site */if(/(^|\.)(github\.io|canedo\.io)$|^(localhost|127\.0\.0\.1)$/.test(location.hostname)&&!document.querySelector("base")){const b=document.createElement("base");b.href=location.pathname.replace(/[^/]*$/,"");document.head.prepend(b)}</script>
 <link rel="stylesheet" href="fonte.css">
 <style>
 :root{--roxo:#400078;--roxo2:#6b2fa3;--roxoClaro:#f1eaf8;--verde:#16DE37;--verdeE:#00AB48;--verdeClaro:#e3f8e9;--txt:#1d1b22;--txt2:#5b5765;--cinza:#a9a5b0;--linha:#e6e3ea;--fundo:#f7f6f9;--verm:#c2281e;--vermClaro:#fbe4e2;--amarelo:#a66b00;--amareloClaro:#fff4dc;--roxoS:#400078;--sup:#fff;--pag:#fff;--verdeT:#007a33;--cinzaT:#5d5866;--cinza2:#8b8595;--azul:#1a5fb4;--azulClaro:#e8f1fd;--chip:#ecebef;--chip2:#e1dfe6;--chip3:#f3f1f6;--linha2:#f3f1f6;--linha3:#d5d2db;--ofi:#f2fbf4;--ofi2:#e6f6ea;--amareloT:#6b4500;--balB:#d9d3e2;--mag:#9a1a6c;--magClaro:#fbe5f2}
@@ -209,6 +210,29 @@ h2{font-size:17px;margin:4px 0 10px;color:var(--roxo);font-weight:700}
  #mBarra.fechada{display:none}
  .meu .grade{min-width:0;width:calc(100vw - 32px)}
 }
+.mb{display:none}
+.plTopo #plCard{margin-left:0}
+@media (max-width:620px){
+ .dk{display:none} .mb{display:inline}
+ .statusBar{gap:7px 8px;margin-top:6px} .statusBar .janela{margin-left:auto;text-decoration:underline dotted;text-underline-offset:3px;cursor:pointer}
+ .statusBar .canal{order:3;border:1px solid var(--linha);border-radius:999px;padding:4px 10px;font-size:12.5px} .statusBar .meu{order:2} .statusBar .temaBt{order:4;margin-left:auto;font-size:15px;line-height:1.2;padding:3px 11px}
+ .janDatas{display:none;margin:6px 0 0} .janDatas.ab{display:block}
+ .tabs{margin-top:10px;margin-bottom:8px} .vistas{margin-bottom:10px}
+ .vdia .filtBtn[aria-expanded=false]{display:flex;width:max-content;margin:0 0 -30px auto;position:relative;z-index:2;padding:5px 11px;font-size:12.5px;border-radius:999px}
+ .diaTopo{gap:3px 10px;margin-bottom:8px} .diaTopo>b{flex:1 0 100%;padding-right:134px;min-height:30px;display:flex;align-items:center;line-height:1.2} .diaTopo .tiposN,.diaTopo .foraC{display:none}
+ .diaBloco{padding:10px 12px;margin-bottom:10px} .diaH{flex-wrap:nowrap!important;gap:8px!important;padding-bottom:8px} .diaH .btnCard{padding:6px 9px;font-size:12px}
+ .avCk{padding:8px 10px;gap:8px;flex-wrap:nowrap;font-size:12px;line-height:1.35} .avCk>span:first-child{flex:1 1 0} .avBt{gap:6px} .avCk button{padding:6px 10px;font-size:12px;white-space:nowrap}
+ .placar{padding:10px 12px} .placar .plTopo{gap:8px} .placar .plTopo img,.placar .plTopo h3{display:none} .placar .plTopo .btnCard{margin-left:0}
+ #mStatus{flex-wrap:wrap} .placar .plGrid{grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-top:6px} .placar .plN{font-size:20px} .placar .plN small{font-size:11px;white-space:nowrap} .placar .plR{font-size:11px;line-height:1.2} .placar .miud{display:none} .placar .btnCard{font-size:12px;padding:5px 9px}
+}
+/* dias recolhidos e novidades desde a última visita */
+.diaF{display:flex;align-items:center;gap:10px;width:100%;border:0;background:none;padding:0;font:inherit;color:inherit;text-align:left;cursor:pointer}
+.diaF b{font-size:15px;font-weight:700} .diaF span{font-size:12.5px;color:var(--txt2)} .diaF i{margin-left:auto;font-style:normal;font-weight:700;font-size:12.5px;color:var(--roxo);white-space:nowrap}
+.diaBloco.fec{padding:11px 16px;margin-bottom:8px}
+.novB{display:flex;flex-wrap:wrap;align-items:center;gap:4px 10px;width:100%;margin:0 0 12px;padding:9px 14px;border:1px solid var(--roxo);border-radius:12px;background:var(--roxoClaro);color:var(--txt);font:500 13.5px Poppins;text-align:left;cursor:pointer}
+.novB{flex-wrap:nowrap}.novB u{white-space:nowrap}@media (max-width:620px){.novB{font-size:12.5px;padding:8px 11px;margin-bottom:8px}}.novB b{font-weight:700} .novB u{margin-left:auto;color:var(--roxo);font-weight:700;text-underline-offset:3px}
+.novT{font-size:10.5px;font-weight:700;color:#fff;background:var(--roxoS);border-radius:4px;padding:1px 6px}
+.tp.renovou{background:var(--verdeE);color:#fff}.secH.ren span{background:var(--roxoClaro);color:var(--roxo)}
 .rodRedes{display:none}
 @media (max-width:620px){ .rodRedes{display:flex} }
 
@@ -506,11 +530,11 @@ th.srt i{font-style:normal;font-size:10px;margin-left:4px;color:var(--roxo)}
 <header class="topo">
   
   <div class="titulos"><h1><em>Central</em> do Canedo</h1>
-  <p class="sub">O mercado de 2027 dos 40 clubes das Séries A e B do Brasileirão</p></div>
+  <p class="sub">O mercado de 2027 <span class="dk">dos 40 clubes </span>das Séries A e B<span class="dk"> do Brasileirão</span></p></div>
   <div class="credito"><div class="cred-txt"><span>@vcanedo</span><nav class="redes" aria-label="Redes sociais"><a href="https://youtube.com/@vcanedo" target="_blank" rel="noopener" aria-label="YouTube" title="YouTube"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg></a><a href="https://www.instagram.com/vcanedo/" target="_blank" rel="noopener" aria-label="Instagram" title="Instagram"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7.0301.084c-1.2768.0602-2.1487.264-2.911.5634-.7888.3075-1.4575.72-2.1228 1.3877-.6652.6677-1.075 1.3368-1.3802 2.127-.2954.7638-.4956 1.6365-.552 2.914-.0564 1.2775-.0689 1.6882-.0626 4.947.0062 3.2586.0206 3.6671.0825 4.9473.061 1.2765.264 2.1482.5635 2.9107.308.7889.72 1.4573 1.388 2.1228.6679.6655 1.3365 1.0743 2.1285 1.38.7632.295 1.6361.4961 2.9134.552 1.2773.056 1.6884.069 4.9462.0627 3.2578-.0062 3.668-.0207 4.9478-.0814 1.28-.0607 2.147-.2652 2.9098-.5633.7889-.3086 1.4578-.72 2.1228-1.3881.665-.6682 1.0745-1.3378 1.3795-2.1284.2957-.7632.4966-1.636.552-2.9124.056-1.2809.0692-1.6898.063-4.948-.0063-3.2583-.021-3.6668-.0817-4.9465-.0607-1.2797-.264-2.1487-.5633-2.9117-.3084-.7889-.72-1.4568-1.3876-2.1228C21.2982 1.33 20.628.9208 19.8378.6165 19.074.321 18.2017.1197 16.9244.0645 15.6471.0093 15.236-.005 11.977.0014 8.718.0076 8.31.0215 7.0301.0839m.1402 21.6932c-1.17-.0509-1.8053-.2453-2.2287-.408-.5606-.216-.96-.4771-1.3819-.895-.422-.4178-.6811-.8186-.9-1.378-.1644-.4234-.3624-1.058-.4171-2.228-.0595-1.2645-.072-1.6442-.079-4.848-.007-3.2037.0053-3.583.0607-4.848.05-1.169.2456-1.805.408-2.2282.216-.5613.4762-.96.895-1.3816.4188-.4217.8184-.6814 1.3783-.9003.423-.1651 1.0575-.3614 2.227-.4171 1.2655-.06 1.6447-.072 4.848-.079 3.2033-.007 3.5835.005 4.8495.0608 1.169.0508 1.8053.2445 2.228.408.5608.216.96.4754 1.3816.895.4217.4194.6816.8176.9005 1.3787.1653.4217.3617 1.056.4169 2.2263.0602 1.2655.0739 1.645.0796 4.848.0058 3.203-.0055 3.5834-.061 4.848-.051 1.17-.245 1.8055-.408 2.2294-.216.5604-.4763.96-.8954 1.3814-.419.4215-.8181.6811-1.3783.9-.4224.1649-1.0577.3617-2.2262.4174-1.2656.0595-1.6448.072-4.8493.079-3.2045.007-3.5825-.006-4.848-.0608M16.953 5.5864A1.44 1.44 0 1 0 18.39 4.144a1.44 1.44 0 0 0-1.437 1.4424M5.8385 12.012c.0067 3.4032 2.7706 6.1557 6.173 6.1493 3.4026-.0065 6.157-2.7701 6.1506-6.1733-.0065-3.4032-2.771-6.1565-6.174-6.1498-3.403.0067-6.156 2.771-6.1496 6.1738M8 12.0077a4 4 0 1 1 4.008 3.9921A3.9996 3.9996 0 0 1 8 12.0077"/></svg></a><a href="https://www.tiktok.com/@vcanedo88" target="_blank" rel="noopener" aria-label="TikTok" title="TikTok"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12.525.02c1.31-.02 2.61-.01 3.91-.02.08 1.53.63 3.09 1.75 4.17 1.12 1.11 2.7 1.62 4.24 1.79v4.03c-1.44-.05-2.89-.35-4.2-.97-.57-.26-1.1-.59-1.62-.93-.01 2.92.01 5.84-.02 8.75-.08 1.4-.54 2.79-1.35 3.94-1.31 1.92-3.58 3.17-5.91 3.21-1.43.08-2.86-.31-4.08-1.03-2.02-1.19-3.44-3.37-3.65-5.71-.02-.5-.03-1-.01-1.49.18-1.9 1.12-3.72 2.58-4.96 1.66-1.44 3.98-2.13 6.15-1.72.02 1.48-.04 2.96-.04 4.44-.99-.32-2.15-.23-3.02.37-.63.41-1.11 1.04-1.36 1.75-.21.51-.15 1.07-.14 1.61.24 1.64 1.82 3.02 3.5 2.87 1.12-.01 2.19-.66 2.77-1.61.19-.33.4-.67.41-1.06.1-1.79.06-3.57.07-5.36.01-4.03-.01-8.05.02-12.07z"/></svg></a><a href="https://x.com/vcanedo" target="_blank" rel="noopener" aria-label="X" title="X"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18.901 1.153h3.68l-8.04 9.19L24 22.846h-7.406l-5.8-7.584-6.638 7.584H.474l8.6-9.83L0 1.154h7.594l5.243 6.932ZM17.61 20.644h2.039L6.486 3.24H4.298Z"/></svg></a></nav></div><img src="marca-c.png" alt="Canedo"></div>
 </header>
 <main>
- <div class="statusBar"><span class="atu" id="atuHora"></span><span class="janela" id="janela"></span><a class="canal" id="canal" href="https://youtube.com/@vcanedo" target="_blank" rel="noopener">▶ Mercado comentado no YouTube</a><span class="meu" id="meuClube"></span><button class="temaBt" id="temaBt" type="button"></button></div>
+ <div class="statusBar"><span class="atu" id="atuHora"></span><span class="janela" id="janela"></span><a class="canal" id="canal" href="https://youtube.com/@vcanedo" target="_blank" rel="noopener">▶ <span class="dk">Mercado comentado no YouTube</span><span class="mb">YouTube</span></a><span class="meu" id="meuClube"></span><button class="temaBt" id="temaBt" type="button"></button></div>
  <p class="janDatas" id="janDatas"><b>Janela oficial:</b> 4/1 a 2/3 <span>·</span> <b>Janela extra:</b> 3/3 a 2/4, só para transferências dentro do Brasil de quem disputou os Estaduais</p>
  <nav class="tabs" role="tablist">
   <button class="tab on" data-p="mercado">Mercado</button>
@@ -519,7 +543,7 @@ th.srt i{font-style:normal;font-size:10px;margin-left:4px;color:var(--roxo)}
   <button class="tab" data-p="livres">Livres</button>
   <button class="tab" data-p="elencos">Elencos</button>
   <button class="tab" data-p="como">Como funciona</button>
-  <button class="tab" data-p="sugestoes">Sugestões</button>
+  <button class="tab" data-p="sugestoes" id="tabSug" hidden>Sugestões</button>
  </nav>
 
  <section class="painel" id="p-troca">
@@ -548,7 +572,7 @@ th.srt i{font-style:normal;font-size:10px;margin-left:4px;color:var(--roxo)}
    </div>
    <div class="seg uma" id="mSerieF" aria-label="Série"><button data-s="">Todas</button><button data-s="A">Série A</button><button data-s="B">Série B</button></div>
    <div class="seg uma" id="mSentido" aria-label="Chegadas ou saídas"><button data-d="">Chegadas e saídas</button><button data-d="in">Só chegadas</button><button data-d="out">Só saídas</button></div>
-   <div class="seg uma" id="mStatus" aria-label="Situação"><button data-s="">Todas</button><button data-s="oficial">Só oficiais</button><button data-s="encaminhada">Só encaminhadas</button><button data-s="negociando">Só negociando</button><button data-s="melou" class="soMelou" hidden>Só que melaram</button></div>
+   <div class="seg uma" id="mStatus" aria-label="Situação"><button data-s="">Todas</button><button data-s="oficial">Só oficiais</button><button data-s="encaminhada">Só encaminhadas</button><button data-s="negociando">Só negociando</button><button data-s="renovou">Renovações</button><button data-s="melou" class="soMelou" hidden>Só que melaram</button></div>
    <div class="seg uma" id="mModo" aria-label="Tipo de contratação"><button data-m="">Todos os tipos</button><button data-m="definitivo">Definitivo</button><button data-m="emprestimo">Empréstimo</button></div>
    <div class="ferr" id="mFerr"></div>
    <div class="escs" id="mClubes"></div>
@@ -672,8 +696,9 @@ th.srt i{font-style:normal;font-size:10px;margin-left:4px;color:var(--roxo)}
 // ---------- configuração ----------
 const PUB_URL = 'https://script.google.com/macros/s/AKfycbzZbUiFwwrD7MYQpBfusFZd9WvdcgDIr351eOIT2FdooQbzNudgQtc2RRabJL6yqTXj/exec';        // URL (…/exec) do Apps Script ferramentas/votos.gs: votos do Vende ou não? e trocas mais feitas. Vazio = aba escondida (dá para testar em #vende) e nada é enviado
 const PUB = /(^|\.)(github\.io|canedo\.io)$|^(localhost|127\.0\.0\.1)$/.test(location.hostname) ? PUB_URL : '';   // só no endereço público: a cópia no Claude não consegue falar com o servidor de votos
+const SUG = false;         // caixa de sugestões: ligue só depois de publicar a versão nova do ferramentas/votos.gs. false = a aba some do menu
 const API = '';            // URL do app da web do Apps Script (vazio = votos e ranking desligados)
-const SITE = /github\.io$/.test(location.hostname) ? location.origin + location.pathname.replace(/index\.html$/, '') : 'https://vcanedo88.github.io/central-do-canedo/';   // endereço público, usado no card e nos links (no GitHub, o próprio endereço da página)
+const SITE = /github\.io$/.test(location.hostname) ? location.origin + location.pathname.replace(/index\.html$/, '').replace(/time\/[^/]+\/$/, '') : 'https://vcanedo88.github.io/central-do-canedo/';   // endereço público, usado no card e nos links (no GitHub, o próprio endereço da página)
 const GA_ID = 'G-QN3B0396LJ';           // ID da métrica do Google Analytics (G-...); vazio = contagem desligada
 const FOTO = TT.fotos || {};           // id -> [folha, posição] nas folhas de 8x8 fotos
 const FOTOS = {has: id => !!FOTO[id]};
@@ -1060,7 +1085,7 @@ function hashDe(t){ return 't=' + ladoStr(t.a, t.selA, t.cashA, false, t.lo) + '
 function linkTroca(){ return (SITE || location.href.split('#')[0]) + '#' + hashDe(S); }
 function atualizaHash(){
   const h = (S.selA.length || S.selB.length || S.cashA || S.cashB) ? '#' + hashDe(S) : '#t=' + S.a + '~' + S.b;
-  history.replaceState(null, '', h);
+  history.replaceState(null, '', RAIZ + h);
 }
 // lê "COD-ids_dinheiro"; null se o clube não existe. ok=false se algum jogador não está mais disponível
 function leLado(p){
@@ -1111,7 +1136,7 @@ function renderSugestoes(){
   $('#sugTipo').querySelectorAll('button').forEach(b => { b.classList.toggle('on', b.dataset.t === SG.tipo); b.onclick = () => { SG.tipo = b.dataset.t; renderSugestoes(); }; });
   const msg = $('#sugMsg'); msg.oninput = () => { $('#sugCont').textContent = msg.value.length + '/800'; };
   const st = $('#sugStatus'), bt = $('#sugEnviar');
-  if (!API) { bt.disabled = true; st.textContent = 'A caixa de sugestões abre em breve.'; }
+  if (!SUG && !window.PREVIA_VISITA) { bt.disabled = true; st.textContent = 'A caixa de sugestões abre em breve.'; }
   $('#sugForm').onsubmit = e => {
     e.preventDefault();
     const m = msg.value.trim();
@@ -1119,9 +1144,10 @@ function renderSugestoes(){
     if (m.length < 10) { st.textContent = 'Escreva um pouco mais (mínimo de 10 letras).'; return; }
     if (Date.now() - SG.enviado < 30000) { st.textContent = 'Aguarde alguns segundos para mandar outra.'; return; }
     bt.disabled = true; st.textContent = 'Enviando…';
-    api({a: 'sug', t: SG.tipo, c: SG.clube, m, n: $('#sugNome').value.trim()})
-      .then(d => { if (!d.ok) throw 0; SG.enviado = Date.now(); msg.value = ''; $('#sugCont').textContent = '0/800'; st.textContent = 'Recebido, obrigado! Vou ler e corrigir o que for preciso.'; })
-      .catch(() => { st.textContent = 'Não deu para enviar agora. Tente de novo em instantes.'; })
+    if (window.PREVIA_VISITA) { bt.disabled = false; st.textContent = 'Prévia: no site, a mensagem iria para a sua planilha.'; return; }
+    fetch(PUB_URL, {method: 'POST', headers: {'Content-Type': 'text/plain;charset=utf-8'}, body: JSON.stringify({a: 'sug', u: uidPub(), tipo: SG.tipo, clube: SG.clube, msg: m, nome: $('#sugNome').value.trim()})}).then(r => r.json())
+      .then(d => { if (!d.ok) throw d.erro || 0; SG.enviado = Date.now(); msg.value = ''; $('#sugCont').textContent = '0/800'; st.textContent = 'Recebido, obrigado! Vou ler e corrigir o que for preciso.'; })
+      .catch(e => { st.textContent = e === 'limite' ? 'Você já mandou várias hoje. Amanhã tem mais.' : 'Não deu para enviar agora. Tente de novo em instantes.'; })
       .finally(() => { bt.disabled = false; });
   };
 }
@@ -1534,7 +1560,7 @@ function ligaFichas(raiz){
 }
 
 // ---------- mercado ----------
-const M = {vista: 'dia', sentido: '', stat: '', modo: '', tipo: 'tudo', clube: null, serie: null, q: '', ord: 'recentes', mais: new Set()};
+const M = {vista: 'dia', sentido: '', stat: '', modo: '', tipo: 'tudo', clube: null, serie: null, q: '', ord: 'recentes', mais: new Set(), dias: new Set()};
 let ENT_M = null;
 // emprestado que o próprio clube está comprando (oficial ou encaminhada) não "volta" ao dono: o retorno some dos dois lados
 const ficaNoClube = (e, atual) => { if (e.t === 'volta' && RENOV_EMP[e.id] && CL[RENOV_EMP[e.id]] && CL[RENOV_EMP[e.id]].nome === atual) return true; const m = MPID[e.id]; return !!m && e.t === 'volta' && !!CL[m.c] && CL[m.c].nome === atual; };
@@ -1633,10 +1659,25 @@ function saidaMenor(it){
   if (e && CL[it.c] && semAc(nomeClubeLimpo(e[0])) === semAc(CL[it.c].nome) && e[2] > 0) return false;
   return (it.v || infoJog(it.pid, it).v || 0) < 500;
 }
+// novidades desde a última visita: o navegador guarda a lista do que já foi visto (nada vai para servidor). Vale por visita: volta a contar depois de 30 minutos sem abrir o site
+const NOVO = {base: null, quando: '', chave: it => [it.pid || semAc(it.n), it.c, it.st, it.d, (it.com || []).join('/')].join('|')};
+NOVO.inicia = todos => {
+  if (NOVO.ok) return; NOVO.ok = 1;
+  const ks = todos.map(NOVO.chave), agora = Date.now();
+  let g = {}, sess = null; try { g = JSON.parse(localStorage.getItem('cc_visto') || '{}'); sess = JSON.parse(sessionStorage.getItem('cc_visto_s') || 'null'); } catch(e) {}
+  if (window.PREVIA_VISITA) g = {t: new Date(PREVIA_VISITA).getTime(), k: todos.filter(it => it.d + 'T' + (it.h || '00:00') < PREVIA_VISITA).map(NOVO.chave)};   // só na prévia
+  if (sess && sess.k && agora - (g.t || 0) < 18e5) g = {t: sess.t, k: sess.k};   // recarregou ou voltou logo: mantém as marcas da visita
+  if (g.k && g.k.length) { NOVO.base = new Set(g.k); NOVO.quando = g.t; }
+  try { if (g.k) sessionStorage.setItem('cc_visto_s', JSON.stringify(g)); localStorage.setItem('cc_visto', JSON.stringify({t: agora, k: ks})); } catch(e) {}
+};
+const ehNovo = it => !!NOVO.base && it.st !== 'renovou' && !it.tm && !NOVO.base.has(it._k);
+NOVO.texto = () => { const d = new Date(NOVO.quando), h = String(d.getHours()).padStart(2, '0') + 'h' + String(d.getMinutes()).padStart(2, '0'), iso = d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0'); return (iso === isoHoje() ? 'hoje' : iso === isoHoje(1) ? 'ontem' : d.getDate() + '/' + (d.getMonth() + 1)) + ', às ' + h; };
 // Por data: chegadas e saídas juntas (M.sentido: '' = tudo, 'in' = só chegadas, 'out' = só saídas)
 function renderDia(){
   const box = $('#mDiaV'), q = semAc(M.q), OUT = M.sentido === 'out', IN = M.sentido === 'in';
-  const todos = MERC.filter(it => (it.st === 'oficial' || it.st === 'encaminhada') && it.d && CL[it.c]).concat(saidasSoSaida(), negociando(), melados().filter(x => x.d >= isoHoje(7)).map(x => Object.assign({}, x, {st: 'melou', vai: x.para, de: x.para ? CL[x.c].nome : x.de}))).filter(it => it.d && CL[it.c] && (it.st === 'melou' || !saidaMenor(it)));
+  const todos = MERC.filter(it => (it.st === 'oficial' || it.st === 'encaminhada') && it.d && CL[it.c]).concat(saidasSoSaida(), negociando(), melados().filter(x => x.d >= isoHoje(7)).map(x => Object.assign({}, x, {st: 'melou', vai: x.para, de: x.para ? CL[x.c].nome : x.de}))).filter(it => it.d && CL[it.c] && (it.st === 'melou' || !saidaMenor(it))).map(it => Object.assign({}, it, {_k: NOVO.chave(it)}));
+  NOVO.inicia(todos);
+  if (M.stat === 'renovou') return renderRenova(box, q);
   // visto pelo clube que perde o jogador, quem já saiu é saída certa, mesmo com o destino só encaminhado
   const visto = it => {
     const og = it.st === 'encaminhada' ? (it.vai ? it.c : cod40(it.de)) : null;
@@ -1663,6 +1704,8 @@ function renderDia(){
     if (M.serie) { const cs = OUT ? origem : it.c; return CL[cs].serie === M.serie; }
     return true;
   }).sort((a, b) => (a.it.d < b.it.d ? 1 : a.it.d > b.it.d ? -1 : (b.it.h || '').localeCompare(a.it.h || '') || a.i - b.i));   // no mesmo dia, pela hora da notícia (h), mais recente primeiro; sem hora, no fim do dia
+  const nNovas = lista.filter(x => ehNovo(x.it)).length;
+  if (M.novas && nNovas) lista.splice(0, lista.length, ...lista.filter(x => ehNovo(x.it)));
   const dias = [];
   lista.forEach(({it}) => { const u = dias[dias.length - 1]; if (u && u.d === it.d) u.itens.push(it); else dias.push({d: it.d, itens: [it]}); });
   const ini = todos.reduce((m, it) => it.d < m ? it.d : m, '9999');
@@ -1670,7 +1713,7 @@ function renderDia(){
   let seq = 0;
   // saídas que só o Transfermarkt registra (fim de contrato, fim de empréstimo...): não têm data de anúncio e vão num bloco no fim
   const temLinha = new Set(); todos.forEach(it => { const og = it.vai ? it.c : it.st === 'negociando' ? null : cod40(it.de); if (og) temLinha.add(og + '|' + semAc(it.n)); });
-  const semData = (OUT || (M.clube && !IN)) && !M.modo && (!M.stat || M.stat === 'oficial') ? saidasMercado().filter(e => {
+  const semData = !(M.novas && nNovas) && (OUT || (M.clube && !IN)) && !M.modo && (!M.stat || M.stat === 'oficial') ? saidasMercado().filter(e => {
     const c = COD_N[e.c]; return CL[c] && (e.t !== 'encaminhada' || e.saiu) && e.t !== 'base' && !(e.d && e.d < INICIO_JANELA) && !temLinha.has(c + '|' + semAc(e.n)) && (!q || semAc(e.n).includes(q)) && (!M.clube || c === M.clube) && (!M.serie || CL[c].serie === M.serie);
   }).map(e => ({c: COD_N[e.c], pid: e.id, n: e.n, p: e.p, nasc: e.nasc, nac: e.nac, v: e.v, i: e.i, de: e.c, vai: e.o || 'Sem clube', st: 'oficial', tm: 1, saiu: e.saiu, fim: e.t === 'fim', volta: e.t === 'volta', md: e.t === 'emprestimo' ? 'emprestimo' : e.t === 'livre' || e.t === 'acerto' || e.t === 'compra' ? 'definitivo' : e.md, x: e.x, f: e.f})) : [];
   const modal = it => it.fim || it.volta ? '' : modalDe(it);
@@ -1688,18 +1731,28 @@ function renderDia(){
     const val = !neg && !mel && valorDia(it) ? `<span class="vlr">${esc(euro(valorDia(it)))}</span>` : '';
     const fonte = it.tm && !it.f ? 'Fonte da saída: Transfermarkt' : `${neg || enc || it.saiu || it.certa ? 'Fonte' : 'Anúncio'}: ${esc(it.f || CL[it.c].nome)}${it.ct ? ' · contrato até ' + ctFmt(it.ct) : ''}`;
     const ficha = fichaHTML(id, {n: it.n, p: np(it.p), nasc: it.nasc, nac: it.nac, v: it.v, i: it.i});
-    return `<button class="drow${neg ? ' neg' : mel ? ' mel' : enc ? '' : ' of'}" type="button" data-ficha="${fid}" aria-expanded="false">${avatar({id, n: it.n})}<span class="mn"><b>${esc(it.n)}</b>${posAbr({id, n: it.n, p: np(it.p)})}${idade ? `<small>${idade} anos</small>` : ''}</span>
+    return `<button class="drow${neg ? ' neg' : mel ? ' mel' : enc ? '' : ' of'}" type="button" data-ficha="${fid}" aria-expanded="false">${avatar({id, n: it.n})}<span class="mn"><b>${esc(it.n)}</b>${posAbr({id, n: it.n, p: np(it.p)})}${idade ? `<small>${idade} anos</small>` : ''}${ehNovo(it) ? '<span class="novT">novo</span>' : ''}</span>
       <span class="dRota">${rota}</span><span class="dCtC">${it.ct && !it.saiu ? ctFmt(it.ct) : ''}</span><span class="dDest">${divHTML(neg ? it.com : [dest])}</span><span class="dSit">${sit}</span><span class="dTipo">${tipo}</span><span class="dVal">${val}</span></button>
       <div id="${fid}" hidden>${mel ? ficha : ficha.replace('<div class="fFonte">', `<div class="fFonte">${fonte}</div><div class="fFonte">`)}</div>`;
   };
   const nOf = lista.filter(x => x.it.st === 'oficial').length + semData.length, nNg = lista.filter(x => x.it.st === 'negociando').length, nMl = lista.filter(x => x.it.st === 'melou').length, nEn = lista.length + semData.length - nOf - nNg - nMl, fechadas = lista.filter(x => !['negociando', 'melou'].includes(x.it.st)).concat(semData.map(it => ({it}))), nT = M.stat === 'negociando' ? nNg : M.stat === 'melou' ? nMl : fechadas.length;
   const titulo = M.stat === 'negociando' ? 'em negociação' : M.stat === 'melou' ? (nT === 1 ? 'negócio que melou' : 'negócios que melaram') : OUT ? (nT === 1 ? 'saída' : 'saídas') : IN ? (nT === 1 ? 'chegada' : 'chegadas') : M.stat === 'oficial' ? (nOf === 1 ? 'negociação oficial' : 'negociações oficiais') : M.stat === 'encaminhada' ? (nEn === 1 ? 'negociação encaminhada' : 'negociações encaminhadas') : semData.length ? (nT === 1 ? 'movimentação' : 'movimentações') : (nT === 1 ? 'negociação' : 'negociações');
   const conta = f => fechadas.filter(x => f(x.it)).length, nSem = conta(it => !modal(it) && !it.fim && !it.volta), partes = [[conta(it => modal(it) === 'definitivo'), 'em definitivo'], [conta(it => modal(it) === 'emprestimo'), 'por empréstimo'], [conta(it => it.fim), 'por fim de contrato'], [conta(it => it.volta), 'por fim de empréstimo'], [nSem, 'sem modalidade divulgada']].filter(x => x[0]);
+  const tudoAberto = !!(M.clube || q || (M.novas && nNovas) || M.stat === 'negociando');
   const blocoSem = semData.length ? `<div class="card diaBloco"><div class="diaH"><b>Sem data de anúncio</b><span>${semData.length} ${semData.length === 1 ? 'saída registrada' : 'saídas registradas'} no Transfermarkt</span></div>${M.clube || q || M.maisSem || semData.length <= 12 ? CAB + semData.map(linha).join('') : `<button class="verMais" type="button" id="maisSem">Ver ${semData.length} saídas</button>`}</div>` : '';
-  box.innerHTML = `<div class="diaTopo"><b>${nT} ${titulo}${escopo}</b>${!M.stat && nT ? `<span class="miud">${OK_TAG} <b class="nOf">${nOf}</b> ${nOf === 1 ? 'oficial' : 'oficiais'} · <b class="nEn">${nEn}</b> ${nEn === 1 ? 'encaminhada' : 'encaminhadas'}${nNg ? ` · <b style="color:var(--azul)">${nNg}</b> negociando${nMl ? '' : ', fora da conta'}` : ''}${nMl ? ` · <b style="color:var(--cinzaT)">${nMl}</b> ${nMl === 1 ? 'melou' : 'melaram'}, fora da conta` : ''}</span>` : ''}<span class="miud explica">Desde ${ini !== '9999' ? fmtData(ini.replace(/-/g, '')).slice(0, 5) : ''}. Encaminhada: acerto noticiado pela imprensa, ainda sem anúncio do clube.</span>${partes.length ? `<span class="miud">${partes.map(x => x[0] + ' ' + x[1]).join(' · ')}</span>` : ''}</div>`
-    + (dias.length ? dias.map(g => `<div class="card diaBloco"><div class="diaH">${g.d === isoHoje() ? '<span class="hoje">hoje</span>' : g.d === isoHoje(1) ? '<span class="hoje" style="background:var(--roxo2)">ontem</span>' : ''}<b>${rotuloDia(g.d)}</b><span>${g.itens.length} ${g.itens.length === 1 ? 'novidade' : 'novidades'}</span>${g.itens.some(cardDiaOk) ? `<button class="btnCard" type="button" data-cd="${g.d}" title="Gera uma imagem com todas as transferências deste dia">Card do dia</button>` : ''}</div>${CAB}${g.itens.map(linha).join('')}</div>`).join('') + blocoSem
+  box.innerHTML = `<div class="diaTopo"><b>${nT} ${titulo}${escopo}</b>${!M.stat && nT ? `<span class="miud">${OK_TAG} <b class="nOf">${nOf}</b> ${nOf === 1 ? 'oficial' : 'oficiais'} · <b class="nEn">${nEn}</b> ${nEn === 1 ? 'encaminhada' : 'encaminhadas'}${nNg ? ` · <b style="color:var(--azul)">${nNg}</b> negociando${nMl ? '' : '<span class="foraC">, fora da conta</span>'}` : ''}${nMl ? ` · <b style="color:var(--cinzaT)">${nMl}</b> ${nMl === 1 ? 'melou' : 'melaram'}, fora da conta` : ''}</span>` : ''}<span class="miud explica">Desde ${ini !== '9999' ? fmtData(ini.replace(/-/g, '')).slice(0, 5) : ''}. Encaminhada: acerto noticiado pela imprensa, ainda sem anúncio do clube.</span>${partes.length ? `<span class="miud tiposN">${partes.map(x => x[0] + ' ' + x[1]).join(' · ')}</span>` : ''}</div>`
+    + (nNovas ? `<button class="novB" type="button" id="novB"><span><b>${nNovas} ${nNovas === 1 ? 'novidade' : 'novidades'}</b> desde a sua última visita<span class="dk"> (${NOVO.texto()})</span></span><u>${M.novas ? 'Ver tudo' : 'Ver só elas'}</u></button>` : '')
+    + (dias.length ? dias.map((g, i) => {
+      const curto = innerWidth <= 620, rot = curto ? rotuloDia(g.d).split(',')[0] + ', ' + diaMes(g.d) : rotuloDia(g.d), qt = g.itens.length + (g.itens.length === 1 ? ' novidade' : ' novidades');
+      // os dois dias mais recentes abertos, os outros recolhidos; com clube, busca ou só novidades, tudo aberto
+      if (!tudoAberto && i > 1 && !M.dias.has(g.d)) return `<div class="card diaBloco fec"><button class="diaF" type="button" data-dia="${g.d}" aria-expanded="false"><b>${rot}</b><span>${qt}</span><i>Abrir ▾</i></button></div>`;
+      const corta = !tudoAberto && !M.dias.has(g.d) && g.itens.length > 14 ? 12 : 0;
+      return `<div class="card diaBloco"><div class="diaH">${g.d === isoHoje() ? '<span class="hoje">hoje</span>' : g.d === isoHoje(1) ? '<span class="hoje" style="background:var(--roxo2)">ontem</span>' : ''}<b>${rot}</b><span>${curto ? g.itens.length : qt}</span>${g.itens.some(cardDiaOk) ? `<button class="btnCard" type="button" data-cd="${g.d}" title="Gera uma imagem com todas as transferências deste dia">Card do dia</button>` : ''}</div>${CAB}${(corta ? g.itens.slice(0, corta) : g.itens).map(linha).join('')}${corta ? `<button class="verMais" type="button" data-dia="${g.d}">Ver as outras ${g.itens.length - corta} ${g.d === isoHoje() ? 'de hoje' : 'do dia'}</button>` : !tudoAberto && i > 1 ? `<button class="verMais" type="button" data-dia="${g.d}">Recolher o dia</button>` : ''}</div>`;
+    }).join('') + blocoSem
       : blocoSem || `<div class="nada">${q ? 'Nenhuma negociação com esse nome.' : 'Nenhuma negociação nesse filtro ainda.'}</div>`);
   ligaFichas(box);
+  if ($('#novB')) $('#novB').onclick = () => { M.novas = !M.novas; renderDia(); };
+  box.querySelectorAll('[data-dia]').forEach(b => b.onclick = () => { const d = b.dataset.dia, abre = !M.dias.has(d); abre ? M.dias.add(d) : M.dias.delete(d); const y = b.getBoundingClientRect().top; renderDia(); const n = $('#mDiaV').querySelector(`.diaF[data-dia="${d}"]`); if (!abre && n) scrollBy(0, n.getBoundingClientRect().top - y); });
   if ($('#maisSem')) $('#maisSem').onclick = () => { M.maisSem = 1; renderDia(); };
   DIA_CARD.dias = Object.fromEntries(dias.map(g => [g.d, g.itens.filter(cardDiaOk)]));
   DIA_CARD.escopo = M.clube ? CL[M.clube].nome : M.serie ? 'Série ' + M.serie : '';
@@ -1760,7 +1813,7 @@ function placarDe(cod){
 }
 function placarHTML(cod){
   const p = placarDe(cod), n1 = x => x == null ? '–' : num(x, 1);
-  return `<div class="placar card"><div class="plTopo"><img class="esc" src="${escudo(CL[cod])}" width="34" height="34" alt=""><h3>O mercado do ${esc(p.nome)} até agora</h3><button class="btnCard" type="button" id="plCard">Card do clube</button></div>
+  return `<div class="placar card"><div class="plTopo"><img class="esc" src="${escudo(CL[cod])}" width="34" height="34" alt=""><h3>O mercado do ${esc(p.nome)} até agora</h3><button class="btnCard" type="button" id="plLink" title="${esc(linkTime(cod))}">Copiar link</button><button class="btnCard" type="button" id="plCard">Card do clube</button></div>
    <div class="plGrid">
     <div><span class="plN in">${p.chegam.length}</span><span class="plR">chegam</span><span class="miud">${p.conf.length} confirmadas · ${p.enc.length} encaminhadas${p.voltas.length ? ` · e ${p.voltas.length} ${p.voltas.length === 1 ? 'volta' : 'voltam'} de empréstimo` : ''}</span></div>
     <div><span class="plN out">${p.saemV.length + p.fim.length + p.devolvidos.length}</span><span class="plR">saem</span><span class="miud">${p.saemV.length} vendas, empréstimos e acertos · ${p.fim.length} fim de contrato${p.devolvidos.length ? ` · ${p.devolvidos.length} fim de empréstimo` : ''}</span></div>
@@ -1820,7 +1873,7 @@ async function gerarCardClube(cod){
   g.textAlign = 'right'; g.fillStyle = '#400078'; g.font = '700 30px Poppins'; g.fillText('@vcanedo', W - 70 - lw - 14, 1280);
   if (lg) g.drawImage(lg, W - 70 - lw, 1232, lw, lh);
   $('#cardImg').src = cv.toDataURL('image/png'); $('#modal').classList.add('on');
-  Object.assign($('#modal'), {_nome: 'mercado-' + semAc(p.nome).replace(/[^a-z0-9]+/g, '-') + '.png', _txt: 'O mercado do ' + p.nome + ' na Central do Canedo', _link: linkDe('mercado/por-clube')});
+  Object.assign($('#modal'), {_nome: 'mercado-' + semAc(p.nome).replace(/[^a-z0-9]+/g, '-') + '.png', _txt: 'O mercado do ' + p.nome + ' na Central do Canedo', _link: linkTime(cod)});
   cv.toBlob(b => { $('#modal')._blob = b; });
 }
 // ---------- de onde vêm os reforços ----------
@@ -1865,14 +1918,29 @@ function comparaHTML(a, b){
    <div class="tabwrap"><table><thead><tr><th class="c"></th><th><img class="esc" src="${escudo(CL[a])}" width="26" height="26" alt=""> ${esc(CL[a].nome)}</th><th><img class="esc" src="${escudo(CL[b])}" width="26" height="26" alt=""> ${esc(CL[b].nome)}</th></tr></thead><tbody>${lin.join('')}</tbody></table></div>
    <p class="miud">Sem quem tem contrato até dez/26 nem quem já tem saída acertada. Preço do elenco: soma dos preços da balança de trocas. Nota média: os 11 jogadores com melhor nota no Brasileirão de 2026 (mínimo de 6 com nota).</p></div>`;
 }
+// renovações: quem fica. Lista própria, fora da conta de negociações
+const renovadas = () => MERC.filter(it => it.st === 'renovou' && it.d && CL[it.c]).sort((a, b) => a.d < b.d ? 1 : a.d > b.d ? -1 : (b.h || '').localeCompare(a.h || ''));
+function linhaRenova(it, k){
+  const fid = 'rn' + k, id = it.pid || it.foto || 0, idade = infoJog(id, it).idade;
+  return `<button class="drow of" type="button" data-ficha="${fid}" aria-expanded="false">${avatar({id, n: it.n})}<span class="mn"><b>${esc(it.n)}</b>${posAbr({id, n: it.n, p: np(it.p)})}${idade ? `<small>${idade} anos</small>` : ''}</span>
+    <span class="dRota"><span>fica no</span> <span class="para">${clubeHTML(CL[it.c].nome, 22)}</span></span><span class="dCtC">${it.ct ? ctFmt(it.ct) : ''}</span><span class="dDest">${divHTML([CL[it.c].nome])}</span><span class="dSit"><span class="tp renovou">Renovou</span></span><span class="dTipo">${it.md === 'emprestimo' ? '<span class="tp emprestimo">Empréstimo</span>' : ''}</span><span class="dVal"></span></button>
+    <div id="${fid}" hidden>${fichaHTML(id, {n: it.n, p: np(it.p), nasc: it.nasc, nac: it.nac, v: it.v}).replace('<div class="fFonte">', `<div class="fFonte">Fonte: ${esc(it.f || CL[it.c].nome)}</div><div class="fFonte">`)}</div>`;
+}
+function renderRenova(box, q){
+  const l = renovadas().filter(it => (!q || semAc(it.n).includes(q)) && (!M.clube || it.c === M.clube) && (!M.serie || CL[it.c].serie === M.serie)), dias = [];
+  l.forEach(it => { const u = dias[dias.length - 1]; if (u && u.d === it.d) u.i.push(it); else dias.push({d: it.d, i: [it]}); });
+  let k = 0; const cab = '<div class="dCab" aria-hidden="true"><span></span><span>Jogador</span><span>Clube</span><span>Contrato</span><span>Divisão</span><span>Situação</span><span>Tipo</span><span></span></div>';
+  box.innerHTML = `<div class="diaTopo"><b>${l.length} ${l.length === 1 ? 'renovação' : 'renovações'}${M.clube ? ' do ' + esc(CL[M.clube].nome) : M.serie ? ' na Série ' + M.serie : ''}</b><span class="miud">Quem fica para 2027. Não entram na conta de negociações.</span></div>` + (dias.map(g => `<div class="card diaBloco"><div class="diaH"><b>${rotuloDia(g.d)}</b><span>${g.i.length}</span></div>${cab}${g.i.map(it => linhaRenova(it, k++)).join('')}</div>`).join('') || '<div class="nada">Nenhuma renovação nesse filtro ainda.</div>');
+  ligaFichas(box);
+}
 function renderMercado(){
   // por data (padrão) ou por clube
   const dia = M.vista === 'dia';
   $('#mVista').querySelectorAll('button').forEach(b => { b.classList.toggle('on', b.dataset.v === M.vista); b.onclick = () => { M.vista = b.dataset.v; renderMercado(); gravaRota(); }; });
   const rk = M.vista === 'rank';
   const so = $('#mSoClube'); so.classList.toggle('on', !!M.clube && M.vista !== 'rank');
-  const pl = $('#mPlacar'); pl.innerHTML = M.clube && M.vista !== 'rank' ? placarHTML(M.clube) : ''; if (pl.innerHTML) $('#plCard').onclick = () => gerarCardClube(M.clube);
-  if (M.clube && M.vista !== 'rank') { so.innerHTML = `Mostrando só o ${clubeHTML(CL[M.clube].nome, 20)} <button type="button">Ver todos os clubes</button>`; so.querySelector('button').onclick = () => { M.clube = null; renderMercado(); }; }
+  const pl = $('#mPlacar'); pl.innerHTML = M.clube && M.vista !== 'rank' ? placarHTML(M.clube) : ''; if (pl.innerHTML) { $('#plCard').onclick = () => gerarCardClube(M.clube); $('#plLink').onclick = () => copiaLink(linkTime(M.clube), 'Link do ' + CL[M.clube].nome + ' copiado'); }
+  if (M.clube && M.vista !== 'rank') { so.innerHTML = `Mostrando só o ${clubeHTML(CL[M.clube].nome, 20)} <button type="button">Ver todos os clubes</button>`; so.querySelector('button').onclick = () => { M.clube = null; renderMercado(); gravaRota(); }; }
   $('#mRank').style.display = rk ? '' : 'none';
   ['#mFerr', '#mClubes'].forEach(s => { $(s).style.display = rk ? 'none' : ''; });
   if (rk) {
@@ -1883,9 +1951,10 @@ function renderMercado(){
   }
   ['#mResumo', '#mTipo', '#mLeg', '#mLista', '#mNota'].forEach(s => { $(s).style.display = dia ? 'none' : ''; });
   if (M.clube) $('#mResumo').style.display = 'none';
+  $('#p-mercado').classList.toggle('vdia', dia);
   ['#mSentido', '#mStatus', '#mSerieF', '#mModo'].forEach(s => { $(s).style.display = dia ? '' : 'none'; });
-  $('#mSentido').querySelectorAll('button').forEach(b => { b.classList.toggle('on', M.sentido === b.dataset.d); b.onclick = () => { M.sentido = b.dataset.d; renderMercado(); gravaRota(); }; });
-  $('#mStatus').querySelectorAll('button').forEach(b => { b.classList.toggle('on', M.stat === b.dataset.s); b.onclick = () => { M.stat = b.dataset.s; renderMercado(); }; });
+  $('#mSentido').querySelectorAll('button').forEach(b => { b.classList.toggle('on', M.sentido === b.dataset.d); b.onclick = () => { M.sentido = b.dataset.d; if (M.stat === 'renovou') M.stat = ''; renderMercado(); gravaRota(); }; });
+  $('#mStatus').querySelectorAll('button').forEach(b => { b.classList.toggle('on', M.stat === b.dataset.s); b.onclick = () => { M.stat = b.dataset.s; if (M.stat === 'renovou') { M.sentido = ''; M.modo = ''; } renderMercado(); gravaRota(); }; });
   // filtro de série (o mesmo dos botões "Série A" e "Série B" da barra de escudos) e de tipo
   $('#mSerieF').querySelectorAll('button').forEach(b => { b.classList.toggle('on', !M.clube && (M.serie || '') === b.dataset.s); b.onclick = () => { M.serie = b.dataset.s || null; M.clube = null; renderMercado(); }; });
   $('#mModo').querySelectorAll('button').forEach(b => { b.classList.toggle('on', M.modo === b.dataset.m); b.onclick = () => { M.modo = b.dataset.m; renderMercado(); }; });
@@ -1908,7 +1977,7 @@ function renderMercado(){
    <div class="card">${h3('Retornos')}<div class="dest">${voltas.length}</div><div class="miud">voltam de empréstimo ao clube dono</div></div>
    <div class="card">${h3('Fim de contrato')}<div class="dest">${fims.length}</div><div class="miud">deixam o clube sem renovar</div></div>`;
   // clicar de novo no clube ou na série marcada volta a mostrar todos
-  barraClubes($('#mClubes'), {sel: M.clube, serie: M.serie, onSerie: s => { M.serie = M.serie === s ? null : s; M.clube = null; renderMercado(); }, onClube: c => { M.clube = M.clube === c ? null : c; M.serie = null; renderMercado(); }});
+  barraClubes($('#mClubes'), {sel: M.clube, serie: M.serie, onSerie: s => { M.serie = M.serie === s ? null : s; M.clube = null; renderMercado(); }, onClube: c => { M.clube = M.clube === c ? null : c; M.serie = null; renderMercado(); gravaRota(); }});
   $('#mTipo').querySelectorAll('button').forEach(b => { b.classList.toggle('on', b.dataset.t === M.tipo); b.onclick = () => { M.tipo = b.dataset.t; renderMercado(); }; });
   const ferr = $('#mFerr');
   if (!ferr.dataset.ok) {
@@ -1966,7 +2035,8 @@ function renderMercado(){
     if (!i.length && !o.length && (!M.clube || q) && !(M.tipo === 'tudo' && blocoMel(c))) return;
     if (!M.clube && c.serie !== serieAtual) { L.appendChild(el('div', 'serieH', 'Série ' + c.serie + ' em 2027')); serieAtual = c.serie; }
     const bi = M.tipo !== 'saidas' ? bloco(i, 'in', c) : '', bo = !['contratacoes', 'voltas'].includes(M.tipo) ? bloco(o, 'out', c) : '';
-    const ml = M.tipo === 'tudo' ? blocoMel(c) : '';
+    const rn = M.clube && M.tipo === 'tudo' ? renovadas().filter(x => x.c === c.cod && !i.some(e => semAc(e.n) === semAc(x.n)) && (!q || semAc(x.n).includes(q))) : [];   // quem já está em Chegam não se repete
+    const ml = (rn.length ? `<div class="secH ren"><span>Renovaram</span><b>${rn.length}</b></div>` + rn.map((x, i) => linhaRenova(x, 'c' + i)).join('') : '') + (M.tipo === 'tudo' ? blocoMel(c) : '');
     const so = M.clube && !q;   // um clube só: card na largura toda, chegam e saem lado a lado
     const card = el('div', 'card mc' + (so ? ' full' : ''), `<h3><img class="esc" src="${escudo(c)}" width="28" height="28" alt="">${esc(c.nome)}</h3>
       ${so && bi && bo ? `<div class="mcCols"><div>${bi}</div><div>${bo}</div></div>` : bi + bo}${ml}`);
@@ -2125,7 +2195,7 @@ function renderElencos(){
   const bc = $('#eCmp'); if (bc) bc.onclick = () => { E.cmp = E.cmp && E.cmp !== EC ? null : (TT.clubes.find(c => c.cod !== EC && c.serie === CL[EC].serie && c.cod !== (FAV || '')) || TT.clubes.find(c => c.cod !== EC)).cod; renderElencos(); };
   const cs = $('#cmpSel'); if (cs) cs.onchange = () => { E.cmp = cs.value; renderElencos(); };
   const cf = $('#cmpFecha'); if (cf) cf.onclick = () => { E.cmp = null; renderElencos(); };
-  const bl = $('#eLink'); if (bl) bl.onclick = () => { const u = linkDe(rotaElenco()); (navigator.clipboard ? navigator.clipboard.writeText(u) : Promise.reject()).then(() => toast('Link do elenco copiado'), () => prompt('Copie o link:', u)); };
+  const bl = $('#eLink'); if (bl) bl.onclick = () => { const u = E.serie ? linkDe(rotaElenco()) : linkTime(EC, 1); (navigator.clipboard ? navigator.clipboard.writeText(u) : Promise.reject()).then(() => toast('Link do elenco copiado'), () => prompt('Copie o link:', u)); };
   if (abaAtual() === 'elencos') gravaRota();
   if (!largo && PUB && !VT[EC]) { const c0 = EC; totVende(c0).then(d => { if (d.n >= VMIN && EC === c0 && abaAtual() === 'elencos' && !E.q && !E.serie) renderElencos(); }); }
   $('#eTabela').querySelectorAll('th[data-ek]').forEach(th => th.onclick = () => { const k = th.dataset.ek; if (EC_ORD.k === k) EC_ORD.dir = -EC_ORD.dir; else { EC_ORD.k = k; EC_ORD.dir = k === 'idade' ? 1 : -1; } renderElencos(); });
@@ -2287,6 +2357,7 @@ function renderMaisTrocas(){
   pub({a: 'top'}).then(d => { renderMaisTrocas.d = d; renderMaisTrocas.h = Date.now(); pinta(d); }).catch(() => { box.innerHTML = ''; });
 }
 if (PUB) $('#tabVende').hidden = false;
+if (SUG || window.PREVIA_VISITA) $('#tabSug').hidden = false;
 
 // troca de exemplo para quem chega na mesa vazia: o jogador mais valioso de um lado e o de preço mais parecido do outro
 function trocaExemplo(){
@@ -2310,18 +2381,27 @@ function rotaAtual(){
   const a = abaAtual();
   if (a === 'troca') return null;   // a Troca guarda a troca montada no próprio link (#t=...)
   if (a === 'elencos') return rotaElenco();
+  if (a === 'mercado' && M.vista === 'clube' && M.clube) return 'clube/' + slugClube(CL[M.clube]);
   if (a === 'mercado' && M.vista === 'clube') return 'mercado/por-clube';
   if (a === 'mercado' && M.vista === 'rank') return 'mercado/ranking';
+  if (a === 'mercado' && M.stat === 'renovou') return 'mercado/renovacoes';
   if (a === 'mercado' && M.sentido === 'out') return 'mercado/saidas';
   if (a === 'mercado' && M.sentido === 'in') return 'mercado/chegadas';
   return ROTA_ABA[a] || 'mercado';
 }
-function gravaRota(){ const r = rotaAtual(); if (r && location.hash !== '#' + r) history.replaceState(null, '', '#' + r); gaRota(); }
+// cada clube tem endereço próprio (time/flamengo/), com escudo e nome na prévia de quem recebe o link. As páginas são geradas por ferramentas/paginas.py e só existem no endereço público
+const RAIZ = location.pathname.replace(/time\/[^/]+\/(index\.html)?$/, ''), TEM_PAG = /(^|\.)(github\.io|canedo\.io)$|^(localhost|127\.0\.0\.1)$/.test(location.hostname);
+const endDe = r => { const m = /^clube\/(.+)$/.exec(r), e = /^elenco\/(.+)$/.exec(r); return TEM_PAG && m ? RAIZ + 'time/' + m[1] + '/' : TEM_PAG && e ? RAIZ + 'time/' + e[1] + '/#' + r : RAIZ + '#' + r; };
+const linkTime = (cod, elenco) => SITE + 'time/' + slugClube(CL[cod]) + '/' + (elenco ? '#elenco/' + slugClube(CL[cod]) : '');
+function copiaLink(u, msg){ (navigator.clipboard ? navigator.clipboard.writeText(u) : Promise.reject()).then(() => toast(msg), () => prompt('Copie o link:', u)); }
+function gravaRota(){ const r = rotaAtual(), u = r && endDe(r); if (r && location.pathname + location.hash !== u) history.replaceState(null, '', u); gaRota(); }
 function linkDe(rota){ return (SITE || location.href.split('#')[0]) + '#' + rota; }
+function centraAba(){ const f = document.querySelector('.tabs'), b = f.querySelector('.tab.on'); if (b && f.scrollWidth > f.clientWidth) f.scrollLeft = b.offsetLeft - f.offsetLeft - (f.clientWidth - b.offsetWidth) / 2; }
+if (document.fonts) document.fonts.ready.then(centraAba);
 function abreAba(p){
   document.querySelectorAll('.tab').forEach(x => x.classList.toggle('on', x.dataset.p === p));
   document.querySelectorAll('.painel').forEach(x => x.classList.toggle('on', x.id === 'p-' + p));
-  requestAnimationFrame(() => { const f = document.querySelector('.tabs'), b = f.querySelector('.tab.on'); if (b && f.scrollWidth > f.clientWidth) f.scrollLeft = b.offsetLeft - f.offsetLeft - (f.clientWidth - b.offsetWidth) / 2; });   // celular: traz a aba aberta para a tela
+  requestAnimationFrame(centraAba);   // celular: traz a aba aberta para a tela
   if (p === 'troca') { trocaExemplo(); render(); atualizaHash(); gaRota(); renderMaisTrocas(); return; }
   if (p === 'vende') { $('#tabVende').hidden = false; renderVende(); }
   if (p === 'mercado') renderMercado();
@@ -2338,8 +2418,9 @@ function abreRota(h){
   if (/^t=/.test(r)) return false;
   const [a, b] = r.split('/');
   if (a === 'elenco' && b) { const c = TT.clubes.find(k => slugClube(k) === b || k.cod.toLowerCase() === b); if (c) { EC = c.cod; E.serie = null; E.q = ''; abreAba('elencos'); return true; } }
+  if (a === 'clube' && b) { const c = TT.clubes.find(k => slugClube(k) === b || k.cod.toLowerCase() === b); if (c) { M.vista = 'clube'; M.clube = c.cod; M.serie = null; M.tipo = 'tudo'; EC = c.cod; abreAba('mercado'); return true; } }
   if (a === 'elencos') { E.serie = b === 'serie-b' ? 'B' : b === 'serie-a' ? 'A' : null; abreAba('elencos'); return true; }
-  if (a === 'mercado') { M.vista = b === 'por-clube' ? 'clube' : b === 'ranking' ? 'rank' : 'dia'; M.sentido = b === 'saidas' ? 'out' : b === 'chegadas' ? 'in' : ''; abreAba('mercado'); return true; }
+  if (a === 'mercado') { if (b === 'por-clube') M.clube = null; M.vista = b === 'por-clube' ? 'clube' : b === 'ranking' ? 'rank' : 'dia'; M.sentido = b === 'saidas' ? 'out' : b === 'chegadas' ? 'in' : ''; if (b === 'renovacoes') { M.stat = 'renovou'; M.modo = ''; } else if (M.stat === 'renovou') M.stat = ''; abreAba('mercado'); return true; }
   const aba = Object.keys(ROTA_ABA).find(k => ROTA_ABA[k] === a); if (aba) { abreAba(aba); return true; }
   return false;
 }
@@ -2355,14 +2436,14 @@ const lsSet = (k, v) => { try { localStorage.setItem(k, v); } catch(e) {} };
 // ---------- modo escuro ----------
 (() => {
   const b = $('#temaBt'), raiz = document.documentElement, escuro = () => raiz.dataset.tema === 'escuro';
-  const pinta = () => { b.textContent = escuro() ? '☀ Modo claro' : '☾ Modo escuro'; b.setAttribute('aria-pressed', escuro()); document.querySelector('meta[name=theme-color]')?.setAttribute('content', escuro() ? '#13101a' : '#ffffff'); };
+  const pinta = () => { b.innerHTML = escuro() ? '☀<span class="dk"> Modo claro</span>' : '☾<span class="dk"> Modo escuro</span>'; b.setAttribute('aria-label', escuro() ? 'Modo claro' : 'Modo escuro'); b.setAttribute('aria-pressed', escuro()); document.querySelector('meta[name=theme-color]')?.setAttribute('content', escuro() ? '#13101a' : '#ffffff'); };
   b.onclick = () => { if (escuro()) delete raiz.dataset.tema; else raiz.dataset.tema = 'escuro'; lsSet('cc_tema', escuro() ? 'escuro' : 'claro'); pinta(); };
   pinta();
 })();
 // ---------- horário da atualização, meu clube e filtros no celular ----------
 (() => {
   const h = window.MERCADO && MERCADO.hora, a = $('#atuHora');
-  if (h && /^\d{4}-\d\d-\d\dT\d\d:\d\d/.test(h)) a.innerHTML = `Atualizado em <b>${h.slice(8, 10)}/${h.slice(5, 7)} às ${h.slice(11, 13)}h${h.slice(14, 16)}</b>`;
+  if (h && /^\d{4}-\d\d-\d\dT\d\d:\d\d/.test(h)) a.innerHTML = `Atualizado <span class="dk">em </span><b>${h.slice(8, 10)}/${h.slice(5, 7)} às ${h.slice(11, 13)}h${h.slice(14, 16)}</b>`;
   else if (window.MERCADO && MERCADO.atualizado) a.innerHTML = `Atualizado em <b>${esc(MERCADO.atualizado)}</b>`;
   const r = document.querySelector('header .redes'), rod = document.querySelector('.rodape');
   if (r && rod) { const c = r.cloneNode(true); c.classList.add('rodRedes'); rod.prepend(c); }
@@ -2371,11 +2452,13 @@ const lsSet = (k, v) => { try { localStorage.setItem(k, v); } catch(e) {} };
 (() => {
   const j = $('#janela'), hoje = new Date(); hoje.setHours(0, 0, 0, 0);
   const ab = new Date(2027, 0, 4), fe = new Date(2027, 2, 2), fx = new Date(2027, 3, 2), dias = d => Math.round((d - hoje) / 864e5);
-  if (hoje < ab) j.innerHTML = `A janela abre em <b>${dias(ab)} ${dias(ab) === 1 ? 'dia' : 'dias'}</b> (4/1)`;
+  if (hoje < ab) j.innerHTML = `A janela abre em <b>${dias(ab)} ${dias(ab) === 1 ? 'dia' : 'dias'}</b><span class="dk"> (4/1)</span>`;
   else if (hoje <= fe) j.innerHTML = dias(fe) ? `A janela fecha em <b>${dias(fe)} ${dias(fe) === 1 ? 'dia' : 'dias'}</b> (2/3)` : '<b>Último dia da janela</b> (2/3)';
   else if (hoje <= fx) j.innerHTML = dias(fx) ? `A janela extra nacional fecha em <b>${dias(fx)} ${dias(fx) === 1 ? 'dia' : 'dias'}</b> (2/4)` : '<b>Último dia da janela extra nacional</b> (2/4)';
   else j.textContent = 'A janela extra nacional de 2027 fechou em 2/4';
   if (hoje > fx) $('#janDatas').hidden = true;
+  // celular: as datas da janela abrem ao tocar no prazo
+  j.onclick = () => { if (innerWidth <= 620 && !$('#janDatas').hidden) $('#janDatas').classList.toggle('ab'); };
   const v = window.MERCADO && MERCADO.video, c = $('#canal');
   if (v && v.u) { c.href = v.u; c.textContent = '▶ No canal: ' + v.t; }
 })();
@@ -2388,7 +2471,7 @@ function aplicaFav(){
 }
 function renderMeu(){
   const box = $('#meuClube');
-  box.innerHTML = `<button class="meuBt" type="button" aria-haspopup="true">${FAV ? `<img class="esc" src="${escudo(CL[FAV])}" width="18" height="18" alt=""> Meu clube: ${esc(CL[FAV].nome)} <span class="miud">· trocar</span>` : '★ Escolha o seu clube'}</button>`;
+  box.innerHTML = `<button class="meuBt" type="button" aria-haspopup="true">${FAV ? `<img class="esc" src="${escudo(CL[FAV])}" width="18" height="18" alt=""> <span class="dk">Meu clube: </span>${esc(CL[FAV].nome)} <span class="miud">· trocar</span>` : '★ Escolha o seu clube'}</button>`;
   const g = el('div', 'grade'), gl = el('div', 'gl');
   TT.clubes.forEach((k, i) => {
     if (i === 20) gl.appendChild(el('div', 'sep', 'Série B em 2027'));
@@ -2411,7 +2494,7 @@ const LZ = 'IntersectionObserver' in window ? new IntersectionObserver(es => es.
 let LZ_t = 0;
 const lzScan = () => { LZ_t = 0; document.querySelectorAll('span[data-bg]:not([data-lz])').forEach(t => { t.dataset.lz = 1; if (LZ) LZ.observe(t); else { t.style.backgroundImage = 'url(' + t.dataset.bg + ')'; t.removeAttribute('data-bg'); } }); };
 new MutationObserver(() => { if (!LZ_t) LZ_t = requestAnimationFrame(lzScan); }).observe(document.body, {childList: true, subtree: true});
-const HASH0 = location.hash;   // link de troca abre direto na aba Trocas; o resto abre no Mercado
+const HASH0 = location.hash || (window.ROTA0 ? '#' + ROTA0 : '');   // link de troca abre direto na aba Trocas; o resto abre no Mercado
 if (!/^#t=/.test(HASH0)) aplicaFav();
 leHash();
 render();
@@ -2423,9 +2506,9 @@ else if (!abreRota(HASH0)) abreAba('mercado');   // link fixo: Mercado > Por dat
 function gaRota(){
   const a = abaAtual(), rota = a === 'troca' ? 'troca' : rotaAtual();
   if (!rota || rota === gaRota.ult) return; gaRota.ult = rota;
-  const t = a === 'elencos' ? (E.serie ? 'Elencos: Série ' + E.serie : 'Elenco: ' + CL[EC].nome) : {'mercado': 'Mercado da bola 2027', 'mercado/por-clube': 'Mercado: por clube', 'mercado/ranking': 'Mercado: ranking', 'mercado/saidas': 'Mercado: saídas', 'mercado/chegadas': 'Mercado: chegadas', 'troca': 'Trocas', 'vende': 'Vende ou não?', 'livres': 'Livres', 'como-funciona': 'Como funciona', 'sugestoes': 'Sugestões'}[rota] || rota;
+  const t = a === 'elencos' ? (E.serie ? 'Elencos: Série ' + E.serie : 'Elenco: ' + CL[EC].nome) : /^clube\//.test(rota) ? CL[M.clube].nome + ' no mercado de 2027' : {'mercado': 'Mercado da bola 2027', 'mercado/por-clube': 'Mercado: por clube', 'mercado/ranking': 'Mercado: ranking', 'mercado/saidas': 'Mercado: saídas', 'mercado/chegadas': 'Mercado: chegadas', 'mercado/renovacoes': 'Mercado: renovações', 'troca': 'Trocas', 'vende': 'Vende ou não?', 'livres': 'Livres', 'como-funciona': 'Como funciona', 'sugestoes': 'Sugestões'}[rota] || rota;
   document.title = t + ' · Central do Canedo';
-  gaRota.pag = {page_title: document.title, page_location: location.origin + location.pathname + rota + location.search};
+  gaRota.pag = {page_title: document.title, page_location: location.origin + RAIZ + rota + location.search};
   if (!gaRota.on) return;
   gtag('set', gaRota.pag); gtag('event', 'page_view', gaRota.pag);
 }
@@ -2447,7 +2530,7 @@ function gaRota(){
   const europa = /^(Europe\/|Atlantic\/(Azores|Madeira|Canary|Reykjavik))/.test(tz);
   const aviso = () => {
     if ($('#avCk')) return;
-    const b = el('div', 'avCk', `<span>Este site usa cookies do Google Analytics só para contar os acessos. ${europa ? 'Posso contar o seu?' : 'Se preferir, não conto o seu.'}</span><span class="avBt"><button type="button" class="sim">${europa ? 'Pode' : 'Tudo bem'}</button><button type="button" class="nao">Não contar</button></span>`);
+    const b = el('div', 'avCk', `<span><span class="dk">Este site usa cookies</span><span class="mb">Cookies</span> do Google Analytics só para contar os acessos.${europa ? ' Posso contar o seu?' : '<span class="dk"> Se preferir, não conto o seu.</span>'}</span><span class="avBt"><button type="button" class="sim">${europa ? 'Pode' : 'Tudo bem'}</button><button type="button" class="nao">Não contar</button></span>`);
     b.id = 'avCk'; b.setAttribute('role', 'region'); b.setAttribute('aria-label', 'Aviso de cookies');
     b.querySelector('.sim').onclick = () => { lsSet('cc_ck', 'sim'); window['ga-disable-' + GA_ID] = false; liga(); b.remove(); };
     b.querySelector('.nao').onclick = () => { lsSet('cc_ck', 'nao'); desliga(); b.remove(); };
