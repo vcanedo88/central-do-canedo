@@ -165,7 +165,7 @@ h2{font-size:17px;margin:4px 0 10px;color:var(--roxo);font-weight:700}
 .cmp h3{display:flex;align-items:center;gap:8px;flex-wrap:wrap}.cmp h3 select{text-transform:none;letter-spacing:0;font-weight:600}
 .cmp td,.cmp th{text-align:center}.cmp td.c{text-align:left;color:var(--txt2)}
 #eTabela h2 .eLink + .eLink{margin-left:6px}
-.janela b{color:var(--txt);font-weight:600}.canal{color:var(--roxo);font-weight:600;text-decoration:none}.canal:hover{text-decoration:underline}
+.janela b{color:var(--txt);font-weight:600}.janDatas{margin:4px 0 12px;font-size:12.5px;line-height:1.5;color:var(--txt2)}.janDatas b{color:var(--txt);font-weight:600}.janDatas[hidden]{display:none}.canal{color:var(--roxo);font-weight:600;text-decoration:none}.canal:hover{text-decoration:underline}
 @media (max-width:820px){ .plGrid{grid-template-columns:repeat(2,minmax(0,1fr))} .orGrid{grid-template-columns:1fr} }
 /* barra de cima: atualização e meu clube */
 .statusBar{display:flex;flex-wrap:wrap;align-items:center;gap:6px 14px;margin:4px 0 2px;font-size:12.5px;color:var(--txt2)}
@@ -455,6 +455,7 @@ th.srt i{font-style:normal;font-size:10px;margin-left:4px;color:var(--roxo)}
 </header>
 <main>
  <div class="statusBar"><span class="atu" id="atuHora"></span><span class="janela" id="janela"></span><a class="canal" id="canal" href="https://youtube.com/@vcanedo" target="_blank" rel="noopener">▶ Mercado comentado no YouTube</a><span class="meu" id="meuClube"></span></div>
+ <p class="janDatas" id="janDatas"><b>Janela oficial:</b> 4/1 a 2/3 <span>·</span> <b>Janela extra:</b> 3/3 a 2/4, só para transferências dentro do Brasil de quem disputou os Estaduais</p>
  <nav class="tabs" role="tablist">
   <button class="tab on" data-p="mercado">Mercado</button>
   <button class="tab" data-p="troca">Troca</button>
@@ -2092,13 +2093,15 @@ const lsSet = (k, v) => { try { localStorage.setItem(k, v); } catch(e) {} };
   const r = document.querySelector('header .redes'), rod = document.querySelector('.rodape');
   if (r && rod) { const c = r.cloneNode(true); c.classList.add('rodRedes'); rod.prepend(c); }
 })();
-// janela de transferências de 2027 (CBF): 4/1 a 2/3; e chamada para o canal
+// janelas de transferências de 2027 (CBF): 4/1 a 2/3 e, só para negócios nacionais de quem disputou os Estaduais, 3/3 a 2/4; e chamada para o canal
 (() => {
   const j = $('#janela'), hoje = new Date(); hoje.setHours(0, 0, 0, 0);
-  const ab = new Date(2027, 0, 4), fe = new Date(2027, 2, 2), dias = d => Math.round((d - hoje) / 864e5);
+  const ab = new Date(2027, 0, 4), fe = new Date(2027, 2, 2), fx = new Date(2027, 3, 2), dias = d => Math.round((d - hoje) / 864e5);
   if (hoje < ab) j.innerHTML = `A janela abre em <b>${dias(ab)} ${dias(ab) === 1 ? 'dia' : 'dias'}</b> (4/1)`;
   else if (hoje <= fe) j.innerHTML = dias(fe) ? `A janela fecha em <b>${dias(fe)} ${dias(fe) === 1 ? 'dia' : 'dias'}</b> (2/3)` : '<b>Último dia da janela</b> (2/3)';
-  else j.textContent = 'A primeira janela de 2027 fechou em 2/3';
+  else if (hoje <= fx) j.innerHTML = dias(fx) ? `A janela extra nacional fecha em <b>${dias(fx)} ${dias(fx) === 1 ? 'dia' : 'dias'}</b> (2/4)` : '<b>Último dia da janela extra nacional</b> (2/4)';
+  else j.textContent = 'A janela extra nacional de 2027 fechou em 2/4';
+  if (hoje > fx) $('#janDatas').hidden = true;
   const v = window.MERCADO && MERCADO.video, c = $('#canal');
   if (v && v.u) { c.href = v.u; c.textContent = '▶ No canal: ' + v.t; }
 })();

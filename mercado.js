@@ -28,7 +28,7 @@
 // 5) Conta de torcedor, página de "setorista" sem nome ou perfil de fofoca não vale como fonte sozinha: precisa de veículo ou jornalista identificado.
 window.MERCADO = {
   atualizado: "28/12/2026",
-  hora: "2026-12-28T11:39",   // data e hora da última ronda (AAAA-MM-DDTHH:MM, horário de Brasília): aparece no topo do site
+  hora: "2026-12-28T11:51",   // data e hora da última ronda (AAAA-MM-DDTHH:MM, horário de Brasília): aparece no topo do site
   video: null,   // vídeo do canal para a chamada do topo: {t: "título", u: "https://youtu.be/..."}; null = link do canal
   creditos: [],   // quem ajudou pela aba Sugestões: {n: "@fulano", o: "avisou da renovação do Fulano"}
   fonte: "Clubes, técnicos e tabela de Arthur Silva (@arthursilvav) de 15/12/2026, conferida com o Transfermarkt e a imprensa",
@@ -287,7 +287,7 @@ window.MERCADO = {
     {pid: 102017, n: "Jorginho", tag: "suspenso por doping", txt: "Suspenso por quatro meses pela Conmebol em 16/12/2026, após exame positivo para um diurético antes da semifinal da Libertadores. A pena vale para todas as competições e o tira do começo de 2027.", f: "Conmebol, via Estadão Conteúdo e SBT News", d: "2026-12-16"}
   ],
   // preços publicados que substituem o valor do Transfermarkt na Troca · v em € mi · t: "pedida" (quanto o clube quer) ou "recusada" (proposta recusada, vira o mínimo)
-  // TÉCNICOS (Transfermarkt, histórico de treinadores, consulta em 23/12/2026; Fluminense conferido no Lance e na Tupi: Marcão efetivado para 2027 em 18/12).
+  // TÉCNICOS (Transfermarkt, histórico de treinadores, consulta em 23/12/2026; Fluminense conferido no Lance e na Tupi: Marcão efetivado para 2027 em 18/12; São Paulo trocado em 28/12: Rafael Guanaes assume em 1/1/2027, contrato de dois anos, segundo Metrópoles, Jornal Opinião/ge e outros; falta o anúncio do clube).
   // [nome, desde (AAAA-MM-DD), nascimento, nacionalidade, contrato até (só 2027 em diante), jogos no cargo, pontos por jogo]; null = sem técnico definido. A ronda pode atualizar quando um clube anunciar técnico novo.
   tecnicos: {
     CAP: ["Odair Hellmann", "2025-05-22", "19770122", "Brasil", "20271231", 74, 1.59],
@@ -306,7 +306,7 @@ window.MERCADO = {
     NOV: ["Enderson Moreira", "2025-08-26", "19710928", "Brasil", "", 66, 1.8],
     PAL: ["Abel Ferreira", "2020-11-04", "19781222", "Portugal", "20271231", 425, 1.99],
     SAN: ["Cuca", "2026-03-19", "19630607", "Brasil", "20271231", 48, 1.65],
-    SAO: ["Dorival Júnior", "2026-05-15", "19620425", "Brasil", "", 28, 1.21],
+    SAO: ["Rafael Guanaes", "2027-01-01", "19810327", "Brasil", "20281231", 0, null],
     VAS: ["Pedro Emanuel", "2026-07-10", "19750211", "Portugal", "20271231", 34, 1.74],
     VIL: ["Guto Ferreira", "2026-03-27", "19650907", "Brasil", "", 40, 1.68],
     VIT: ["Rafael Lacerda", "2026-11-10", "19840612", "Brasil", "20271231", 3, 2.0],
