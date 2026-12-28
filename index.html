@@ -386,6 +386,7 @@ tr.fl td{padding:0 6px;border-bottom:0}
 .dRota .ou{font-weight:500;font-size:11.5px;color:var(--txt2)}
 .dRota .paraN{display:flex;align-items:center;flex-wrap:wrap;gap:3px 7px;color:var(--txt);font-weight:600}
 .drow.neg .dRota i{color:var(--azul)}
+.soMelou[hidden]{display:none!important}
 .tp.melou{background:var(--chip);color:var(--cinzaT);border:1px solid var(--linha3)}
 .drow.mel,.mrow.mel{color:var(--txt2)}
 .drow.mel .av,.drow.mel .ini,.mrow.mel .av,.mrow.mel .ini{filter:grayscale(1);opacity:.75}
@@ -500,14 +501,14 @@ th.srt i{font-style:normal;font-size:10px;margin-left:4px;color:var(--roxo)}
    </div>
    <div class="seg uma" id="mSerieF" aria-label="Série"><button data-s="">Todas</button><button data-s="A">Série A</button><button data-s="B">Série B</button></div>
    <div class="seg uma" id="mSentido" aria-label="Chegadas ou saídas"><button data-d="">Chegadas e saídas</button><button data-d="in">Só chegadas</button><button data-d="out">Só saídas</button></div>
-   <div class="seg uma" id="mStatus" aria-label="Situação"><button data-s="">Todas</button><button data-s="oficial">Só oficiais</button><button data-s="encaminhada">Só encaminhadas</button><button data-s="negociando">Só negociando</button><button data-s="melou">Só que melaram</button></div>
+   <div class="seg uma" id="mStatus" aria-label="Situação"><button data-s="">Todas</button><button data-s="oficial">Só oficiais</button><button data-s="encaminhada">Só encaminhadas</button><button data-s="negociando">Só negociando</button><button data-s="melou" class="soMelou" hidden>Só que melaram</button></div>
    <div class="seg uma" id="mModo" aria-label="Tipo de contratação"><button data-m="">Todos os tipos</button><button data-m="definitivo">Definitivo</button><button data-m="emprestimo">Empréstimo</button></div>
    <div class="ferr" id="mFerr"></div>
    <div class="escs" id="mClubes"></div>
   </div>
   <div id="mRank" style="display:none"></div>
   <div id="mDiaV"></div>
-  <div class="legenda" id="mLeg"><span class="tp oficial" title="Oficial"><svg class="ok" viewBox="0 0 16 16" width="12" height="12" aria-hidden="true"><path d="M3 8.6l3.1 3L13 4.6" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span> oficial, anunciada pelo clube <span class="tp encaminhada">Encaminhada</span> acerto noticiado por fonte confiável ou por várias fontes, sem anúncio (pode não se confirmar) <span class="tp negociando">Negociando</span> há proposta ou conversa aberta com um ou mais clubes, sem acerto <span class="tp melou">Melou</span> chegou a estar encaminhada e não se confirmou <span class="tp compra">€ 8 mi</span> compra, com o valor pago <span class="tp acerto">Acerto</span> confirmada sem valor divulgado <span class="tp livre">Sem custo</span> chegou livre <span class="tp emprestimo">Empréstimo</span> <span class="tp base">Base</span> subiu da base <span class="tp volta">Retorno</span> volta de empréstimo ao clube dono <span class="tp fim">Fim de contrato</span> sai sem renovar</div>
+  <div class="legenda" id="mLeg"><span class="tp oficial" title="Oficial"><svg class="ok" viewBox="0 0 16 16" width="12" height="12" aria-hidden="true"><path d="M3 8.6l3.1 3L13 4.6" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span> oficial, anunciada pelo clube <span class="tp encaminhada">Encaminhada</span> acerto noticiado por fonte confiável ou por várias fontes, sem anúncio (pode não se confirmar) <span class="tp negociando">Negociando</span> há proposta ou conversa aberta com um ou mais clubes, sem acerto <span class="soMelou" hidden><span class="tp melou">Melou</span> chegou a estar encaminhada e não se confirmou </span><span class="tp compra">€ 8 mi</span> compra, com o valor pago <span class="tp acerto">Acerto</span> confirmada sem valor divulgado <span class="tp livre">Sem custo</span> chegou livre <span class="tp emprestimo">Empréstimo</span> <span class="tp base">Base</span> subiu da base <span class="tp volta">Retorno</span> volta de empréstimo ao clube dono <span class="tp fim">Fim de contrato</span> sai sem renovar</div>
   <div class="mercGrid" id="mLista"></div>
   <p class="miud" id="mNota" style="margin-top:14px">Cada clube mostra as 3 movimentações mais recentes de cada lado, com contratações antes de retornos; "Ver mais" abre o resto. Clique no jogador para ver a ficha. Só as contratações oficiais mudam os elencos do jogo de trocas. Fontes: Transfermarkt, consulta em <span class="dtAtu"></span>; <span id="mFonte"></span>.</p>
  </section>
@@ -575,7 +576,7 @@ th.srt i{font-style:normal;font-size:10px;margin-left:4px;color:var(--roxo)}
    <li>Os elencos já levam em conta as voltas de empréstimo e as saídas confirmadas.</li>
   </ul>
   <h2>De onde vêm os dados</h2>
-  <p>Elencos, posições, datas de nascimento, contratos, valores de mercado e transferências: Transfermarkt, consulta em <span class="dtAtu"></span>. Notas: FotMob (dados Opta), Séries A e B de 2026 e 2025, consulta em 17/12/2026. Convocações: Wikipédia. Situação de cada negociação: <b>oficial</b> quando o clube anuncia; <b>encaminhada</b> quando uma fonte confiável, ou várias fontes, noticiam o acerto no mesmo estágio; <b>negociando</b> quando há proposta ou conversa aberta, sem acerto; <b>melou</b> quando um negócio que estava encaminhado não se confirma. Negociando e Melou não contam como contratação e saem do Por data depois de 7 dias. Retornos de empréstimo e saídas menores (para fora das Séries A e B, de quem não jogou pelo profissional do clube e vale menos de € 500 mil) aparecem só em "Por clube". Interesse, sondagem ou nome em lista de alvos não entram. A balança é uma conta simples para provocar o debate. Ela não substitui a avaliação de um clube: salário, lesões e momento de cada um ficam de fora.</p>
+  <p>Elencos, posições, datas de nascimento, contratos, valores de mercado e transferências: Transfermarkt, consulta em <span class="dtAtu"></span>. Notas: FotMob (dados Opta), Séries A e B de 2026 e 2025, consulta em 17/12/2026. Convocações: Wikipédia. Situação de cada negociação: <b>oficial</b> quando o clube anuncia; <b>encaminhada</b> quando uma fonte confiável, ou várias fontes, noticiam o acerto no mesmo estágio; <b>negociando</b> quando há proposta ou conversa aberta, sem acerto<span class="soMelou" hidden>; <b>melou</b> quando um negócio que estava encaminhado não se confirma</span>. Negociando<span class="soMelou" hidden> e Melou</span> não conta como contratação e sai do Por data depois de 7 dias. Retornos de empréstimo e saídas menores (para fora das Séries A e B, de quem não jogou pelo profissional do clube e vale menos de € 500 mil) aparecem só em "Por clube". Interesse, sondagem ou nome em lista de alvos não entram. A balança é uma conta simples para provocar o debate. Ela não substitui a avaliação de um clube: salário, lesões e momento de cada um ficam de fora.</p>
   <p class="miud">Se faltam dados, é só uma opinião.</p>
  </section>
 
@@ -749,6 +750,7 @@ const FORA = ((window.MERCADO && MERCADO.fora) || []).filter(x => x.pid).concat(
 const NEGOCIA = ((window.MERCADO && MERCADO.negocia) || []).filter(x => x.pid && x.d && (x.com || []).length);
 // negócio que chegou a estar encaminhado e caiu (mercado.js, melou): c + de (chegada que não saiu) ou c + para (saída que não saiu). Fica 7 dias no Por data e depois só no Por clube; não conta em nada. Some quando o jogador fecha com alguém, mas a ficha guarda o histórico
 const MELOU = ((window.MERCADO && MERCADO.melou) || []).filter(x => x.n && x.d && (x.de || x.para));
+if (MELOU.length) document.querySelectorAll('.soMelou').forEach(e => { e.hidden = false; });   // selo Melou desligado desde 28/12/2026 (lista vazia): filtro, legenda e texto só aparecem se a lista voltar a ter nomes
 const FORA_SAI = [], FORA_R = {};   // FORA_R: idade, país e valor de quem saiu do elenco
 (function tiraFora(){
   const porCod = {}; TT.clubes.forEach(c => porCod[c.cod] = c);

@@ -6,7 +6,7 @@
 // pid: id do Transfermarkt quando o jogador já está nos elencos do site; numa contratação oficial, ele muda de clube no jogo de trocas
 // ct: fim do contrato novo (AAAAMMDD), quando divulgado · f: fonte · d: data da informação (AAAA-MM-DD)
 // md: modalidade da contratação, "emprestimo" ou "definitivo" (pré-contrato e jogador livre contam como definitivo); deixe sem md quando a fonte não disser
-// h: hora da notícia que deu a data d ("HH:MM", Brasília), OBRIGATÓRIA em todo item novo ou que mude de d, st ou com, em itens, vendas, fora, negocia e melou: o Por data ordena cada dia do mais recente para o mais antigo por ela (pedido do Victor em 28/12/2026). Use a hora do post ou da matéria; sem hora na fonte, a hora da ronda; se a notícia é de um dia anterior e a hora é desconhecida, deixe sem h (vai para o fim do dia). Mudou d ou chegou notícia mais nova no mesmo dia: troque o h junto
+// h: hora da notícia que deu a data d ("HH:MM", Brasília), OBRIGATÓRIA em todo item novo ou que mude de d, st ou com, em itens, vendas, fora e negocia: o Por data ordena cada dia do mais recente para o mais antigo por ela (pedido do Victor em 28/12/2026). Use a hora do post ou da matéria; sem hora na fonte, a hora da ronda; se a notícia é de um dia anterior e a hora é desconhecida, deixe sem h (vai para o fim do dia). Mudou d ou chegou notícia mais nova no mesmo dia: troque o h junto
 // FONTES NO X PARA AS RONDAS (só leitura; perfis conferidos em 22/12/2026, a maioria seguida pelo @vcanedo). Em cada ronda, além dos portais:
 // 0) Primeiro, em toda ronda: ge AO VIVO do mercado (atualizado durante a janela, abrir pelo Chrome): https://ge.globo.com/futebol/mercado-da-bola/ao-vivo/mercado-da-bola-2027.ghtml
 // 1) Abra a busca "Mais recentes" do X com os nomes dos clubes + acertou/encaminhado/reforço/anuncia e leia os perfis abaixo.
@@ -272,9 +272,9 @@ window.MERCADO = {
     {c: "VIT", pid: 555310, n: "Caíque Gonçalves", com: ["Internacional"], f: "ge (22/12): Inter negocia e quer o empréstimo; o Vitória avalia pedir compensação para liberar em definitivo ou ampliar o contrato antes de emprestar; Bahia Notícias (22/12): o volante prefere ficar e renovar até 2028; ge RS (26/12): a negociação esbarra no dinheiro, porque o Vitória quer receber pela saída, condição considerada inviável para o Inter neste momento", d: "2026-12-26", h: "16:22"},
     {c: "CUI", pid: 1268054, n: "Lorenzo", com: ["Cruzeiro"], f: "Venê Casagrande (X, 21/12): Cuiabá recusou a segunda oferta do Cruzeiro, US$ 3,5 mi por 80%; aceita o valor, mas por 60%; ge (24/12) confirma a proposta", d: "2026-12-24"}
   ],
+  // MELOU DESLIGADO por ora, a pedido do Victor em 28/12/2026: deixe a lista vazia. Encaminhada que caiu: apague o item e avise no resumo da ronda. Só volta a pedido dele (o site mostra o selo sozinho se a lista tiver nomes; o Rezende saiu daqui em 28/12)
   // melou: negócio que CHEGOU A ESTAR ENCAMINHADO e caiu (selo "Melou", cinza, no Por data pela data da queda; 7 dias depois fica só no Por clube) · c: clube que ia contratar + de: origem, ou c: clube que ia perder o jogador + para: destino · pid (nasc, nac, v quando não está em dados.js), n, p, enc: data em que foi dado como encaminhado, mot: motivo curto (minúsculas, sem ponto), f: fonte da queda, d: data da notícia da queda. Não conta em nada; some quando o jogador fecha com alguém e fica só na ficha
   melou: [
-    {c: "JUV", pid: 793815, n: "Rezende", p: "V", nasc: "19950102", nac: "Brasil", v: 600, de: "Qingdao West Coast", enc: "2026-12-15", mot: "reprovado nos exames por uma lesão que pede de 60 a 90 dias de recuperação", f: "ge RS (22/12), com informação inicial do Pioneiro; Lucas Rossafa (X, 15/12) dava a contratação como apalavrada", d: "2026-12-22"}
   ],
   // contratos: fim de contrato corrigido sem ser renovação (ct AAAAMMDD; "" = tem contrato, data não divulgada) · pid, n, ct, f, d
   contratos: [
