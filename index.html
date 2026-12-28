@@ -339,6 +339,8 @@ tr.fl td{padding:0 6px;border-bottom:0}
  table.cel tbody tr:not(.fl) td[data-l]::before{content:attr(data-l);color:var(--txt2);font-size:11px;text-align:left}
  table.cel td .pilha{flex-direction:row;gap:5px}
  table.cel td .band{width:18px;height:13px}
+ /* Livres: o clube ocupa a linha toda, com o nome completo; o selo do destino já aparece ao lado do nome do jogador */
+ #lTabela table.cel tbody tr:not(.fl) td:nth-child(2){grid-column:1/-1} #lTabela .clb>span{white-space:normal;overflow:visible;text-overflow:clip} #lTabela table.cel td .pilha .tp{display:none}
  table.cel tr.fl{display:block} table.cel tr.fl td{display:block;padding:0}
  .tabwrap{overflow-x:visible}
  .lnome,.lnome b{white-space:normal}
@@ -563,7 +565,7 @@ th.srt i{font-style:normal;font-size:10px;margin-left:4px;color:var(--roxo)}
    <li>Os elencos já levam em conta as voltas de empréstimo e as saídas confirmadas.</li>
   </ul>
   <h2>De onde vêm os dados</h2>
-  <p>Elencos, posições, datas de nascimento, contratos, valores de mercado e transferências: Transfermarkt, consulta em <span class="dtAtu"></span>. Notas: FotMob (dados Opta), Séries A e B de 2026 e 2025, consulta em 17/12/2026. Convocações: Wikipédia. Situação de cada negociação: <b>oficial</b> quando o clube anuncia; <b>encaminhada</b> quando uma fonte confiável, ou várias fontes, noticiam o acerto no mesmo estágio; <b>negociando</b> quando há proposta ou conversa aberta, sem acerto; <b>melou</b> quando um negócio que estava encaminhado não se confirma. Negociando e Melou não contam como contratação e saem do Por data depois de 7 dias. Interesse, sondagem ou nome em lista de alvos não entram. A balança é uma conta simples para provocar o debate. Ela não substitui a avaliação de um clube: salário, lesões e momento de cada um ficam de fora.</p>
+  <p>Elencos, posições, datas de nascimento, contratos, valores de mercado e transferências: Transfermarkt, consulta em <span class="dtAtu"></span>. Notas: FotMob (dados Opta), Séries A e B de 2026 e 2025, consulta em 17/12/2026. Convocações: Wikipédia. Situação de cada negociação: <b>oficial</b> quando o clube anuncia; <b>encaminhada</b> quando uma fonte confiável, ou várias fontes, noticiam o acerto no mesmo estágio; <b>negociando</b> quando há proposta ou conversa aberta, sem acerto; <b>melou</b> quando um negócio que estava encaminhado não se confirma. Negociando e Melou não contam como contratação e saem do Por data depois de 7 dias. Retornos de empréstimo e saídas menores (para fora das Séries A e B, de quem não jogou pelo profissional do clube e vale menos de € 500 mil) aparecem só em "Por clube". Interesse, sondagem ou nome em lista de alvos não entram. A balança é uma conta simples para provocar o debate. Ela não substitui a avaliação de um clube: salário, lesões e momento de cada um ficam de fora.</p>
   <p class="miud">Se faltam dados, é só uma opinião.</p>
  </section>
 
@@ -1358,7 +1360,7 @@ const nomeClubeLimpo = s => String(s || '').replace(/\s+(U\d\d|Sub-?\d\d|B|II)$/
 const ESC_T = Object.assign({}, TT.escudos, window.ESCUDOS); // acervo + os baixados da Wikipédia (escudos.js)
 function escudoDe(nome){
   const n = nomeClubeLimpo(nome); if (!n || /^(sem clube|fim de carreira|desconhecido|pausa na carreira)$/i.test(n)) return null;
-  const ALI = {'vasco da gama': 'vasco', 'inter limeira': 'inter de limeira', 'nottingham forest': "nott'm forest"}, nn = ALI[semAc(n)] || semAc(n);
+  const ALI = {'vasco da gama': 'vasco', 'estrela vermelha': 'estrela v.', 'portland timbers': 'portland', 'inter limeira': 'inter de limeira', 'nottingham forest': "nott'm forest"}, nn = ALI[semAc(n)] || semAc(n);
   const c = TT.clubes.find(k => semAc(k.nome) === nn); if (c) return escudo(c);
   const f = ESC_T[nn] || ESC_T[semAc(n)]; return f ? 'escudos/outros/' + encodeURIComponent(f) : null;
 }
@@ -1602,7 +1604,7 @@ function renderDia(){
   };
   const nOf = lista.filter(x => x.it.st === 'oficial').length, nNg = lista.filter(x => x.it.st === 'negociando').length, nMl = lista.filter(x => x.it.st === 'melou').length, nEn = lista.length - nOf - nNg - nMl, fechadas = lista.filter(x => !['negociando', 'melou'].includes(x.it.st)), nT = M.stat === 'negociando' ? nNg : M.stat === 'melou' ? nMl : fechadas.length;
   const titulo = M.stat === 'negociando' ? 'em negociação' : M.stat === 'melou' ? (nT === 1 ? 'negócio que melou' : 'negócios que melaram') : OUT ? (nT === 1 ? 'saída' : 'saídas') : IN ? (nT === 1 ? 'chegada' : 'chegadas') : M.stat === 'oficial' ? (nOf === 1 ? 'negociação oficial' : 'negociações oficiais') : M.stat === 'encaminhada' ? (nEn === 1 ? 'negociação encaminhada' : 'negociações encaminhadas') : (nT === 1 ? 'negociação' : 'negociações');
-  box.innerHTML = `<div class="diaTopo"><b>${nT} ${titulo}${escopo}</b>${!M.stat && lista.length ? `<span class="miud">${OK_TAG} <b class="nOf">${nOf}</b> ${nOf === 1 ? 'oficial' : 'oficiais'} · <b class="nEn">${nEn}</b> ${nEn === 1 ? 'encaminhada' : 'encaminhadas'}${nNg ? ` · <b style="color:#1a5fb4">${nNg}</b> negociando${nMl ? '' : ', fora da conta'}` : ''}${nMl ? ` · <b style="color:#5d5866">${nMl}</b> ${nMl === 1 ? 'melou' : 'melaram'}, fora da conta` : ''}</span>` : ''}<span class="miud explica">desde ${ini !== '9999' ? fmtData(ini.replace(/-/g, '')).slice(0, 5) : ''}, da mais recente para a mais antiga. Chegadas e saídas juntas: vendas e empréstimos entre os 40 clubes e para clubes de fora (do Brasil ou do exterior), fins de contrato confirmados; as saídas para fora das Séries A e B e os fins de contrato aparecem com a marca "Saída". Oficial: anunciada pelo clube. Encaminhada: acerto noticiado pela imprensa, ainda sem anúncio (pode não se confirmar). Negociando: há proposta ou conversa aberta, sem acerto. Melou: chegou a estar encaminhada e não se confirmou. Retornos de empréstimo e saídas menores (para fora das Séries A e B, de quem não jogou pelo profissional do clube e vale menos de € 500 mil) ficam em "Por clube".</span>${fechadas.length ? `<span class="miud">${fechadas.filter(x => modal(x.it) === 'definitivo').length} em definitivo · ${fechadas.filter(x => modal(x.it) === 'emprestimo').length} por empréstimo · ${fechadas.filter(x => !modal(x.it)).length} sem modalidade divulgada</span>` : ''}</div>`
+  box.innerHTML = `<div class="diaTopo"><b>${nT} ${titulo}${escopo}</b>${!M.stat && lista.length ? `<span class="miud">${OK_TAG} <b class="nOf">${nOf}</b> ${nOf === 1 ? 'oficial' : 'oficiais'} · <b class="nEn">${nEn}</b> ${nEn === 1 ? 'encaminhada' : 'encaminhadas'}${nNg ? ` · <b style="color:#1a5fb4">${nNg}</b> negociando${nMl ? '' : ', fora da conta'}` : ''}${nMl ? ` · <b style="color:#5d5866">${nMl}</b> ${nMl === 1 ? 'melou' : 'melaram'}, fora da conta` : ''}</span>` : ''}<span class="miud explica">Desde ${ini !== '9999' ? fmtData(ini.replace(/-/g, '')).slice(0, 5) : ''}. Encaminhada: acerto noticiado pela imprensa, ainda sem anúncio do clube.</span>${fechadas.length ? `<span class="miud">${fechadas.filter(x => modal(x.it) === 'definitivo').length} em definitivo · ${fechadas.filter(x => modal(x.it) === 'emprestimo').length} por empréstimo · ${fechadas.filter(x => !modal(x.it)).length} sem modalidade divulgada</span>` : ''}</div>`
     + (dias.length ? dias.map(g => `<div class="card diaBloco"><div class="diaH">${g.d === isoHoje() ? '<span class="hoje">hoje</span>' : g.d === isoHoje(1) ? '<span class="hoje" style="background:var(--roxo2)">ontem</span>' : ''}<b>${rotuloDia(g.d)}</b><span>${g.itens.length} ${g.itens.length === 1 ? 'novidade' : 'novidades'}</span>${g.itens.some(cardDiaOk) ? `<button class="btnCard" type="button" data-cd="${g.d}" title="Gera uma imagem com todas as transferências deste dia">Card do dia</button>` : ''}</div>${g.itens.map(linha).join('')}</div>`).join('')
       : `<div class="nada">${q ? 'Nenhuma negociação com esse nome.' : 'Nenhuma negociação nesse filtro ainda.'}</div>`);
   ligaFichas(box);
@@ -1896,9 +1898,10 @@ function nacCel(nac){
   if (dupla) return `<div class="pilha dupla" title="${esc(pais)} e Brasil: tem nacionalidade brasileira, não conta como estrangeiro"><span class="bands">${b ? img(b) : ''}${img('br')}</span><span>${esc(pais)}<small>também brasileiro</small></span></div>`;
   return `<div class="pilha">${b ? img(b) : ''}<span>${esc(pais)}</span></div>`;
 }
+const NOME_CL = {'Estrela V.': 'Estrela Vermelha', 'Portland': 'Portland Timbers'};   // nomes que o Transfermarkt abrevia
 function clube2026(r){
   if (r[9] === 'fim') return CL[r[6]] ? CL[r[6]].nome : (r[6] || '');
-  const e = (TT.est || {})[r[0]]; return e ? e[0] : '';
+  const e = (TT.est || {})[r[0]]; return e ? (NOME_CL[e[0]] || e[0]) : '';
 }
 // marca de quem está encaminhado (com clube dos 40 ou de fora)
 function encLivre(id){ const m = MPID[id], v = VPID[id], dest = m && m.st === 'encaminhada' && CL[m.c] ? CL[m.c].nome : v && v.st === 'encaminhada' ? v.para : ''; return dest ? `<span class="tag emp" title="Acerto noticiado com o ${esc(dest)}, sem anúncio oficial">encaminhado: ${esc(dest)}</span>` : ''; }
