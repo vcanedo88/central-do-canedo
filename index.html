@@ -173,7 +173,8 @@ h2{font-size:17px;margin:4px 0 10px;color:var(--roxo);font-weight:700}
 .orGrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}.orGrid h4{margin:0 0 6px;font-size:13px}
 .orL{display:grid;grid-template-columns:minmax(0,150px) 1fr 28px;align-items:center;gap:8px;font-size:12.5px;margin:4px 0}.orN{display:flex;align-items:center;gap:5px;min-width:0;overflow:hidden;white-space:nowrap}
 .orB{background:var(--fundo);border-radius:4px;height:9px;overflow:hidden}.orB i{display:block;height:100%;background:var(--roxo2);border-radius:4px}.orL b{text-align:right}
-.cmp h3{display:flex;align-items:center;gap:8px;flex-wrap:wrap}.cmp h3 select{text-transform:none;letter-spacing:0;font-weight:600}
+.cmpT{display:flex;align-items:center;gap:8px 12px;flex-wrap:wrap;margin-bottom:10px}.cmpT h3{margin:0}.cmpC{display:inline-flex;align-items:center;gap:8px;font-weight:700;font-size:16px}.cmpT i{font-style:normal;font-weight:700;color:var(--txt2)}.cmpT .picker{flex:0 1 250px;min-width:190px}.cmpT .grade{right:auto;width:min(420px,calc(100vw - 64px))}.cmpT .sugLimpa{margin-left:auto}.grade button.sel{background:var(--roxoClaro);color:var(--roxo);font-weight:700}
+@media (max-width:620px){.cmpT .picker{flex:1 1 100%;order:3}.cmpT .grade{width:calc(100% + 20px);left:-10px;right:auto;padding:8px 4px}.cmpT .grade button{font-size:9.5px;padding:6px 0;letter-spacing:-.1px}.cmpT i{display:none}}
 .cmp td,.cmp th{text-align:center}.cmp td.c{text-align:left;color:var(--txt2)}
 #eTabela h2 .eLink + .eLink{margin-left:6px}
 .janela b{color:var(--txt);font-weight:600}.janDatas{margin:4px 0 12px;font-size:12.5px;line-height:1.5;color:var(--txt2)}.janDatas b{color:var(--txt);font-weight:600}.janDatas[hidden]{display:none}.avCk{position:fixed;left:12px;right:12px;bottom:12px;z-index:60;max-width:620px;margin:0 auto;background:var(--sup);border:1px solid var(--linha);border-radius:12px;box-shadow:0 6px 24px rgba(29,27,34,.16);padding:10px 14px;display:flex;gap:10px 14px;align-items:center;justify-content:space-between;flex-wrap:wrap;font-size:13px;color:var(--txt)}.avCk>span:first-child{flex:1 1 260px}.avBt{display:flex;gap:8px}.avCk button{font:inherit;font-weight:600;border:1px solid var(--roxo);border-radius:18px;padding:6px 14px;background:var(--sup);color:var(--roxo);cursor:pointer}.lkCk{font:inherit;background:none;border:0;padding:0;color:inherit;text-decoration:underline;cursor:pointer}.canal{color:var(--roxo);font-weight:600;text-decoration:none}.canal:hover{text-decoration:underline}
@@ -1912,9 +1913,11 @@ function comparaHTML(a, b){
   const ta = top(a), tb = top(b); row('Mais caro', ta ? esc(ta.n) + ' <span class="miud">' + euroMi(ta.pts) + '</span>' : '–', tb ? esc(tb.n) + ' <span class="miud">' + euroMi(tb.pts) + '</span>' : '–');
   const na = nota(a), nb = nota(b); row('Nota média dos 11 melhores (FotMob 2026)', na ? num(na, 2) : '–', nb ? num(nb, 2) : '–');
   row('Chegam na janela', `${pa.chegam.length} <span class="miud">(${pa.enc.length} enc.)</span>`, `${pb.chegam.length} <span class="miud">(${pb.enc.length} enc.)</span>`);
-  row('Saem na janela', pa.saemV.length + pa.fim.length, pb.saemV.length + pb.fim.length);
-  const opts = TT.clubes.filter(c => c.cod !== a).map(c => `<option value="${c.cod}" ${c.cod === b ? 'selected' : ''}>${esc(c.nome)}</option>`).join('');
-  return `<div class="card eComp cmp"><h3>Comparar: ${esc(CL[a].nome)} × <select class="ord" id="cmpSel" aria-label="Clube para comparar">${opts}</select> <button class="sugLimpa" type="button" id="cmpFecha">fechar</button></h3>
+  row('Saem na janela', pa.saemV.length + pa.fim.length + pa.devolvidos.length, pb.saemV.length + pb.fim.length + pb.devolvidos.length);
+  // escolha do clube pelos escudos, como na aba Trocas
+  const bt = c => `<button type="button" data-cmp="${c.cod}" class="${c.cod === a ? 'off' : c.cod === b ? 'sel' : ''}"${c.cod === a ? ' disabled' : ''}><img class="esc" src="${escudo(c)}" width="30" height="30" alt="">${esc(c.nome)}</button>`;
+  const grade = TT.clubes.filter(c => c.serie === 'A').map(bt).join('') + '<div class="sep">Série B em 2027</div>' + TT.clubes.filter(c => c.serie === 'B').map(bt).join('');
+  return `<div class="card eComp cmp"><div class="cmpT"><h3>Comparar</h3><span class="cmpC"><img class="esc" src="${escudo(CL[a])}" width="28" height="28" alt="">${esc(CL[a].nome)}</span><i>×</i><div class="picker"><button class="pickBtn" type="button" id="cmpBt" aria-haspopup="true" aria-expanded="false" title="Trocar o clube da comparação"><img class="esc" src="${escudo(CL[b])}" width="28" height="28" alt=""><span>${esc(CL[b].nome)}</span><span class="seta">▼</span></button><div class="grade" id="cmpGrade"><div class="gl">${grade}</div></div></div><button class="sugLimpa" type="button" id="cmpFecha">fechar</button></div>
    <div class="tabwrap"><table><thead><tr><th class="c"></th><th><img class="esc" src="${escudo(CL[a])}" width="26" height="26" alt=""> ${esc(CL[a].nome)}</th><th><img class="esc" src="${escudo(CL[b])}" width="26" height="26" alt=""> ${esc(CL[b].nome)}</th></tr></thead><tbody>${lin.join('')}</tbody></table></div>
    <p class="miud">Sem quem tem contrato até dez/26 nem quem já tem saída acertada. Preço do elenco: soma dos preços da balança de trocas. Nota média: os 11 jogadores com melhor nota no Brasileirão de 2026 (mínimo de 6 com nota).</p></div>`;
 }
@@ -2193,7 +2196,7 @@ function renderElencos(){
   ligaFichas($('#eTabela')); ligaOrdem($('#eTabela'), E, '#eOrd', renderElencos);
   $('#eTabela').querySelectorAll('[data-ec]').forEach(b => b.onclick = () => { EC = b.dataset.ec; E.serie = null; renderElencos(); $('#eTabela').scrollIntoView({behavior: 'smooth', block: 'start'}); });
   const bc = $('#eCmp'); if (bc) bc.onclick = () => { E.cmp = E.cmp && E.cmp !== EC ? null : (TT.clubes.find(c => c.cod !== EC && c.serie === CL[EC].serie && c.cod !== (FAV || '')) || TT.clubes.find(c => c.cod !== EC)).cod; renderElencos(); };
-  const cs = $('#cmpSel'); if (cs) cs.onchange = () => { E.cmp = cs.value; renderElencos(); };
+  const cs = $('#cmpBt'); if (cs) { cs.onclick = e => { e.stopPropagation(); const g = $('#cmpGrade'), ab = g.classList.toggle('on'); cs.setAttribute('aria-expanded', ab); }; $('#cmpGrade').querySelectorAll('[data-cmp]').forEach(x => x.onclick = () => { E.cmp = x.dataset.cmp; renderElencos(); }); }
   const cf = $('#cmpFecha'); if (cf) cf.onclick = () => { E.cmp = null; renderElencos(); };
   const bl = $('#eLink'); if (bl) bl.onclick = () => { const u = E.serie ? linkDe(rotaElenco()) : linkTime(EC, 1); (navigator.clipboard ? navigator.clipboard.writeText(u) : Promise.reject()).then(() => toast('Link do elenco copiado'), () => prompt('Copie o link:', u)); };
   if (abaAtual() === 'elencos') gravaRota();
