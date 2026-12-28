@@ -1293,10 +1293,12 @@ async function gerarCard(){
       g.textAlign = 'center'; g.fillStyle = '#5b5765'; g.font = '500 ' + (fs - 8) + 'px Poppins';
       const sub = (POSN[j.p] || j.p) + (j.idade != null ? ' · ' + j.idade + ' anos' : '');
       if (S.lo[id]) {
-        const t1 = (POSN[j.p] || j.p) + ' · ', t2 = 'empréstimo de 1 ano', w1 = g.measureText(t1).width, f1 = g.font;
-        g.font = '700 ' + (fs - 8) + 'px Poppins'; const x1 = cx - (w1 + g.measureText(t2).width) / 2;
+        // posição, idade e "empréstimo de 1 ano"; a letra diminui até caber na metade do card
+        const t1 = sub + ' · ', t2 = 'empréstimo de 1 ano'; let fe = fs - 8, w1, w2;
+        do { g.font = '500 ' + fe + 'px Poppins'; w1 = g.measureText(t1).width; g.font = '700 ' + fe + 'px Poppins'; w2 = g.measureText(t2).width; } while (w1 + w2 > 480 && --fe > 14);
+        const x1 = cx - (w1 + w2) / 2;
         g.textAlign = 'left'; g.fillStyle = '#400078'; g.fillText(t2, x1 + w1, yn + fs - 2);
-        g.font = f1; g.fillStyle = '#5b5765'; g.fillText(t1, x1, yn + fs - 2); g.textAlign = 'center';
+        g.font = '500 ' + fe + 'px Poppins'; g.fillStyle = '#5b5765'; g.fillText(t1, x1, yn + fs - 2); g.textAlign = 'center';
       } else g.fillText(sub + (j.ct ? ' · ' + ctFmt(j.ct) : ''), cx, yn + fs - 2);
     });
   };
