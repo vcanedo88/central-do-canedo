@@ -21,15 +21,16 @@ function configurar() {
 function aba_(n) { return SpreadsheetApp.getActiveSpreadsheet().getSheetByName(n); }
 function json_(o) { return ContentService.createTextOutput(JSON.stringify(o)).setMimeType(ContentService.MimeType.JSON); }
 
+// atenção: "c" e "sid" são nomes de parâmetro reservados pelo Google (a chamada falha); por isso o clube vai em "clube"
 function doGet(e) {
   var p = (e && e.parameter) || {};
   try {
-    if (p.a === 'tot') return CLUBES.indexOf(p.c) < 0 ? json_({ok: false}) : json_(le_(p.c));
+    if (p.a === 'tot') return CLUBES.indexOf(p.clube) < 0 ? json_({ok: false}) : json_(le_(p.clube));
     if (p.a === 'top') return json_(le_('TOP'));
     if (!RE_UID.test(p.u || '')) return json_({ok: false});
     if (p.a === 'vnv') {
-      if (CLUBES.indexOf(p.c) < 0 || (p.v && !RE_VOTOS.test(p.v)) || (p.r && !RE_RIVAIS.test(p.r))) return json_({ok: false});   // sem voto nem rival = a pessoa apagou a lista
-      return json_({ok: grava_('votos', [new Date(), p.u, p.c, p.v || '', p.r || ''])});
+      if (CLUBES.indexOf(p.clube) < 0 || (p.v && !RE_VOTOS.test(p.v)) || (p.r && !RE_RIVAIS.test(p.r))) return json_({ok: false});   // sem voto nem rival = a pessoa apagou a lista
+      return json_({ok: grava_('votos', [new Date(), p.u, p.clube, p.v || '', p.r || ''])});
     }
     if (p.a === 'troca') {
       if (String(p.k || '').length > 220 || !RE_TROCA.test(p.k || '')) return json_({ok: false});

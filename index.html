@@ -2101,7 +2101,7 @@ const VN = {s: 'votar', ret: '', q: '', escolhe: false};
 const pub = params => fetch(PUB + '?' + new URLSearchParams(params), {keepalive: true}).then(r => r.json());
 // número aleatório deste navegador: só serve para cada pessoa contar uma vez
 function uidPub(){ let u = lsGet('cc_uid'); if (!/^[a-z0-9]{12,32}$/.test(u || '')) { u = [...crypto.getRandomValues(new Uint8Array(16))].map(x => (x % 36).toString(36)).join(''); lsSet('cc_uid', u); } return u; }
-const totVende = c => VT[c] ? Promise.resolve(VT[c]) : PUB ? (totVende['_' + c] = totVende['_' + c] || pub({a: 'tot', c}).then(d => VT[c] = d && d.ok ? d : {n: 0, v: {}, q: {}}).catch(() => VT[c] = {n: 0, v: {}, q: {}})) : Promise.resolve({n: 0, v: {}, q: {}});
+const totVende = c => VT[c] ? Promise.resolve(VT[c]) : PUB ? (totVende['_' + c] = totVende['_' + c] || pub({a: 'tot', clube: c}).then(d => VT[c] = d && d.ok ? d : {n: 0, v: {}, q: {}}).catch(() => VT[c] = {n: 0, v: {}, q: {}})) : Promise.resolve({n: 0, v: {}, q: {}});
 // [%, %, %] do jogador, ou null se ainda não tem votos suficientes
 function pctVende(c, id){ const v = VT[c] && VT[c].v[id]; if (!v) return null; const t = v[0] + v[1] + v[2]; if (t < VMIN) return null; const a = Math.round(v[0] / t * 100), b = Math.round(v[1] / t * 100); return [a, Math.min(b, 100 - a), Math.max(0, 100 - a - b)]; }
 function seloVende(j){ const e = pctVende(j.clube, j.id); if (!e) return ''; const k = e.indexOf(Math.max(...e)); return `<span class="selVn vn${k}" title="Voto da torcida em Vende ou não vende?">${VOP[k]} · ${e[k]}%</span>`; }
@@ -2116,7 +2116,7 @@ function enviaVn(){
   if (!PUB) return; const t = lerVn();
   Object.keys(t).filter(c => CL[c] && t[c].sujo).forEach(c => {
     const e = t[c], v = Object.entries(e.v || {}).map(([id, k]) => id + ':' + k).join(','), r = (e.r || []).join(',');
-    pub({a: 'vnv', c, u: uidPub(), v, r}).then(d => { if (!d.ok) return; const n = lerVn(), a = n[c]; if (a && JSON.stringify([a.v, a.r]) === JSON.stringify([e.v, e.r])) { delete a.sujo; gravarLS('cc_vnv', n); } }).catch(() => {});
+    pub({a: 'vnv', clube: c, u: uidPub(), v, r}).then(d => { if (!d.ok) return; const n = lerVn(), a = n[c]; if (a && JSON.stringify([a.v, a.r]) === JSON.stringify([e.v, e.r])) { delete a.sujo; gravarLS('cc_vnv', n); } }).catch(() => {});
   });
 }
 addEventListener('pagehide', () => { clearTimeout(salvaVn.t); enviaVn(); });
