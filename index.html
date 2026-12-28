@@ -1500,7 +1500,7 @@ const COD_NOME = {}; TT.clubes.forEach(c => COD_NOME[semAc(c.nome)] = c.cod); CO
 const cod40 = nome => COD_NOME[semAc(nome)] || null;
 // saídas que só existem como saída: vendas para fora dos 40 (VENDAS) e saídas tiradas à mão (fora: rescisão, fim de contrato, empréstimo para fora)
 const INICIO_JANELA = '2026-11-15';   // começo do mercado de 2027 no Por data
-const negociando = () => NEGOCIA.filter(x => CL[x.c] && x.d >= isoHoje(7) && !MPID[x.pid] && !VPID[x.pid]).map(x => Object.assign({st: 'negociando', de: CL[x.c].nome, cods: x.com.map(cod40).filter(Boolean)}, x));
+const negociando = () => NEGOCIA.filter(x => CL[x.c] && x.d >= isoHoje(7) && !MPID[x.pid] && !VPID[x.pid]).map(x => Object.assign({st: 'negociando', de: x.livre ? 'Sem clube' : CL[x.c].nome, cods: x.com.map(cod40).filter(Boolean)}, x));
 function saidasSoSaida(){
   const l = VENDAS.slice();
   // saídas anteriores à janela de 2027 (elenco desatualizado no Transfermarkt) só saem do elenco: não entram no Por data
@@ -1527,10 +1527,10 @@ function renderDia(){
     if (M.stat && it.st !== M.stat) return false;
     if (M.modo && modalDe(it) !== M.modo) return false;
     if (it.st === 'negociando') {   // c = clube atual, cods = interessados que são dos 40
-      const quem = OUT ? [it.c] : IN ? it.cods : [it.c].concat(it.cods);
+      const dono = it.livre ? [] : [it.c], quem = OUT ? dono : IN ? it.cods : dono.concat(it.cods);   // livre: já sem clube, não conta como saída do último clube
       if (M.clube) return quem.includes(M.clube);
       if (M.serie) return (OUT ? quem : it.cods).some(c => CL[c].serie === M.serie);
-      return !IN || it.cods.length > 0;
+      return OUT ? dono.length > 0 : !IN || it.cods.length > 0;
     }
     const origem = it.vai ? it.c : cod40(it.de);                 // clube dos 40 que perde o jogador (ou nenhum)
     if (IN && it.vai) return false;
