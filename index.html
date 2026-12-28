@@ -625,6 +625,7 @@ const esc = s => String(s).replace(/[&<>"']/g, m => ({'&':'&amp;','<':'&lt;','>'
 const num = (x, d=1) => x.toLocaleString('pt-BR', {minimumFractionDigits:d, maximumFractionDigits:d});
 const escudo = c => 'escudos/' + encodeURIComponent(c.nome) + '.png';
 const POSN = {GOL:'Goleiro',ZAG:'Zagueiro',LD:'Lateral-direito',LE:'Lateral-esquerdo',VOL:'Volante',MEI:'Meia',PON:'Ponta',ATA:'Atacante'};
+const POSORD = Object.keys(POSN);
 const SETOR = p => p === 'GOL' ? 'GOL' : ['ZAG','LD','LE'].includes(p) ? 'DEF' : ['VOL','MEI'].includes(p) ? 'MEI' : 'ATA';
 const SETORN = {GOL:'Goleiros',DEF:'Defensores',MEI:'Meio-campistas',ATA:'Atacantes'};
 const REF = new Date(2027, 0, 1);
@@ -768,6 +769,8 @@ TT.clubes.forEach(c => {
     J[id] = j;
     return j;
   });
+  // ordem do elenco: posição (goleiro ao atacante) e, dentro dela, valor de mercado; quem acabou de chegar entra no lugar dele, não no fim da lista
+  c.lista.sort((x, y) => POSORD.indexOf(x.p) - POSORD.indexOf(y.p) || (y.v || 0) - (x.v || 0));
 });
 const COD = TT.clubes.map(c => c.cod);
 
