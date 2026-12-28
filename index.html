@@ -612,7 +612,7 @@ th.srt i{font-style:normal;font-size:10px;margin-left:4px;color:var(--roxo)}
 // ---------- configuração ----------
 const API = '';            // URL do app da web do Apps Script (vazio = votos e ranking desligados)
 const SITE = /github\.io$/.test(location.hostname) ? location.origin + location.pathname.replace(/index\.html$/, '') : 'https://vcanedo88.github.io/central-do-canedo/';   // endereço público, usado no card e nos links (no GitHub, o próprio endereço da página)
-const GA_ID = '';           // ID da métrica do Google Analytics (G-...); vazio = contagem de acessos desligada
+const GA_ID = 'G-QN3B0396LJ';           // ID da métrica do Google Analytics (G-...); vazio = contagem desligada
 const FOTO = TT.fotos || {};           // id -> [folha, posição] nas folhas de 8x8 fotos
 const FOTOS = {has: id => !!FOTO[id]};
 const FCOL = 8, FTAM = 128;
