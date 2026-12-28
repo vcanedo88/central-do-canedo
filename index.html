@@ -701,7 +701,7 @@ th.srt i{font-style:normal;font-size:10px;margin-left:4px;color:var(--roxo)}
 // ---------- configuração ----------
 const PUB_URL = 'https://script.google.com/macros/s/AKfycbzZbUiFwwrD7MYQpBfusFZd9WvdcgDIr351eOIT2FdooQbzNudgQtc2RRabJL6yqTXj/exec';        // URL (…/exec) do Apps Script ferramentas/votos.gs: votos do Vende ou não? e trocas mais feitas. Vazio = aba escondida (dá para testar em #vende) e nada é enviado
 const PUB = /(^|\.)(github\.io|canedo\.io)$|^(localhost|127\.0\.0\.1)$/.test(location.hostname) ? PUB_URL : '';   // só no endereço público: a cópia no Claude não consegue falar com o servidor de votos
-const SUG = false;         // caixa de sugestões: ligue só depois de publicar a versão nova do ferramentas/votos.gs. false = a aba some do menu
+const SUG = !!PUB;         // caixa de sugestões, ligada em 28/12/2026 (doPost do ferramentas/votos.gs). Só no endereço público; troque por false para a aba sumir do menu
 const API = '';            // URL do app da web do Apps Script (vazio = votos e ranking desligados)
 const SITE = /github\.io$/.test(location.hostname) ? location.origin + location.pathname.replace(/index\.html$/, '').replace(/time\/[^/]+\/$/, '') : 'https://vcanedo88.github.io/central-do-canedo/';   // endereço público, usado no card e nos links (no GitHub, o próprio endereço da página)
 const GA_ID = 'G-QN3B0396LJ';           // ID da métrica do Google Analytics (G-...); vazio = contagem desligada
@@ -1147,7 +1147,7 @@ function renderSugestoes(){
   $('#sugTipo').querySelectorAll('button').forEach(b => { b.classList.toggle('on', b.dataset.t === SG.tipo); b.onclick = () => { SG.tipo = b.dataset.t; renderSugestoes(); }; });
   const msg = $('#sugMsg'); msg.oninput = () => { $('#sugCont').textContent = msg.value.length + '/800'; };
   const st = $('#sugStatus'), bt = $('#sugEnviar');
-  if (!SUG) { bt.disabled = true; st.textContent = 'A caixa de sugestões abre em breve.'; }
+  if (!SUG) { bt.disabled = true; st.textContent = 'Esta cópia não envia mensagens. Mande a sua em vcanedo88.github.io/central-do-canedo'; }
   $('#sugForm').onsubmit = e => {
     e.preventDefault();
     const m = msg.value.trim();

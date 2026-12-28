@@ -28,4 +28,4 @@ Se faltam dados, é só uma opinião.
 - Servidor: `ferramentas/votos.gs`, no Apps Script de dentro de uma planilha do @vcanedo (só enxerga essa planilha). As instruções para ligar estão no topo do arquivo; a URL vai em `PUB_URL`, no `index.html`. Sem URL, a aba fica escondida (dá para testar em `#vende`).
 - Guarda só o voto e um número aleatório do navegador. Porcentagens só aparecem com 20 votos ou mais no jogador; os totais se refazem a cada 10 minutos.
 
-- Sugestões dos visitantes: mesmo servidor (`doPost` do `votos.gs`), na aba `sugestoes` da planilha; só o @vcanedo lê. A aba do site aparece com `SUG = true` no `index.html`, depois de publicar a versão nova do script.
+- Sugestões dos visitantes: mesmo servidor (`doPost` do `votos.gs`), na aba `sugestoes` da planilha; só o @vcanedo lê. A aba está ligada desde 28/12/2026 e só aparece no endereço público; para desligar, ponha `SUG = false` no `index.html`.
