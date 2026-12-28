@@ -28,7 +28,7 @@
 // 5) Conta de torcedor, página de "setorista" sem nome ou perfil de fofoca não vale como fonte sozinha: precisa de veículo ou jornalista identificado.
 window.MERCADO = {
   atualizado: "28/12/2026",
-  hora: "2026-12-28T08:39",   // data e hora da última ronda (AAAA-MM-DDTHH:MM, horário de Brasília): aparece no topo do site
+  hora: "2026-12-28T08:45",   // data e hora da última ronda (AAAA-MM-DDTHH:MM, horário de Brasília): aparece no topo do site
   video: null,   // vídeo do canal para a chamada do topo: {t: "título", u: "https://youtu.be/..."}; null = link do canal
   creditos: [],   // quem ajudou pela aba Sugestões: {n: "@fulano", o: "avisou da renovação do Fulano"}
   fonte: "Clubes, técnicos e tabela de Arthur Silva (@arthursilvav) de 15/12/2026, conferida com o Transfermarkt e a imprensa",
@@ -234,8 +234,9 @@ window.MERCADO = {
     {c: "PAL", pid: 867847, n: "Micael", para: "Inter Miami", st: "encaminhada", md: "definitivo", f: "Times Brasil/CNBC: Palmeiras acertou a venda em definitivo (US$ 5,5 mi); estava emprestado ao Inter Miami", d: "2026-12-10"},
     {c: "PAL", pid: 1158001, n: "Luighi", para: "New York City", st: "encaminhada", md: "definitivo", f: "Jornal Cruzeiro: NYCFC encaminha compra de 80% por US$ 6 mi ao fim do empréstimo, desfecho até 31/12", d: "2026-12-13"}
   ],
-  // negocia: jogador em negociação, SEM acerto (selo "Negociando" no Por data) · c: clube atual, pid, n, com: clubes com proposta ou conversa aberta, f: fonte, livre: 1 quando ele já não tem clube (aparece como "Sem clube"; c = último clube, pid dos Livres), d: data da última notícia · some sozinho 7 dias depois de d
+  // negocia: jogador em negociação, SEM acerto (selo "Negociando" no Por data) · c: clube atual, pid, n, com: clubes com proposta ou conversa aberta, f: fonte, livre: 1 quando ele já não tem clube (aparece como "Sem clube"; c = último clube, pid dos Livres), de: clube atual quando é de fora dos 40 (c = último clube dele entre os 40; p, nac também), d: data da última notícia · some sozinho 7 dias depois de d
   negocia: [
+    {c: "CRB", pid: 730982, n: "Crystopher", p: "V", nac: "Brasil", de: "Boavista", com: ["Botafogo"], f: "ge (28/12): Botafogo intensificou o interesse, as conversas iniciais foram positivas e a proposta deve sair quando Rodrigo Caetano assumir como CEO de futebol; pertence ao Boavista-RJ, que pede R$ 3 mi; jogou a Série B de 2026 emprestado ao CRB, que tentou comprá-lo; o Vila Nova teve proposta recusada, e Grêmio e Sport sondaram", d: "2026-12-28"},
     {c: "CAP", pid: 140811, n: "Santos", livre: 1, com: ["Goiás"], f: "ge GO (27/12): o Goiás abriu conversas pelo goleiro, um dos três nomes avaliados para a vaga de Tadeu; não teve o contrato renovado pelo Athletico (ge PR); a matéria do ge GO diz que ele pertence ao Fortaleza, mas o Transfermarkt registra fim de contrato em 31/12/2026", d: "2026-12-27"},
     {c: "BOT", pid: 1228194, n: "Álvaro Montoro", com: ["River Plate"], f: "Sebastián Srur (X, 27/12): conversas intensas entre River e Botafogo, o River quer comprar um percentual dos direitos e o meia quer ir; FogãoNET (27/12): o Botafogo não pretende vendê-lo por menos de € 16 mi, conforme o pedido enviado à Justiça; outros clubes, como Fenerbahçe e Napoli, aparecem só com interesse", d: "2026-12-27"},
     {c: "CAM", pid: 997714, n: "Alexsander", com: ["Palmeiras"], f: "Agência RTI Esporte (via O Tempo, 26/12): Palmeiras ofereceu € 5 mi mais Felipe Anderson e Emiliano Martínez; o Atlético pede ao menos € 6 mi, além dos dois (Esporte News Mundo, 26/12, e Portal do Palestra, 27/12); Patrícia Ivo (X, 27/12): o Palmeiras sinaliza nova proposta, de € 6,5 mi, sem os jogadores, e espera antes a definição sobre Danilo; sem acordo", d: "2026-12-27"},

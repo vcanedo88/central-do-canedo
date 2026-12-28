@@ -1527,7 +1527,7 @@ function renderDia(){
     if (M.stat && it.st !== M.stat) return false;
     if (M.modo && modalDe(it) !== M.modo) return false;
     if (it.st === 'negociando') {   // c = clube atual, cods = interessados que são dos 40
-      const dono = it.livre ? [] : [it.c], quem = OUT ? dono : IN ? it.cods : dono.concat(it.cods);   // livre: já sem clube, não conta como saída do último clube
+      const dono = it.livre || !cod40(it.de) ? [] : [it.c], quem = OUT ? dono : IN ? it.cods : dono.concat(it.cods);   // livre (sem clube) ou de clube de fora dos 40 (de): não conta como saída do último clube
       if (M.clube) return quem.includes(M.clube);
       if (M.serie) return (OUT ? quem : it.cods).some(c => CL[c].serie === M.serie);
       return OUT ? dono.length > 0 : !IN || it.cods.length > 0;
@@ -1551,7 +1551,7 @@ function renderDia(){
       <span class="dRota">${clubeHTML(it.de)}<i>→</i><span class="paraN">${it.com.map(n => clubeHTML(n, 20)).join('<span class="ou">ou</span>')}</span></span>
       <span class="dCtC"></span><span></span>
       <span class="dTipo"><span class="tp negociando" title="Proposta ou conversa aberta, sem acerto">Negociando</span>${it.com.length > 1 ? `<span class="tp nd">${it.com.length} clubes</span>` : ''}</span></button>
-      <div id="${fid}" hidden>${fichaHTML(id, {n: it.n, p: np(it.p)}).replace('<div class="fFonte">', `<div class="fFonte">Fonte: ${esc(it.f || '')}</div><div class="fFonte">`)}</div>`;
+      <div id="${fid}" hidden>${fichaHTML(id, {n: it.n, p: np(it.p), nasc: it.nasc, nac: it.nac, v: it.v}).replace('<div class="fFonte">', `<div class="fFonte">Fonte: ${esc(it.f || '')}</div><div class="fFonte">`)}</div>`;
   };
   const linha = it => {
     if (it.st === 'negociando') return linhaNeg(it);
