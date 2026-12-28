@@ -28,7 +28,7 @@
 // 5) Conta de torcedor, página de "setorista" sem nome ou perfil de fofoca não vale como fonte sozinha: precisa de veículo ou jornalista identificado.
 window.MERCADO = {
   atualizado: "28/12/2026",
-  hora: "2026-12-28T11:33",   // data e hora da última ronda (AAAA-MM-DDTHH:MM, horário de Brasília): aparece no topo do site
+  hora: "2026-12-28T11:39",   // data e hora da última ronda (AAAA-MM-DDTHH:MM, horário de Brasília): aparece no topo do site
   video: null,   // vídeo do canal para a chamada do topo: {t: "título", u: "https://youtu.be/..."}; null = link do canal
   creditos: [],   // quem ajudou pela aba Sugestões: {n: "@fulano", o: "avisou da renovação do Fulano"}
   fonte: "Clubes, técnicos e tabela de Arthur Silva (@arthursilvav) de 15/12/2026, conferida com o Transfermarkt e a imprensa",
@@ -236,6 +236,7 @@ window.MERCADO = {
   ],
   // negocia: jogador em negociação, SEM acerto (selo "Negociando" no Por data) · c: clube atual, pid, n, com: clubes com proposta ou conversa aberta, f: fonte, livre: 1 quando ele já não tem clube (aparece como "Sem clube"; c = último clube, pid dos Livres), de: clube atual quando é de fora dos 40 (c = último clube dele entre os 40; p, nac também), d: data da última notícia · some sozinho 7 dias depois de d
   negocia: [
+    {c: "BAH", pid: 740501, n: "Gabriel Xavier", com: ["SZ Peng City"], f: "ge BA (lista de chegadas e saídas do Bahia, atualizada em 28/12): clube chinês compra o zagueiro; ge BA (09/12): Bahia perto de confirmar a venda ao Shenzhen Peng City, também do Grupo City, onde está emprestado até o fim de 2026; Bahia Notícias (15/12): negociações avançadas pela venda em definitivo, sem valor divulgado; contrato com o Bahia até dezembro de 2029; em Negociando por decisão do Victor Canedo", d: "2026-12-28"},
     {c: "FLA", pid: 961046, n: "Matheus Gonçalves", p: "P", nasc: "20050818", nac: "Brasil", v: 8000, de: "Al-Ahli", com: ["Vasco"], f: "ge RJ (28/12): o Vasco negocia com o Al-Ahli, da Arábia Saudita; ge RJ (26/12): o clube saudita renovou o contrato até 2028, o que permite o empréstimo que o Vasco quer, com obrigação de compra por metas; reunião marcada para 6/1 entre o Al-Ahli e o estafe do jogador; Grêmio e PSV aparecem só com interesse; ex-Flamengo", d: "2026-12-28"},
     {c: "CRB", pid: 730982, n: "Crystopher", p: "V", nac: "Brasil", de: "Boavista", com: ["Botafogo"], f: "ge (28/12): Botafogo intensificou o interesse, as conversas iniciais foram positivas e a proposta deve sair quando Rodrigo Caetano assumir como CEO de futebol; pertence ao Boavista-RJ, que pede R$ 3 mi; jogou a Série B de 2026 emprestado ao CRB, que tentou comprá-lo; o Vila Nova teve proposta recusada, e Grêmio e Sport sondaram", d: "2026-12-28"},
     {c: "CAP", pid: 140811, n: "Santos", livre: 1, com: ["Goiás"], f: "ge GO (27/12): o Goiás abriu conversas pelo goleiro, um dos três nomes avaliados para a vaga de Tadeu; não teve o contrato renovado pelo Athletico (ge PR); a matéria do ge GO diz que ele pertence ao Fortaleza, mas o Transfermarkt registra fim de contrato em 31/12/2026", d: "2026-12-27"},
