@@ -662,7 +662,7 @@ th.srt i{font-style:normal;font-size:10px;margin-left:4px;color:var(--roxo)}
 <script src="mercado.js"></script>
 <script>
 // ---------- configuração ----------
-const PUB_URL = '';        // URL (…/exec) do Apps Script ferramentas/votos.gs: votos do Vende ou não vende? e trocas mais feitas. Vazio = aba escondida (dá para testar em #vende) e nada é enviado
+const PUB_URL = 'https://script.google.com/macros/s/AKfycbzZbUiFwwrD7MYQpBfusFZd9WvdcgDIr351eOIT2FdooQbzNudgQtc2RRabJL6yqTXj/exec';        // URL (…/exec) do Apps Script ferramentas/votos.gs: votos do Vende ou não vende? e trocas mais feitas. Vazio = aba escondida (dá para testar em #vende) e nada é enviado
 const PUB = /(^|\.)(github\.io|canedo\.io)$|^(localhost|127\.0\.0\.1)$/.test(location.hostname) ? PUB_URL : '';   // só no endereço público: a cópia no Claude não consegue falar com o servidor de votos
 const API = '';            // URL do app da web do Apps Script (vazio = votos e ranking desligados)
 const SITE = /github\.io$/.test(location.hostname) ? location.origin + location.pathname.replace(/index\.html$/, '') : 'https://vcanedo88.github.io/central-do-canedo/';   // endereço público, usado no card e nos links (no GitHub, o próprio endereço da página)
