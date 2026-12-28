@@ -39,14 +39,16 @@ window.MERCADO = {
   video: null,   // vídeo do canal para a chamada do topo: {t: "título", u: "https://youtu.be/..."}; null = link do canal
   creditos: [],   // quem ajudou pela aba Sugestões: {n: "@fulano", o: "avisou da renovação do Fulano"}
   fonte: "Clubes, técnicos e tabela de Arthur Silva (@arthursilvav) de 15/12/2026, conferida com o Transfermarkt e a imprensa",
-  // saiu (pedido do Victor em 28/12/2026): quem tinha contrato e JÁ DEIXOU o clube conta como saída, mesmo que o próximo clube ainda não tenha assinado ou anunciado. c: clube que perdeu, pid, n, f: fonte, d e h.
+  // saiu (pedido do Victor em 28/12/2026): quem tinha contrato e JÁ DEIXOU o clube conta como saída, mesmo que o próximo clube ainda não tenha assinado ou anunciado. c: clube que perdeu, pid, n, f: fonte, d e h. d é o dia em que a SAÍDA foi anunciada ou noticiada pela primeira vez, nunca o dia da matéria que só relembra ou lista quem já saiu: procure a data original antes de gravar.
   // Fim de contrato e fim de empréstimo que o Transfermarkt já registra entram sozinhos: ponha aqui quem ele não registra, e quem a imprensa confirmar que saiu e ainda não tem linha no Por data. O destino encaminhado continua em itens ou vendas
   saiu: [
-    {c: "VAS", pid: 1083974, n: "Ray Breno", f: "ge RJ (Bruno Murito, 28/12 15h08): entre os que já deixaram o clube nesta janela", d: "2026-12-28", h: "15:08"},
-    {c: "VAS", pid: 364261, n: "Tchê Tchê", f: "ge RJ (Bruno Murito, 28/12 15h08): entre os que já deixaram o clube nesta janela", d: "2026-12-28", h: "15:08"},
-    {c: "VAS", pid: 474589, n: "Carlos Cuesta", f: "ge RJ (Bruno Murito, 28/12 15h08): entre os que já deixaram o clube nesta janela", d: "2026-12-28", h: "15:08"},
-    {c: "VAS", pid: 974652, n: "Johan Rojas", f: "ge RJ (Bruno Murito, 28/12 15h08): entre os que já deixaram o clube nesta janela", d: "2026-12-28", h: "15:08"},
-    {c: "VAS", pid: 1221660, n: "Walace Falcão", f: "ge RJ (Bruno Murito, 28/12 15h08): entre os que já deixaram o clube nesta janela", d: "2026-12-28", h: "15:08"},
+    {c: "VAS", pid: 1083974, n: "Ray Breno", f: "ge GO (Fernando Vasconcelos e Nathália Freitas, 22/12): acertou em definitivo com o Atlético-GO; ge RJ (Bruno Murito, 28/12) o lista entre os que já deixaram o Vasco", d: "2026-12-22", h: "09:46"},
+    {c: "VAS", pid: 239294, n: "Jair", f: "Lance (Pedro Cobalea, 07/12 15h13): recusou a proposta de renovação e não fica no Vasco", d: "2026-12-07", h: "15:13"},
+    {c: "VAS", pid: 438682, n: "Daniel Fuzato", f: "Lance (Pedro Cobalea, 07/12 15h13): o Vasco não vai renovar o contrato, que termina em dezembro", d: "2026-12-07", h: "15:13"},
+    {c: "VAS", pid: 364261, n: "Tchê Tchê", f: "Lance (Pedro Cobalea, 07/12 15h13): o Vasco não vai renovar o contrato, que termina em dezembro; ge RJ (Bruno Murito, 28/12) confirma que já deixou o clube", d: "2026-12-07", h: "15:13"},
+    {c: "VAS", pid: 1221660, n: "Walace Falcão", f: "Vasco oficializou o empréstimo até setembro de 2027 (Lance, Pedro Cobalea, 01/12 11h12)", d: "2026-12-01", h: "11:12"},
+    {c: "VAS", pid: 474589, n: "Carlos Cuesta", f: "Vasco anunciou em 24/11 o fim antecipado do empréstimo (Metrópoles)", d: "2026-11-24"},
+    {c: "VAS", pid: 974652, n: "Johan Rojas", f: "Vasco anunciou a saída em 23/11 e não exerceu a opção de compra (Placar, via SpaceMoney)", d: "2026-11-23"},
   ],
   // divisoes: divisão em 2027 dos clubes de fora dos 40, para a coluna Destino. C: Série C (24 clubes, ABC do ABC, 15/11/2026) · D: brasileiros da Série D ou só de estadual · EXT: clubes do exterior. Clube novo numa saída: acrescente o nome aqui, igual ao que aparece no site
   divisoes: {

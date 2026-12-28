@@ -1136,7 +1136,7 @@ function renderSugestoes(){
   $('#sugTipo').querySelectorAll('button').forEach(b => { b.classList.toggle('on', b.dataset.t === SG.tipo); b.onclick = () => { SG.tipo = b.dataset.t; renderSugestoes(); }; });
   const msg = $('#sugMsg'); msg.oninput = () => { $('#sugCont').textContent = msg.value.length + '/800'; };
   const st = $('#sugStatus'), bt = $('#sugEnviar');
-  if (!SUG && !window.PREVIA_VISITA) { bt.disabled = true; st.textContent = 'A caixa de sugestões abre em breve.'; }
+  if (!SUG) { bt.disabled = true; st.textContent = 'A caixa de sugestões abre em breve.'; }
   $('#sugForm').onsubmit = e => {
     e.preventDefault();
     const m = msg.value.trim();
@@ -1144,7 +1144,6 @@ function renderSugestoes(){
     if (m.length < 10) { st.textContent = 'Escreva um pouco mais (mínimo de 10 letras).'; return; }
     if (Date.now() - SG.enviado < 30000) { st.textContent = 'Aguarde alguns segundos para mandar outra.'; return; }
     bt.disabled = true; st.textContent = 'Enviando…';
-    if (window.PREVIA_VISITA) { bt.disabled = false; st.textContent = 'Prévia: no site, a mensagem iria para a sua planilha.'; return; }
     fetch(PUB_URL, {method: 'POST', headers: {'Content-Type': 'text/plain;charset=utf-8'}, body: JSON.stringify({a: 'sug', u: uidPub(), tipo: SG.tipo, clube: SG.clube, msg: m, nome: $('#sugNome').value.trim()})}).then(r => r.json())
       .then(d => { if (!d.ok) throw d.erro || 0; SG.enviado = Date.now(); msg.value = ''; $('#sugCont').textContent = '0/800'; st.textContent = 'Recebido, obrigado! Vou ler e corrigir o que for preciso.'; })
       .catch(e => { st.textContent = e === 'limite' ? 'Você já mandou várias hoje. Amanhã tem mais.' : 'Não deu para enviar agora. Tente de novo em instantes.'; })
@@ -1665,7 +1664,6 @@ NOVO.inicia = todos => {
   if (NOVO.ok) return; NOVO.ok = 1;
   const ks = todos.map(NOVO.chave), agora = Date.now();
   let g = {}, sess = null; try { g = JSON.parse(localStorage.getItem('cc_visto') || '{}'); sess = JSON.parse(sessionStorage.getItem('cc_visto_s') || 'null'); } catch(e) {}
-  if (window.PREVIA_VISITA) g = {t: new Date(PREVIA_VISITA).getTime(), k: todos.filter(it => it.d + 'T' + (it.h || '00:00') < PREVIA_VISITA).map(NOVO.chave)};   // só na prévia
   if (sess && sess.k && agora - (g.t || 0) < 18e5) g = {t: sess.t, k: sess.k};   // recarregou ou voltou logo: mantém as marcas da visita
   if (g.k && g.k.length) { NOVO.base = new Set(g.k); NOVO.quando = g.t; }
   try { if (g.k) sessionStorage.setItem('cc_visto_s', JSON.stringify(g)); localStorage.setItem('cc_visto', JSON.stringify({t: agora, k: ks})); } catch(e) {}
@@ -1682,7 +1680,7 @@ function renderDia(){
   const visto = it => {
     const og = it.st === 'encaminhada' ? (it.vai ? it.c : cod40(it.de)) : null;
     if (!og || !(OUT || M.clube === og) || !saiuDe(og, it.pid)) return it;
-    const t = (SAIU_TM[og + '|' + it.pid] || {}).t; return Object.assign({}, it, {st: 'oficial', saiu: 1, fim: t === 'fim', volta: t === 'volta'});
+    const t = (SAIU_TM[og + '|' + it.pid] || {}).t; return Object.assign({}, it, {st: 'oficial', saiu: 1, fim: t === 'fim', volta: t === 'volta'}, (m => m && m.d ? {d: m.d, h: m.h || ''} : {})(SAIU_M.find(x => x.c === og && x.pid === it.pid)));   // no dia em que a saída foi noticiada, não no do acerto com o clube novo
   };
   // no Só saídas e no filtro de clube, cada jogador conta uma vez: se já tem destino, sai a linha antiga que só dizia que ele deixou o clube
   const comDest = new Set(); todos.forEach(it => { const og = it.st === 'negociando' ? null : it.vai ? it.c : cod40(it.de); if (og && !(it.vai && /^sem clube$/i.test(it.vai))) comDest.add(og + '|' + semAc(it.n)); });
@@ -1718,7 +1716,7 @@ function renderDia(){
   }).map(e => ({c: COD_N[e.c], pid: e.id, n: e.n, p: e.p, nasc: e.nasc, nac: e.nac, v: e.v, i: e.i, de: e.c, vai: e.o || 'Sem clube', st: 'oficial', tm: 1, saiu: e.saiu, fim: e.t === 'fim', volta: e.t === 'volta', md: e.t === 'emprestimo' ? 'emprestimo' : e.t === 'livre' || e.t === 'acerto' || e.t === 'compra' ? 'definitivo' : e.md, x: e.x, f: e.f})) : [];
   const modal = it => it.fim || it.volta ? '' : modalDe(it);
   // colunas: foto, jogador, origem e destino, contrato, destino (divisão), situação, tipo, valor
-  const CAB = '<div class="dCab" aria-hidden="true"><span></span><span>Jogador</span><span>Origem e destino</span><span>Contrato</span><span>Destino</span><span>Situação</span><span>Tipo</span><span>Valor</span></div>';
+  const CAB = '<div class="dCab" aria-hidden="true"><span></span><span>Jogador</span><span>Clubes</span><span>Contrato</span><span>Destino</span><span>Situação</span><span>Tipo</span><span>Valor</span></div>';
   const linha = it => {
     const neg = it.st === 'negociando', mel = it.st === 'melou', enc = it.st === 'encaminhada';
     const fid = 'df' + (seq++), id = mel ? idMel(it) : it.pid || it.foto || 0, idade = infoJog(id, it).idade, md = modal(it), dest = it.vai || CL[it.c].nome;
@@ -2357,7 +2355,7 @@ function renderMaisTrocas(){
   pub({a: 'top'}).then(d => { renderMaisTrocas.d = d; renderMaisTrocas.h = Date.now(); pinta(d); }).catch(() => { box.innerHTML = ''; });
 }
 if (PUB) $('#tabVende').hidden = false;
-if (SUG || window.PREVIA_VISITA) $('#tabSug').hidden = false;
+if (SUG) $('#tabSug').hidden = false;
 
 // troca de exemplo para quem chega na mesa vazia: o jogador mais valioso de um lado e o de preço mais parecido do outro
 function trocaExemplo(){
