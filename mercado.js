@@ -7,6 +7,7 @@
 // ct: fim do contrato novo (AAAAMMDD), quando divulgado · f: fonte · d: data da informação (AAAA-MM-DD)
 // md: modalidade da contratação, "emprestimo" ou "definitivo" (pré-contrato e jogador livre contam como definitivo); deixe sem md quando a fonte não disser
 // h: hora da notícia que deu a data d ("HH:MM", Brasília), OBRIGATÓRIA em todo item novo ou que mude de d, st ou com, em itens, vendas, fora e negocia: o Por data ordena cada dia do mais recente para o mais antigo por ela (pedido do Victor em 28/12/2026). Use a hora do post ou da matéria; sem hora na fonte, a hora da ronda; se a notícia é de um dia anterior e a hora é desconhecida, deixe sem h (vai para o fim do dia). Mudou d ou chegou notícia mais nova no mesmo dia: troque o h junto
+// CRÉDITO DO ge (pedido do Victor em 28/12/2026): matéria assinada leva o nome do repórter, nunca só "ge". Formato: ge SC (Fulano de Tal, 28/12 12h55). Abra a matéria e copie a assinatura do topo; com dois ou mais nomes, todos entram. "Redação do ge" ou sem assinatura: aí sim, só ge SC (28/12 12h55). Vale também para nota do ao vivo que leva a uma matéria assinada
 // FONTES NO X PARA AS RONDAS (só leitura; perfis conferidos em 22/12/2026, a maioria seguida pelo @vcanedo). Em cada ronda, além dos portais:
 // 0) Primeiro, em toda ronda: ge AO VIVO do mercado (atualizado durante a janela, abrir pelo Chrome): https://ge.globo.com/futebol/mercado-da-bola/ao-vivo/mercado-da-bola-2027.ghtml
 // 1) Abra a busca "Mais recentes" do X com os nomes dos clubes + acertou/encaminhado/reforço/anuncia e leia os perfis abaixo.

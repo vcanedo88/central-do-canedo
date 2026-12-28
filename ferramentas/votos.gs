@@ -1,7 +1,7 @@
 /**
  * @OnlyCurrentDoc
  *
- * Central do Canedo: guarda os votos do "Vende ou não vende?" e conta as trocas mais feitas.
+ * Central do Canedo: guarda os votos do "Vende ou não?" e conta as trocas mais feitas.
  * Fica dentro de uma planilha do Victor e só enxerga essa planilha (linha acima: não apague, é ela que limita a permissão).
  * Como ligar: 1) crie uma planilha nova (sheets.new) e abra Extensões > Apps Script; 2) apague o que estiver lá, cole este arquivo e salve;
  * 3) rode a função "configurar" e autorize; 4) Implantar > Nova implantação > App da Web, executar como "Eu", acesso "Qualquer pessoa";

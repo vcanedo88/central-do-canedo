@@ -489,8 +489,15 @@ th.srt i{font-style:normal;font-size:10px;margin-left:4px;color:var(--roxo)}
  .chipJ .modo button{width:100%;text-align:left}
  .grade .gl{grid-template-columns:repeat(4,1fr)}
  .mercGrid{grid-template-columns:1fr}
- header.topo{padding-top:18px}
- .credito img{height:32px}
+ header.topo{padding-top:16px;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 8px;align-items:center}
+ .titulos{display:contents}
+ header.topo h1{font-size:clamp(21px,6.4vw,25px);white-space:nowrap}
+ header.topo .sub{grid-column:1/-1;grid-row:2;margin:0}
+ header.topo .credito{grid-column:2;grid-row:1;gap:6px;font-size:12px}
+ header.topo .credito img{height:24px}
+ .metodo table{table-layout:auto;width:100%;font-size:12.5px} .metodo td,.metodo th{white-space:normal;overflow-wrap:anywhere;padding-left:4px;padding-right:4px}
+ #cPrecos td:nth-child(2),#cPrecos th:nth-child(2){white-space:nowrap;overflow-wrap:normal}
+ .drow .dCtC{white-space:normal;min-width:0;line-height:1.3}
 }
 </style>
 </head>
@@ -506,8 +513,8 @@ th.srt i{font-style:normal;font-size:10px;margin-left:4px;color:var(--roxo)}
  <p class="janDatas" id="janDatas"><b>Janela oficial:</b> 4/1 a 2/3 <span>·</span> <b>Janela extra:</b> 3/3 a 2/4, só para transferências dentro do Brasil de quem disputou os Estaduais</p>
  <nav class="tabs" role="tablist">
   <button class="tab on" data-p="mercado">Mercado</button>
-  <button class="tab" data-p="troca">Troca</button>
-  <button class="tab" data-p="vende" id="tabVende" hidden>Vende ou não vende?</button>
+  <button class="tab" data-p="troca">Trocas</button>
+  <button class="tab" data-p="vende" id="tabVende" hidden>Vende ou não?</button>
   <button class="tab" data-p="livres">Livres</button>
   <button class="tab" data-p="elencos">Elencos</button>
   <button class="tab" data-p="como">Como funciona</button>
@@ -662,7 +669,7 @@ th.srt i{font-style:normal;font-size:10px;margin-left:4px;color:var(--roxo)}
 <script src="mercado.js"></script>
 <script>
 // ---------- configuração ----------
-const PUB_URL = 'https://script.google.com/macros/s/AKfycbzZbUiFwwrD7MYQpBfusFZd9WvdcgDIr351eOIT2FdooQbzNudgQtc2RRabJL6yqTXj/exec';        // URL (…/exec) do Apps Script ferramentas/votos.gs: votos do Vende ou não vende? e trocas mais feitas. Vazio = aba escondida (dá para testar em #vende) e nada é enviado
+const PUB_URL = 'https://script.google.com/macros/s/AKfycbzZbUiFwwrD7MYQpBfusFZd9WvdcgDIr351eOIT2FdooQbzNudgQtc2RRabJL6yqTXj/exec';        // URL (…/exec) do Apps Script ferramentas/votos.gs: votos do Vende ou não? e trocas mais feitas. Vazio = aba escondida (dá para testar em #vende) e nada é enviado
 const PUB = /(^|\.)(github\.io|canedo\.io)$|^(localhost|127\.0\.0\.1)$/.test(location.hostname) ? PUB_URL : '';   // só no endereço público: a cópia no Claude não consegue falar com o servidor de votos
 const API = '';            // URL do app da web do Apps Script (vazio = votos e ranking desligados)
 const SITE = /github\.io$/.test(location.hostname) ? location.origin + location.pathname.replace(/index\.html$/, '') : 'https://vcanedo88.github.io/central-do-canedo/';   // endereço público, usado no card e nos links (no GitHub, o próprio endereço da página)
@@ -2104,7 +2111,7 @@ function uidPub(){ let u = lsGet('cc_uid'); if (!/^[a-z0-9]{12,32}$/.test(u || '
 const totVende = c => VT[c] ? Promise.resolve(VT[c]) : PUB ? (totVende['_' + c] = totVende['_' + c] || pub({a: 'tot', clube: c}).then(d => VT[c] = d && d.ok ? d : {n: 0, v: {}, q: {}}).catch(() => VT[c] = {n: 0, v: {}, q: {}})) : Promise.resolve({n: 0, v: {}, q: {}});
 // [%, %, %] do jogador, ou null se ainda não tem votos suficientes
 function pctVende(c, id){ const v = VT[c] && VT[c].v[id]; if (!v) return null; const t = v[0] + v[1] + v[2]; if (t < VMIN) return null; const a = Math.round(v[0] / t * 100), b = Math.round(v[1] / t * 100); return [a, Math.min(b, 100 - a), Math.max(0, 100 - a - b)]; }
-function seloVende(j){ const e = pctVende(j.clube, j.id); if (!e) return ''; const k = e.indexOf(Math.max(...e)); return `<span class="selVn vn${k}" title="Voto da torcida em Vende ou não vende?">${VOP[k]} · ${e[k]}%</span>`; }
+function seloVende(j){ const e = pctVende(j.clube, j.id); if (!e) return ''; const k = e.indexOf(Math.max(...e)); return `<span class="selVn vn${k}" title="Voto da torcida em Vende ou não?">${VOP[k]} · ${e[k]}%</span>`; }
 // quem entra: jogador do clube, com contrato em 2027 e sem saída encaminhada
 const fichaVende = j => !j.fim && !j.vai && j.st !== 'emp' && !(MPID[j.id] && MPID[j.id].st === 'encaminhada' && MPID[j.id].c !== j.clube);
 const elencoVende = c => CL[c].lista.filter(fichaVende).sort((a, b) => b.pts - a.pts);
@@ -2125,12 +2132,12 @@ function renderVende(){
   if (VN.c === undefined) { const u = lerVn()._c; VN.c = FAV || (CL[u] ? u : null); }
   const nota = PUB ? '' : '<div class="vnNota">Teste: os votos ainda não são contados.</div>';
   if (!VN.c || VN.escolhe) {
-    box.innerHTML = nota + '<h2>Vende ou não vende?</h2><p>Você é a diretoria. De qual clube?</p><div class="barra"><div class="escs" id="vnCl"></div></div>';
+    box.innerHTML = nota + '<h2>Vende ou não?</h2><p>Você é a diretoria. De qual clube?</p><div class="barra"><div class="escs" id="vnCl"></div></div>';
     const g = $('#vnCl'); barraClubes(g, {sel: VN.c, onSerie: () => {}, onClube: c => { VN.c = c; VN.escolhe = false; VN.s = 'votar'; VN.ret = ''; VN.q = ''; renderVende(); }});
     g.querySelectorAll('.serieBt').forEach(b => { b.disabled = true; b.style.cursor = 'default'; });
     return;
   }
-  box.innerHTML = nota + `<h2>Vende ou não vende?</h2><div class="vnClube"><img class="esc" src="${escudo(CL[VN.c])}" width="26" height="26" alt=""> <span>Você é a diretoria do <b>${esc(CL[VN.c].nome)}</b>. Decida quem fica.</span><button class="vnLk" id="vnTroca" type="button">Trocar de clube</button></div>
+  box.innerHTML = nota + `<h2>Vende ou não?</h2><div class="vnClube"><img class="esc" src="${escudo(CL[VN.c])}" width="26" height="26" alt=""> <span>Você é a diretoria do <b>${esc(CL[VN.c].nome)}</b>. Decida quem fica.</span><button class="vnLk" id="vnTroca" type="button">Trocar de clube</button></div>
     <div class="vnNav" role="group" aria-label="Etapas">${[['votar', 'Votar'], ['rivais', 'Rivais'], ['lista', 'Resultado']].map(([k, t]) => `<button type="button" data-s="${k}" class="${VN.s === k ? 'on' : ''}" aria-pressed="${VN.s === k}">${t}</button>`).join('')}</div><div id="vnCorpo"></div>`;
   $('#vnTroca').onclick = () => { VN.escolhe = true; renderVende(); };
   box.querySelectorAll('.vnNav button').forEach(b => b.onclick = () => irVn(b.dataset.s));
@@ -2198,7 +2205,7 @@ async function gerarCardVende(){
   const G = gruposVn(), c = CL[VN.c], W = 1080, H = 1350, cv = document.createElement('canvas'); cv.width = W; cv.height = H; const g = cv.getContext('2d'), folhas = {}, fotos = {};
   const [ec, lg] = await Promise.all([carregaImg(escudo(c)), carregaImg('marca-c.png'), ...G.flatMap(x => x[1]).map(async j => { if (!FOTOS.has(j.id)) return; const q = fotoPos(j.id); folhas[q.src] = folhas[q.src] || carregaImg(q.src); const im = await folhas[q.src]; if (im) fotos[j.id] = {im, sx: q.x * FTAM, sy: q.y * FTAM}; })]);
   g.fillStyle = '#fff'; g.fillRect(0, 0, W, H); g.fillStyle = '#400078'; g.fillRect(0, 0, W, 14);
-  g.textAlign = 'center'; g.font = '700 30px Poppins'; g.fillText('CENTRAL DO CANEDO · VENDE OU NÃO VENDE?', W / 2, 78);
+  g.textAlign = 'center'; g.font = '700 30px Poppins'; g.fillText('CENTRAL DO CANEDO · VENDE OU NÃO?', W / 2, 78);
   if (ec) g.drawImage(ec, W / 2 - 55, 98, 110, 110);
   g.fillStyle = '#1d1b22'; let ft = 52; const tit = 'Meu ' + c.nome + ' de 2027'; do g.font = `700 ${ft}px Poppins`; while (g.measureText(tit).width > W - 120 && (ft -= 2)); g.fillText(tit, W / 2, 268);
   // quantos por linha: o menor número (nome com mais espaço) em que os rostos ainda ficam de bom tamanho
@@ -2283,6 +2290,7 @@ function linkDe(rota){ return (SITE || location.href.split('#')[0]) + '#' + rota
 function abreAba(p){
   document.querySelectorAll('.tab').forEach(x => x.classList.toggle('on', x.dataset.p === p));
   document.querySelectorAll('.painel').forEach(x => x.classList.toggle('on', x.id === 'p-' + p));
+  requestAnimationFrame(() => { const f = document.querySelector('.tabs'), b = f.querySelector('.tab.on'); if (b && f.scrollWidth > f.clientWidth) f.scrollLeft = b.offsetLeft - f.offsetLeft - (f.clientWidth - b.offsetWidth) / 2; });   // celular: traz a aba aberta para a tela
   if (p === 'troca') { trocaExemplo(); render(); atualizaHash(); gaRota(); renderMaisTrocas(); return; }
   if (p === 'vende') { $('#tabVende').hidden = false; renderVende(); }
   if (p === 'mercado') renderMercado();
@@ -2372,7 +2380,7 @@ const LZ = 'IntersectionObserver' in window ? new IntersectionObserver(es => es.
 let LZ_t = 0;
 const lzScan = () => { LZ_t = 0; document.querySelectorAll('span[data-bg]:not([data-lz])').forEach(t => { t.dataset.lz = 1; if (LZ) LZ.observe(t); else { t.style.backgroundImage = 'url(' + t.dataset.bg + ')'; t.removeAttribute('data-bg'); } }); };
 new MutationObserver(() => { if (!LZ_t) LZ_t = requestAnimationFrame(lzScan); }).observe(document.body, {childList: true, subtree: true});
-const HASH0 = location.hash;   // link de troca abre direto na aba Troca; o resto abre no Mercado
+const HASH0 = location.hash;   // link de troca abre direto na aba Trocas; o resto abre no Mercado
 if (!/^#t=/.test(HASH0)) aplicaFav();
 leHash();
 render();
@@ -2384,7 +2392,7 @@ else if (!abreRota(HASH0)) abreAba('mercado');   // link fixo: Mercado > Por dat
 function gaRota(){
   const a = abaAtual(), rota = a === 'troca' ? 'troca' : rotaAtual();
   if (!rota || rota === gaRota.ult) return; gaRota.ult = rota;
-  const t = a === 'elencos' ? (E.serie ? 'Elencos: Série ' + E.serie : 'Elenco: ' + CL[EC].nome) : {'mercado': 'Mercado da bola 2027', 'mercado/por-clube': 'Mercado: por clube', 'mercado/ranking': 'Mercado: ranking', 'mercado/saidas': 'Mercado: saídas', 'mercado/chegadas': 'Mercado: chegadas', 'troca': 'Troca', 'vende': 'Vende ou não vende?', 'livres': 'Livres', 'como-funciona': 'Como funciona', 'sugestoes': 'Sugestões'}[rota] || rota;
+  const t = a === 'elencos' ? (E.serie ? 'Elencos: Série ' + E.serie : 'Elenco: ' + CL[EC].nome) : {'mercado': 'Mercado da bola 2027', 'mercado/por-clube': 'Mercado: por clube', 'mercado/ranking': 'Mercado: ranking', 'mercado/saidas': 'Mercado: saídas', 'mercado/chegadas': 'Mercado: chegadas', 'troca': 'Trocas', 'vende': 'Vende ou não?', 'livres': 'Livres', 'como-funciona': 'Como funciona', 'sugestoes': 'Sugestões'}[rota] || rota;
   document.title = t + ' · Central do Canedo';
   gaRota.pag = {page_title: document.title, page_location: location.origin + location.pathname + rota + location.search};
   if (!gaRota.on) return;
