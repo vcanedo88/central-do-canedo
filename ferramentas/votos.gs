@@ -80,7 +80,7 @@ function refaz_() {
 }
 /** Refaz os totais. Vale o último envio de cada pessoa em cada clube, e cada pessoa conta uma vez por troca. */
 function recalcular() {
-  var P = PropertiesService.getScriptProperties(), sv = aba_('votos'), st = aba_('trocas'), marca = sv.getLastRow() + '/' + st.getLastRow();
+  var P = PropertiesService.getScriptProperties(), sv = aba_('votos'), st = aba_('trocas'), marca = 'v2/' + sv.getLastRow() + '/' + st.getLastRow();
   if (P.getProperty('MARCA') === marca) return;
   var V = sv.getDataRange().getValues(), T = st.getDataRange().getValues(), ult = {}, i;
   for (i = 1; i < V.length; i++) ult[V[i][1] + '|' + V[i][2]] = V[i];
@@ -93,7 +93,10 @@ function recalcular() {
   Object.keys(tot).forEach(function (c) { Object.keys(tot[c].v).forEach(function (id) { if (req[id]) tot[c].q[id] = req[id]; }); });
   var vis = {}, cont = {};
   for (i = 1; i < T.length; i++) { var q = T[i][1] + '|' + T[i][2]; if (!vis[q]) { vis[q] = 1; cont[T[i][2]] = (cont[T[i][2]] || 0) + 1; } }
-  tot.TOP = {ok: true, mont: Object.keys(cont).map(function (k) { return [k, cont[k]]; }).filter(function (x) { return x[1] > 1; }).sort(function (a, b) { return b[1] - a[1]; }).slice(0, 40)};
+  // ult: as 20 últimas trocas diferentes, da mais nova para a mais antiga; tot e pes: quantas trocas diferentes e quantas pessoas
+  var ultT = [], jaT = {}, pess = {};
+  for (i = T.length - 1; i > 0; i--) { pess[T[i][1]] = 1; if (!jaT[T[i][2]]) { jaT[T[i][2]] = 1; if (ultT.length < 20) ultT.push([T[i][2], cont[T[i][2]]]); } }
+  tot.TOP = {ok: true, mont: Object.keys(cont).map(function (k) { return [k, cont[k]]; }).filter(function (x) { return x[1] > 1; }).sort(function (a, b) { return b[1] - a[1]; }).slice(0, 40), ult: ultT, tot: Object.keys(cont).length, pes: Object.keys(pess).length};
   var linhas = [['chave', 'dados']].concat(Object.keys(tot).map(function (k) { return [k, JSON.stringify(tot[k])]; })), s = aba_('totais');
   s.clearContents(); s.getRange(1, 1, linhas.length, 2).setNumberFormat('@').setValues(linhas); SpreadsheetApp.flush();
   var m = {}; Object.keys(tot).forEach(function (k) { m['t_' + k] = JSON.stringify(tot[k]); });

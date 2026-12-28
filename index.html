@@ -173,6 +173,7 @@ h2{font-size:17px;margin:4px 0 10px;color:var(--roxo);font-weight:700}
 .orGrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}.orGrid h4{margin:0 0 6px;font-size:13px}
 .orL{display:grid;grid-template-columns:minmax(0,150px) 1fr 28px;align-items:center;gap:8px;font-size:12.5px;margin:4px 0}.orN{display:flex;align-items:center;gap:5px;min-width:0;overflow:hidden;white-space:nowrap}
 .orB{background:var(--fundo);border-radius:4px;height:9px;overflow:hidden}.orB i{display:block;height:100%;background:var(--roxo2);border-radius:4px}.orL b{text-align:right}
+.maisH{margin:14px 0 2px;font-size:13.5px;color:var(--txt)}
 .cmpT{display:flex;align-items:center;gap:8px 12px;flex-wrap:wrap;margin-bottom:10px}.cmpT h3{margin:0}.cmpC{display:inline-flex;align-items:center;gap:8px;font-weight:700;font-size:16px}.cmpT i{font-style:normal;font-weight:700;color:var(--txt2)}.cmpT .picker{flex:0 1 250px;min-width:190px}.cmpT .grade{right:auto;width:min(420px,calc(100vw - 64px))}.cmpT .sugLimpa{margin-left:auto}.grade button.sel{background:var(--roxoClaro);color:var(--roxo);font-weight:700}
 @media (max-width:620px){.cmpT .picker{flex:1 1 100%;order:3}.cmpT .grade{width:calc(100% + 20px);left:-10px;right:auto;padding:8px 4px}.cmpT .grade button{font-size:9.5px;padding:6px 0;letter-spacing:-.1px}.cmpT i{display:none}}
 .cmp td,.cmp th{text-align:center}.cmp td.c{text-align:left;color:var(--txt2)}
@@ -913,7 +914,7 @@ function picker(lado){
     if (i === 20) gl.appendChild(el('div', 'sep', 'Série B em 2027'));
     const b = el('button', k.cod === outro ? 'off' : '', `<img class="esc" src="${escudo(k)}" width="30" height="30" alt="">${esc(k.nome)}`);
     b.type = 'button';
-    b.onclick = e => { e.stopPropagation(); S[lado] = k.cod; S[lado === 'a' ? 'selA' : 'selB'].forEach(id => delete S.lo[id]); S[lado === 'a' ? 'selA' : 'selB'] = []; S[lado === 'a' ? 'cashA' : 'cashB'] = 0; g.classList.remove('on'); render(); };
+    b.onclick = e => { e.stopPropagation(); if (S.exemplo && chaveTroca() === S.exemplo) { S.selA = []; S.selB = []; S.exemplo = ''; S[lado] = k.cod; g.classList.remove('on'); trocaExemplo(); return render(); } S[lado] = k.cod; S[lado === 'a' ? 'selA' : 'selB'].forEach(id => delete S.lo[id]); S[lado === 'a' ? 'selA' : 'selB'] = []; S[lado === 'a' ? 'cashA' : 'cashB'] = 0; g.classList.remove('on'); render(); };
     gl.appendChild(b);
   });
   g.appendChild(gl); w.appendChild(g);
@@ -2342,7 +2343,7 @@ async function gerarCardVende(){
 // troca "feita": a pessoa gerou o card, copiou o link ou deixou a troca pronta na mesa por 20 segundos sem mexer. Cada navegador conta uma vez por troca;
 // a troca de exemplo e a que veio pronta (link ou lista abaixo) só contam se a pessoa gerar o card ou copiar o link
 function contaTroca(){
-  if (!PUB || !avalia().ok) return; const k = chaveTroca(), ja = lerLS('cc_trocas'); if (ja[k]) return;
+  if (!PUB || !avalia().ok) return; const k = chaveTroca(); if (k === S.exemplo) return; const ja = lerLS('cc_trocas'); if (ja[k]) return;
   pub({a: 'troca', k, u: uidPub()}).then(d => { if (d.ok) { ja[k] = 1; gravarLS('cc_trocas', ja); } }).catch(() => {});
 }
 function esperaTroca(ok){
@@ -2352,9 +2353,12 @@ function esperaTroca(ok){
 function renderMaisTrocas(){
   const box = $('#maisTrocas'); if (!PUB) { box.innerHTML = ''; return; }
   const pinta = d => {
-    const l = (d.mont || []).map(([k, n]) => { const t = trocaDeChave(k); return t && t.ok && avaliaT(t).ok ? {n, t} : null; }).filter(Boolean).slice(0, 10);
-    box.innerHTML = `<div class="card maisT"><h2>As trocas mais feitas pelo público</h2><p class="miud" style="margin:0 0 6px">${l.length ? 'Toque em uma para abrir na mesa. Cada pessoa conta uma vez por troca.' : 'Ainda não há trocas repetidas. Monte a sua: quando duas pessoas fizerem a mesma, ela aparece aqui.'}</p>${l.map((x, i) => `<button class="rkMini" type="button" data-i="${i}"><span class="rkPos">${i + 1}º</span>${descLado(x.t, 'a')}<span class="rkSeta">⇄</span>${descLado(x.t, 'b')}<span class="miud" style="margin-left:auto">${x.n.toLocaleString('pt-BR')} pessoas</span></button>`).join('')}</div>`;
-    box.querySelectorAll('.rkMini').forEach(b => b.onclick = () => abrirTroca(l[+b.dataset.i].t));
+    const le = ([k, n]) => { const t = trocaDeChave(k); return t && t.ok && avaliaT(t).ok && !ehExemplo(t) ? {k, n, t} : null; };
+    const l = (d.mont || []).map(le).filter(Boolean).slice(0, 10), ja = new Set(l.map(x => x.k)), u = (d.ult || []).map(le).filter(x => x && !ja.has(x.k)).slice(0, 10), todas = l.concat(u);
+    const lin = (x, pos) => `<button class="rkMini" type="button" data-i="${todas.indexOf(x)}">${pos ? `<span class="rkPos">${pos}º</span>` : ''}${descLado(x.t, 'a')}<span class="rkSeta">⇄</span>${descLado(x.t, 'b')}<span class="miud" style="margin-left:auto">${pos ? x.n.toLocaleString('pt-BR') + ' pessoas' : esc(avaliaT(x.t).txt)}</span></button>`;
+    box.innerHTML = `<div class="card maisT"><h2>As trocas do público</h2><p class="miud" style="margin:0 0 6px">${d.tot ? `<b style="color:var(--txt)">${d.tot.toLocaleString('pt-BR')} ${d.tot === 1 ? 'troca montada' : 'trocas diferentes montadas'}</b> por ${d.pes.toLocaleString('pt-BR')} ${d.pes === 1 ? 'pessoa' : 'pessoas'}. ` : ''}Toque em uma para abrir na mesa.</p>
+      <h3 class="maisH">Mais feitas</h3>${l.length ? l.map((x, i) => lin(x, i + 1)).join('') : '<p class="miud">Ainda não há trocas repetidas. Quando duas pessoas montarem a mesma, ela aparece aqui.</p>'}${u.length ? `<h3 class="maisH">Últimas montadas</h3>${u.map(x => lin(x)).join('')}` : ''}</div>`;
+    box.querySelectorAll('.rkMini').forEach(b => b.onclick = () => abrirTroca(todas[+b.dataset.i].t));
   };
   if (renderMaisTrocas.d && Date.now() - renderMaisTrocas.h < 3e5) return pinta(renderMaisTrocas.d);
   pub({a: 'top'}).then(d => { renderMaisTrocas.d = d; renderMaisTrocas.h = Date.now(); pinta(d); }).catch(() => { box.innerHTML = ''; });
@@ -2363,14 +2367,18 @@ if (PUB) $('#tabVende').hidden = false;
 if (SUG) $('#tabSug').hidden = false;
 
 // troca de exemplo para quem chega na mesa vazia: o jogador mais valioso de um lado e o de preço mais parecido do outro
+function parExemplo(a, b){
+  const ok = cod => CL[cod].lista.filter(j => !j.bloq && !j.fim && !j.vai && j.pts >= 1.5).sort((x, y) => y.pts - x.pts).slice(0, 8);
+  let best = null; ok(a).forEach(x => ok(b).forEach(y => { const d = Math.abs(x.pts - y.pts) / Math.max(x.pts, y.pts) - (x.pts + y.pts) / 400; if (!best || d < best.d) best = {a: x, b: y, d}; }));
+  return best;
+}
 function trocaExemplo(){
   if (S.selA.length || S.selB.length) return;
-  const ok = cod => CL[cod].lista.filter(j => !j.bloq && !j.fim && !j.vai && j.pts >= 1.5).sort((a, b) => b.pts - a.pts).slice(0, 8);
-  const A = ok(S.a), B = ok(S.b); let best = null;
-  A.forEach(a => B.forEach(b => { const d = Math.abs(a.pts - b.pts) / Math.max(a.pts, b.pts) - (a.pts + b.pts) / 400; if (!best || d < best.d) best = {a, b, d}; }));
-  if (!best) return;
+  const best = parExemplo(S.a, S.b); if (!best) return;
   S.selA = [best.a.id]; S.selB = [best.b.id]; S.exemplo = chaveTroca();
 }
+// a sugestão do próprio site não disputa a lista do público
+const ehExemplo = t => { if (t.selA.length !== 1 || t.selB.length !== 1 || t.cashA || t.cashB) return false; return [[t.a, t.b, t.selA[0], t.selB[0]], [t.b, t.a, t.selB[0], t.selA[0]]].some(([a, b, x, y]) => { const e = parExemplo(a, b); return e && e.a.id === x && e.b.id === y; }); };
 // ---------- geral ----------
 function render(){
   renderLado('a'); renderLado('b'); renderMesa(); if (abaAtual() === 'troca') atualizaHash();
