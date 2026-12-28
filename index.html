@@ -13,6 +13,9 @@
 <meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="https://vcanedo88.github.io/central-do-canedo/og.png">
 <meta property="og:description" content="Contratações, retornos, saídas e livres dos 40 clubes das Séries A e B, e um jogo de trocas entre os elencos. Por @vcanedo.">
 <link rel="icon" href="marca-c.png">
+<link rel="manifest" href="app.webmanifest">
+<link rel="apple-touch-icon" href="app/icone-180.png">
+<meta name="apple-mobile-web-app-title" content="Canedo">
 <meta name="theme-color" content="#ffffff">
 <script>try{if(localStorage.getItem("cc_tema")==="escuro")document.documentElement.dataset.tema="escuro"}catch(e){}</script>
 <script>/* o endereço muda para time/<clube>/ sem recarregar: as imagens continuam saindo da raiz do site */if(/(^|\.)(github\.io|canedo\.io)$|^(localhost|127\.0\.0\.1)$/.test(location.hostname)&&!document.querySelector("base")){const b=document.createElement("base");b.href=location.pathname.replace(/[^/]*$/,"");document.head.prepend(b)}</script>
@@ -239,6 +242,13 @@ h2{font-size:17px;margin:4px 0 10px;color:var(--roxo);font-weight:700}
 .novT{font-size:10.5px;font-weight:700;color:#fff;background:var(--roxoS);border-radius:4px;padding:1px 6px}
 .tp.renovou{background:var(--verdeE);color:#fff}.secH.ren span{background:var(--roxoClaro);color:var(--roxo)}
 .rodRedes{display:none}
+/* ícone na tela inicial do celular */
+.appB{display:flex;align-items:center;gap:9px;margin:8px 0 2px;padding:5px 4px 5px 8px;border:1px solid var(--linha);border-radius:12px;background:var(--roxoClaro)}.appB[hidden]{display:none}
+.appB img,.appCab img{border-radius:22%;border:1px solid var(--linha);flex:none}.appB #appBt{flex:1;text-align:left;border:0;background:none;color:var(--roxo);font:700 13px Poppins;padding:7px 0;cursor:pointer}.appB #appX{border:0;background:none;color:var(--txt2);font-size:14px;width:40px;height:36px;cursor:pointer}
+.modal .box.appBox{max-width:420px;text-align:left;padding:18px}.appCab{display:flex;align-items:center;gap:12px}.modal .appCab img{width:52px;height:52px;border-radius:22%}.appCab h2{margin:0;font-size:18px;line-height:1.25;color:var(--txt)}
+.appBox ol{list-style:none;margin:14px 0 0;padding:0;counter-reset:p}.appBox li{counter-increment:p;position:relative;padding:9px 0 9px 38px;border-top:1px solid var(--linha);font-size:14px;line-height:1.5}.appBox li::before{content:counter(p);position:absolute;left:0;top:8px;width:26px;height:26px;border-radius:50%;background:var(--roxoClaro);color:var(--roxo);font-weight:700;font-size:13px;display:grid;place-items:center}
+.appBox li svg{width:19px;height:19px;vertical-align:-4px;fill:none;stroke:var(--roxo);stroke-width:2;stroke-linecap:round;stroke-linejoin:round}.appBox .miud{margin:10px 0 0}.appBox .acoes{margin-top:14px;justify-content:flex-start}
+.rodApp{display:block;margin:0 auto 10px;border:0;background:none;color:var(--roxo);font:600 13px Poppins;text-decoration:underline;text-underline-offset:3px;padding:8px;cursor:pointer}
 @media (max-width:620px){ .rodRedes{display:flex} }
 
 .eDest{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin:0 0 14px}
@@ -541,6 +551,7 @@ th.srt i{font-style:normal;font-size:10px;margin-left:4px;color:var(--roxo)}
 <main>
  <div class="statusBar"><span class="atu" id="atuHora"></span><span class="janela" id="janela"></span><a class="canal" id="canal" href="https://youtube.com/@vcanedo" target="_blank" rel="noopener">▶ <span class="dk">Mercado comentado no YouTube</span><span class="mb">YouTube</span></a><span class="meu" id="meuClube"></span><button class="temaBt" id="temaBt" type="button"></button></div>
  <p class="janDatas" id="janDatas"><b>Janela oficial:</b> 4/1 a 2/3 <span>·</span> <b>Janela extra:</b> 3/3 a 2/4, só para transferências dentro do Brasil de quem disputou os Estaduais</p>
+ <div class="appB" id="appB" hidden><img src="app/icone-192.png" width="30" height="30" alt=""><button type="button" id="appBt">Pôr a Central na tela inicial</button><button type="button" id="appX" aria-label="Fechar">✕</button></div>
  <nav class="tabs" role="tablist">
   <button class="tab on" data-p="mercado">Mercado</button>
   <button class="tab" data-p="troca">Trocas</button>
@@ -692,6 +703,7 @@ th.srt i{font-style:normal;font-size:10px;margin-left:4px;color:var(--roxo)}
   <button class="btn sec" id="btnFechar">Fechar</button>
  </div>
 </div></div>
+<div class="modal" id="modalApp" role="dialog" aria-modal="true" aria-labelledby="appT"><div class="box appBox" id="appBox"></div></div>
 <div class="toast" id="toast"></div>
 
 <script src="dados.js?v=2329c6ad"></script>
@@ -2448,6 +2460,38 @@ const lsSet = (k, v) => { try { localStorage.setItem(k, v); } catch(e) {} };
   pinta();
 })();
 // ---------- horário da atualização, meu clube e filtros no celular ----------
+// ---------- ícone na tela inicial do celular ----------
+// Android: o navegador avisa quando dá para instalar (beforeinstallprompt) e o botão abre o pedido dele. iPhone: a Apple não deixa o site pedir, então o botão mostra o passo a passo
+(function(){
+  const ua = navigator.userAgent, ios = /iPhone|iPad|iPod/.test(ua) || (/Macintosh/.test(ua) && navigator.maxTouchPoints > 1), android = /Android/.test(ua);
+  const app = matchMedia('(display-mode: standalone)').matches || navigator.standalone === true;   // já aberto pelo ícone
+  if (app) {   // sem barra do navegador não há botão de recarregar: ao voltar depois de 30 minutos, busca as notícias novas
+    let saiu = 0;
+    document.addEventListener('visibilitychange', () => { if (document.hidden) saiu = Date.now(); else if (saiu && Date.now() - saiu > 18e5 && !($('#sugMsg') || {}).value) location.reload(); });
+  }
+  if (!PUB || app || !(ios || android)) return;
+  const dentro = /Instagram|FBAN|FBAV|FB_IAB|TikTok|musical_ly|BytedanceWebview|Twitter|GSA\/|; wv\)/.test(ua);   // navegador de dentro de outro aplicativo: não põe ícone
+  const barra = $('#appB'); let pedido = null;
+  if (Date.now() - (+lsGet('cc_app') || 0) > 30 * 864e5) barra.hidden = false;   // quem fecha só vê de novo em 30 dias; o link do rodapé fica
+  const some = () => { barra.hidden = true; lsSet('cc_app', String(Date.now())); };
+  addEventListener('beforeinstallprompt', e => { e.preventDefault(); pedido = e; });
+  addEventListener('appinstalled', () => { pedido = null; some(); fecha(); toast('Pronto! O ícone está na sua tela inicial'); });
+  const m = $('#modalApp'), fecha = () => m.classList.remove('on');
+  m.onclick = e => { if (e.target === m) fecha(); };
+  const comp = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15V3M8 7l4-4 4 4M7 11H5v10h14V11h-2"/></svg>';
+  function passos(){
+    const L = dentro ? ['Este navegador é de dentro de outro aplicativo e não põe ícone na tela. Copie o link no botão abaixo.', `Abra o <b>${ios ? 'Safari' : 'Chrome'}</b> e cole o link.`, 'Lá, toque de novo em <b>Pôr a Central na tela inicial</b>.']
+      : ios ? [`Toque em <b>Compartilhar</b> ${comp} na barra do navegador. Se ele não aparecer, toque antes em <b>•••</b>.`, 'Role a lista e toque em <b>Adicionar à Tela de Início</b>.', 'Se aparecer <b>Abrir como app web</b>, deixe ligado. Toque em <b>Adicionar</b>.']
+      : ['Abra o menu do navegador (no Chrome, os três pontinhos <b>⋮</b>).', 'Toque em <b>Adicionar à tela inicial</b>.', 'Confirme em <b>Instalar</b> ou <b>Adicionar</b>.'];
+    $('#appBox').innerHTML = `<div class="appCab"><img src="app/icone-192.png" width="52" height="52" alt=""><h2 id="appT">Central do Canedo na sua tela inicial</h2></div><ol>${L.map(x => `<li>${x}</li>`).join('')}</ol>${dentro ? '' : `<p class="miud">Não achou a opção? Copie o link e abra no ${ios ? 'Safari' : 'Chrome'}.</p>`}<div class="acoes"><button class="btn${dentro ? '' : ' sec'}" type="button" id="appCopia">Copiar link</button><button class="btn sec" type="button" id="appFecha">Fechar</button></div>`;
+    $('#appFecha').onclick = fecha;
+    $('#appCopia').onclick = () => { const u = location.origin + (/github\.io$/.test(location.hostname) ? '/central-do-canedo/' : '/'); navigator.clipboard.writeText(u).then(() => toast('Link copiado'), () => prompt('Copie o link:', u)); };
+    m.classList.add('on');
+  }
+  const pede = async () => { if (!pedido) return passos(); const p = pedido; pedido = null; p.prompt(); const r = await p.userChoice.catch(() => ({})); if (r.outcome === 'accepted') some(); };
+  $('#appBt').onclick = pede; $('#appX').onclick = some;
+  const rod = $('.rodape'); if (rod) { const b = el('button', 'rodApp', 'Pôr a Central na tela inicial'); b.type = 'button'; b.onclick = pede; rod.prepend(b); }
+})();
 (() => {
   const h = window.MERCADO && MERCADO.hora, a = $('#atuHora');
   if (h && /^\d{4}-\d\d-\d\dT\d\d:\d\d/.test(h)) a.innerHTML = `Atualizado <span class="dk">em </span><b>${h.slice(8, 10)}/${h.slice(5, 7)} às ${h.slice(11, 13)}h${h.slice(14, 16)}</b>`;
