@@ -17,9 +17,9 @@
 <script>try{if(localStorage.getItem("cc_tema")==="escuro")document.documentElement.dataset.tema="escuro"}catch(e){}</script>
 <link rel="stylesheet" href="fonte.css">
 <style>
-:root{--roxo:#400078;--roxo2:#6b2fa3;--roxoClaro:#f1eaf8;--verde:#16DE37;--verdeE:#00AB48;--verdeClaro:#e3f8e9;--txt:#1d1b22;--txt2:#5b5765;--cinza:#a9a5b0;--linha:#e6e3ea;--fundo:#f7f6f9;--verm:#c2281e;--vermClaro:#fbe4e2;--amarelo:#a66b00;--amareloClaro:#fff4dc;--roxoS:#400078;--sup:#fff;--pag:#fff;--verdeT:#007a33;--cinzaT:#5d5866;--cinza2:#8b8595;--azul:#1a5fb4;--azulClaro:#e8f1fd;--chip:#ecebef;--chip2:#e1dfe6;--chip3:#f3f1f6;--linha2:#f3f1f6;--linha3:#d5d2db;--ofi:#f2fbf4;--ofi2:#e6f6ea;--amareloT:#6b4500;--balB:#d9d3e2}
+:root{--roxo:#400078;--roxo2:#6b2fa3;--roxoClaro:#f1eaf8;--verde:#16DE37;--verdeE:#00AB48;--verdeClaro:#e3f8e9;--txt:#1d1b22;--txt2:#5b5765;--cinza:#a9a5b0;--linha:#e6e3ea;--fundo:#f7f6f9;--verm:#c2281e;--vermClaro:#fbe4e2;--amarelo:#a66b00;--amareloClaro:#fff4dc;--roxoS:#400078;--sup:#fff;--pag:#fff;--verdeT:#007a33;--cinzaT:#5d5866;--cinza2:#8b8595;--azul:#1a5fb4;--azulClaro:#e8f1fd;--chip:#ecebef;--chip2:#e1dfe6;--chip3:#f3f1f6;--linha2:#f3f1f6;--linha3:#d5d2db;--ofi:#f2fbf4;--ofi2:#e6f6ea;--amareloT:#6b4500;--balB:#d9d3e2;--mag:#9a1a6c;--magClaro:#fbe5f2}
 /* modo escuro: só troca as cores acima; o botão grava a escolha no navegador (cc_tema) */
-:root[data-tema=escuro]{color-scheme:dark;--roxo:#cbabff;--roxoS:#6a30b0;--roxo2:#8a4fd0;--roxoClaro:#35264d;--verdeClaro:#173626;--verdeT:#6fdf96;--txt:#f1eef6;--txt2:#b7b1c3;--cinza:#8b8598;--cinza2:#9a94a8;--cinzaT:#c0bacb;--linha:#393345;--linha2:#2c2737;--linha3:#4a4358;--fundo:#241f2e;--sup:#1d1925;--pag:#13101a;--verm:#ff8a80;--vermClaro:#452321;--amarelo:#f3bd58;--amareloClaro:#3c2f16;--amareloT:#ffd792;--azul:#8fbcff;--azulClaro:#1c2e4a;--chip:#322c3e;--chip2:#3e374c;--chip3:#2a2534;--ofi:#17251c;--ofi2:#1e3326;--balB:#4a4358}
+:root[data-tema=escuro]{color-scheme:dark;--roxo:#cbabff;--roxoS:#6a30b0;--roxo2:#8a4fd0;--roxoClaro:#35264d;--verdeClaro:#173626;--verdeT:#6fdf96;--txt:#f1eef6;--txt2:#b7b1c3;--cinza:#8b8598;--cinza2:#9a94a8;--cinzaT:#c0bacb;--linha:#393345;--linha2:#2c2737;--linha3:#4a4358;--fundo:#241f2e;--sup:#1d1925;--pag:#13101a;--verm:#ff8a80;--vermClaro:#452321;--amarelo:#f3bd58;--amareloClaro:#3c2f16;--amareloT:#ffd792;--azul:#8fbcff;--azulClaro:#1c2e4a;--chip:#322c3e;--chip2:#3e374c;--chip3:#2a2534;--ofi:#17251c;--ofi2:#1e3326;--balB:#4a4358;--mag:#f49fd0;--magClaro:#45203a}
 :root[data-tema=escuro] .credito img{background:#fff}
 :root[data-tema=escuro] .esc{background:#f4f2f7;border-radius:5px;padding:1px}
 :root[data-tema=escuro] .escs button .esc,:root[data-tema=escuro] .grade button .esc{padding:2px}
@@ -98,7 +98,7 @@ h2{font-size:17px;margin:4px 0 10px;color:var(--roxo);font-weight:700}
 .tag{display:inline-block;font-size:10px;font-weight:600;padding:1px 6px;border-radius:999px;margin-left:4px;vertical-align:1px}
 .tag.novo{background:var(--verdeClaro);color:var(--verdeT)}
 .tag.volta{background:var(--fundo);color:var(--txt2);border:1px solid var(--linha)}
-.tag.emp,.tag.fim{background:var(--amareloClaro);color:var(--amarelo)}
+.tag.fim{background:var(--amareloClaro);color:var(--amarelo)}.tag.emp{background:var(--magClaro);color:var(--mag)}
 .tag.susp{background:var(--vermClaro);color:var(--verm)}
 .fObs{margin-top:6px;font-size:12px;line-height:1.4;color:var(--verm);white-space:normal;max-width:820px}
 .bandJ{border-radius:2px;box-shadow:0 0 0 1px rgba(0,0,0,.12);vertical-align:-1px;margin-left:3px}
@@ -267,29 +267,31 @@ h2{font-size:17px;margin:4px 0 10px;color:var(--roxo);font-weight:700}
 .pnl{max-width:520px;width:100%;max-height:86vh;overflow:auto}.pnl h3{margin:0 0 6px}.pnl input{width:100%;padding:10px;border:1.5px solid var(--linha3);border-radius:10px;font:inherit}.pTot{display:flex;gap:16px;flex-wrap:wrap;margin:10px 0}.pTot b{font-size:22px;color:var(--roxo)}.pTab{width:100%;border-collapse:collapse;font-size:13px}.pTab td,.pTab th{padding:4px 6px;border-bottom:1px solid var(--linha2);text-align:left}.pBar{width:40%}.pBar i{display:block;height:8px;background:var(--verdeE);border-radius:4px}
 .diaH .btnCard{margin-left:auto;border:1.5px solid var(--roxo);background:var(--sup);color:var(--roxo);font:700 12px/1 inherit;font-family:inherit;padding:6px 10px;border-radius:999px;cursor:pointer;white-space:nowrap}.diaH .btnCard:hover{background:var(--roxoS);color:#fff}
 .diaH .hoje{background:var(--verdeE);color:#fff;font-weight:700;font-size:11px;padding:2px 8px;border-radius:999px;text-transform:uppercase;letter-spacing:.5px}
-.drow{display:grid;grid-template-columns:36px 280px 340px 130px 70px 190px;justify-content:center;align-items:center;gap:14px;width:100%;padding:8px 4px;border:0;border-bottom:1px solid var(--linha2);background:var(--sup);cursor:pointer;text-align:left;font:inherit;color:inherit}
+.drow,.dCab{display:grid;grid-template-columns:36px minmax(0,1fr) minmax(0,1.35fr) 62px 100px 100px 122px 74px;align-items:center;gap:12px}
+.drow{width:100%;padding:8px 4px;border:0;border-bottom:1px solid var(--linha2);background:var(--sup);cursor:pointer;text-align:left;font:inherit;color:inherit}
 .drow:hover,.drow.aberto{background:var(--fundo)}
 .drow .av,.drow .ini{width:36px;height:36px}
 .dRota{display:flex;align-items:center;gap:8px;min-width:0;font-size:13px;color:var(--txt2)}
 .dRota i{font-style:normal;color:var(--verdeE);font-weight:800}
 .dRota .para{color:var(--txt);font-weight:700}
 .drow .dCt{font-size:11.5px;color:var(--txt2);display:block;font-weight:500}
-.drow>:nth-child(4),.drow>:nth-child(5),.drow>:nth-child(6){white-space:nowrap}
+.drow>:nth-child(n+4){white-space:nowrap}
 .dCtC{font-size:12.5px;color:var(--txt2)}
-.dCab{display:grid;grid-template-columns:36px minmax(0,240px) minmax(0,1fr) 74px 170px;gap:10px;padding:0 4px 4px;font-size:11px;font-weight:600;color:var(--txt2);text-transform:uppercase;letter-spacing:.5px}
-.tSerie{font-size:10.5px;font-weight:700;padding:2px 8px;border-radius:999px;background:var(--roxoClaro);color:var(--roxo)}
-.tSerie.sai{background:var(--vermClaro);color:var(--verm)}
-.tSerie.b{background:var(--chip);color:var(--txt2)}
-.tp.definitivo{background:var(--verdeClaro);color:var(--verdeT)}
+.dCab{padding:6px 4px 4px;font-size:11.5px;font-weight:600;color:var(--txt2)}
+.dRota .para{display:inline-flex;align-items:center}.dDest,.dVal{display:flex;align-items:center}
+.dSit{display:flex;align-items:center;gap:5px}.sitT{font-size:11.5px;font-weight:600;color:var(--verdeT)}.enca{font-size:11px;color:var(--amarelo);font-weight:600}.semC{font-weight:500;color:var(--txt2)}
+.tSerie{font-size:12px;font-weight:600;color:var(--txt2);white-space:nowrap}.drow .vlr{font-size:12.5px;font-weight:700;color:var(--txt)}
+.tp.definitivo{background:var(--roxoClaro);color:var(--roxo)}   /* verde e amarelo são só da situação (oficial, encaminhada); o tipo usa roxo e magenta */
 .tp.nd{background:var(--chip3);color:var(--cinza)}
 .dTipo{display:flex;align-items:center;gap:5px;flex-wrap:wrap}
 .drow.of{background:var(--ofi)}
 .drow.of:hover,.drow.of.aberto{background:var(--ofi2)}
 .diaTopo .nOf{color:var(--verdeE)}.diaTopo .nEn{color:var(--amarelo)}
-.drow>:nth-child(5){text-align:center}
-@media (max-width:1100px){ .drow{grid-template-columns:36px minmax(0,1fr) minmax(0,1.2fr) 120px 64px 150px;justify-content:stretch;gap:10px} }
+@media (max-width:1000px){ .drow,.dCab{grid-template-columns:36px minmax(0,1fr) minmax(0,1.2fr) 52px 92px 92px 112px 66px;gap:7px} }
 .diaH span{white-space:nowrap}
-@media (max-width:620px){ .drow{grid-template-columns:36px minmax(0,1fr) auto;row-gap:4px} .drow .dRota{grid-column:2/-1;grid-row:2} .drow>:nth-child(4){grid-column:2;grid-row:3} .drow>:nth-child(5){grid-column:3;grid-row:1} .drow>:nth-child(6){grid-column:3;grid-row:3;justify-self:end} .dCab{display:none} .diaH{flex-wrap:wrap;gap:4px 10px} .diaH b{font-size:15px} }
+@media (max-width:860px){ .dCab{display:none} .drow{display:flex;flex-wrap:wrap;gap:4px 8px;position:relative;padding:9px 4px 9px 50px;min-height:54px}
+ .drow>:first-child{position:absolute;left:4px;top:10px} .drow .mn{flex:1 1 0;min-width:0} .drow .dSit{order:1} .drow .dRota{order:2;flex:1 0 100%} .drow .dDest{order:3} .drow .dTipo{order:4} .drow .dVal{order:5} .drow .dCtC{order:6;margin-left:auto;font-size:12px} .drow .dCtC:not(:empty)::before{content:'contrato '} .drow .dVal:empty,.drow .dTipo:empty,.drow .dCtC:empty{display:none} }
+@media (max-width:620px){ .diaH{flex-wrap:wrap;gap:4px 10px} .diaH b{font-size:15px} }
 .mcCols{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:28px}
 @media (max-width:820px){.mcCols{grid-template-columns:1fr;gap:6px}}
 .mercGrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
@@ -332,7 +334,7 @@ h2{font-size:17px;margin:4px 0 10px;color:var(--roxo);font-weight:700}
 tr.fl td{padding:0 6px;border-bottom:0}
 .tl td{white-space:nowrap}
 .tp.acerto{background:var(--roxoClaro);color:var(--roxo)}
-.tp.emprestimo{background:var(--amareloClaro);color:var(--amarelo)}
+.tp.emprestimo{background:var(--magClaro);color:var(--mag)}
 /* celular: destaques do resumo em coluna, nome inteiro */
 @media (max-width:620px){
  .dJog{flex-direction:column;align-items:flex-start;gap:6px}
@@ -374,7 +376,7 @@ tr.fl td{padding:0 6px;border-bottom:0}
 .tp{font-size:10.5px;font-weight:600;padding:1px 7px;border-radius:999px;white-space:nowrap}
 .tp.compra{background:var(--verdeClaro);color:var(--verdeT)}
 .tp.livre,.tp.acerto{background:var(--roxoClaro);color:var(--roxo)}
-.tp.emprestimo{background:var(--amareloClaro);color:var(--amarelo)}
+.tp.emprestimo{background:var(--magClaro);color:var(--mag)}
 .tp.volta{background:var(--fundo);color:var(--txt2);border:1px solid var(--linha)}
 .tp.fim,.tp.saida{background:var(--vermClaro);color:var(--verm)}
 .tp.base{background:var(--verdeClaro);color:var(--verdeT)}
@@ -497,7 +499,6 @@ th.srt i{font-style:normal;font-size:10px;margin-left:4px;color:var(--roxo)}
  header.topo .credito img{height:24px}
  .metodo table{table-layout:auto;width:100%;font-size:12.5px} .metodo td,.metodo th{white-space:normal;overflow-wrap:anywhere;padding-left:4px;padding-right:4px}
  #cPrecos td:nth-child(2),#cPrecos th:nth-child(2){white-space:nowrap;overflow-wrap:normal}
- .drow .dCtC{white-space:normal;min-width:0;line-height:1.3}
 }
 </style>
 </head>
@@ -622,7 +623,7 @@ th.srt i{font-style:normal;font-size:10px;margin-left:4px;color:var(--roxo)}
    <li>Os elencos já levam em conta as voltas de empréstimo e as saídas confirmadas.</li>
   </ul>
   <h2>De onde vêm os dados</h2>
-  <p>Elencos, posições, datas de nascimento, contratos, valores de mercado e transferências: Transfermarkt, consulta em <span class="dtAtu"></span>. Notas: FotMob (dados Opta), Séries A e B de 2026 e 2025, consulta em 17/12/2026. Convocações: Wikipédia. Situação de cada negociação: <b>oficial</b> quando o clube anuncia; <b>encaminhada</b> quando uma fonte confiável, ou várias fontes, noticiam o acerto no mesmo estágio; <b>negociando</b> quando há proposta ou conversa aberta, sem acerto<span class="soMelou" hidden>; <b>melou</b> quando um negócio que estava encaminhado não se confirma</span>. Negociando<span class="soMelou" hidden> e Melou</span> não conta como contratação e sai do Por data depois de 7 dias. Retornos de empréstimo e saídas menores (para fora das Séries A e B, de quem não jogou pelo profissional do clube e vale menos de € 500 mil) aparecem só em "Por clube". Interesse, sondagem ou nome em lista de alvos não entram. A balança é uma conta simples para provocar o debate. Ela não substitui a avaliação de um clube: salário, lesões e momento de cada um ficam de fora.</p>
+  <p>Elencos, posições, datas de nascimento, contratos, valores de mercado e transferências: Transfermarkt, consulta em <span class="dtAtu"></span>. Notas: FotMob (dados Opta), Séries A e B de 2026 e 2025, consulta em 17/12/2026. Convocações: Wikipédia. Situação de cada negociação: <b>oficial</b> quando o clube anuncia; <b>encaminhada</b> quando uma fonte confiável, ou várias fontes, noticiam o acerto no mesmo estágio; <b>negociando</b> quando há proposta ou conversa aberta, sem acerto<span class="soMelou" hidden>; <b>melou</b> quando um negócio que estava encaminhado não se confirma</span>. Negociando<span class="soMelou" hidden> e Melou</span> não conta como contratação e sai do Por data depois de 7 dias. Quem já deixou o clube conta como saída mesmo que o destino ainda não tenha anunciado; fim de contrato e fim de empréstimo registrados só no Transfermarkt entram em Só saídas, no bloco "Sem data de anúncio". Saídas menores (para fora das Séries A e B, de quem não jogou pelo profissional do clube e vale menos de € 500 mil) aparecem só em "Por clube". Interesse, sondagem ou nome em lista de alvos não entram. A balança é uma conta simples para provocar o debate. Ela não substitui a avaliação de um clube: salário, lesões e momento de cada um ficam de fora.</p>
   <p class="miud">Se faltam dados, é só uma opinião.</p>
  </section>
 
@@ -1343,7 +1344,7 @@ async function gerarCardDia(d){
   const linhas = mostra.map((it, k) => {
     const o = infoJog(ids[k], it), md = modalDe(it), pos = POSN[np(o.p || it.p)] || '', val = valorDia(it) ? euro(valorDia(it)) : '';
     return {partes: [pos, o.idade ? o.idade + ' anos' : ''].filter(Boolean).join(' · '),
-      pedacos: [[it.st === 'oficial' ? '✓ Oficial' : 'Encaminhada', it.st === 'oficial' ? '#00AB48' : '#a66b00'], [it.vai ? 'Saída' : '', '#c2281e'], [md === 'emprestimo' ? 'Empréstimo' : md === 'definitivo' ? 'Definitivo' : '', md === 'emprestimo' ? '#400078' : '#00AB48'], [val, '#1d1b22']].filter(q => q[0])};
+      pedacos: [[it.st === 'oficial' ? '✓ Oficial' : 'Encaminhada', it.st === 'oficial' ? '#00AB48' : '#a66b00'], [it.vai ? 'Saída' : '', '#c2281e'], [md === 'emprestimo' ? 'Empréstimo' : md === 'definitivo' ? 'Definitivo' : '', md === 'emprestimo' ? '#9a1a6c' : '#400078'], [val, '#1d1b22']].filter(q => q[0])};
   });
   let fs2 = Math.max(18, Math.max(24, Math.min(40, Math.round(rh * .28))) - 10);
   const cabe = (W - 70 - es - 56 - 10 - es) - 24 - (70 + 2 * r + 24);
@@ -1557,16 +1558,23 @@ function semDuplicadas(arr){
   arr.forEach(e => { const k = e.c + '|' + semAc(e.n); if (!por[k] || PRIO[e.t] < PRIO[por[k].t]) por[k] = e; });
   return Object.values(por);
 }
+// já saiu do clube, mesmo que o próximo ainda não esteja oficial: fim de contrato ou de empréstimo no Transfermarkt, ou saída confirmada à mão (mercado.js, saiu)
+const COD_N = {}; TT.clubes.forEach(c => COD_N[c.nome] = c.cod);
+const SAIU_M = ((window.MERCADO && MERCADO.saiu) || []).filter(x => x.pid && CL[x.c]);
+const SAIU_TM = {}; (TT.saidas || []).forEach(e => { if (e.id && COD_N[e.c]) SAIU_TM[COD_N[e.c] + '|' + e.id] = e; });
+const RENOV_ID = new Set(MERC.filter(it => it.st === 'renovou').map(it => it.pid));
+const saiuDe = (cod, id) => !!cod && !!id && (SAIU_M.some(x => x.c === cod && x.pid === id) || (!RENOV_ID.has(id) && ['fim', 'volta'].includes((SAIU_TM[cod + '|' + id] || {}).t)));
 function saidasMercado(){
   const renov = new Set(MERC.filter(it => it.st === 'renovou').map(it => it.pid));
   const s = TT.saidas.filter(e => !(renov.has(e.id) && e.t === 'fim') && !ficaNoClube(e, e.c)).filter(e => { const m = MPID[e.id]; return !(m && m.st === 'oficial' && CL[m.c] && CL[m.c].nome === e.c); }).map(e => { const m = MPID[e.id]; return m && m.st === 'oficial' && e.t === 'fim' && e.o === 'Sem clube' && CL[m.c] ? Object.assign({}, e, {o: CL[m.c].nome}) : e; }).concat(MSAI.map(e => Object.assign({id: (MERC.find(it => it.n === e.n && it.pid) || {}).pid || 0}, e)));
   // contratação de outro clube cuja origem é um dos 40 (mesmo sem o jogador no elenco do site): também é saída do clube de origem
   const extra = MERC.filter(it => (it.st === 'oficial' || it.st === 'encaminhada') && it.de && CL[it.c] && cod40(nomeClubeLimpo(it.de)) && cod40(nomeClubeLimpo(it.de)) !== it.c)
     .map(it => ({c: CL[cod40(nomeClubeLimpo(it.de))].nome, id: it.pid || it.foto || 0, n: it.n, p: np(it.p), o: CL[it.c].nome, t: it.st, md: it.md, d: it.d, f: it.f}));
-  return semDuplicadas(s.concat(FORA_SAI, extra));
+  return semDuplicadas(s.concat(FORA_SAI, extra)).map(e => e.t === 'encaminhada' && saiuDe(COD_N[e.c], e.id) ? Object.assign({}, e, {saiu: 1}) : e);
 }
 const dataMov = e => e.d || (TT.datas || {})[e.id] || '';
 function acaoHTML(e){
+  if (e.saiu) return OK_TAG + `<span class="sitT" title="Já deixou o clube">Saiu</span>`;
   const md = e.md || (e.t === 'oficial' && (!e.o || /^sem clube$/i.test(e.o)) ? 'definitivo' : '');
   if (e.t === 'oficial') return OK_TAG + (md ? `<span class="tp ${md === 'emprestimo' ? 'emprestimo' : 'definitivo'}">${md === 'emprestimo' ? 'Empréstimo' : 'Definitivo'}</span>` : '');
   const txt = e.t === 'compra' && e.x ? esc(euro(e.x)) : e.t === 'encaminhada' && e.x ? 'Encaminhada · ' + esc(euro(e.x)) : TIPON[e.t];
@@ -1599,11 +1607,27 @@ function saidasSoSaida(){
     const r = FORA_R[x.pid] || [];
     l.push({c: x.c, pid: x.pid, n: x.n || r[1] || '', p: r[2], de: CL[x.c].nome, vai: x.para || 'Sem clube', st: 'oficial', md: x.para ? x.md : '', fim: !x.para, f: x.f, d: x.d, h: x.h});
   });
+  // quem já deixou o clube sem destino oficial (mercado.js, saiu): vira saída com data; quem tem destino encaminhado já aparece na linha do negócio
+  SAIU_M.filter(x => x.d && x.d >= INICIO_JANELA && !MPID[x.pid] && !VPID[x.pid]).forEach(x => {
+    const e = SAIU_TM[x.c + '|' + x.pid] || {};
+    l.push({c: x.c, pid: x.pid, n: x.n || e.n, p: e.p, de: CL[x.c].nome, vai: e.o || 'Sem clube', st: 'oficial', certa: 1, md: e.t === 'emprestimo' ? 'emprestimo' : '', fim: !e.t || e.t === 'fim', volta: e.t === 'volta', f: x.f, d: x.d, h: x.h});
+  });
   return l;
+}
+// destino de cada transferência: Série A ou B (os 40), Série C, D ou estadual, exterior. As listas ficam em mercado.js (divisoes); clube que não está em nenhuma sai como "Outro"
+const DIVS = {}; Object.entries((window.MERCADO && MERCADO.divisoes) || {}).forEach(([k, l]) => l.forEach(n => DIVS[semAc(n)] = k));
+const DIVT = {A: 'Série A', B: 'Série B', C: 'Série C', D: 'D ou estadual', EXT: 'Exterior'};
+function divDe(nome){ const n = nomeClubeLimpo(nome), c = cod40(n); return !n || /^sem clube$/i.test(n) ? '' : c ? CL[c].serie : DIVS[semAc(n)] || '?'; }
+function divHTML(nomes){
+  const l = [...new Set(nomes.map(divDe))];
+  if (l.length > 1) return `<span class="tSerie" title="Clubes interessados de divisões diferentes">Vários</span>`;
+  const k = l[0]; if (!k) return '<span class="tSerie">Sem clube</span>';
+  return `<span class="tSerie">${/^fim de carreira$/i.test(nomes[0]) ? 'Parou' : DIVT[k] || 'Outro'}</span>`;
 }
 // saída menor (some do Por data e do card do dia, fica no Por clube): vai para fora das Séries A e B ou sai sem destino, sem valor publicado,
 // não jogou pelo profissional do próprio clube na última temporada e vale menos de € 500 mil (ex.: Andrey Quintino, Santos → Botafogo-PB)
 function saidaMenor(it){
+  if (it.certa) return false;   // saída confirmada à mão (mercado.js, saiu)
   if (!it.vai || cod40(nomeClubeLimpo(it.vai)) || (it.x && !/^-$/.test(it.x))) return false;
   const e = (TT.est || {})[it.pid];
   if (e && CL[it.c] && semAc(nomeClubeLimpo(e[0])) === semAc(CL[it.c].nome) && e[2] > 0) return false;
@@ -1613,10 +1637,19 @@ function saidaMenor(it){
 function renderDia(){
   const box = $('#mDiaV'), q = semAc(M.q), OUT = M.sentido === 'out', IN = M.sentido === 'in';
   const todos = MERC.filter(it => (it.st === 'oficial' || it.st === 'encaminhada') && it.d && CL[it.c]).concat(saidasSoSaida(), negociando(), melados().filter(x => x.d >= isoHoje(7)).map(x => Object.assign({}, x, {st: 'melou', vai: x.para, de: x.para ? CL[x.c].nome : x.de}))).filter(it => it.d && CL[it.c] && (it.st === 'melou' || !saidaMenor(it)));
-  const lista = todos.map((it, i) => ({it, i})).filter(({it}) => {
+  // visto pelo clube que perde o jogador, quem já saiu é saída certa, mesmo com o destino só encaminhado
+  const visto = it => {
+    const og = it.st === 'encaminhada' ? (it.vai ? it.c : cod40(it.de)) : null;
+    if (!og || !(OUT || M.clube === og) || !saiuDe(og, it.pid)) return it;
+    const t = (SAIU_TM[og + '|' + it.pid] || {}).t; return Object.assign({}, it, {st: 'oficial', saiu: 1, fim: t === 'fim', volta: t === 'volta'});
+  };
+  // no Só saídas e no filtro de clube, cada jogador conta uma vez: se já tem destino, sai a linha antiga que só dizia que ele deixou o clube
+  const comDest = new Set(); todos.forEach(it => { const og = it.st === 'negociando' ? null : it.vai ? it.c : cod40(it.de); if (og && !(it.vai && /^sem clube$/i.test(it.vai))) comDest.add(og + '|' + semAc(it.n)); });
+  const lista = todos.map((it, i) => ({it: visto(it), i})).filter(({it}) => {
+    if ((OUT || M.clube) && it.vai && /^sem clube$/i.test(it.vai) && comDest.has(it.c + '|' + semAc(it.n))) return false;
     if (q && !semAc(it.n).includes(q)) return false;
     if (M.stat && it.st !== M.stat) return false;
-    if (M.modo && modalDe(it) !== M.modo) return false;
+    if (M.modo && (it.volta || it.fim || modalDe(it) !== M.modo)) return false;
     if (it.st === 'negociando') {   // c = clube atual, cods = interessados que são dos 40
       const dono = it.livre || !cod40(it.de) ? [] : [it.c], quem = OUT ? dono : IN ? it.cods : dono.concat(it.cods);   // livre (sem clube) ou de clube de fora dos 40 (de): não conta como saída do último clube
       if (M.clube) return quem.includes(M.clube);
@@ -1635,41 +1668,39 @@ function renderDia(){
   const ini = todos.reduce((m, it) => it.d < m ? it.d : m, '9999');
   const escopo = (M.modo === 'definitivo' ? ' em definitivo' : M.modo === 'emprestimo' ? ' por empréstimo' : '') + (M.clube ? (OUT ? ' do ' : IN ? ' para o ' : ' envolvendo o ') + esc(CL[M.clube].nome) : M.serie ? ' na Série ' + M.serie : '');
   let seq = 0;
-  const modal = modalDe;
-  const linhaNeg = it => {
-    const fid = 'df' + (seq++), id = it.pid, idade = infoJog(id, it).idade;
-    return `<button class="drow neg" type="button" data-ficha="${fid}" aria-expanded="false">${avatar({id, n: it.n})}<span class="mn"><b>${esc(it.n)}</b>${posAbr({id, n: it.n, p: np(it.p)})}${idade ? `<small>${idade} anos</small>` : ''}</span>
-      <span class="dRota">${clubeHTML(it.de)}<i>→</i><span class="paraN">${it.com.map(n => clubeHTML(n, 20)).join('<span class="ou">ou</span>')}</span></span>
-      <span class="dCtC"></span><span></span>
-      <span class="dTipo"><span class="tp negociando" title="Proposta ou conversa aberta, sem acerto">Negociando</span>${it.com.length > 1 ? `<span class="tp nd">${it.com.length} clubes</span>` : ''}</span></button>
-      <div id="${fid}" hidden>${fichaHTML(id, {n: it.n, p: np(it.p), nasc: it.nasc, nac: it.nac, v: it.v}).replace('<div class="fFonte">', `<div class="fFonte">Fonte: ${esc(it.f || '')}</div><div class="fFonte">`)}</div>`;
-  };
-  const linhaMel = it => {
-    const fid = 'df' + (seq++), id = idMel(it), idade = infoJog(id, it).idade;
-    return `<button class="drow mel" type="button" data-ficha="${fid}" aria-expanded="false">${avatar({id, n: it.n})}<span class="mn"><b>${esc(it.n)}</b>${posAbr({id, n: it.n, p: np(it.p)})}${idade ? `<small>${idade} anos</small>` : ''}</span>
-      <span class="dRota">${clubeHTML(it.de)}<i>→</i><span class="para">${clubeHTML(it.vai || CL[it.c].nome, 22)}</span></span>
-      <span class="dCtC">${it.enc ? 'encaminhado em ' + diaMes(it.enc) : ''}</span><span></span>
-      <span class="dTipo"><span class="tp melou" title="Chegou a estar encaminhada e não se confirmou">Melou</span></span></button>
-      <div id="${fid}" hidden>${fichaHTML(id, {n: it.n, p: np(it.p), nasc: it.nasc, nac: it.nac, v: it.v})}</div>`;
-  };
+  // saídas que só o Transfermarkt registra (fim de contrato, fim de empréstimo...): não têm data de anúncio e vão num bloco no fim
+  const temLinha = new Set(); todos.forEach(it => { const og = it.vai ? it.c : it.st === 'negociando' ? null : cod40(it.de); if (og) temLinha.add(og + '|' + semAc(it.n)); });
+  const semData = (OUT || (M.clube && !IN)) && !M.modo && (!M.stat || M.stat === 'oficial') ? saidasMercado().filter(e => {
+    const c = COD_N[e.c]; return CL[c] && (e.t !== 'encaminhada' || e.saiu) && e.t !== 'base' && !(e.d && e.d < INICIO_JANELA) && !temLinha.has(c + '|' + semAc(e.n)) && (!q || semAc(e.n).includes(q)) && (!M.clube || c === M.clube) && (!M.serie || CL[c].serie === M.serie);
+  }).map(e => ({c: COD_N[e.c], pid: e.id, n: e.n, p: e.p, nasc: e.nasc, nac: e.nac, v: e.v, i: e.i, de: e.c, vai: e.o || 'Sem clube', st: 'oficial', tm: 1, saiu: e.saiu, fim: e.t === 'fim', volta: e.t === 'volta', md: e.t === 'emprestimo' ? 'emprestimo' : e.t === 'livre' || e.t === 'acerto' || e.t === 'compra' ? 'definitivo' : e.md, x: e.x, f: e.f})) : [];
+  const modal = it => it.fim || it.volta ? '' : modalDe(it);
+  // colunas: foto, jogador, origem e destino, contrato, destino (divisão), situação, tipo, valor
+  const CAB = '<div class="dCab" aria-hidden="true"><span></span><span>Jogador</span><span>Origem e destino</span><span>Contrato</span><span>Destino</span><span>Situação</span><span>Tipo</span><span>Valor</span></div>';
   const linha = it => {
-    if (it.st === 'negociando') return linhaNeg(it);
-    if (it.st === 'melou') return linhaMel(it);
-    const md = modal(it), fid = 'df' + (seq++), id = it.pid || it.foto || 0, ct = it.ct ? 'contrato até ' + ctFmt(it.ct) : '', idade = infoJog(id, it).idade;
-    const enc = it.st === 'encaminhada', stTag = enc ? '<span class="tp encaminhada" title="Acerto noticiado pela imprensa, ainda sem anúncio do clube">Encaminhada</span>' : OK_TAG;
-    return `<button class="drow${enc ? '' : ' of'}" type="button" data-ficha="${fid}" aria-expanded="false">${avatar({id, n: it.n})}<span class="mn"><b>${esc(it.n)}</b>${posAbr({id, n: it.n, p: np(it.p)})}${idade ? `<small>${idade} anos</small>` : ''}</span>
-      <span class="dRota">${it.de ? clubeHTML(it.de) : '<span>sem clube</span>'}<i>→</i><span class="para">${clubeHTML(it.vai || CL[it.c].nome, 22)}</span></span>
-      <span class="dCtC">${ct}</span>
-      <span>${it.vai ? `<span class="tSerie sai" title="Saída de clube da Série ${CL[it.c].serie}">Saída</span>` : `<span class="tSerie${CL[it.c].serie === 'B' ? ' b' : ''}">Série ${CL[it.c].serie}</span>`}</span>
-      <span class="dTipo">${stTag}${it.fim ? '<span class="tp fim">Fim de contrato</span>' : md === 'emprestimo' ? '<span class="tp emprestimo">Empréstimo</span>' : md === 'definitivo' ? '<span class="tp definitivo">Definitivo</span>' : '<span class="tp nd" title="O anúncio não diz se é empréstimo ou definitivo">Não divulgado</span>'}${valorDia(it) ? `<span class="tp compra">${esc(euro(valorDia(it)))}</span>` : ''}</span></button>
-      <div id="${fid}" hidden>${fichaHTML(id, {n: it.n, p: np(it.p), nasc: it.nasc, nac: it.nac, v: it.v}).replace('<div class="fFonte">', `<div class="fFonte">${enc ? 'Fonte' : 'Anúncio'}: ${esc(it.f || CL[it.c].nome)}${ct ? ' · ' + ct : ''}</div><div class="fFonte">`)}</div>`;
+    const neg = it.st === 'negociando', mel = it.st === 'melou', enc = it.st === 'encaminhada';
+    const fid = 'df' + (seq++), id = mel ? idMel(it) : it.pid || it.foto || 0, idade = infoJog(id, it).idade, md = modal(it), dest = it.vai || CL[it.c].nome;
+    const rota = neg ? `${clubeHTML(it.de)}<i>→</i><span class="paraN">${it.com.map(n => clubeHTML(n, 20)).join('<span class="ou">ou</span>')}</span>`
+      : `${it.de ? clubeHTML(it.de) : '<span>sem clube</span>'}<i>→</i><span class="para">${/^sem clube$/i.test(dest) ? '<span class="semC">sem clube</span>' : clubeHTML(dest, 22)}</span>${it.saiu ? '<small class="enca">encaminhado</small>' : ''}`;
+    const sit = neg ? '<span class="tp negociando" title="Proposta ou conversa aberta, sem acerto">Negociando</span>' : mel ? '<span class="tp melou" title="Chegou a estar encaminhada e não se confirmou">Melou</span>'
+      : enc ? '<span class="tp encaminhada" title="Acerto noticiado pela imprensa, ainda sem anúncio do clube">Encaminhada</span>' : it.saiu || it.certa || it.tm || it.fim ? OK_TAG.replace('Oficial: anunciada pelo clube', 'Já deixou o clube').replace('aria-label="Oficial"', 'aria-label="Já deixou o clube"') + '<span class="sitT">Saiu</span>' : OK_TAG;
+    const tipo = neg ? (it.com.length > 1 ? `<span class="tp nd">${it.com.length} clubes</span>` : '') : mel ? '' : it.fim ? '<span class="tp fim">Fim de contrato</span>' : it.volta ? '<span class="tp volta">Fim de empréstimo</span>'
+      : md === 'emprestimo' ? '<span class="tp emprestimo">Empréstimo</span>' : md === 'definitivo' ? '<span class="tp definitivo">Definitivo</span>' : '<span class="tp nd" title="O anúncio não diz se é empréstimo ou definitivo">Não divulgado</span>';
+    const val = !neg && !mel && valorDia(it) ? `<span class="vlr">${esc(euro(valorDia(it)))}</span>` : '';
+    const fonte = it.tm && !it.f ? 'Fonte da saída: Transfermarkt' : `${neg || enc || it.saiu || it.certa ? 'Fonte' : 'Anúncio'}: ${esc(it.f || CL[it.c].nome)}${it.ct ? ' · contrato até ' + ctFmt(it.ct) : ''}`;
+    const ficha = fichaHTML(id, {n: it.n, p: np(it.p), nasc: it.nasc, nac: it.nac, v: it.v, i: it.i});
+    return `<button class="drow${neg ? ' neg' : mel ? ' mel' : enc ? '' : ' of'}" type="button" data-ficha="${fid}" aria-expanded="false">${avatar({id, n: it.n})}<span class="mn"><b>${esc(it.n)}</b>${posAbr({id, n: it.n, p: np(it.p)})}${idade ? `<small>${idade} anos</small>` : ''}</span>
+      <span class="dRota">${rota}</span><span class="dCtC">${it.ct && !it.saiu ? ctFmt(it.ct) : ''}</span><span class="dDest">${divHTML(neg ? it.com : [dest])}</span><span class="dSit">${sit}</span><span class="dTipo">${tipo}</span><span class="dVal">${val}</span></button>
+      <div id="${fid}" hidden>${mel ? ficha : ficha.replace('<div class="fFonte">', `<div class="fFonte">${fonte}</div><div class="fFonte">`)}</div>`;
   };
-  const nOf = lista.filter(x => x.it.st === 'oficial').length, nNg = lista.filter(x => x.it.st === 'negociando').length, nMl = lista.filter(x => x.it.st === 'melou').length, nEn = lista.length - nOf - nNg - nMl, fechadas = lista.filter(x => !['negociando', 'melou'].includes(x.it.st)), nT = M.stat === 'negociando' ? nNg : M.stat === 'melou' ? nMl : fechadas.length;
-  const titulo = M.stat === 'negociando' ? 'em negociação' : M.stat === 'melou' ? (nT === 1 ? 'negócio que melou' : 'negócios que melaram') : OUT ? (nT === 1 ? 'saída' : 'saídas') : IN ? (nT === 1 ? 'chegada' : 'chegadas') : M.stat === 'oficial' ? (nOf === 1 ? 'negociação oficial' : 'negociações oficiais') : M.stat === 'encaminhada' ? (nEn === 1 ? 'negociação encaminhada' : 'negociações encaminhadas') : (nT === 1 ? 'negociação' : 'negociações');
-  box.innerHTML = `<div class="diaTopo"><b>${nT} ${titulo}${escopo}</b>${!M.stat && lista.length ? `<span class="miud">${OK_TAG} <b class="nOf">${nOf}</b> ${nOf === 1 ? 'oficial' : 'oficiais'} · <b class="nEn">${nEn}</b> ${nEn === 1 ? 'encaminhada' : 'encaminhadas'}${nNg ? ` · <b style="color:var(--azul)">${nNg}</b> negociando${nMl ? '' : ', fora da conta'}` : ''}${nMl ? ` · <b style="color:var(--cinzaT)">${nMl}</b> ${nMl === 1 ? 'melou' : 'melaram'}, fora da conta` : ''}</span>` : ''}<span class="miud explica">Desde ${ini !== '9999' ? fmtData(ini.replace(/-/g, '')).slice(0, 5) : ''}. Encaminhada: acerto noticiado pela imprensa, ainda sem anúncio do clube.</span>${fechadas.length ? `<span class="miud">${fechadas.filter(x => modal(x.it) === 'definitivo').length} em definitivo · ${fechadas.filter(x => modal(x.it) === 'emprestimo').length} por empréstimo · ${fechadas.filter(x => !modal(x.it)).length} sem modalidade divulgada</span>` : ''}</div>`
-    + (dias.length ? dias.map(g => `<div class="card diaBloco"><div class="diaH">${g.d === isoHoje() ? '<span class="hoje">hoje</span>' : g.d === isoHoje(1) ? '<span class="hoje" style="background:var(--roxo2)">ontem</span>' : ''}<b>${rotuloDia(g.d)}</b><span>${g.itens.length} ${g.itens.length === 1 ? 'novidade' : 'novidades'}</span>${g.itens.some(cardDiaOk) ? `<button class="btnCard" type="button" data-cd="${g.d}" title="Gera uma imagem com todas as transferências deste dia">Card do dia</button>` : ''}</div>${g.itens.map(linha).join('')}</div>`).join('')
-      : `<div class="nada">${q ? 'Nenhuma negociação com esse nome.' : 'Nenhuma negociação nesse filtro ainda.'}</div>`);
+  const nOf = lista.filter(x => x.it.st === 'oficial').length + semData.length, nNg = lista.filter(x => x.it.st === 'negociando').length, nMl = lista.filter(x => x.it.st === 'melou').length, nEn = lista.length + semData.length - nOf - nNg - nMl, fechadas = lista.filter(x => !['negociando', 'melou'].includes(x.it.st)).concat(semData.map(it => ({it}))), nT = M.stat === 'negociando' ? nNg : M.stat === 'melou' ? nMl : fechadas.length;
+  const titulo = M.stat === 'negociando' ? 'em negociação' : M.stat === 'melou' ? (nT === 1 ? 'negócio que melou' : 'negócios que melaram') : OUT ? (nT === 1 ? 'saída' : 'saídas') : IN ? (nT === 1 ? 'chegada' : 'chegadas') : M.stat === 'oficial' ? (nOf === 1 ? 'negociação oficial' : 'negociações oficiais') : M.stat === 'encaminhada' ? (nEn === 1 ? 'negociação encaminhada' : 'negociações encaminhadas') : semData.length ? (nT === 1 ? 'movimentação' : 'movimentações') : (nT === 1 ? 'negociação' : 'negociações');
+  const conta = f => fechadas.filter(x => f(x.it)).length, nSem = conta(it => !modal(it) && !it.fim && !it.volta), partes = [[conta(it => modal(it) === 'definitivo'), 'em definitivo'], [conta(it => modal(it) === 'emprestimo'), 'por empréstimo'], [conta(it => it.fim), 'por fim de contrato'], [conta(it => it.volta), 'por fim de empréstimo'], [nSem, 'sem modalidade divulgada']].filter(x => x[0]);
+  const blocoSem = semData.length ? `<div class="card diaBloco"><div class="diaH"><b>Sem data de anúncio</b><span>${semData.length} ${semData.length === 1 ? 'saída registrada' : 'saídas registradas'} no Transfermarkt</span></div>${M.clube || q || M.maisSem || semData.length <= 12 ? CAB + semData.map(linha).join('') : `<button class="verMais" type="button" id="maisSem">Ver ${semData.length} saídas</button>`}</div>` : '';
+  box.innerHTML = `<div class="diaTopo"><b>${nT} ${titulo}${escopo}</b>${!M.stat && nT ? `<span class="miud">${OK_TAG} <b class="nOf">${nOf}</b> ${nOf === 1 ? 'oficial' : 'oficiais'} · <b class="nEn">${nEn}</b> ${nEn === 1 ? 'encaminhada' : 'encaminhadas'}${nNg ? ` · <b style="color:var(--azul)">${nNg}</b> negociando${nMl ? '' : ', fora da conta'}` : ''}${nMl ? ` · <b style="color:var(--cinzaT)">${nMl}</b> ${nMl === 1 ? 'melou' : 'melaram'}, fora da conta` : ''}</span>` : ''}<span class="miud explica">Desde ${ini !== '9999' ? fmtData(ini.replace(/-/g, '')).slice(0, 5) : ''}. Encaminhada: acerto noticiado pela imprensa, ainda sem anúncio do clube.</span>${partes.length ? `<span class="miud">${partes.map(x => x[0] + ' ' + x[1]).join(' · ')}</span>` : ''}</div>`
+    + (dias.length ? dias.map(g => `<div class="card diaBloco"><div class="diaH">${g.d === isoHoje() ? '<span class="hoje">hoje</span>' : g.d === isoHoje(1) ? '<span class="hoje" style="background:var(--roxo2)">ontem</span>' : ''}<b>${rotuloDia(g.d)}</b><span>${g.itens.length} ${g.itens.length === 1 ? 'novidade' : 'novidades'}</span>${g.itens.some(cardDiaOk) ? `<button class="btnCard" type="button" data-cd="${g.d}" title="Gera uma imagem com todas as transferências deste dia">Card do dia</button>` : ''}</div>${CAB}${g.itens.map(linha).join('')}</div>`).join('') + blocoSem
+      : blocoSem || `<div class="nada">${q ? 'Nenhuma negociação com esse nome.' : 'Nenhuma negociação nesse filtro ainda.'}</div>`);
   ligaFichas(box);
+  if ($('#maisSem')) $('#maisSem').onclick = () => { M.maisSem = 1; renderDia(); };
   DIA_CARD.dias = Object.fromEntries(dias.map(g => [g.d, g.itens.filter(cardDiaOk)]));
   DIA_CARD.escopo = M.clube ? CL[M.clube].nome : M.serie ? 'Série ' + M.serie : '';
   box.querySelectorAll('[data-cd]').forEach(b => b.onclick = () => gerarCardDia(b.dataset.cd));
@@ -1732,7 +1763,7 @@ function placarHTML(cod){
   return `<div class="placar card"><div class="plTopo"><img class="esc" src="${escudo(CL[cod])}" width="34" height="34" alt=""><h3>O mercado do ${esc(p.nome)} até agora</h3><button class="btnCard" type="button" id="plCard">Card do clube</button></div>
    <div class="plGrid">
     <div><span class="plN in">${p.chegam.length}</span><span class="plR">chegam</span><span class="miud">${p.conf.length} confirmadas · ${p.enc.length} encaminhadas${p.voltas.length ? ` · e ${p.voltas.length} ${p.voltas.length === 1 ? 'volta' : 'voltam'} de empréstimo` : ''}</span></div>
-    <div><span class="plN out">${p.saemV.length + p.fim.length}</span><span class="plR">saem</span><span class="miud">${p.saemV.length} vendas, empréstimos e acertos · ${p.fim.length} fim de contrato${p.devolvidos.length ? ` · ${p.devolvidos.length} ${p.devolvidos.length === 1 ? 'volta' : 'voltam'} ao dono` : ''}</span></div>
+    <div><span class="plN out">${p.saemV.length + p.fim.length + p.devolvidos.length}</span><span class="plR">saem</span><span class="miud">${p.saemV.length} vendas, empréstimos e acertos · ${p.fim.length} fim de contrato${p.devolvidos.length ? ` · ${p.devolvidos.length} fim de empréstimo` : ''}</span></div>
     <div><span class="plN">${n1(p.idCh)}<small> × ${n1(p.idSa)}</small></span><span class="plR">idade média</span><span class="miud">de quem chega × de quem sai, em 1º/1/2027</span></div>
     <div><span class="plN">${p.grHoje}</span><span class="plR">estrangeiros no elenco</span><span class="miud">${p.grCh} ${p.grCh === 1 ? 'chega' : 'chegam'} · ${p.grSa} ${p.grSa === 1 ? 'sai' : 'saem'} · limite de ${LIMITE_GRINGO} por jogo</span></div>
    </div>${p.inv ? `<p class="miud" style="margin:8px 0 0">Valores publicados das chegadas: ${euroR(p.inv)} (muitos negócios não têm valor divulgado).</p>` : ''}</div>`;
@@ -1744,7 +1775,7 @@ async function gerarCardClube(cod){
   const g = cv.getContext('2d');
   const prio = e => (e.t === 'oficial' || CONF_T.includes(e.t) ? 0 : 1);
   const L = p.chegam.slice().sort((a, b) => prio(a) - prio(b) || (dataMov(b) > dataMov(a) ? 1 : -1));
-  const R = p.saemV.concat(p.fim).sort((a, b) => (dataMov(b) > dataMov(a) ? 1 : -1));
+  const R = p.saemV.concat(p.fim, p.devolvidos).sort((a, b) => (dataMov(b) > dataMov(a) ? 1 : -1));
   const MAXL = 8, mL = L.slice(0, L.length > MAXL ? MAXL - 1 : MAXL), mR = R.slice(0, R.length > MAXL ? MAXL - 1 : MAXL);
   const folhas = {}, fotos = {};
   const carregaF = async (e, k) => { if (e.id && FOTOS.has(e.id)) { const q = fotoPos(e.id); folhas[q.src] = folhas[q.src] || carregaImg(q.src); const im = await folhas[q.src]; if (im) fotos[k] = {im, sx: q.x * FTAM, sy: q.y * FTAM}; } };
@@ -1766,7 +1797,7 @@ async function gerarCardClube(cod){
       g.restore();
       g.strokeStyle = '#e6e3ea'; g.lineWidth = 2; g.beginPath(); g.arc(cx, cy, r, 0, Math.PI * 2); g.stroke();
       g.fillStyle = '#1d1b22'; g.font = '700 26px Poppins'; let nm = e.n; while (g.measureText(nm).width > 380 && nm.length > 4) nm = nm.slice(0, -2) + '…'; g.fillText(nm, x0 + 74, cy - 2);
-      const outro = e.o || (pre === 'l' ? 'sem clube' : ''), st = e.t === 'encaminhada' ? 'encaminhada' : e.t === 'fim' ? 'fim de contrato' : '';
+      const outro = e.o || (pre === 'l' ? 'sem clube' : ''), st = e.t === 'encaminhada' && !e.saiu ? 'encaminhada' : e.t === 'fim' ? 'fim de contrato' : '';
       g.font = '500 20px Poppins'; g.fillStyle = '#5b5765'; let sub = (pre === 'l' ? 'de ' : 'para ') + (outro || '?'); if (e.t === 'fim') sub = 'fim de contrato';
       while (g.measureText(sub).width > 300 && sub.length > 6) sub = sub.slice(0, -2) + '…'; g.fillText(sub, x0 + 74, cy + 26);
       if (st === 'encaminhada') { g.fillStyle = '#a66b00'; g.font = '700 20px Poppins'; g.fillText(' · encaminhada', x0 + 74 + g.measureText(sub).width + 2, cy + 26); }
@@ -1909,7 +1940,7 @@ function renderMercado(){
     const outro = e.o || '', idade = infoJog(e.id, e).idade;
     // contrato: o do anúncio ou, para quem já está no elenco do clube, o do elenco (só para quem chega)
     const j = J[e.id], ctS = lado === 'in' ? (e.ct || (j && CL[j.clube] && CL[j.clube].nome === e.c ? j.ct : '')) : '';
-    const rota = lado === 'in' ? (outro ? clubeHTML(outro) + ' <i>→</i>' : '<span>sem clube <i>→</i></span>') : (outro ? '<i>→</i> ' + clubeHTML(outro) : '');
+    const rota = lado === 'in' ? (outro ? clubeHTML(outro) + ' <i>→</i>' : '<span>sem clube <i>→</i></span>') : (outro ? '<i>→</i> ' + clubeHTML(outro) + (e.saiu ? ' <small class="enca">encaminhado</small>' : '') : '');
     return `<button class="mrow${lado === 'out' ? ' sai' : ''}" type="button" data-ficha="${fid}" aria-expanded="false">${avatar({id: e.id, n: e.n}, 'av')}<span class="mn"><b>${esc(e.n)}</b>${posAbr(e)}${idade ? `<small>${idade} anos</small>` : ''}</span><span class="mo">${rota}</span>${lado === 'in' ? `<span class="mCt">${ctS ? 'até ' + ctFmt(ctS) : ''}</span>` : ''}<span class="mTp">${acaoHTML(e)}</span></button><div id="${fid}" hidden>${fichaHTML(e.id, e)}</div>`;
   };
   const bloco = (lista, lado, c) => {
