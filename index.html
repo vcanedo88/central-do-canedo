@@ -2158,11 +2158,13 @@ else if (!abreRota(HASH0)) abreAba('mercado');   // link fixo: Mercado > Por dat
 // ---------- Google Analytics: acessos por aba e por clube ----------
 // só no endereço público; sem anúncios nem perfil de publicidade; quem recusa no aviso não é contado (na Europa, só conta quem aceita)
 function gaRota(){
-  if (!window.gtag || !gaRota.on) return;
   const a = abaAtual(), rota = a === 'troca' ? 'troca' : rotaAtual();
   if (!rota || rota === gaRota.ult) return; gaRota.ult = rota;
-  const t = a === 'elencos' ? (E.serie ? 'Elencos: Série ' + E.serie : 'Elenco: ' + CL[EC].nome) : {'mercado': 'Mercado', 'mercado/por-clube': 'Mercado: por clube', 'mercado/ranking': 'Mercado: ranking', 'mercado/saidas': 'Mercado: saídas', 'mercado/chegadas': 'Mercado: chegadas', 'troca': 'Troca', 'livres': 'Livres', 'como-funciona': 'Como funciona', 'sugestoes': 'Sugestões'}[rota] || rota;
-  gtag('event', 'page_view', {page_title: t, page_location: location.origin + location.pathname + rota + location.search});
+  const t = a === 'elencos' ? (E.serie ? 'Elencos: Série ' + E.serie : 'Elenco: ' + CL[EC].nome) : {'mercado': 'Mercado da bola 2027', 'mercado/por-clube': 'Mercado: por clube', 'mercado/ranking': 'Mercado: ranking', 'mercado/saidas': 'Mercado: saídas', 'mercado/chegadas': 'Mercado: chegadas', 'troca': 'Troca', 'livres': 'Livres', 'como-funciona': 'Como funciona', 'sugestoes': 'Sugestões'}[rota] || rota;
+  document.title = t + ' · Central do Canedo';
+  gaRota.pag = {page_title: document.title, page_location: location.origin + location.pathname + rota + location.search};
+  if (!gaRota.on) return;
+  gtag('set', gaRota.pag); gtag('event', 'page_view', gaRota.pag);
 }
 (() => {
   const teste = /^(localhost|127\.0\.0\.1)$/.test(location.hostname);
@@ -2171,10 +2173,11 @@ function gaRota(){
     if (gaRota.on) return; gaRota.on = true;
     window.dataLayer = window.dataLayer || []; window.gtag = function(){ dataLayer.push(arguments); };
     gtag('consent', 'default', {ad_storage: 'denied', ad_user_data: 'denied', ad_personalization: 'denied', analytics_storage: 'granted'});
+    // a abertura do site é contada pela própria tag do Google (ela ignora send_page_view: false); daqui saem só as trocas de aba
+    if (gaRota.pag) gtag('set', gaRota.pag);
     gtag('js', new Date());
-    gtag('config', GA_ID, {send_page_view: false, allow_google_signals: false, allow_ad_personalization_signals: false});
+    gtag('config', GA_ID, {allow_google_signals: false, allow_ad_personalization_signals: false});
     const sc = document.createElement('script'); sc.async = true; sc.src = 'https://www.googletagmanager.com/gtag/js?id=' + GA_ID; document.head.appendChild(sc);
-    gaRota();
   };
   const desliga = () => { window['ga-disable-' + GA_ID] = true; gaRota.on = false; document.cookie.split(';').forEach(c => { const n = c.split('=')[0].trim(); if (/^_ga/.test(n)) ['', location.hostname].forEach(d => { document.cookie = n + '=;expires=Thu, 01 Jan 1970 00:00:00 GMT;path=/' + (d ? ';domain=' + d : ''); }); }); };
   let tz = ''; try { tz = Intl.DateTimeFormat().resolvedOptions().timeZone || ''; } catch(e) {}
