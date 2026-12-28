@@ -465,7 +465,7 @@ window.MERCADO = {
     {c: "MIR", n: "Lucas Oliveira", p: "Z", st: "renovou", pid: 592373, f: "Mirassol anunciou (via ge); Lucas Rossafa: acordo até o fim do Brasileirão de 2027", d: "2026-12-21"},
     {c: "MIR", n: "Zé Roberto", p: "A", st: "renovou", pid: 305428, f: "ge (27/12) o lista entre os sete que renovaram com o Mirassol após o Brasileirão; Lucas Rossafa (X, 16/12): acordo até o fim do Brasileirão de 2027", d: "2026-12-16"},
     {c: "JUV", n: "Jandrei", p: "G", st: "renovou", pid: 512344, ct: "20291231", f: "Juventude (via ge): contrato até 2029", d: "2026-12-10"},
-    {c: "VIL", n: "Dodô", p: "M", st: "renovou", pid: 281837, ct: "20271231", f: "ge: renovação até dez/2027", d: "2026-12-08"},
+    {c: "VIL", n: "Dodô", p: "M", st: "renovou", pid: 281837, ct: "20271231", f: "Vila Nova (X, 12/12): contrato renovado para 2027; ge (08/12): renovação até dez/2027", d: "2026-12-12"},
     {c: "VIL", n: "Tiago Pagnussat", p: "Z", st: "renovou", pid: 346729, f: "ge: renovação automática por metas", d: "2026-12-04"},
     {c: "VIL", n: "Helton Leite", p: "G", st: "renovou", pid: 175383, ct: "20281231", f: "ge: renovação por dois anos", d: "2026-12-03"},
     {c: "VIL", n: "Dalberson", p: "G", st: "renovou", pid: 554297, f: "ge: renovação por mais uma temporada", d: "2026-12-03"},

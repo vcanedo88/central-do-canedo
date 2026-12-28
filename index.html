@@ -615,7 +615,9 @@ const SITE = /github\.io$/.test(location.hostname) ? location.origin + location.
 const FOTO = TT.fotos || {};           // id -> [folha, posição] nas folhas de 8x8 fotos
 const FOTOS = {has: id => !!FOTO[id]};
 const FCOL = 8, FTAM = 128;
-const fotoPos = id => { const [f, k] = FOTO[id]; return {src: 'fotos/f' + f + '.webp', x: k % FCOL, y: Math.floor(k / FCOL)}; };
+// versão de cada folha = quantas fotos ela tem (mais TT.fotov, para quando uma foto é trocada no mesmo lugar): sem isso o navegador reaproveita a folha antiga e a foto nova aparece branca
+const FOTO_N = {}; Object.values(FOTO).forEach(([f]) => { FOTO_N[f] = (FOTO_N[f] || 0) + 1; });
+const fotoPos = id => { const [f, k] = FOTO[id]; return {src: 'fotos/f' + f + '.webp?v=' + FOTO_N[f] + '-' + (TT.fotov || 0), x: k % FCOL, y: Math.floor(k / FCOL)}; };
 const MAX = 3;
 
 // ---------- utilidades ----------
@@ -660,6 +662,9 @@ const MSAI = [];         // saídas que o mercado acrescenta (clube de origem co
       return;
     }
     TT.clubes.forEach(c => c.jog.forEach(r => { if (r[0] === it.pid) r[5] = it.ct || r[5]; }));
+    // quem já tinha saído do elenco (estava só nos Livres) volta para o clube que renovou
+    const lv = (TT.livres || []).find(r => r[0] === it.pid);
+    if (lv && porCod[it.c] && !TT.clubes.some(c => c.jog.some(r => r[0] === it.pid))) porCod[it.c].jog.push([it.pid, it.n, np(it.p || lv[2]), lv[3], lv[5] || '', it.ct || '', lv[8] || 0, '', '', '']);
     TT.livres = (TT.livres || []).filter(r => r[0] !== it.pid);
   });
   // oficial sem id do Transfermarkt: número próprio, só para existir no elenco e na troca
@@ -678,6 +683,8 @@ const MSAI = [];         // saídas que o mercado acrescenta (clube de origem co
       r[5] = it.ct || ''; r[7] = 'novo'; r[8] = ''; r[9] = '';
       porCod[it.c].jog.push(r);
     }
+    // oficial que já está no elenco novo: só completa o contrato que falta
+    if (it.st === 'oficial' && orig && orig.cod === it.c && it.ct && !orig.jog[idx][5]) orig.jog[idx][5] = it.ct;
     // oficial que não está em nenhum dos 40 elencos (livre, fim de contrato ou de outro clube): entra no elenco com os dados dos Livres ou do próprio item
     if (it.st === 'oficial' && !orig && porCod[it.c]) {
       const l = livre || [];
