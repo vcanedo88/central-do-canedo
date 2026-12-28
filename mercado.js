@@ -30,6 +30,7 @@
 //    Perfis que compilam notícias (servem de pista, a fonte é o veículo ou jornalista que eles citam): @futebol_info (dá o crédito com o @ do autor) · @onossopalestra (Palmeiras) · @diariodopeixe (Santos) · @AVascainos (Vasco)
 // 4) Clube sem setorista na lista: ache no X o repórter do ge, da rádio ou do jornal local que deu a notícia, confira a bio (jornalista/repórter) e anote o @ no resumo para entrar aqui.
 // 5) Conta de torcedor, página de "setorista" sem nome ou perfil de fofoca não vale como fonte sozinha: precisa de veículo ou jornalista identificado.
+// DECISÕES DO VICTOR PARA AS RONDAS: David Neres (Napoli → Palmeiras), 28/12/2026: AGUARDAR fontes mais confiáveis. Di Marzio (28/12) dá proposta de € 12 mi; Leandro Andrade (28/12) ouviu de duas pessoas do Palmeiras que não houve. Não entra no site nem em "Para conferir" sem fonte nova e confiável (ge, UOL, ESPN, clube) que confirme a proposta ou a negociação
 window.MERCADO = {
   atualizado: "28/12/2026",
   hora: "2026-12-28T16:28",   // data e hora da última ronda (AAAA-MM-DDTHH:MM, horário de Brasília): aparece no topo do site
