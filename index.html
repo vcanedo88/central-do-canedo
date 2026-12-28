@@ -15,7 +15,7 @@
 <link rel="icon" href="marca-c.png">
 <link rel="manifest" href="app.webmanifest">
 <link rel="apple-touch-icon" href="app/icone-180.png">
-<meta name="apple-mobile-web-app-title" content="Canedo">
+<meta name="apple-mobile-web-app-title" content="CANEDO.IO">
 <meta name="theme-color" content="#ffffff">
 <script>try{if(localStorage.getItem("cc_tema")==="escuro")document.documentElement.dataset.tema="escuro"}catch(e){}</script>
 <script>/* o endereço muda para time/<clube>/ sem recarregar: as imagens continuam saindo da raiz do site */if(/(^|\.)(github\.io|canedo\.io)$|^(localhost|127\.0\.0\.1)$/.test(location.hostname)&&!document.querySelector("base")){const b=document.createElement("base");b.href=location.pathname.replace(/[^/]*$/,"");document.head.prepend(b)}</script>
@@ -247,7 +247,8 @@ h2{font-size:17px;margin:4px 0 10px;color:var(--roxo);font-weight:700}
 .appB img,.appCab img{border-radius:22%;border:1px solid var(--linha);flex:none}.appB #appBt{flex:1;text-align:left;border:0;background:none;color:var(--roxo);font:700 13px Poppins;padding:7px 0;cursor:pointer}.appB #appX{border:0;background:none;color:var(--txt2);font-size:14px;width:40px;height:36px;cursor:pointer}
 .modal .box.appBox{max-width:420px;text-align:left;padding:18px}.appCab{display:flex;align-items:center;gap:12px}.modal .appCab img{width:52px;height:52px;border-radius:22%}.appCab h2{margin:0;font-size:18px;line-height:1.25;color:var(--txt)}
 .appBox ol{list-style:none;margin:14px 0 0;padding:0;counter-reset:p}.appBox li{counter-increment:p;position:relative;padding:9px 0 9px 38px;border-top:1px solid var(--linha);font-size:14px;line-height:1.5}.appBox li::before{content:counter(p);position:absolute;left:0;top:8px;width:26px;height:26px;border-radius:50%;background:var(--roxoClaro);color:var(--roxo);font-weight:700;font-size:13px;display:grid;place-items:center}
-.appBox li svg{width:19px;height:19px;vertical-align:-4px;fill:none;stroke:var(--roxo);stroke-width:2;stroke-linecap:round;stroke-linejoin:round}.appBox .miud{margin:10px 0 0}.appBox .acoes{margin-top:14px;justify-content:flex-start}
+.appBox li svg{width:19px;height:19px;vertical-align:-4px;fill:none;stroke:var(--roxo);stroke-width:2;stroke-linecap:round;stroke-linejoin:round}.appBox .miud{margin:10px 0 0}.appBox .miud svg{width:15px;height:15px;vertical-align:-3px;fill:none;stroke:var(--roxo);stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.appSaf{display:flex;align-items:center;gap:8px;margin:8px 0 2px}.appSaf .pil{flex:1;display:flex;align-items:center;gap:8px;height:42px;padding:0 6px;border-radius:21px;background:var(--fundo);border:1px solid var(--linha);font-size:13px;color:var(--txt2)}.appSaf .pil>span{flex:1;text-align:center}.appSaf i{flex:none;width:34px;height:34px;border-radius:50%;border:2.5px solid var(--verdeE);display:grid;place-items:center;font:700 12px Poppins;color:var(--txt);background:var(--sup)}.appSaf i svg{stroke:var(--txt);vertical-align:0}.appBox .acoes{margin-top:14px;justify-content:flex-start}
 .rodApp{display:block;margin:0 auto 10px;border:0;background:none;color:var(--roxo);font:600 13px Poppins;text-decoration:underline;text-underline-offset:3px;padding:8px;cursor:pointer}
 @media (max-width:620px){ .rodRedes{display:flex} }
 
@@ -551,7 +552,7 @@ th.srt i{font-style:normal;font-size:10px;margin-left:4px;color:var(--roxo)}
 <main>
  <div class="statusBar"><span class="atu" id="atuHora"></span><span class="janela" id="janela"></span><a class="canal" id="canal" href="https://youtube.com/@vcanedo" target="_blank" rel="noopener">▶ <span class="dk">Mercado comentado no YouTube</span><span class="mb">YouTube</span></a><span class="meu" id="meuClube"></span><button class="temaBt" id="temaBt" type="button"></button></div>
  <p class="janDatas" id="janDatas"><b>Janela oficial:</b> 4/1 a 2/3 <span>·</span> <b>Janela extra:</b> 3/3 a 2/4, só para transferências dentro do Brasil de quem disputou os Estaduais</p>
- <div class="appB" id="appB" hidden><img src="app/icone-192.png" width="30" height="30" alt=""><button type="button" id="appBt">Pôr a Central na tela inicial</button><button type="button" id="appX" aria-label="Fechar">✕</button></div>
+ <div class="appB" id="appB" hidden><img src="app/icone-192.png" width="30" height="30" alt=""><button type="button" id="appBt">Pôr o site na tela inicial</button><button type="button" id="appX" aria-label="Fechar">✕</button></div>
  <nav class="tabs" role="tablist">
   <button class="tab on" data-p="mercado">Mercado</button>
   <button class="tab" data-p="troca">Trocas</button>
@@ -2478,19 +2479,34 @@ const lsSet = (k, v) => { try { localStorage.setItem(k, v); } catch(e) {} };
   addEventListener('appinstalled', () => { pedido = null; some(); fecha(); toast('Pronto! O ícone está na sua tela inicial'); });
   const m = $('#modalApp'), fecha = () => m.classList.remove('on');
   m.onclick = e => { if (e.target === m) fecha(); };
-  const comp = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15V3M8 7l4-4 4 4M7 11H5v10h14V11h-2"/></svg>';
+  const ic = d => `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="${d}"/></svg>`;
+  const comp = ic('M12 15V3M8 7l4-4 4 4M7 11H5v10h14V11h-2'), tres = ic('M4 7h16M4 12h16M4 17h16'), mais = ic('M12 8v8M8 12h8M6 3h12a3 3 0 0 1 3 3v12a3 3 0 0 1-3 3H6a3 3 0 0 1-3-3V6a3 3 0 0 1 3-3z'), desce = ic('M7 10l5 5 5-5M12 2.5a9.5 9.5 0 1 0 0 19 9.5 9.5 0 0 0 0-19z');
+  // iPhone: o Safari mudou o lugar do Compartilhar. iOS 27: no menu ☰, à esquerda do endereço; iOS 26: em •••, à direita; até o 18: na barra de baixo.
+  // A versão vem de "Version/27" (o "iPhone OS 18_7" do navegador ficou congelado e não serve)
+  function passosIos(){
+    const v = +(/Version\/(\d+)/.exec(ua) || [])[1] || 0, ipad = /iPad|Macintosh/.test(ua), outro = /CriOS|FxiOS|EdgiOS|OPiOS|OPT\/|DuckDuckGo/.test(ua);
+    const fim = [`Toque em <b>Ver Mais</b> ${desce} e depois em <b>Adicionar à Tela de Início</b> ${mais}.`, 'Deixe ligada a opção de abrir como app e toque em <b>Adicionar</b>.'];
+    const barra = (e, d) => `<span class="appSaf" aria-hidden="true"><span class="pil">${e ? `<i>${e}</i>` : ''}<span>${location.hostname.replace('vcanedo88.', '')}</span></span>${d ? `<i>${d}</i>` : ''}</span>`;
+    if (outro) return {L: [`Toque em <b>Compartilhar</b> ${comp}, na barra de endereço ou no menu do navegador.`, `Role a lista e toque em <b>Adicionar à Tela de Início</b> ${mais}.`, fim[1]]};
+    if (ipad) return {L: [`Toque em <b>Compartilhar</b> ${comp}, no alto da tela.`, ...fim]};
+    const ja = `Se o botão Compartilhar ${comp} já aparece na sua tela, comece por ele.`;
+    if (v >= 27) return {L: [`Na barra do Safari, toque em <b>☰</b>, à esquerda do endereço.${barra(tres, '')}`, `Toque em <b>Compartilhar</b> ${comp}.`, ...fim], ja};
+    if (v === 26) return {L: [`Na barra do Safari, toque em <b>•••</b>, à direita do endereço.${barra('', '•••')}`, `Toque em <b>Compartilhar</b> ${comp}.`, ...fim], ja};
+    return {L: [`Toque em <b>Compartilhar</b> ${comp}, na barra do Safari.`, `Role a lista e toque em <b>Adicionar à Tela de Início</b> ${mais}.`, 'Toque em <b>Adicionar</b>.']};
+  }
   function passos(){
-    const L = dentro ? ['Este navegador é de dentro de outro aplicativo e não põe ícone na tela. Copie o link no botão abaixo.', `Abra o <b>${ios ? 'Safari' : 'Chrome'}</b> e cole o link.`, 'Lá, toque de novo em <b>Pôr a Central na tela inicial</b>.']
-      : ios ? [`Toque em <b>Compartilhar</b> ${comp} na barra do navegador. Se ele não aparecer, toque antes em <b>•••</b>.`, 'Role a lista e toque em <b>Adicionar à Tela de Início</b>.', 'Se aparecer <b>Abrir como app web</b>, deixe ligado. Toque em <b>Adicionar</b>.']
+    const I = ios && !dentro ? passosIos() : {};
+    const L = dentro ? ['Este navegador é de dentro de outro aplicativo e não põe ícone na tela. Copie o link no botão abaixo.', `Abra o <b>${ios ? 'Safari' : 'Chrome'}</b> e cole o link.`, 'Lá, toque de novo em <b>Pôr o site na tela inicial</b>.']
+      : ios ? I.L
       : ['Abra o menu do navegador (no Chrome, os três pontinhos <b>⋮</b>).', 'Toque em <b>Adicionar à tela inicial</b>.', 'Confirme em <b>Instalar</b> ou <b>Adicionar</b>.'];
-    $('#appBox').innerHTML = `<div class="appCab"><img src="app/icone-192.png" width="52" height="52" alt=""><h2 id="appT">Central do Canedo na sua tela inicial</h2></div><ol>${L.map(x => `<li>${x}</li>`).join('')}</ol>${dentro ? '' : `<p class="miud">Não achou a opção? Copie o link e abra no ${ios ? 'Safari' : 'Chrome'}.</p>`}<div class="acoes"><button class="btn${dentro ? '' : ' sec'}" type="button" id="appCopia">Copiar link</button><button class="btn sec" type="button" id="appFecha">Fechar</button></div>`;
+    $('#appBox').innerHTML = `<div class="appCab"><img src="app/icone-192.png" width="52" height="52" alt=""><h2 id="appT">CANEDO.IO na sua tela inicial</h2></div><ol>${L.map(x => `<li>${x}</li>`).join('')}</ol>${dentro ? '' : `<p class="miud">${I.ja ? I.ja + ' ' : ''}Não achou a opção? Copie o link e abra no ${ios ? 'Safari' : 'Chrome'}.</p>`}<div class="acoes"><button class="btn${dentro ? '' : ' sec'}" type="button" id="appCopia">Copiar link</button><button class="btn sec" type="button" id="appFecha">Fechar</button></div>`;
     $('#appFecha').onclick = fecha;
     $('#appCopia').onclick = () => { const u = location.origin + (/github\.io$/.test(location.hostname) ? '/central-do-canedo/' : '/'); navigator.clipboard.writeText(u).then(() => toast('Link copiado'), () => prompt('Copie o link:', u)); };
     m.classList.add('on');
   }
   const pede = async () => { if (!pedido) return passos(); const p = pedido; pedido = null; p.prompt(); const r = await p.userChoice.catch(() => ({})); if (r.outcome === 'accepted') some(); };
   $('#appBt').onclick = pede; $('#appX').onclick = some;
-  const rod = $('.rodape'); if (rod) { const b = el('button', 'rodApp', 'Pôr a Central na tela inicial'); b.type = 'button'; b.onclick = pede; rod.prepend(b); }
+  const rod = $('.rodape'); if (rod) { const b = el('button', 'rodApp', 'Pôr o site na tela inicial'); b.type = 'button'; b.onclick = pede; rod.prepend(b); }
 })();
 (() => {
   const h = window.MERCADO && MERCADO.hora, a = $('#atuHora');

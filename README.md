@@ -29,3 +29,4 @@ Se faltam dados, é só uma opinião.
 - Guarda só o voto e um número aleatório do navegador. Porcentagens só aparecem com 20 votos ou mais no jogador; os totais se refazem a cada 10 minutos.
 
 - Sugestões dos visitantes: mesmo servidor (`doPost` do `votos.gs`), na aba `sugestoes` da planilha; só o @vcanedo lê. A aba está ligada desde 28/12/2026 e só aparece no endereço público; para desligar, ponha `SUG = false` no `index.html`.
+- Ícone na tela inicial do celular: `app.webmanifest`, `app/icone-*.png` e o bloco "ícone na tela inicial" do `index.html` (nome CANEDO.IO). No Android abre o pedido do navegador; no iPhone mostra os passos conforme a versão do Safari (27: menu ☰; 26: •••; 18 ou menos: Compartilhar na barra).
