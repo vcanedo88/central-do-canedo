@@ -28,7 +28,7 @@
 // 5) Conta de torcedor, página de "setorista" sem nome ou perfil de fofoca não vale como fonte sozinha: precisa de veículo ou jornalista identificado.
 window.MERCADO = {
   atualizado: "28/12/2026",
-  hora: "2026-12-28T08:45",   // data e hora da última ronda (AAAA-MM-DDTHH:MM, horário de Brasília): aparece no topo do site
+  hora: "2026-12-28T08:54",   // data e hora da última ronda (AAAA-MM-DDTHH:MM, horário de Brasília): aparece no topo do site
   video: null,   // vídeo do canal para a chamada do topo: {t: "título", u: "https://youtu.be/..."}; null = link do canal
   creditos: [],   // quem ajudou pela aba Sugestões: {n: "@fulano", o: "avisou da renovação do Fulano"}
   fonte: "Clubes, técnicos e tabela de Arthur Silva (@arthursilvav) de 15/12/2026, conferida com o Transfermarkt e a imprensa",
@@ -257,6 +257,10 @@ window.MERCADO = {
     {c: "VIT", pid: 555310, n: "Caíque Gonçalves", com: ["Internacional"], f: "ge (22/12): Inter negocia e quer o empréstimo; o Vitória avalia pedir compensação para liberar em definitivo ou ampliar o contrato antes de emprestar; Bahia Notícias (22/12): o volante prefere ficar e renovar até 2028; ge RS (26/12): a negociação esbarra no dinheiro, porque o Vitória quer receber pela saída, condição considerada inviável para o Inter neste momento", d: "2026-12-26"},
     {c: "VIT", pid: 544464, n: "Willean Lepo", com: ["Juventude"], f: "BNews (Alex Torres, 22/12): praticamente acertado por empréstimo de R$ 400 mil até o fim de 2027; Rádio Caxias (22/12): negociação em curso; o Inter também tentou", d: "2026-12-22"},
     {c: "CUI", pid: 1268054, n: "Lorenzo", com: ["Cruzeiro"], f: "Venê Casagrande (X, 21/12): Cuiabá recusou a segunda oferta do Cruzeiro, US$ 3,5 mi por 80%; aceita o valor, mas por 60%; ge (24/12) confirma a proposta", d: "2026-12-21"}
+  ],
+  // melou: negócio que CHEGOU A ESTAR ENCAMINHADO e caiu (selo "Melou", cinza, no Por data pela data da queda; 7 dias depois fica só no Por clube) · c: clube que ia contratar + de: origem, ou c: clube que ia perder o jogador + para: destino · pid (nasc, nac, v quando não está em dados.js), n, p, enc: data em que foi dado como encaminhado, mot: motivo curto (minúsculas, sem ponto), f: fonte da queda, d: data da notícia da queda. Não conta em nada; some quando o jogador fecha com alguém e fica só na ficha
+  melou: [
+    {c: "JUV", pid: 793815, n: "Rezende", p: "V", nasc: "19950102", nac: "Brasil", v: 600, de: "Qingdao West Coast", enc: "2026-12-15", mot: "reprovado nos exames por uma lesão que pede de 60 a 90 dias de recuperação", f: "ge RS (22/12), com informação inicial do Pioneiro; Lucas Rossafa (X, 15/12) dava a contratação como apalavrada", d: "2026-12-22"}
   ],
   // contratos: fim de contrato corrigido sem ser renovação (ct AAAAMMDD; "" = tem contrato, data não divulgada) · pid, n, ct, f, d
   contratos: [
