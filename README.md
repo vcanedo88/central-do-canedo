@@ -21,3 +21,7 @@ Se faltam dados, é só uma opinião.
 - Estatísticas da ficha do jogador (jogos, titular, gols, assistências, minutos): Transfermarkt, todas as competições oficiais da última temporada, só pelo último clube em que o jogador atuou, consulta em 15 e 17/12/2026.
 - Escudos dos clubes da Série B e de outros clubes: acervo @vcanedo e Wikipédia (Ferroviária, Inter de Limeira, Maringá e clubes de fora das Séries A e B).
 - Escudos novos: `node ferramentas/faltando.js` lista os clubes sem escudo; `ferramentas/coletar.js` (Chrome, na Wikipédia) e `ferramentas/aplicar.py` baixam, recortam e registram em `escudos.js`.
+
+## Votos do público (Vende ou não vende? e trocas mais feitas)
+- Servidor: `ferramentas/votos.gs`, no Google Apps Script do @vcanedo, gravando numa planilha dele. As instruções para ligar estão no topo do arquivo; a URL vai em `PUB_URL`, no `index.html`. Sem URL, a aba fica escondida (dá para testar em `#vende`).
+- Guarda só o voto e um número aleatório do navegador. Porcentagens só aparecem com 20 votos ou mais no jogador; os totais se refazem a cada 10 minutos.
