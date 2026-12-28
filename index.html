@@ -1043,7 +1043,6 @@ function renderMesa(){
   const m = $('#mesa'), ca = CL[S.a], cb = CL[S.b], r = avalia();
   document.querySelector('.mesaGrid').classList.toggle('semClube', !ca || !cb);
   if (!ca || !cb) {
-    clearTimeout(esperaTroca.t);
     m.innerHTML = `<h2>A mesa da troca</h2><div class="miud">Escolha os dois clubes. Depois, monte a troca com até 3 jogadores de cada lado, ponha dinheiro se precisar e veja o que a balança diz.</div>${svgBalanca({ok: false})}<div class="veredito">${!ca && !cb ? 'Escolha os dois clubes' : 'Falta escolher ' + (ca ? 'o segundo' : 'o primeiro') + ' clube'}</div>`;
     return;
   }
@@ -1079,7 +1078,6 @@ function renderMesa(){
   $('#btnLimpar').onclick = () => { S.selA = []; S.selB = []; S.cashA = 0; S.cashB = 0; S.lo = {}; render(); };
   $('#btnLink').onclick = () => { contaTroca(); const u = linkTroca(); (navigator.clipboard ? navigator.clipboard.writeText(u) : Promise.reject()).then(() => toast('Link copiado'), () => prompt('Copie o link:', u)); };
   $('#btnCard').onclick = gerarCard;
-  esperaTroca(r.ok);
   if (r.ok) {
     const fa = renderAprova(r), fv = renderVotos(), k = chaveTroca();
     // uma consulta só para aprovações e votos, e só depois que a troca para de mudar
@@ -1123,7 +1121,6 @@ function leHash(){
   const A = leLado(pa), B = leLado(pb);
   if (A) { S.a = A.cod; S.selA = A.ids; S.cashA = A.cash; Object.assign(S.lo, A.lo); }
   if (B && (!A || B.cod !== A.cod)) { S.b = B.cod; S.selB = B.ids; S.cashB = B.cash; Object.assign(S.lo, B.lo); }
-  if (A || B) S.aberta = chaveTroca();
 }
 
 // ---------- aprovações e votos (Apps Script) ----------
@@ -1213,7 +1210,7 @@ function descLado(t, lado){
   return `<div class="rkLado"><img class="esc" src="${escudo(CL[cod])}" width="26" height="26" alt="${esc(CL[cod].nome)}"><div><b>${ids.map(i => esc(J[i].n) + (t.lo && t.lo[i] ? ' (empréstimo)' : '')).join(', ')}</b>${cash ? `<span class="rkDin">+ ${euroMi(cash)}</span>` : ''}<span class="miud">${esc(CL[cod].nome)} manda</span></div></div>`;
 }
 function abrirTroca(t){
-  Object.assign(S, {a: t.a, b: t.b, selA: [...t.selA], selB: [...t.selB], cashA: t.cashA, cashB: t.cashB, lo: Object.assign({}, t.lo)}); S.aberta = chaveTroca();
+  Object.assign(S, {a: t.a, b: t.b, selA: [...t.selA], selB: [...t.selB], cashA: t.cashA, cashB: t.cashB, lo: Object.assign({}, t.lo)});
   document.querySelector('.tab[data-p=troca]').click(); render(); scrollTo({top: 0, behavior: 'smooth'});
 }
 function renderRanking(){
@@ -2358,15 +2355,10 @@ async function gerarCardVende(){
   Object.assign($('#modal'), {_nome: 'meu-' + slugClube(c) + '-2027.png', _txt: 'Meu ' + c.nome + ' de 2027. E o seu?', _link: linkDe('vende')});
   cv.toBlob(b => { $('#modal')._blob = b; });
 }
-// troca "feita": a pessoa gerou o card, copiou o link ou deixou a troca pronta na mesa por 20 segundos sem mexer. Cada navegador conta uma vez por troca;
-// a que veio pronta (link ou lista abaixo) só conta se a pessoa gerar o card ou copiar o link
+// troca "feita": a pessoa gerou o card ou copiou o link. Cada navegador conta uma vez por troca;
 function contaTroca(){
   if (!PUB || !avalia().ok) return; const k = chaveTroca(), ja = lerLS('cc_trocas'); if (ja[k]) return;
   pub({a: 'troca', k, u: uidPub()}).then(d => { if (d.ok) { ja[k] = 1; gravarLS('cc_trocas', ja); } }).catch(() => {});
-}
-function esperaTroca(ok){
-  clearTimeout(esperaTroca.t); if (!PUB || !ok) return; const k = chaveTroca(); if (k === S.aberta) return;
-  esperaTroca.t = setTimeout(() => { if (abaAtual() === 'troca' && !document.hidden && k === chaveTroca()) contaTroca(); }, 20000);
 }
 // contagem zerada a pedido do Victor (28/12/2026): era a troca que o site montava sozinho. O número é o que a troca já tinha no servidor; só aparece o que vier depois. Não apague as linhas dela na planilha
 const ZERADAS = {'FLA-248410~VAS-957461': 5};
