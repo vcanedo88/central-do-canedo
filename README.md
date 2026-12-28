@@ -23,5 +23,5 @@ Se faltam dados, é só uma opinião.
 - Escudos novos: `node ferramentas/faltando.js` lista os clubes sem escudo; `ferramentas/coletar.js` (Chrome, na Wikipédia) e `ferramentas/aplicar.py` baixam, recortam e registram em `escudos.js`.
 
 ## Votos do público (Vende ou não vende? e trocas mais feitas)
-- Servidor: `ferramentas/votos.gs`, no Google Apps Script do @vcanedo, gravando numa planilha dele. As instruções para ligar estão no topo do arquivo; a URL vai em `PUB_URL`, no `index.html`. Sem URL, a aba fica escondida (dá para testar em `#vende`).
+- Servidor: `ferramentas/votos.gs`, no Apps Script de dentro de uma planilha do @vcanedo (só enxerga essa planilha). As instruções para ligar estão no topo do arquivo; a URL vai em `PUB_URL`, no `index.html`. Sem URL, a aba fica escondida (dá para testar em `#vende`).
 - Guarda só o voto e um número aleatório do navegador. Porcentagens só aparecem com 20 votos ou mais no jogador; os totais se refazem a cada 10 minutos.

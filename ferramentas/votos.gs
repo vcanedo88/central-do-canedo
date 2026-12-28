@@ -1,28 +1,24 @@
 /**
+ * @OnlyCurrentDoc
+ *
  * Central do Canedo: guarda os votos do "Vende ou não vende?" e conta as trocas mais feitas.
- * Roda no Google Apps Script da conta do Victor e grava numa planilha dele.
- * Como ligar: 1) script.google.com > Novo projeto, cole este arquivo; 2) rode a função "configurar" e autorize;
- * 3) Implantar > Nova implantação > App da Web, executar como "Eu", acesso "Qualquer pessoa"; 4) ponha a URL (termina em /exec) em PUB, no index.html.
+ * Fica dentro de uma planilha do Victor e só enxerga essa planilha (linha acima: não apague, é ela que limita a permissão).
+ * Como ligar: 1) crie uma planilha nova (sheets.new) e abra Extensões > Apps Script; 2) apague o que estiver lá, cole este arquivo e salve;
+ * 3) rode a função "configurar" e autorize; 4) Implantar > Nova implantação > App da Web, executar como "Eu", acesso "Qualquer pessoa";
+ * 5) ponha a URL (termina em /exec) em PUB_URL, no index.html.
  * Não guarda nome, e-mail nem IP: só o voto e um número aleatório criado no navegador, para cada pessoa contar uma vez.
  */
+var MINUTOS = 10;   // de quanto em quanto tempo os totais se refazem (na primeira consulta depois desse prazo)
 var CLUBES = 'FLA PAL CRU FLU CAP BAH SAN CAM COR SAO VAS GRE MIR RBB VIT CFC NOV JUV FOR VIL BOT INT REM CHA CRB GOI SPT OPE SBE BSP ATH CUI NAU CEA CRI ACG MAR FER STC ILI'.split(' ');
 var RE_UID = /^[a-z0-9]{12,32}$/, RE_VOTOS = /^\d{1,9}:[012](,\d{1,9}:[012]){0,69}$/, RE_RIVAIS = /^\d{1,9}(,\d{1,9}){0,2}$/;
 var RE_LADO = '[A-Z]{3}-\\d{1,9}e?(\\.\\d{1,9}e?){0,9}(_\\d{1,2}(\\.5)?)?', RE_TROCA = new RegExp('^' + RE_LADO + '~' + RE_LADO + '$');
 
 function configurar() {
-  var P = PropertiesService.getScriptProperties(), id = P.getProperty('PLANILHA');
-  if (!id) {
-    var ss = SpreadsheetApp.create('Central do Canedo – votos do público');
-    ss.getSheets()[0].setName('votos').appendRow(['quando', 'pessoa', 'clube', 'votos', 'rivais']);
-    ss.insertSheet('trocas').appendRow(['quando', 'pessoa', 'troca']);
-    ss.insertSheet('totais').appendRow(['chave', 'dados']);
-    P.setProperty('PLANILHA', ss.getId());
-  }
-  var tem = ScriptApp.getProjectTriggers().some(function (t) { return t.getHandlerFunction() === 'recalcular'; });
-  if (!tem) ScriptApp.newTrigger('recalcular').timeBased().everyMinutes(10).create();
+  var ss = SpreadsheetApp.getActiveSpreadsheet(), cab = {votos: ['quando', 'pessoa', 'clube', 'votos', 'rivais'], trocas: ['quando', 'pessoa', 'troca'], totais: ['chave', 'dados']};
+  Object.keys(cab).forEach(function (n) { if (!ss.getSheetByName(n)) ss.insertSheet(n).appendRow(cab[n]); });
   recalcular();
 }
-function aba_(n) { return SpreadsheetApp.openById(PropertiesService.getScriptProperties().getProperty('PLANILHA')).getSheetByName(n); }
+function aba_(n) { return SpreadsheetApp.getActiveSpreadsheet().getSheetByName(n); }
 function json_(o) { return ContentService.createTextOutput(JSON.stringify(o)).setMimeType(ContentService.MimeType.JSON); }
 
 function doGet(e) {
@@ -49,6 +45,7 @@ function grava_(aba, linha) {
   finally { L.releaseLock(); }
 }
 function le_(chave) {
+  refaz_();
   var C = CacheService.getScriptCache(), t = C.get('t_' + chave);
   if (!t) {
     var L = aba_('totais').getDataRange().getValues();
@@ -58,7 +55,14 @@ function le_(chave) {
   }
   return JSON.parse(t);
 }
-/** Refaz os totais (gatilho a cada 10 minutos). Vale o último envio de cada pessoa em cada clube, e cada pessoa conta uma vez por troca. */
+// uma consulta por vez refaz os totais vencidos; as outras seguem com os números que já existem
+function refaz_() {
+  var P = PropertiesService.getScriptProperties(), venceu = function () { return Date.now() - (+P.getProperty('QUANDO') || 0) > MINUTOS * 60000; };
+  if (!venceu()) return;
+  var L = LockService.getScriptLock(); if (!L.tryLock(50)) return;
+  try { if (venceu()) { P.setProperty('QUANDO', String(Date.now())); recalcular(); } } finally { L.releaseLock(); }
+}
+/** Refaz os totais. Vale o último envio de cada pessoa em cada clube, e cada pessoa conta uma vez por troca. */
 function recalcular() {
   var P = PropertiesService.getScriptProperties(), sv = aba_('votos'), st = aba_('trocas'), marca = sv.getLastRow() + '/' + st.getLastRow();
   if (P.getProperty('MARCA') === marca) return;

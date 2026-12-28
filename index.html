@@ -412,7 +412,7 @@ tr.fl td{padding:0 6px;border-bottom:0}
 .vnv .busca{width:100%;height:46px;font-size:16px;margin:0 0 12px}
 .vnGr{display:grid;grid-template-columns:repeat(auto-fill,minmax(168px,1fr));gap:8px}
 .vnGr button{display:flex;align-items:center;gap:8px;text-align:left;background:var(--sup);color:var(--txt);border:2px solid var(--linha);border-radius:14px;padding:8px;line-height:1.25;font:inherit;cursor:pointer}.vnGr button.on{border-color:var(--roxo);background:var(--roxoClaro)}
-.vnGr span span,.vnGr>button>span:last-child{min-width:0}.vnGr b{display:block;font-size:14px;overflow-wrap:anywhere}.vnGr small{font-size:12.5px;color:var(--txt2)}
+.vnGr span span,.vnGr>button>span:last-child{min-width:0}.vnGr b{display:block;font-size:14px;overflow-wrap:anywhere}.vnGr small{display:flex;align-items:center;gap:5px;margin-top:2px;font-size:13px;color:var(--txt2)}
 .vnLista{border:1px solid var(--linha3);border-radius:18px;padding:18px;background:var(--sup);margin:0 0 4px}.vnLista>h3{font-size:24px;line-height:1.15;display:flex;align-items:center;gap:8px}.vnLista h4{margin:16px 0 8px;font-size:15px;color:var(--txt)}
 .vnFx{display:flex;flex-wrap:wrap;gap:10px 8px}.vnFx>span{width:72px;text-align:center;font-size:12.5px;line-height:1.2;overflow-wrap:anywhere}.vnFx .av,.vnFx .ini{width:54px;height:54px;margin:0 auto 3px}.vnFx .av{display:block}
 .vnBloco{border-top:1px solid var(--linha);padding-top:18px;margin-top:22px}
@@ -2161,13 +2161,13 @@ function vnVotar(){
 }
 addEventListener('keydown', e => { if (/^[123]$/.test(e.key) && !e.ctrlKey && !e.metaKey && !e.altKey && abaAtual() === 'vende' && VN.s === 'votar' && !/^(INPUT|TEXTAREA|SELECT)$/.test(e.target.tagName)) { const b = document.querySelector(`#vnCorpo [data-v="${e.key - 1}"]`); if (b) b.click(); } });
 function vnRivais(){
-  $('#vnCorpo').innerHTML = `<h3>Quem você tiraria de um rival?</h3><p>Escolha até 3, de qualquer um dos outros 39 clubes. Sem busca, aparecem os 60 de maior preço.</p><input class="busca" id="vnBus" type="search" placeholder="Buscar jogador ou clube" aria-label="Buscar jogador ou clube" value="${esc(VN.q)}"><div id="vnCont" aria-live="polite"></div><div class="vnGr" id="vnGr"></div><button class="vnGo" id="vnVer" type="button">Ver o resultado</button>`;
+  $('#vnCorpo').innerHTML = `<h3>Quem você tiraria de um rival?</h3><p>Escolha até 3, de qualquer um dos outros 39 clubes. Sem busca, aparecem os 100 de maior preço.</p><input class="busca" id="vnBus" type="search" placeholder="Buscar jogador ou clube" aria-label="Buscar jogador ou clube" value="${esc(VN.q)}"><div id="vnCont" aria-live="polite"></div><div class="vnGr" id="vnGr"></div><button class="vnGo" id="vnVer" type="button">Ver o resultado</button>`;
   $('#vnBus').oninput = e => { VN.q = e.target.value; lista(); }; $('#vnVer').onclick = () => irVn('lista');
   const todos = TT.clubes.filter(c => c.cod !== VN.c).flatMap(c => elencoVende(c.cod)).sort((a, b) => b.pts - a.pts);
   function lista(msg){
-    const E = estVn(), q = semAc(VN.q), l = todos.filter(j => !q || semAc(j.n + ' ' + CL[j.clube].nome).includes(q)).slice(0, 60);
+    const E = estVn(), q = semAc(VN.q), l = todos.filter(j => !q || semAc(j.n + ' ' + CL[j.clube].nome).includes(q)).slice(0, 100);
     $('#vnCont').innerHTML = msg || `<p><b style="color:var(--txt)">${E.r.length} de 3</b> ${E.r.length ? 'escolhidos: ' + E.r.map(id => esc(J[id].n)).join(', ') : 'escolhidos'}</p>`;
-    $('#vnGr').innerHTML = l.map(j => `<button type="button" data-k="${j.id}" class="${E.r.includes(j.id) ? 'on' : ''}" aria-pressed="${E.r.includes(j.id)}">${avatar(j)}<span><b>${esc(j.n)}</b><small>${esc(CL[j.clube].nome)} · €${num(j.pts)}&nbsp;mi</small></span></button>`).join('') || '<p>Ninguém com esse nome.</p>';
+    $('#vnGr').innerHTML = l.map(j => `<button type="button" data-k="${j.id}" class="${E.r.includes(j.id) ? 'on' : ''}" aria-pressed="${E.r.includes(j.id)}">${avatar(j)}<span><b>${esc(j.n)}</b><small><img class="esc" src="${escudo(CL[j.clube])}" width="20" height="20" alt="${esc(CL[j.clube].nome)}" title="${esc(CL[j.clube].nome)}"> €${num(j.pts)}&nbsp;mi</small></span></button>`).join('') || '<p>Ninguém com esse nome.</p>';
     $('#vnGr').querySelectorAll('button').forEach(b => b.onclick = () => {
       const id = +b.dataset.k, E = estVn();
       if (E.r.includes(id)) E.r = E.r.filter(x => x !== id); else if (E.r.length < 3) E.r.push(id); else return lista('<p><b style="color:var(--verm)">Já são 3. Toque em um dos escolhidos para tirar.</b></p>');
