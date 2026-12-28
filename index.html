@@ -173,7 +173,10 @@ h2{font-size:17px;margin:4px 0 10px;color:var(--roxo);font-weight:700}
 .orGrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}.orGrid h4{margin:0 0 6px;font-size:13px}
 .orL{display:grid;grid-template-columns:minmax(0,150px) 1fr 28px;align-items:center;gap:8px;font-size:12.5px;margin:4px 0}.orN{display:flex;align-items:center;gap:5px;min-width:0;overflow:hidden;white-space:nowrap}
 .orB{background:var(--fundo);border-radius:4px;height:9px;overflow:hidden}.orB i{display:block;height:100%;background:var(--roxo2);border-radius:4px}.orL b{text-align:right}
-.maisH{margin:14px 0 2px;font-size:13.5px;color:var(--txt)}
+.ladoT{margin:0;padding:12px 12px 0;background:var(--fundo);border-radius:inherit;border-bottom-left-radius:0;border-bottom-right-radius:0;font-size:15px;color:var(--roxo);text-transform:none;letter-spacing:0}
+.gl.aberta{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:4px}.gl.aberta button{min-width:0;text-align:center;border:0;background:none;border-radius:8px;padding:7px 1px;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:3px;font:500 10.5px Poppins;letter-spacing:-.1px;color:var(--txt2)}.gl.aberta button:hover{background:var(--linha)}.gl.aberta button.off{opacity:.25;pointer-events:none}.gl.aberta .sep{grid-column:1/-1;font-size:11px;color:var(--txt2);font-weight:600;text-transform:uppercase;letter-spacing:.5px;margin:6px 0 2px;border-top:1px solid var(--linha);padding-top:8px}
+:root[data-tema=escuro] .gl.aberta button .esc{padding:2px}
+@media (max-width:980px){.mesaGrid.semClube .mesa{display:none}}
 .cmpT{display:flex;align-items:center;gap:8px 12px;flex-wrap:wrap;margin-bottom:10px}.cmpT h3{margin:0}.cmpC{display:inline-flex;align-items:center;gap:8px;font-weight:700;font-size:16px}.cmpT i{font-style:normal;font-weight:700;color:var(--txt2)}.cmpT .picker{flex:0 1 250px;min-width:190px}.cmpT .grade{right:auto;width:min(420px,calc(100vw - 64px))}.cmpT .sugLimpa{margin-left:auto}.grade button.sel{background:var(--roxoClaro);color:var(--roxo);font-weight:700}
 @media (max-width:620px){.cmpT .picker{flex:1 1 100%;order:3}.cmpT .grade{width:calc(100% + 20px);left:-10px;right:auto;padding:8px 4px}.cmpT .grade button{font-size:9.5px;padding:6px 0;letter-spacing:-.1px}.cmpT i{display:none}}
 .cmp td,.cmp th{text-align:center}.cmp td.c{text-align:left;color:var(--txt2)}
@@ -873,7 +876,7 @@ TT.clubes.forEach(c => {
 const COD = TT.clubes.map(c => c.cod);
 
 // ---------- estado ----------
-const S = { a:'FLA', b:'VAS', selA:[], selB:[], cashA:0, cashB:0, lo:{}, filtro:{a:'', b:''}, setor:{a:'TUDO', b:'TUDO'}, ordem:{a:'posicao', b:'posicao'}, faixa:{a:'', b:''} };
+const S = { a:'', b:'', selA:[], selB:[], cashA:0, cashB:0, lo:{}, filtro:{a:'', b:''}, setor:{a:'TUDO', b:'TUDO'}, ordem:{a:'posicao', b:'posicao'}, faixa:{a:'', b:''} };
 const FAIXAS = {'': 'Todos os preços', '0-1': 'Até € 1 mi', '1-3': 'De € 1 a 3 mi', '3-6': 'De € 3 a 6 mi', '6-10': 'De € 6 a 10 mi', '10-999': 'Mais de € 10 mi'};
 const ORD_T = {posicao: 'Posição', pmais: 'Maior preço', pmenos: 'Menor preço', nome: 'Nome', idade: 'Idade'};
 
@@ -908,16 +911,19 @@ function picker(lado){
   const c = CL[S[lado]];
   const outro = S[lado === 'a' ? 'b' : 'a'];
   const w = el('div', 'picker');
-  w.innerHTML = `<button class="pickBtn" type="button"><img class="esc" src="${escudo(c)}" width="30" height="30" alt=""> <span>${esc(c.nome)}${c.serie==='B'?' <small>Série B em 2027</small>':''}</span><span class="seta">▼</span></button>`;
+  if (c) w.innerHTML = `<button class="pickBtn" type="button"><img class="esc" src="${escudo(c)}" width="30" height="30" alt=""> <span>${esc(c.nome)}${c.serie==='B'?' <small>Série B em 2027</small>':''}</span><span class="seta">▼</span></button>`;
   const g = el('div', 'grade'); const gl = el('div', 'gl');
   TT.clubes.forEach((k, i) => {
     if (i === 20) gl.appendChild(el('div', 'sep', 'Série B em 2027'));
     const b = el('button', k.cod === outro ? 'off' : '', `<img class="esc" src="${escudo(k)}" width="30" height="30" alt="">${esc(k.nome)}`);
     b.type = 'button';
-    b.onclick = e => { e.stopPropagation(); if (S.exemplo && chaveTroca() === S.exemplo) { S.selA = []; S.selB = []; S.exemplo = ''; S[lado] = k.cod; g.classList.remove('on'); trocaExemplo(); return render(); } S[lado] = k.cod; S[lado === 'a' ? 'selA' : 'selB'].forEach(id => delete S.lo[id]); S[lado === 'a' ? 'selA' : 'selB'] = []; S[lado === 'a' ? 'cashA' : 'cashB'] = 0; g.classList.remove('on'); render(); };
+    b.onclick = e => { e.stopPropagation(); const novo = !c; S[lado] = k.cod; S[lado === 'a' ? 'selA' : 'selB'].forEach(id => delete S.lo[id]); S[lado === 'a' ? 'selA' : 'selB'] = []; S[lado === 'a' ? 'cashA' : 'cashB'] = 0; g.classList.remove('on'); render();
+      if (novo && innerWidth <= 980) (S.a && S.b ? $('#mesa') : $('#lado' + (S.a ? 'B' : 'A'))).scrollIntoView({behavior: 'smooth', block: 'start'}); };
     gl.appendChild(b);
   });
-  g.appendChild(gl); w.appendChild(g);
+  g.appendChild(gl);
+  if (!c) { gl.classList.add('aberta'); w.appendChild(gl); return w; }   // ainda sem clube: os escudos ficam à mostra
+  w.appendChild(g);
   w.querySelector('.pickBtn').onclick = e => { e.stopPropagation(); document.querySelectorAll('.grade.on').forEach(x => x !== g && x.classList.remove('on')); g.classList.toggle('on'); };
   return w;
 }
@@ -930,6 +936,7 @@ function renderLado(lado){
   const sel = S[lado === 'a' ? 'selA' : 'selB'];
   box.innerHTML = '';
   const topo = el('div', 'ladoTopo');
+  if (!c) { box.appendChild(el('h3', 'ladoT', lado === 'a' ? 'Escolha o primeiro clube' : 'Escolha o segundo clube')); topo.appendChild(picker(lado)); box.appendChild(topo); return; }
   topo.appendChild(picker(lado));
   const f = el('div', 'filtros');
   f.innerHTML = `<input class="busca" type="search" placeholder="Buscar jogador" value="${esc(S.filtro[lado])}"><div class="seg">${['TUDO','GOL','DEF','MEI','ATA'].map(s => `<button data-s="${s}" class="${S.setor[lado]===s?'on':''}">${s==='TUDO'?'Todos':s}</button>`).join('')}</div>
@@ -1016,8 +1023,8 @@ function svgBalanca(r){
     <rect x="30" y="36" width="280" height="8" rx="4" style="fill:var(--roxoS)"/>
     <line x1="50" y1="40" x2="50" y2="80" style="stroke:var(--roxo2)" stroke-width="2"/>
     <line x1="290" y1="40" x2="290" y2="80" style="stroke:var(--roxo2)" stroke-width="2"/>
-    <g transform="rotate(${ang} 50 80)"><path d="M14 80 h72 a36 18 0 0 1 -72 0z" fill="#f1eaf8" style="stroke:var(--roxo2)" stroke-width="2"/><image href="${escudo(ca)}" x="34" y="48" width="32" height="32"/></g>
-    <g transform="rotate(${ang} 290 80)"><path d="M254 80 h72 a36 18 0 0 1 -72 0z" fill="#f1eaf8" style="stroke:var(--roxo2)" stroke-width="2"/><image href="${escudo(cb)}" x="274" y="48" width="32" height="32"/></g>
+    <g transform="rotate(${ang} 50 80)"><path d="M14 80 h72 a36 18 0 0 1 -72 0z" fill="#f1eaf8" style="stroke:var(--roxo2)" stroke-width="2"/>${ca ? `<image href="${escudo(ca)}" x="34" y="48" width="32" height="32"/>` : ''}</g>
+    <g transform="rotate(${ang} 290 80)"><path d="M254 80 h72 a36 18 0 0 1 -72 0z" fill="#f1eaf8" style="stroke:var(--roxo2)" stroke-width="2"/>${cb ? `<image href="${escudo(cb)}" x="274" y="48" width="32" height="32"/>` : ''}</g>
    </g>
    <circle cx="170" cy="40" r="9" fill="#16DE37" style="stroke:var(--roxoS)" stroke-width="3"/>
   </svg>`;
@@ -1034,6 +1041,12 @@ function linhaGringos(){
 const euroMi = x => '€ ' + num(x, x % 1 ? 1 : 0) + ' mi';
 function renderMesa(){
   const m = $('#mesa'), ca = CL[S.a], cb = CL[S.b], r = avalia();
+  document.querySelector('.mesaGrid').classList.toggle('semClube', !ca || !cb);
+  if (!ca || !cb) {
+    clearTimeout(esperaTroca.t);
+    m.innerHTML = `<h2>A mesa da troca</h2><div class="miud">Escolha os dois clubes. Depois, monte a troca com até 3 jogadores de cada lado, ponha dinheiro se precisar e veja o que a balança diz.</div>${svgBalanca({ok: false})}<div class="veredito">${!ca && !cb ? 'Escolha os dois clubes' : 'Falta escolher ' + (ca ? 'o segundo' : 'o primeiro') + ' clube'}</div>`;
+    return;
+  }
   // prato da esquerda (A) recebe os pontos de B: rotação usa sb vs sa
   const rb = Object.assign({}, r, {sa: r.sb, sb: r.sa});
   const col = (lado, c, sel, soma, pj, cash) => `<div><h4><img class="esc" src="${escudo(c)}" width="18" height="18" alt="">${esc(c.nome)} manda</h4>${
@@ -1042,7 +1055,6 @@ function renderMesa(){
     <div class="din" data-l="${lado}"><span>+ Dinheiro (€ milhões)</span><div class="dinC"><button type="button" data-d="-1" aria-label="Menos 1 milhão" ${cash ? '' : 'disabled'}>−</button><input type="number" min="0" max="${DIN_MAX}" step="0.5" value="${cash}" inputmode="decimal" aria-label="Dinheiro em milhões de euros"><button type="button" data-d="1" aria-label="Mais 1 milhão" ${cash >= DIN_MAX ? 'disabled' : ''}>+</button></div></div>
     <div class="soma">${sel.length || cash ? 'Total: <b>€ ' + num(soma) + ' mi</b>' + (cash ? `<br><span class="miud">€ ${num(pj)} mi em jogadores + € ${num(cash)} mi em dinheiro</span>` : '') : ''}</div></div>`;
   m.innerHTML = `<h2>A mesa da troca</h2><div class="miud">Monte a troca, ponha dinheiro se precisar, escolha entre venda e empréstimo e veja se a torcida do rival aceitaria.</div>
-   ${S.exemplo && S.exemplo === chaveTroca() ? '<div class="aviso">Troca de exemplo para começar: tire ou ponha jogadores, mude os clubes e veja a balança mexer.</div>' : ''}
    <div class="envia">${col('a', ca, S.selA, r.sa, r.pa, S.cashA)}${col('b', cb, S.selB, r.sb, r.pb, S.cashB)}</div>
    ${svgBalanca(rb)}
    <div class="veredito ${r.ok ? r.cls : ''}">${r.ok ? esc(r.txt) : 'Monte os dois lados'}</div>
@@ -1086,7 +1098,7 @@ function chaveTroca(){ return chaveDe(S); }
 function hashDe(t){ return 't=' + ladoStr(t.a, t.selA, t.cashA, false, t.lo) + '~' + ladoStr(t.b, t.selB, t.cashB, false, t.lo); }
 function linkTroca(){ return (SITE || location.href.split('#')[0]) + '#' + hashDe(S); }
 function atualizaHash(){
-  const h = (S.selA.length || S.selB.length || S.cashA || S.cashB) ? '#' + hashDe(S) : '#t=' + S.a + '~' + S.b;
+  const h = !S.a && !S.b ? '#trocas' : (S.selA.length || S.selB.length || S.cashA || S.cashB) ? '#' + hashDe(S) : '#t=' + S.a + '~' + S.b;
   history.replaceState(null, '', RAIZ + h);
 }
 // lê "COD-ids_dinheiro"; null se o clube não existe. ok=false se algum jogador não está mais disponível
@@ -1236,6 +1248,13 @@ function renderRanking(){
 
 // ---------- card ----------
 function carregaImg(src){ return new Promise(res => { const i = new Image(); i.onload = () => res(i); i.onerror = () => res(null); i.src = src; }); }
+// nome inteiro no card: a letra diminui até caber; reticências só se nem no menor tamanho couber. Devolve [nome, tamanho] e deixa a fonte pronta
+function nomeCabe(g, nome, max, fs, min){
+  let f = fs; const m = () => { g.font = '700 ' + f + 'px Poppins'; return g.measureText(nome).width; };
+  while (m() > max && f > min) f--;
+  while (g.measureText(nome).width > max && nome.length > 4) nome = nome.slice(0, -2) + '…';
+  return [nome, f];
+}
 async function gerarCard(){
   const r = avalia(); if (!r.ok) return;
   await document.fonts.ready;
@@ -1286,11 +1305,10 @@ async function gerarCard(){
       g.strokeStyle = '#e6e3ea'; g.lineWidth = 3; g.beginPath(); g.arc(cx, yy + r0, r0, 0, Math.PI*2); g.stroke();
       // nome e, ao lado dele, a bandeira de quem é estrangeiro
       const fs = r0 >= 46 ? 30 : 26;
-      g.font = '700 ' + fs + 'px Poppins';
-      let nome = j.n; while (g.measureText(nome).width > 340 && nome.length > 4) nome = nome.slice(0, -2) + '…';
-      const wn = g.measureText(nome).width, bh = Math.round(fs * .72), bw = Math.round(bh * 4 / 3), temB = !!bandeiras[id];
+      const temB = !!bandeiras[id], [nome, fn] = nomeCabe(g, j.n, temB ? 430 : 480, fs, 18);
+      const wn = g.measureText(nome).width, bh = Math.round(fs * .72), bw = Math.round(bh * 4 / 3);
       const x0 = cx - (wn + (temB ? bw + 10 : 0)) / 2, yn = yy + 2*r0 + fs + 6;
-      g.textAlign = 'left'; g.fillStyle = '#1d1b22'; g.font = '700 ' + fs + 'px Poppins'; g.fillText(nome, x0, yn);
+      g.textAlign = 'left'; g.fillStyle = '#1d1b22'; g.font = '700 ' + fn + 'px Poppins'; g.fillText(nome, x0, yn);
       if (temB) { const bx = x0 + wn + 10, by = yn - fs * .72; g.drawImage(bandeiras[id], bx, by, bw, bh); g.strokeStyle = 'rgba(0,0,0,.18)'; g.lineWidth = 1.5; g.strokeRect(bx, by, bw, bh); }
       g.textAlign = 'center'; g.fillStyle = '#5b5765'; g.font = '500 ' + (fs - 8) + 'px Poppins';
       const sub = (POSN[j.p] || j.p) + (j.idade != null ? ' · ' + j.idade + ' anos' : '');
@@ -1401,7 +1419,7 @@ async function gerarCardDia(d){
     const tx = 70 + 2 * r + 24, tw = xo - 24 - tx, fs = Math.max(24, Math.min(40, Math.round(rh * .28)));
     g.textAlign = 'left'; g.fillStyle = '#1d1b22'; g.font = '700 ' + fs + 'px Poppins';
     const bh = Math.round(fs * .7), bw = Math.round(bh * 4 / 3), temB = !!bands[k];
-    let nome = it.n; while (g.measureText(nome).width > tw - (temB ? bw + 10 : 0) && nome.length > 4) nome = nome.slice(0, -2) + '…';
+    const [nome] = nomeCabe(g, it.n, tw - (temB ? bw + 10 : 0), fs, 18);
     const yn = cy - 4; g.fillText(nome, tx, yn);
     if (temB) { const bx = tx + g.measureText(nome).width + 10, by = yn - fs * .72; g.drawImage(bands[k], bx, by, bw, bh); g.strokeStyle = 'rgba(0,0,0,.18)'; g.lineWidth = 1.5; g.strokeRect(bx, by, bw, bh); }
     const {partes, pedacos} = linhas[k], y2 = yn + fs2 + 8;
@@ -1851,7 +1869,7 @@ async function gerarCardClube(cod){
       else { const q = e.n.split(' '); g.fillStyle = '#400078'; g.font = '700 20px Poppins'; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText((q[0][0] + (q.length > 1 ? q[q.length - 1][0] : '')).toUpperCase(), cx, cy + 1); g.textBaseline = 'alphabetic'; g.textAlign = 'left'; }
       g.restore();
       g.strokeStyle = '#e6e3ea'; g.lineWidth = 2; g.beginPath(); g.arc(cx, cy, r, 0, Math.PI * 2); g.stroke();
-      g.fillStyle = '#1d1b22'; g.font = '700 26px Poppins'; let nm = e.n; while (g.measureText(nm).width > 380 && nm.length > 4) nm = nm.slice(0, -2) + '…'; g.fillText(nm, x0 + 74, cy - 2);
+      g.fillStyle = '#1d1b22'; const [nm] = nomeCabe(g, e.n, 380, 26, 16); g.fillText(nm, x0 + 74, cy - 2);
       const outro = e.o || (pre === 'l' ? 'sem clube' : ''), st = e.t === 'encaminhada' && !e.saiu ? 'encaminhada' : e.t === 'fim' ? 'fim de contrato' : '';
       g.font = '500 20px Poppins'; g.fillStyle = '#5b5765'; let sub = (pre === 'l' ? 'de ' : 'para ') + (outro || '?'); if (e.t === 'fim') sub = 'fim de contrato';
       while (g.measureText(sub).width > 300 && sub.length > 6) sub = sub.slice(0, -2) + '…'; g.fillText(sub, x0 + 74, cy + 26);
@@ -2341,24 +2359,23 @@ async function gerarCardVende(){
   cv.toBlob(b => { $('#modal')._blob = b; });
 }
 // troca "feita": a pessoa gerou o card, copiou o link ou deixou a troca pronta na mesa por 20 segundos sem mexer. Cada navegador conta uma vez por troca;
-// a troca de exemplo e a que veio pronta (link ou lista abaixo) só contam se a pessoa gerar o card ou copiar o link
+// a que veio pronta (link ou lista abaixo) só conta se a pessoa gerar o card ou copiar o link
 function contaTroca(){
-  if (!PUB || !avalia().ok) return; const k = chaveTroca(); if (k === S.exemplo) return; const ja = lerLS('cc_trocas'); if (ja[k]) return;
+  if (!PUB || !avalia().ok) return; const k = chaveTroca(), ja = lerLS('cc_trocas'); if (ja[k]) return;
   pub({a: 'troca', k, u: uidPub()}).then(d => { if (d.ok) { ja[k] = 1; gravarLS('cc_trocas', ja); } }).catch(() => {});
 }
 function esperaTroca(ok){
-  clearTimeout(esperaTroca.t); if (!PUB || !ok) return; const k = chaveTroca(); if (k === S.exemplo || k === S.aberta) return;
+  clearTimeout(esperaTroca.t); if (!PUB || !ok) return; const k = chaveTroca(); if (k === S.aberta) return;
   esperaTroca.t = setTimeout(() => { if (abaAtual() === 'troca' && !document.hidden && k === chaveTroca()) contaTroca(); }, 20000);
 }
+// contagem zerada a pedido do Victor (28/12/2026): era a troca que o site montava sozinho. O número é o que a troca já tinha no servidor; só aparece o que vier depois. Não apague as linhas dela na planilha
+const ZERADAS = {'FLA-248410~VAS-957461': 5};
 function renderMaisTrocas(){
   const box = $('#maisTrocas'); if (!PUB) { box.innerHTML = ''; return; }
   const pinta = d => {
-    const le = ([k, n]) => { const t = trocaDeChave(k); return t && t.ok && avaliaT(t).ok && !ehExemplo(t) ? {k, n, t} : null; };
-    const l = (d.mont || []).map(le).filter(Boolean).slice(0, 10), ja = new Set(l.map(x => x.k)), u = (d.ult || []).map(le).filter(x => x && !ja.has(x.k)).slice(0, 10), todas = l.concat(u);
-    const lin = (x, pos) => `<button class="rkMini" type="button" data-i="${todas.indexOf(x)}">${pos ? `<span class="rkPos">${pos}º</span>` : ''}${descLado(x.t, 'a')}<span class="rkSeta">⇄</span>${descLado(x.t, 'b')}<span class="miud" style="margin-left:auto">${pos ? x.n.toLocaleString('pt-BR') + ' pessoas' : esc(avaliaT(x.t).txt)}</span></button>`;
-    box.innerHTML = `<div class="card maisT"><h2>As trocas do público</h2><p class="miud" style="margin:0 0 6px">${d.tot ? `<b style="color:var(--txt)">${d.tot.toLocaleString('pt-BR')} ${d.tot === 1 ? 'troca montada' : 'trocas diferentes montadas'}</b> por ${d.pes.toLocaleString('pt-BR')} ${d.pes === 1 ? 'pessoa' : 'pessoas'}. ` : ''}Toque em uma para abrir na mesa.</p>
-      <h3 class="maisH">Mais feitas</h3>${l.length ? l.map((x, i) => lin(x, i + 1)).join('') : '<p class="miud">Ainda não há trocas repetidas. Quando duas pessoas montarem a mesma, ela aparece aqui.</p>'}${u.length ? `<h3 class="maisH">Últimas montadas</h3>${u.map(x => lin(x)).join('')}` : ''}</div>`;
-    box.querySelectorAll('.rkMini').forEach(b => b.onclick = () => abrirTroca(todas[+b.dataset.i].t));
+    const l = (d.mont || []).map(([k, n]) => { n -= ZERADAS[k] || 0; if (n < 2) return null; const t = trocaDeChave(k); return t && t.ok && avaliaT(t).ok ? {n, t} : null; }).filter(Boolean).sort((a, b) => b.n - a.n).slice(0, 10);
+    box.innerHTML = `<div class="card maisT"><h2>As trocas mais feitas pelo público</h2><p class="miud" style="margin:0 0 6px">${d.tot ? `<b style="color:var(--txt)">${d.tot.toLocaleString('pt-BR')} ${d.tot === 1 ? 'troca montada' : 'trocas diferentes montadas'}</b> por ${d.pes.toLocaleString('pt-BR')} ${d.pes === 1 ? 'pessoa' : 'pessoas'}. ` : ''}${l.length ? 'Toque em uma para abrir na mesa. Cada pessoa conta uma vez por troca.' : 'Ainda não há trocas repetidas. Monte a sua: quando duas pessoas fizerem a mesma, ela aparece aqui.'}</p>${l.map((x, i) => `<button class="rkMini" type="button" data-i="${i}"><span class="rkPos">${i + 1}º</span>${descLado(x.t, 'a')}<span class="rkSeta">⇄</span>${descLado(x.t, 'b')}<span class="miud" style="margin-left:auto">${x.n.toLocaleString('pt-BR')} pessoas</span></button>`).join('')}</div>`;
+    box.querySelectorAll('.rkMini').forEach(b => b.onclick = () => abrirTroca(l[+b.dataset.i].t));
   };
   if (renderMaisTrocas.d && Date.now() - renderMaisTrocas.h < 3e5) return pinta(renderMaisTrocas.d);
   pub({a: 'top'}).then(d => { renderMaisTrocas.d = d; renderMaisTrocas.h = Date.now(); pinta(d); }).catch(() => { box.innerHTML = ''; });
@@ -2366,19 +2383,6 @@ function renderMaisTrocas(){
 if (PUB) $('#tabVende').hidden = false;
 if (SUG) $('#tabSug').hidden = false;
 
-// troca de exemplo para quem chega na mesa vazia: o jogador mais valioso de um lado e o de preço mais parecido do outro
-function parExemplo(a, b){
-  const ok = cod => CL[cod].lista.filter(j => !j.bloq && !j.fim && !j.vai && j.pts >= 1.5).sort((x, y) => y.pts - x.pts).slice(0, 8);
-  let best = null; ok(a).forEach(x => ok(b).forEach(y => { const d = Math.abs(x.pts - y.pts) / Math.max(x.pts, y.pts) - (x.pts + y.pts) / 400; if (!best || d < best.d) best = {a: x, b: y, d}; }));
-  return best;
-}
-function trocaExemplo(){
-  if (S.selA.length || S.selB.length) return;
-  const best = parExemplo(S.a, S.b); if (!best) return;
-  S.selA = [best.a.id]; S.selB = [best.b.id]; S.exemplo = chaveTroca();
-}
-// a sugestão do próprio site não disputa a lista do público
-const ehExemplo = t => { if (t.selA.length !== 1 || t.selB.length !== 1 || t.cashA || t.cashB) return false; return [[t.a, t.b, t.selA[0], t.selB[0]], [t.b, t.a, t.selB[0], t.selA[0]]].some(([a, b, x, y]) => { const e = parExemplo(a, b); return e && e.a.id === x && e.b.id === y; }); };
 // ---------- geral ----------
 function render(){
   renderLado('a'); renderLado('b'); renderMesa(); if (abaAtual() === 'troca') atualizaHash();
@@ -2386,7 +2390,7 @@ function render(){
 // ---------- links fixos (#mercado, #elenco/flamengo, #livres...) ----------
 const abaAtual = () => (document.querySelector('.tab.on') || {}).dataset?.p || 'mercado';
 const slugClube = c => semAc(c.nome).replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
-const ROTA_ABA = {mercado: 'mercado', vende: 'vende', livres: 'livres', como: 'como-funciona', sugestoes: 'sugestoes'};
+const ROTA_ABA = {mercado: 'mercado', troca: 'trocas', vende: 'vende', livres: 'livres', como: 'como-funciona', sugestoes: 'sugestoes'};
 const rotaElenco = () => E.serie ? 'elencos/serie-' + E.serie.toLowerCase() : 'elenco/' + slugClube(CL[EC]);
 function rotaAtual(){
   const a = abaAtual();
@@ -2413,7 +2417,7 @@ function abreAba(p){
   document.querySelectorAll('.tab').forEach(x => x.classList.toggle('on', x.dataset.p === p));
   document.querySelectorAll('.painel').forEach(x => x.classList.toggle('on', x.id === 'p-' + p));
   requestAnimationFrame(centraAba);   // celular: traz a aba aberta para a tela
-  if (p === 'troca') { trocaExemplo(); render(); atualizaHash(); gaRota(); renderMaisTrocas(); return; }
+  if (p === 'troca') { render(); atualizaHash(); gaRota(); renderMaisTrocas(); return; }
   if (p === 'vende') { $('#tabVende').hidden = false; renderVende(); }
   if (p === 'mercado') renderMercado();
   if (p === 'elencos') renderElencos();
@@ -2478,7 +2482,7 @@ let FAV = lsGet(FAV_K) || ''; if (!CL[FAV]) FAV = '';
 function aplicaFav(){
   if (!FAV) return;
   M.clube = FAV; M.serie = null; EC = FAV; E.serie = null; E.q = '';
-  if (!S.selA.length && !S.selB.length) { if (S.b === FAV) S.b = S.a; S.a = FAV; }
+  if (!S.selA.length && !S.selB.length) { if (S.b === FAV) S.b = S.a === FAV ? '' : S.a; S.a = FAV; }
 }
 function renderMeu(){
   const box = $('#meuClube');
@@ -2509,7 +2513,7 @@ const HASH0 = location.hash || (window.ROTA0 ? '#' + ROTA0 : '');   // link de t
 if (!/^#t=/.test(HASH0)) aplicaFav();
 leHash();
 render();
-if (/^#t=[A-Z]{3}-\d/.test(HASH0) || /~[A-Z]{3}-\d/.test(HASH0)) abreAba('troca');
+if (/^#t=[A-Z]{3}/.test(HASH0) || /^#t=.*~[A-Z]{3}/.test(HASH0)) abreAba('troca');
 else if (!abreRota(HASH0)) abreAba('mercado');   // link fixo: Mercado > Por data > todas as séries
 
 // ---------- Google Analytics: acessos por aba e por clube ----------
