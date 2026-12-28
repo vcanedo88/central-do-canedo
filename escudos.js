@@ -11,6 +11,7 @@ window.ESCUDOS = {
  "dinamo moscou": "dinamo-moscou.png",
  "erzurumspor": "erzurumspor.png",
  "estudiantes": "estudiantes.png",
+ "farul": "farul.png",
  "fcsb": "fcsb.png",
  "ferro carril oeste": "ferro-carril-oeste.png",
  "getafe": "getafe.png",
