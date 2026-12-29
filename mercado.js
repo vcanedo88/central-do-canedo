@@ -41,7 +41,7 @@
 //    SAÍDA SEM DESTINO (lista fora), 29/12/2026: não precisa de nota oficial do clube quando VÁRIAS fontes confiáveis e independentes noticiam a saída. Uma fonte só não basta, mesmo que diga que o clube "oficializou" (ex.: Rômulo Giacomin, da Itatiaia, sozinho não convenceu o Victor no caso Igor Gomes): procure outras antes de gravar e cite todas em f. Se só houver uma, não grave e ponha em "Para conferir"
 window.MERCADO = {
   atualizado: "29/12/2026",
-  hora: "2026-12-29T09:24",   // data e hora da última ronda (AAAA-MM-DDTHH:MM, horário de Brasília): aparece no topo do site
+  hora: "2026-12-29T10:25",   // data e hora da última ronda (AAAA-MM-DDTHH:MM, horário de Brasília): aparece no topo do site
   video: null,   // vídeo do canal para a chamada do topo: {t: "título", u: "https://youtu.be/..."}; null = link do canal
   creditos: [],   // quem ajudou pela aba Sugestões: {n: "@fulano", o: "avisou da renovação do Fulano"}
   fonte: "Clubes, técnicos e tabela de Arthur Silva (@arthursilvav) de 15/12/2026, conferida com o Transfermarkt e a imprensa",
@@ -276,6 +276,7 @@ window.MERCADO = {
   ],
   // negocia: jogador em negociação, SEM acerto (selo "Negociando" no Por data) · c: clube atual, pid, n, com: clubes com proposta ou conversa aberta, f: fonte, livre: 1 quando ele já não tem clube (aparece como "Sem clube"; c = último clube, pid dos Livres), de: clube atual quando é de fora dos 40 (c = último clube dele entre os 40; p, nac também), d: data da última notícia · some sozinho 7 dias depois de d
   negocia: [
+    {c: "SAO", pid: 1027026, n: "Maik", p: "LD", nasc: "20050103", nac: "Brasil", v: 750, com: ["Karpaty Lviv"], f: "ge SP (Eder Traskini, 28/12 4h); primeiro, UOL (via Lance, 23/12): muito perto de acertar em definitivo, sem custo, e o São Paulo quer manter 30%; está emprestado ao Dukla, da Eslováquia", d: "2026-12-28", h: "04:00"},
     {c: "JUV", pid: 978146, n: "Raí Silva", com: ["Arábia Saudita"], f: "ge RS (Alana Schneider, 29/12 8h): o presidente confirma proposta do exterior, que o ge apurou ser de um clube saudita, não revelado; por enquanto ele fica", d: "2026-12-29", h: "08:00"},
     {c: "CAM", pid: 330085, n: "Gustavo Scarpa", com: ["A definir"], f: "Felipe Silva (ESPN, X, 28/12 20h51); primeiro, ge MG (Guilherme Macedo, 28/12 16h32): fora dos planos do Atlético-MG; o estafe conversa com clubes da Série A e do exterior", d: "2026-12-28", h: "20:51"},
     {c: "CAM", pid: 114937, n: "Dudu", com: ["A definir"], f: "ge MG (Guilherme Macedo, 28/12 16h32); primeiro, Romes Xavier (X, 28/12 15h50): fora dos planos do Atlético-MG; Vila Nova e Grêmio sondaram, e o salário é o entrave", d: "2026-12-28", h: "16:32"},
@@ -406,12 +407,12 @@ window.MERCADO = {
     {pid: 749559, n: "Victor Hugo", v: 12, t: "recusada", f: "Jornal Cruzeiro do Sul", d: "2026-12-06"}
   ],
   itens: [
-    {c: "ACG", n: "Gustavo Marins", pos: "ZAG", nasc: "20020211", nac: "Brasil", v: 550, p: "Z", de: "Farul", st: "encaminhada", md: "definitivo", pid: 869463, ct: "20271231", f: "Mais Goiás (Willian Rommel, 28/12 20h05); primeiro, Henrique Alcaraz (X, 28/12 17h47): acertado; falta o anúncio, e o clube precisa derrubar o transfer ban", d: "2026-12-28", h: "20:05"},
+    {c: "ACG", n: "Gustavo Marins", pos: "ZAG", nasc: "20020211", nac: "Brasil", v: 550, p: "Z", de: "Farul", st: "encaminhada", md: "definitivo", pid: 869463, ct: "20271231", f: "Mais Goiás (Willian Rommel, 28/12 20h05) e ge GO (Guilherme Gonçalves, 28/12 19h33); primeiro, Henrique Alcaraz (X, 28/12 17h47): acertado; falta o anúncio, e o clube precisa derrubar o transfer ban", d: "2026-12-28", h: "20:05"},
     {c: "SPT", n: "João Paulo", p: "Z", de: "Chapecoense", st: "encaminhada", md: "definitivo", pid: 736652, f: "Álvaro Maciel (X, 29/12 0h29); primeiro, ge PE (Camila Sousa, 28/12 12h18): chega livre e já está no CT do Sport; falta o anúncio", d: "2026-12-29", h: "00:29"},
     {c: "SPT", n: "Gabriel Lacerda", pos: "ZAG", nasc: "19990829", nac: "Brasil", v: 250, p: "Z", de: "Londrina", st: "encaminhada", pid: 742855, f: "Folha de Pernambuco (28/12 18h50); primeiro, Pedro Maranhão (X, 28/12 17h22): perto do anúncio; modalidade e prazo não divulgados", d: "2026-12-28", h: "18:50"},
     {c: "MAR", n: "Mateus Oliveira", pos: "GOL", nasc: "20020502", nac: "Brasil", v: 75, p: "G", de: "Alverca", st: "oficial", md: "definitivo", pid: 813121, ct: "20291130", f: "Maringá (site oficial, 28/12, e X oficial, 28/12 17h23): anunciado em definitivo, contrato até novembro de 2029; formado no Palmeiras, estava no Alverca, de Portugal", d: "2026-12-28", h: "17:23"},
     {c: "MAR", n: "Jesiel", p: "Z", st: "renovou", pid: 363156, ct: "20271130", f: "Maringá (site oficial, 28/12, e X oficial, 28/12 17h25): renovação até novembro de 2027", d: "2026-12-28", h: "17:25"},
-    {c: "JUV", n: "Gabriel Pinheiro", pos: "ZAG", nasc: "19970419", nac: "Brasil", v: 400, p: "Z", de: "Volta Redonda", st: "encaminhada", md: "definitivo", pid: 806150, f: "Rádio Caxias (14/12); primeiro, Rádio Caxias (07/12): comprado do Volta Redonda, de quem estava emprestado; falta o anúncio", d: "2026-12-14"},
+    {c: "JUV", n: "Gabriel Pinheiro", pos: "ZAG", nasc: "19970419", nac: "Brasil", v: 400, p: "Z", de: "Volta Redonda", st: "oficial", md: "definitivo", pid: 806150, ct: "20281231", f: "Juventude (X oficial, 28/12 18h38); primeiro, Rádio Caxias (07/12): comprado do Volta Redonda, de quem estava emprestado, contrato até o fim de 2028", d: "2026-12-28", h: "18:38"},
     {c: "JUV", n: "Aderlan", p: "LD", st: "renovou", pid: 101506, ct: "20271231", f: "Juventude (X oficial, 09/12): renovação até o fim de 2027", d: "2026-12-09"},
     {c: "JUV", n: "Alan Kardec", p: "A", st: "renovou", pid: 53922, ct: "20271231", f: "Juventude (X oficial, 09/12): renovação até dezembro de 2027", d: "2026-12-09"},
     {c: "JUV", n: "Gabriel Pires", p: "V", st: "renovou", pid: 167291, ct: "20281231", f: "Juventude (X oficial, 09/12): assinou em definitivo até o fim de 2028", d: "2026-12-09"},
@@ -550,7 +551,7 @@ window.MERCADO = {
     {c: "MAR", n: "Jhow Alecxander", p: "Z", st: "renovou", ct: "20281130", f: "Maringá (X): renovação até nov/2028", d: "2026-12-10"},
     {c: "JUV", n: "Thiaguinho", p: "A", de: "CRB", st: "oficial", md: "definitivo", pid: 638305, ct: "20291231", f: "Juventude (X): primeiro reforço para 2027; Rodrigo Rossi: contrato até o fim de 2029; Abner vai para o CRB", d: "2026-12-21", h: "18:15"},
     {c: "JUV", n: "Edenilson", p: "M", de: "Botafogo", st: "oficial", md: "definitivo", pid: 169052, ct: "20271231", f: "Juventude (X oficial, 28/12 15h40): anunciado, contrato até o fim de 2027; chega livre, após o fim do contrato com o Botafogo", d: "2026-12-28", h: "15:40"},
-    {c: "JUV", n: "Vitor Bueno", p: "M", de: "Remo", st: "encaminhada", pid: 390368, md: "definitivo", f: "ge RS (Alana Schneider, 28/12 12h52): chega livre do Remo; já está em Caxias do Sul para exames e assinatura", d: "2026-12-28", h: "12:52"},
+    {c: "JUV", n: "Vitor Bueno", p: "M", de: "Remo", st: "oficial", pid: 390368, md: "definitivo", ct: "20271231", f: "Juventude (X oficial, 29/12 9h46); primeiro, ge RS (Alana Schneider, 28/12 12h52): anunciado, contrato até o fim de 2027; chega livre, após deixar o Remo", d: "2026-12-29", h: "09:46"},
     {c: "NOV", n: "Marcelo Hermes", p: "LE", de: "Criciúma", st: "oficial", pid: 348769, f: "Novorizontino (X)", d: "2026-12-15"},
     {c: "NOV", n: "Ronald Barcellos", pos: "PON", nasc: "20020302", nac: "Brasil", p: "A", de: "Maringá", st: "oficial", pid: 1082968, f: "Novorizontino (X): renovou o vínculo", d: "2026-12-15"},
     {c: "NOV", n: "Lucas Ribeiro", p: "Z", de: "Goiás", st: "oficial", pid: 605893, f: "Novorizontino (X)", d: "2026-12-15"},
