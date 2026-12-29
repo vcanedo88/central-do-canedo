@@ -3,6 +3,7 @@ window.ESCUDOS = {
  "al-ahli": "al-ahli.png",
  "albion": "albion.png",
  "alianza lima": "alianza-lima.png",
+ "anapolis": "anapolis.png",
  "besiktas": "besiktas.png",
  "birkirkara": "birkirkara.png",
  "chaves": "chaves.png",
