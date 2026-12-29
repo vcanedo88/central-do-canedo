@@ -61,7 +61,6 @@ window.MERCADO = {
   },
   // fora: jogadores tirados à mão de um elenco (saíram, foram emprestados ou não fazem parte do grupo) · c: código do clube, pid, n · para (opcional): destino, que entra nas saídas do clube · md: "emprestimo" quando for empréstimo · fim: 1 quando foi dispensado ou não renovou e o destino não é conhecido (entra nas saídas como fim de contrato) · f: fonte, d: data
   fora: [
-    {c: "CAM", pid: 553459, n: "Igor Gomes", fim: 1, f: "Itatiaia (Rômulo Giacomin, 28/12 18h36): o Atlético oficializou a saída; o contrato termina em 31/12", d: "2026-12-28", h: "18:36"},
     {c: "JUV", pid: 691861, n: "Fábio Lima", fim: 1, f: "ge RS (lista de chegadas e saídas do Juventude, atualizada em 28/12): não chegou a acordo para renovar e se despediu do clube; Peleia FC (06/12) já dava a saída", d: "2026-12-06"},
     {c: "JUV", pid: 335984, n: "Manuel Castro", fim: 1, f: "ge RS (lista de chegadas e saídas do Juventude, atualizada em 28/12): entre os que saem, livre no mercado", d: "2026-12-04"},
     {c: "JUV", pid: 1096275, n: "Davi Góes", fim: 1, f: "ge RS (lista de chegadas e saídas do Juventude, atualizada em 28/12): fim de contrato", d: "2026-12-04"},
