@@ -36,6 +36,7 @@
 //    Higor (Vila Nova → São Paulo), 28/12/2026: FORA. Quando houver divergência sobre o São Paulo, confiar mais no Gabriel Sá (UOL, @OGabrielSa), que diz que os clubes e o estafe negam negociação e que só houve sondagem. Só volta a Negociando com notícia nova dele ou de fonte confiável posterior a 28/12
 //    Gustavo Marins (Farul → Atlético-GO), 28/12/2026: em NEGOCIANDO por enquanto, AGUARDAR mais fontes. Só passa a encaminhada com outra fonte que confirme o acerto; Henrique Alcaraz (@eualcaraz) sozinho não basta e, por ora, não entra na lista de perfis
 //    Tiago Volpi (Bragantino → Arábia Saudita), 28/12/2026: em NEGOCIANDO, com "Arábia Saudita" no lugar do clube, que ninguém revelou. Quando sair o nome, troque em com. "Arábia Saudita" fica sem escudo de propósito (o site mostra "?"): não procure escudo nem ponha no aviso de faltas
+//    SAÍDA SEM DESTINO (lista fora), 29/12/2026: não precisa de nota oficial do clube quando VÁRIAS fontes confiáveis e independentes noticiam a saída. Uma fonte só não basta, mesmo que diga que o clube "oficializou" (ex.: Rômulo Giacomin, da Itatiaia, sozinho não convenceu o Victor no caso Igor Gomes): procure outras antes de gravar e cite todas em f. Se só houver uma, não grave e ponha em "Para conferir"
 window.MERCADO = {
   atualizado: "28/12/2026",
   hora: "2026-12-28T22:20",   // data e hora da última ronda (AAAA-MM-DDTHH:MM, horário de Brasília): aparece no topo do site
@@ -61,6 +62,7 @@ window.MERCADO = {
   },
   // fora: jogadores tirados à mão de um elenco (saíram, foram emprestados ou não fazem parte do grupo) · c: código do clube, pid, n · para (opcional): destino, que entra nas saídas do clube · md: "emprestimo" quando for empréstimo · fim: 1 quando foi dispensado ou não renovou e o destino não é conhecido (entra nas saídas como fim de contrato) · f: fonte, d: data
   fora: [
+    {c: "CAM", pid: 553459, n: "Igor Gomes", fim: 1, f: "No Ataque (Lucas Bretas, 07/12 15h11): o Atlético decidiu não renovar, segundo fonte ligada ao jogador, e a notícia foi antecipada pelo ge; O Tempo (Pedro Faria, 07/12): não terá o vínculo renovado e fica livre; Itatiaia (07/12): vai deixar o clube; Fala Galo (Jonatas Berto, 27/12) confirma com pessoas próximas ao estafe; O Tempo (Jonatas Pacheco, 28/12 20h35), No Ataque (28/12 19h35) e Itatiaia (Rômulo Giacomin, 28/12 18h36): liberado da reapresentação, não segue no clube; contrato até 31/12; sem nota do Atlético com o nome dele", d: "2026-12-07", h: "15:11"},
     {c: "JUV", pid: 691861, n: "Fábio Lima", fim: 1, f: "ge RS (lista de chegadas e saídas do Juventude, atualizada em 28/12): não chegou a acordo para renovar e se despediu do clube; Peleia FC (06/12) já dava a saída", d: "2026-12-06"},
     {c: "JUV", pid: 335984, n: "Manuel Castro", fim: 1, f: "ge RS (lista de chegadas e saídas do Juventude, atualizada em 28/12): entre os que saem, livre no mercado", d: "2026-12-04"},
     {c: "JUV", pid: 1096275, n: "Davi Góes", fim: 1, f: "ge RS (lista de chegadas e saídas do Juventude, atualizada em 28/12): fim de contrato", d: "2026-12-04"},
