@@ -1744,14 +1744,14 @@ function renderDia(){
     if (it.st === 'negociando') {   // c = clube atual, cods = interessados que são dos 40
       const dono = it.livre || !cod40(it.de) ? [] : [it.c], quem = OUT ? dono : IN ? it.cods : dono.concat(it.cods);   // livre (sem clube) ou de clube de fora dos 40 (de): não conta como saída do último clube
       if (M.clube) return quem.includes(M.clube);
-      if (M.serie) return (OUT ? quem : it.cods).some(c => CL[c].serie === M.serie);
+      if (M.serie) return quem.some(c => CL[c].serie === M.serie);
       return OUT ? dono.length > 0 : !IN || it.cods.length > 0;
     }
     const origem = it.vai ? it.c : cod40(it.de);                 // clube dos 40 que perde o jogador (ou nenhum)
     if (IN && it.vai) return false;
     if (OUT && !origem) return false;
     if (M.clube) return IN ? it.c === M.clube : OUT ? origem === M.clube : it.c === M.clube || origem === M.clube;
-    if (M.serie) { const cs = OUT ? origem : it.c; return CL[cs].serie === M.serie; }
+    if (M.serie) return (IN ? [it.c] : OUT ? [origem] : [it.c, origem]).some(c => c && CL[c].serie === M.serie);   // em Todas, entra o que envolve a série dos dois lados, inclusive quem foi de uma para a outra
     return true;
   }).sort((a, b) => (a.it.d < b.it.d ? 1 : a.it.d > b.it.d ? -1 : (b.it.h || '').localeCompare(a.it.h || '') || a.i - b.i));   // no mesmo dia, pela hora da notícia (h), mais recente primeiro; sem hora, no fim do dia
   const nNovas = lista.filter(x => ehNovo(x.it)).length;
