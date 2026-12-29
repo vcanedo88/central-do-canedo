@@ -1257,7 +1257,16 @@ function renderRanking(){
 }
 
 // ---------- card ----------
-function carregaImg(src){ return new Promise(res => { const i = new Image(); i.onload = () => res(i); i.onerror = () => res(null); i.src = src; }); }
+// folhas de fotos: os cards usam uma cópia só deles (blob). No iPhone, o Safari reduz a folha que está na página como fundo e entrega a reduzida ao canvas; o recorte caía no meio de quatro jogadores
+const FOLHA_CARD = {};
+function carregaImg(src){
+  const abre = u => new Promise(res => { const i = new Image(); i.onload = () => res(i); i.onerror = () => res(null); i.src = u; });
+  if (!/^fotos\//.test(src)) return abre(src);
+  return FOLHA_CARD[src] = FOLHA_CARD[src] || (async () => {
+    try { const r = await fetch(src); if (r.ok) { const im = await abre(URL.createObjectURL(await r.blob())); if (im) return im; } } catch(e) {}
+    const im = await abre(src + '&card=1'); if (!im) delete FOLHA_CARD[src]; return im;
+  })();
+}
 // nome inteiro no card: a letra diminui até caber; reticências só se nem no menor tamanho couber. Devolve [nome, tamanho] e deixa a fonte pronta
 function nomeCabe(g, nome, max, fs, min){
   let f = fs; const m = () => { g.font = '700 ' + f + 'px Poppins'; return g.measureText(nome).width; };
