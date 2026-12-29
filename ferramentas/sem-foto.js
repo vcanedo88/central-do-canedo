@@ -17,6 +17,7 @@ const renov = new Set((M.itens || []).filter(it => it.st === 'renovou').map(it =
 (TT.livres || []).filter(j => !renov.has(j[0])).forEach(j => add((CL[j[6]] || {}).nome || j[6], j[1], j[0], 'Livres'));
 (M.itens || []).filter(it => it.st === 'oficial' || it.st === 'encaminhada').forEach(it => add((CL[it.c] || {}).nome || it.c, it.n, it.pid || it.foto || (it.st === 'oficial' ? hashId(it) : null), 'Mercado (' + it.st + ')'));
 (M.vendas || []).forEach(v => add((CL[v.c] || {}).nome || v.c, v.n, v.pid, 'Venda (' + v.st + ')'));
+(M.recusou || []).forEach(x => add((CL[x.c] || {}).nome || x.c, x.n, x.pid, 'Recusada'));
 (M.melou || []).forEach(x => add((CL[x.c] || {}).nome || x.c, x.n, x.pid || x.foto, 'Melou'));
 const arq = path.join(__dirname, 'sem-foto-avisados.json');
 const av = fs.existsSync(arq) ? JSON.parse(fs.readFileSync(arq, 'utf8')) : [];
