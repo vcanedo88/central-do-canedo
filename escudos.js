@@ -16,6 +16,7 @@ window.ESCUDOS = {
  "fcsb": "fcsb.png",
  "ferro carril oeste": "ferro-carril-oeste.png",
  "getafe": "getafe.png",
+ "goztepe": "goztepe.png",
  "gremio prudente": "gremio-prudente.png",
  "hercilio luz": "hercilio-luz.png",
  "houston dynamo": "houston-dynamo.png",
