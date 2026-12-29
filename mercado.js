@@ -42,13 +42,16 @@
 //    SAÍDA SEM DESTINO (lista fora), 29/12/2026: não precisa de nota oficial do clube quando VÁRIAS fontes confiáveis e independentes noticiam a saída. Uma fonte só não basta, mesmo que diga que o clube "oficializou" (ex.: Rômulo Giacomin, da Itatiaia, sozinho não convenceu o Victor no caso Igor Gomes): procure outras antes de gravar e cite todas em f. Se só houver uma, não grave e ponha em "Para conferir"
 window.MERCADO = {
   atualizado: "29/12/2026",
-  hora: "2026-12-29T12:30",   // data e hora da última ronda (AAAA-MM-DDTHH:MM, horário de Brasília): aparece no topo do site
+  hora: "2026-12-29T13:20",   // data e hora da última ronda (AAAA-MM-DDTHH:MM, horário de Brasília): aparece no topo do site
   video: null,   // vídeo do canal para a chamada do topo: {t: "título", u: "https://youtu.be/..."}; null = link do canal
   creditos: [],   // quem ajudou pela aba Sugestões: {n: "@fulano", o: "avisou da renovação do Fulano"}
   fonte: "Clubes, técnicos e tabela de Arthur Silva (@arthursilvav) de 15/12/2026, conferida com o Transfermarkt e a imprensa",
   // saiu (pedido do Victor em 28/12/2026): quem tinha contrato e JÁ DEIXOU o clube conta como saída, mesmo que o próximo clube ainda não tenha assinado ou anunciado. c: clube que perdeu, pid, n, f: fonte, d e h. d é o dia em que a SAÍDA foi anunciada ou noticiada pela primeira vez, nunca o dia da matéria que só relembra ou lista quem já saiu: procure a data original antes de gravar.
   // Fim de contrato e fim de empréstimo que o Transfermarkt já registra entram sozinhos: ponha aqui quem ele não registra, e quem a imprensa confirmar que saiu e ainda não tem linha no Por data. O destino encaminhado continua em itens ou vendas
   saiu: [
+    {c: "CEA", pid: 159893, n: "Richard", f: "Ceará (X oficial, 29/12 13h00): o clube se despediu do goleiro; pré-contrato assinado com o Vitória", d: "2026-12-29", h: "13:00"},
+    {c: "CEA", pid: 1096082, n: "Melk", f: "Rescisão publicada no BID da CBF em 29/12, por decisão da CNRD (Rodrigo Cavalcante, X, 12h37; Lucas Mello, Correio do Povo, X, 12h46)", d: "2026-12-29", h: "12:37"},
+    {c: "CRU", pid: 439072, n: "Matías Viña", f: "Cruzeiro (X oficial, 29/12 11h06) e ge MG: fim do empréstimo, sem acordo salarial para ficar; volta ao Flamengo, que vai avaliá-lo", d: "2026-12-29", h: "11:06"},
     {c: "VAS", pid: 1083974, n: "Ray Breno", f: "ge GO (Fernando Vasconcelos e Nathália Freitas, 22/12): acertou em definitivo com o Atlético-GO; ge RJ (Bruno Murito, 28/12) o lista entre os que já deixaram o Vasco", d: "2026-12-22", h: "09:46"},
     {c: "VAS", pid: 239294, n: "Jair", f: "Lance (Pedro Cobalea, 07/12 15h13): recusou a proposta de renovação e não fica no Vasco", d: "2026-12-07", h: "15:13"},
     {c: "VAS", pid: 438682, n: "Daniel Fuzato", f: "Lance (Pedro Cobalea, 07/12 15h13): o Vasco não vai renovar o contrato, que termina em dezembro", d: "2026-12-07", h: "15:13"},
@@ -124,7 +127,7 @@ window.MERCADO = {
     {c: "NAU", pid: 203323, n: "Victor Andrade", fim: 1, f: "ge: quem chega, quem fica e quem sai do Náutico", d: "2026-12-07"},
     {c: "NAU", pid: 518080, n: "Júnior Todinho", fim: 1, f: "ge: quem chega, quem fica e quem sai do Náutico", d: "2026-12-07"},
     {c: "NAU", pid: 53019, n: "Paulo Sérgio", fim: 1, f: "ge: quem chega, quem fica e quem sai do Náutico", d: "2026-12-07"},
-    {c: "NAU", pid: 146020, n: "Vinícius", fim: 1, f: "ge: quem chega, quem fica e quem sai do Náutico", d: "2026-12-07"},
+    {c: "NAU", pid: 146020, n: "Vinícius", fim: 1, f: "ge: quem chega, quem fica e quem sai do Náutico; ge PE (Alexandre Barbosa e Clauber Santana, 29/12): rescisão publicada no BID, por liminar da CNRD", d: "2026-12-07"},
     {c: "NAU", pid: 671539, n: "Benjamín Borasi", fim: 1, f: "ge: quem chega, quem fica e quem sai do Náutico", d: "2026-12-07"},
     {c: "CHA", pid: 292152, n: "Rafael Thyere", f: "ge (04/12): contratações da Chapecoense para 2027, quem chega, quem fica e quem sai", d: "2026-12-04"},
     {c: "CHA", pid: 856990, n: "Everton", f: "ge (04/12): contratações da Chapecoense para 2027, quem chega, quem fica e quem sai", d: "2026-12-04"},
@@ -285,7 +288,7 @@ window.MERCADO = {
     {c: "JUV", pid: 978146, n: "Raí Silva", com: ["Arábia Saudita"], f: "ge RS (Alana Schneider, 29/12 8h): o presidente confirma proposta do exterior, que o ge apurou ser de um clube saudita, não revelado; por enquanto ele fica", d: "2026-12-29", h: "08:00"},
     {c: "CAM", pid: 330085, n: "Gustavo Scarpa", com: ["A definir"], f: "Felipe Silva (ESPN, X, 28/12 20h51); primeiro, ge MG (Guilherme Macedo, 28/12 16h32): fora dos planos do Atlético-MG; o estafe conversa com clubes da Série A e do exterior", d: "2026-12-28", h: "20:51"},
     {c: "CAM", pid: 114937, n: "Dudu", com: ["A definir"], f: "ge MG (Guilherme Macedo, 28/12 16h32); primeiro, Romes Xavier (X, 28/12 15h50): fora dos planos do Atlético-MG; Vila Nova e Grêmio sondaram, e o salário é o entrave", d: "2026-12-28", h: "16:32"},
-    {c: "GOI", pid: 1257109, n: "Lucas Rodrigues", com: ["Bragantino", "Vasco", "Athletico-PR"], f: "Venê Casagrande (X, 29/12 12h05); primeiro, ele mesmo (21/12): Goiás e Bragantino estão perto do acerto por € 4,5 mi; o Goiás avisou o Vasco que não pode mais esperar", d: "2026-12-29", h: "12:05"},
+    {c: "GOI", pid: 1257109, n: "Lucas Rodrigues", com: ["Bragantino", "Vasco", "Athletico-PR"], f: "ge RJ (Bruno Murito, 29/12 12h32); primeiro, Venê Casagrande (21/12): o Goiás prioriza a venda ao Bragantino, por € 4,5 mi, em menos parcelas; o Vasco segue no negócio, com acordo de R$ 28 mi e a preferência do jogador", d: "2026-12-29", h: "12:32"},
     {c: "INT", pid: 829378, n: "Braian Aguirre", com: ["Racing"], f: "Lucas Collar (X, 29/12 8h05): o Racing retomou as conversas; o Inter aceita vender por boa proposta, mas só recebeu ofertas de empréstimo", d: "2026-12-29", h: "08:05"},
     {c: "CHA", pid: 1102308, n: "Túlio Eduardo", com: ["Göztepe"], f: "Rodrigo Goulart (Rádio Chapecó, X, 28/12 23h11); primeiro, Fanatik, da Turquia (23/12): o Göztepe ofereceu cerca de R$ 4,5 mi, e a Chapecoense quer ao menos R$ 6 mi", d: "2026-12-28", h: "23:11"},
     {c: "VAS", pid: 1355274, n: "Samuel Jesus", p: "V", nasc: "20060214", nac: "Brasil", com: ["Goiás"], f: "Venê Casagrande (X, 28/12 16h18); primeiro, ge e O Dia: incluído por empréstimo no negócio por Lucas Rodrigues; se ele não sair, fica no Vasco", d: "2026-12-28", h: "16:18"},
@@ -306,7 +309,6 @@ window.MERCADO = {
     {c: "PAL", pid: 707447, n: "Emiliano Martínez", com: ["Getafe"], f: "Band (26/12): o Getafe tenta fechar o empréstimo; Nosso Palestra (Leonardo Barbieri, 29/12 7h) diverge: nenhuma proposta oficial chegou ao Palmeiras", d: "2026-12-26"},
     {c: "FLU", pid: 895926, n: "Joaquín Lavega", com: ["Botafogo"], f: "TMC (Yuri Duque, 28/12 11h51); primeiro, ge (Gustavo Di Sarli e Sergio Santana, 27/12): o Botafogo sugeriu recebê-lo para abater dívida, mas não é o destino provável agora", d: "2026-12-28", h: "11:51"},
     {c: "CRI", pid: 186408, n: "Nicolas", com: ["Avaí"], f: "ge SC (Diego Piovezan e Manu Silva, 26/12): fim de contrato no Criciúma; negociação avançada com o Avaí, onde deve fechar", d: "2026-12-26", h: "16:22"},
-    {c: "CEA", pid: 1096082, n: "Melk", com: ["Grêmio"], f: "Kaliel Dorneles (X, 28/12 21h44); primeiro, ge CE e RS (24/12): liminar autoriza a rescisão com o Ceará (ge, 28/12), que ainda negocia uma contrapartida com o Grêmio", d: "2026-12-28", h: "21:44"},
     {c: "COR", pid: 1257133, n: "Gui Negão", com: ["Novorizontino", "Erzurumspor", "Internacional"], f: "Edgard Montemor, do Novorizontino (Meu Timão, 28/12 21h16); primeiro, ge (Yago Rudá, 23/12): há conversas por empréstimo, mas o Corinthians quer mantê-lo (ESPN, 28/12)", d: "2026-12-28", h: "21:16"},
     {c: "BOT", pid: 808509, n: "Danilo", com: ["Palmeiras"], f: "PVC (via FogãoNET, 28/12); primeiro, ge (24/12): o Palmeiras oferece € 15 mi mais Rômulo e não vai aumentar; o Botafogo pede ao menos € 25 mi (UOL, 26/12)", d: "2026-12-28", h: "15:20"},
     {c: "CAP", pid: 1233473, n: "Arthur Dias", com: ["Newcastle", "Tottenham"], f: "ge (Cahê Mota, 23/12): o Newcastle ofereceu € 24 mi + 5 mi em bônus, o Tottenham voltou à disputa, e o Athletico pede € 30 mi por 80%", d: "2026-12-23"},
@@ -411,6 +413,9 @@ window.MERCADO = {
     {pid: 749559, n: "Victor Hugo", v: 12, t: "recusada", f: "Jornal Cruzeiro do Sul", d: "2026-12-06"}
   ],
   itens: [
+    {c: "MIR", n: "Gabriel Souza", p: "G", de: "Santa Cruz", st: "encaminhada", md: "definitivo", pid: 994229, f: "Lucas Rossafa (X, 29/12 13h05) e Antônio Gabriel (ESPN, X, 29/12 13h09): acordo em definitivo para 2027, depois da rescisão com o Santa Cruz na Justiça; falta o anúncio", d: "2026-12-29", h: "13:05"},
+    {c: "GRE", n: "Melk", p: "M", de: "Ceará", st: "encaminhada", md: "definitivo", pid: 1096082, f: "Lucas Mello (Correio do Povo, X, 29/12 12h46); primeiro, ge CE (24/12): rescisão no BID, livre para ser anunciado; o Ceará deve ficar com 20% dos direitos; falta assinar", d: "2026-12-29", h: "12:46"},
+    {c: "FER", n: "Igor Pereira", pos: "VOL", nasc: "20010512", nac: "Brasil", p: "V", de: "Guarani", st: "encaminhada", md: "definitivo", pid: 868053, f: "Lucas Rossafa e Marcos Chiocchini (X, 29/12 12h30): apalavrado até o fim da Série B de 2027; já rescindiu com o Guarani, falta o anúncio", d: "2026-12-29", h: "12:30"},
     {c: "CFC", n: "João Loiola", pos: "ZAG", nasc: "20050414", nac: "Brasil", p: "Z", de: "Fluminense", st: "encaminhada", md: "emprestimo", pid: 1116636, ct: "20271231", f: "Daniel Piva (ge PR, X, 29/12 11h26); primeiro, ge PR (Daniel Piva e Giba Perez, 29/12 11h11): empréstimo até o fim de 2027 com opção de compra, em últimos detalhes; estava no New York City", d: "2026-12-29", h: "11:26"},
     {c: "CUI", n: "Kelvin", p: "P", de: "Botafogo-SP", st: "encaminhada", md: "definitivo", pid: 638722, f: "Lucas Rossafa (X, 29/12 11h05): acertado até o fim da Série B de 2027; aprovado nos exames e já na pré-temporada, falta o anúncio", d: "2026-12-29", h: "11:05"},
     {c: "MIR", n: "Moisés", p: "P", de: "Santos", st: "encaminhada", md: "emprestimo", pid: 788361, f: "Lucas Collar (X, 29/12 10h36); primeiro, Lucas Rossafa (X, 24/12): acerto encaminhado, o que o Inter ouviu ao consultá-lo; empréstimo, segundo o Esporte News Mundo (27/12); falta o anúncio", d: "2026-12-29", h: "10:36"},
