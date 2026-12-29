@@ -242,6 +242,13 @@ h2{font-size:17px;margin:4px 0 10px;color:var(--roxo);font-weight:700}
 .novT{font-size:10.5px;font-weight:700;color:#fff;background:var(--roxoS);border-radius:4px;padding:1px 6px}
 .tp.renovou{background:var(--verdeE);color:#fff}.secH.ren span{background:var(--roxoClaro);color:var(--roxo)}
 .rodRedes{display:none}
+/* painel de filtros no celular: linhas de ponta a ponta e escudos em 2 fileiras de 10, embaixo do nome da série */
+@media (max-width:620px){
+ #mBarra{padding:10px;gap:8px}#mBarra .seg.uma{display:flex;flex:1 1 auto}#mBarra .seg.uma button{flex:1 1 auto;padding:7px 4px;font-size:clamp(10.3px,2.85vw,12.5px);white-space:nowrap}
+ #mBarra #mStatus{flex:1 0 100%;flex-wrap:nowrap}#mBarra #mStatus button{padding:7px 2px}#mBarra .ferr{flex:1 1 100%;max-width:none}#mBarra #mModo:not([style*=none])~.ferr{flex:1 1 110px}
+ .escs{gap:10px}.escs .linhaS{display:grid;grid-template-columns:repeat(10,minmax(0,1fr));gap:4px}.escs .linhaS button:not(.todos){aspect-ratio:1;padding:0;display:grid;place-items:center;min-width:0}.escs .linhaS .esc{width:78%;height:78%;object-fit:contain}
+ .escs .linhaS .serieTag{grid-column:1/-1;justify-self:start;margin:2px 0 0 2px}.escs .linhaS button.todos{grid-column:1/-1;justify-self:start;min-width:0}.escs .linhaS button.serieBt{padding:4px 10px}
+}
 /* ícone na tela inicial do celular */
 .attBt[hidden]{display:none}.attBt.gira{opacity:.45}html.noApp main{padding-top:18px}
 @media (max-width:380px){html.noApp .statusBar{gap:7px 5px}html.noApp .statusBar .temaBt{padding:3px 6px}html.noApp .statusBar .canal{padding:4px 7px}html.noApp .statusBar .meu>button{padding-left:7px;padding-right:7px}}
@@ -592,9 +599,9 @@ th.srt i{font-style:normal;font-size:10px;margin-left:4px;color:var(--roxo)}
     <button data-t="saidas">Saídas</button>
    </div>
    <div class="seg uma" id="mSerieF" aria-label="Série"><button data-s="">Todas</button><button data-s="A">Série A</button><button data-s="B">Série B</button></div>
-   <div class="seg uma" id="mSentido" aria-label="Chegadas ou saídas"><button data-d="">Chegadas e saídas</button><button data-d="in">Só chegadas</button><button data-d="out">Só saídas</button></div>
-   <div class="seg uma" id="mStatus" aria-label="Situação"><button data-s="">Todas</button><button data-s="oficial">Só oficiais</button><button data-s="encaminhada">Só encaminhadas</button><button data-s="negociando">Só negociando</button><button data-s="renovou">Renovações</button><button data-s="melou" class="soMelou" hidden>Só que melaram</button></div>
-   <div class="seg uma" id="mModo" aria-label="Tipo de contratação"><button data-m="">Todos os tipos</button><button data-m="definitivo">Definitivo</button><button data-m="emprestimo">Empréstimo</button></div>
+   <div class="seg uma" id="mSentido" aria-label="Chegadas ou saídas"><button data-d="" title="Chegadas e saídas">Todas</button><button data-d="in">Chegadas</button><button data-d="out">Saídas</button></div>
+   <div class="seg uma" id="mStatus" aria-label="Situação"><button data-s="">Todas</button><button data-s="oficial">Oficiais</button><button data-s="encaminhada">Encaminhadas</button><button data-s="negociando">Negociando</button><button data-s="renovou">Renovações</button><button data-s="melou" class="soMelou" hidden>Que melaram</button></div>
+   <div class="seg uma" id="mModo" aria-label="Tipo de contratação"><button data-m="">Todos</button><button data-m="definitivo">Definitivo</button><button data-m="emprestimo">Empréstimo</button></div>
    <div class="ferr" id="mFerr"></div>
    <div class="escs" id="mClubes"></div>
   </div>
@@ -1727,7 +1734,7 @@ function renderDia(){
     if (!og || !(OUT || M.clube === og) || !saiuDe(og, it.pid)) return it;
     const t = (SAIU_TM[og + '|' + it.pid] || {}).t; return Object.assign({}, it, {st: 'oficial', saiu: 1, fim: t === 'fim', volta: t === 'volta'}, (m => m && m.d ? {d: m.d, h: m.h || ''} : {})(SAIU_M.find(x => x.c === og && x.pid === it.pid)));   // no dia em que a saída foi noticiada, não no do acerto com o clube novo
   };
-  // no Só saídas e no filtro de clube, cada jogador conta uma vez: se já tem destino, sai a linha antiga que só dizia que ele deixou o clube
+  // no filtro Saídas e no filtro de clube, cada jogador conta uma vez: se já tem destino, sai a linha antiga que só dizia que ele deixou o clube
   const comDest = new Set(); todos.forEach(it => { const og = it.st === 'negociando' ? null : it.vai ? it.c : cod40(it.de); if (og && !(it.vai && /^sem clube$/i.test(it.vai))) comDest.add(og + '|' + semAc(it.n)); });
   const lista = todos.map((it, i) => ({it: visto(it), i})).filter(({it}) => {
     if ((OUT || M.clube) && it.vai && /^sem clube$/i.test(it.vai) && comDest.has(it.c + '|' + semAc(it.n))) return false;
@@ -2026,7 +2033,7 @@ function renderMercado(){
   $('#mTipo').querySelectorAll('button').forEach(b => { b.classList.toggle('on', b.dataset.t === M.tipo); b.onclick = () => { M.tipo = b.dataset.t; renderMercado(); }; });
   const ferr = $('#mFerr');
   if (!ferr.dataset.ok) {
-    ferr.innerHTML = `<input class="busca" type="search" id="mBusca" placeholder="Buscar jogador" aria-label="Buscar jogador">${selOrdem('mOrd', M.ord, ['recentes','nome','posicao','idade','pais','valor'])}`;
+    ferr.innerHTML = `<input class="busca" type="search" id="mBusca" placeholder="Buscar nome" aria-label="Buscar jogador">${selOrdem('mOrd', M.ord, ['recentes','nome','posicao','idade','pais','valor'])}`;
     $('#mBusca').oninput = e => { M.q = e.target.value; renderMercado(); };
     $('#mOrd').onchange = e => { M.ord = e.target.value; renderMercado(); };
     ferr.dataset.ok = 1;
