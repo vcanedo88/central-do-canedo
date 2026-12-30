@@ -34,6 +34,7 @@
 //    Achados na ronda das 15h de 29/12/2026: @Monivilela (Monique Vilela, setorista do Athletico na TMC) · @zeedgar (José Edgar de Matos, Estadão): Corinthians
 //    Achados na ronda das 17h de 29/12/2026: @rangelreporter (Rangel Agnolin, setorista da Chapecoense na NDFM Chapecó) · @caiomaxsaul (Caio Maximiano, jornalista da Rádio Cidade de Tubarão): Santa Catarina · @juniorscunha (Junior Cunha, O Liberal): Remo
 //    Achado na ronda das 9h de 30/12/2026: @pgiacomelliit (Paulo Giacomelli, jornalista esportivo brasileiro em Milão): São Paulo e mercado europeu
+//    Notícia enviada pelo Victor em 30/12/2026: @Alexandre_Ernst (Alexandre Ernst, jornalista de Porto Alegre, cobre o Inter): Inter
 //    CRB (23/12/2026): Emerson Júnior, diretor de esportes da CBN Maceió e apresentador na TVPV/SBT, no Instagram @emersonjuniorf5 (o @PortalRegatiano, no X, reproduz com crédito)
 //    Perfis que compilam notícias (servem de pista, a fonte é o veículo ou jornalista que eles citam): @futebol_info (dá o crédito com o @ do autor) · @onossopalestra (Palmeiras) · @diariodopeixe (Santos) · @AVascainos (Vasco)
 // 4) Clube sem setorista na lista: ache no X o repórter do ge, da rádio ou do jornal local que deu a notícia, confira a bio (jornalista/repórter) e anote o @ no resumo para entrar aqui.
@@ -47,7 +48,7 @@
 //    DIÓGENES (goleiro do Santos), 30/12/2026: faleceu. Fora do elenco a pedido do Victor. A linha dele em fora fica SEM fim e SEM para de propósito: ele não pode aparecer como saída, fim de contrato nem jogador livre. Não mude essa linha nem crie outra para ele em nenhuma lista
 window.MERCADO = {
   atualizado: "30/12/2026",
-  hora: "2026-12-30T10:25",   // data e hora da última ronda (AAAA-MM-DDTHH:MM, horário de Brasília): aparece no topo do site
+  hora: "2026-12-30T10:24",   // data e hora da última ronda (AAAA-MM-DDTHH:MM, horário de Brasília): aparece no topo do site
   video: null,   // vídeo do canal para a chamada do topo: {t: "título", u: "https://youtu.be/..."}; null = link do canal
   creditos: [],   // quem ajudou pela aba Sugestões: {n: "@fulano", o: "avisou da renovação do Fulano"}
   fonte: "Clubes, técnicos e tabela de Arthur Silva (@arthursilvav) de 15/12/2026, conferida com o Transfermarkt e a imprensa",
@@ -436,6 +437,7 @@ window.MERCADO = {
     {pid: 749559, n: "Victor Hugo", v: 12, t: "recusada", f: "Jornal Cruzeiro do Sul", d: "2026-12-06"}
   ],
   itens: [
+    {c: "INT", n: "Vitinho", pos: "PON", nasc: "20010423", nac: "Brasil", v: 2500, pid: 813048, p: "P", de: "Club Tijuana", st: "encaminhada", md: "emprestimo", f: "Alexandre Ernst (X, 30/12 10h10): fechado com o Inter por empréstimo de uma temporada, com opção de compra na casa de US$ 2,5 mi; pertence ao Club Tijuana, do México, e jogou 2026 emprestado ao Fortaleza; falta o anúncio", d: "2026-12-30", h: "10:10"},
     {c: "BAH", n: "Léo Vieira", p: "G", st: "renovou", pid: 67144, ct: "20271231", f: "Bahia (site oficial, 29/12 17h26): renovação até o fim de 2027; A Tarde (29/12 21h27) e BNews (23h17)", d: "2026-12-29", h: "17:26"},
     {c: "BOT", n: "Túlio Eduardo", p: "A", de: "Chapecoense", st: "encaminhada", md: "definitivo", pid: 1102308, ct: "20301231", x: "€1.3mi", f: "Itatiaia (Guilherme Abrahão, 30/12 9h): contratação fechada por R$ 8 mi, com quatro anos de contrato e mais um por metas; faz exames e assina no início de janeiro; Venê Casagrande (X, 30/12 8h04): já recebeu a passagem e desembarca no Rio na noite de 2/1 para se apresentar; ge RJ (Bárbara Mendonça, 30/12 4h) confirma a contratação; Lucas Mello (Correio do Povo, X, 29/12 21h55); primeiro, Leandro Andrade (X, 17h08): venda definida pela multa, com a Chapecoense à espera do pagamento para liberá-lo; faltam os exames e o anúncio; ge RJ (Bárbara Mendonça, 19h38): multa de R$ 8 mi e quatro temporadas de contrato (Venê Casagrande fala em cinco anos); a Chapecoense vende 40%, por cerca de R$ 3,5 mi, e fica com 20% (Rodrigo Goulart, Rádio Chapecó, 20h38)", d: "2026-12-30", h: "09:00"},
     {c: "ILI", n: "Getúlio", p: "A", st: "renovou", pid: 592345, f: "Inter de Limeira (X oficial, 29/12 18h04): renovou e segue em 2027; modalidade e prazo não divulgados; o Transfermarkt o registra no Tombense desde o fim do empréstimo", d: "2026-12-29", h: "18:04"},
