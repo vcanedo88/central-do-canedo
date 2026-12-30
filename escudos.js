@@ -29,6 +29,7 @@ window.ESCUDOS = {
  "olympique de marseille": "olympique-de-marseille.png",
  "operario-ms": "operario-ms.png",
  "pacos de ferreira": "pacos-de-ferreira.png",
+ "paok": "paok.png",
  "platense": "platense.png",
  "racing": "racing.png",
  "santos laguna": "santos-laguna.png",
