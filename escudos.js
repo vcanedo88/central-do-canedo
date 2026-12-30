@@ -15,6 +15,7 @@ window.ESCUDOS = {
  "farul": "farul.png",
  "fcsb": "fcsb.png",
  "ferro carril oeste": "ferro-carril-oeste.png",
+ "fluminense de feira": "fluminense-de-feira.png",
  "getafe": "getafe.png",
  "goztepe": "goztepe.png",
  "gremio prudente": "gremio-prudente.png",
