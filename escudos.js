@@ -21,6 +21,7 @@ window.ESCUDOS = {
  "hercilio luz": "hercilio-luz.png",
  "houston dynamo": "houston-dynamo.png",
  "inter miami": "inter-miami.png",
+ "krasnodar": "krasnodar.png",
  "maccabi haifa": "maccabi-haifa.png",
  "nantong zhiyun": "nantong-zhiyun.png",
  "napoli": "napoli.png",
