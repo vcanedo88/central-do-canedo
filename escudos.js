@@ -33,6 +33,7 @@ window.ESCUDOS = {
  "paok": "paok.png",
  "platense": "platense.png",
  "racing": "racing.png",
+ "radnik surdulica": "radnik-surdulica.png",
  "santos laguna": "santos-laguna.png",
  "serra branca": "serra-branca.png",
  "shanghai port": "shanghai-port.png",
