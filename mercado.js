@@ -44,6 +44,7 @@
 //    Tiago Volpi (Bragantino → Arábia Saudita), 28/12/2026: em NEGOCIANDO, com "Arábia Saudita" no lugar do clube, que ninguém revelou. Quando sair o nome, troque em com. "Arábia Saudita" fica sem escudo de propósito (o site mostra "?"): não procure escudo nem ponha no aviso de faltas
 //    Dudu e Gustavo Scarpa (Atlético-MG), 29/12/2026: em NEGOCIANDO mesmo sem destino conhecido, porque o clube os tirou dos planos e negocia a saída. com: ["A definir"] até aparecer clube com proposta ou conversa aberta; aí troque pelo nome dele. Clube que só sondou não entra em com. "A definir" fica sem escudo de propósito: não procure escudo nem ponha no aviso de faltas
 //    SAÍDA SEM DESTINO (lista fora), 29/12/2026: não precisa de nota oficial do clube quando VÁRIAS fontes confiáveis e independentes noticiam a saída. Uma fonte só não basta, mesmo que diga que o clube "oficializou" (ex.: Rômulo Giacomin, da Itatiaia, sozinho não convenceu o Victor no caso Igor Gomes): procure outras antes de gravar e cite todas em f. Se só houver uma, não grave e ponha em "Para conferir"
+//    DIÓGENES (goleiro do Santos), 30/12/2026: faleceu. Fora do elenco a pedido do Victor. A linha dele em fora fica SEM fim e SEM para de propósito: ele não pode aparecer como saída, fim de contrato nem jogador livre. Não mude essa linha nem crie outra para ele em nenhuma lista
 window.MERCADO = {
   atualizado: "30/12/2026",
   hora: "2026-12-30T09:25",   // data e hora da última ronda (AAAA-MM-DDTHH:MM, horário de Brasília): aparece no topo do site
@@ -81,6 +82,7 @@ window.MERCADO = {
   },
   // fora: jogadores tirados à mão de um elenco (saíram, foram emprestados ou não fazem parte do grupo) · c: código do clube, pid, n · para (opcional): destino, que entra nas saídas do clube · md: "emprestimo" quando for empréstimo · fim: 1 quando foi dispensado ou não renovou e o destino não é conhecido (entra nas saídas como fim de contrato) · f: fonte, d: data
   fora: [
+    {c: "SAN", pid: 907359, n: "Diógenes", f: "Victor Canedo (falecimento, 30/12/2026)", d: "2026-12-30"},
     {c: "VIT", pid: 540963, n: "Yuri Sena", fim: 1, f: "Vitória (X oficial, 29/12 17h29), que o chama de Yuri Reis, e ge BA: não renova o contrato, que termina em 31/12", d: "2026-12-29", h: "17:29"},
     {c: "RBB", pid: 227671, n: "Tiago Volpi", fim: 1, f: "Bragantino (nota oficial, 29/12 11h57): não segue no clube, em comum acordo; tinha a renovação acertada, mas optou por uma proposta do Oriente Médio", d: "2026-12-29", h: "11:57"},
     {c: "CAM", pid: 553459, n: "Igor Gomes", fim: 1, f: "O Tempo (28/12 20h35), Itatiaia e ge; primeiro, No Ataque (Lucas Bretas, 07/12 15h11): não terá renovado o contrato, que termina em 31/12", d: "2026-12-07", h: "15:11"},
