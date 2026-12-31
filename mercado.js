@@ -54,13 +54,14 @@
 //    SEM CRÉDITO AO VICTOR, 30/12/2026: notícia que ele mandar entra só com a fonte original (clube, veículo ou jornalista). Não escreva "notícia enviada pelo Victor" em f nem em creditos
 window.MERCADO = {
   atualizado: "30/12/2026",
-  hora: "2026-12-30T21:20",   // data e hora da última ronda (AAAA-MM-DDTHH:MM, horário de Brasília): aparece no topo do site
+  hora: "2026-12-30T22:12",   // data e hora da última ronda (AAAA-MM-DDTHH:MM, horário de Brasília): aparece no topo do site
   video: null,   // vídeo do canal para a chamada do topo: {t: "título", u: "https://youtu.be/..."}; null = link do canal
   creditos: [],   // quem ajudou pela aba Sugestões: {n: "@fulano", o: "avisou da renovação do Fulano"}
   fonte: "Clubes, técnicos e tabela de Arthur Silva (@arthursilvav) de 15/12/2026, conferida com o Transfermarkt e a imprensa",
   // saiu (pedido do Victor em 28/12/2026): quem tinha contrato e JÁ DEIXOU o clube conta como saída, mesmo que o próximo clube ainda não tenha assinado ou anunciado. c: clube que perdeu, pid, n, f: fonte, d e h. d é o dia em que a SAÍDA foi anunciada ou noticiada pela primeira vez, nunca o dia da matéria que só relembra ou lista quem já saiu: procure a data original antes de gravar.
   // Fim de contrato e fim de empréstimo que o Transfermarkt já registra entram sozinhos: ponha aqui quem ele não registra, e quem a imprensa confirmar que saiu e ainda não tem linha no Por data. O destino encaminhado continua em itens ou vendas
   saiu: [
+    {c: "BOT", pid: 592347, n: "Júnior Santos", f: "Botafogo (X oficial, 30/12 21h30): encerra o ciclo no clube, no fim do empréstimo; pertence ao Atlético-MG e está encaminhado ao Juventude", d: "2026-12-30", h: "21:30"},
     {c: "CRB", pid: 865572, n: "Geovane", f: "ge AL (29/12 17h41): encerra a passagem pelo CRB no fim do empréstimo e volta ao Epitsentr, da Ucrânia, com contrato até junho de 2027", d: "2026-12-29", h: "17:41"},
     {c: "VIT", pid: 1316690, n: "Darlan", f: "Vitória (X oficial, 29/12 17h29) e ge BA: não segue em 2027; fim do empréstimo", d: "2026-12-29", h: "17:29"},
     {c: "VIT", pid: 646677, n: "Riccieli", f: "Vitória (X oficial, 29/12 17h29) e ge BA: não segue em 2027; fim do empréstimo", d: "2026-12-29", h: "17:29"},
@@ -89,6 +90,7 @@ window.MERCADO = {
   },
   // fora: jogadores tirados à mão de um elenco (saíram, foram emprestados ou não fazem parte do grupo) · c: código do clube, pid, n · para (opcional): destino, que entra nas saídas do clube · md: "emprestimo" quando for empréstimo · fim: 1 quando foi dispensado ou não renovou e o destino não é conhecido (entra nas saídas como fim de contrato) · f: fonte, d: data
   fora: [
+    {c: "BOT", pid: 137745, n: "Marçal", fim: 1, f: "Botafogo (X oficial, 30/12 21h30): encerra o ciclo no clube e não fica em 2027; primeiro, Canal do Medeiros (via FogãoNET, 28/12 19h34) e RTI Esporte (Wilson Pimentel, via Terra, 29/12): contrato até 31/12, sem renovação", d: "2026-12-30", h: "21:30"},
     {c: "SAN", pid: 907359, n: "Diógenes", f: "Victor Canedo (falecimento, 30/12/2026)", d: "2026-12-30"},
     {c: "VIT", pid: 540963, n: "Yuri Sena", fim: 1, f: "Vitória (X oficial, 29/12 17h29), que o chama de Yuri Reis, e ge BA: não renova o contrato, que termina em 31/12", d: "2026-12-29", h: "17:29"},
     {c: "RBB", pid: 227671, n: "Tiago Volpi", fim: 1, f: "Bragantino (nota oficial, 29/12 11h57): não segue no clube, em comum acordo; tinha a renovação acertada, mas optou por uma proposta do Oriente Médio", d: "2026-12-29", h: "11:57"},
@@ -97,7 +99,7 @@ window.MERCADO = {
     {c: "JUV", pid: 335984, n: "Manuel Castro", fim: 1, f: "ge RS (lista de chegadas e saídas do Juventude, atualizada em 28/12): entre os que saem, livre no mercado", d: "2026-12-04"},
     {c: "JUV", pid: 1096275, n: "Davi Góes", fim: 1, f: "ge RS (lista de chegadas e saídas do Juventude, atualizada em 28/12): fim de contrato", d: "2026-12-04"},
     {c: "ACG", pid: 739272, n: "Adriano Martins", fim: 1, f: "Lucas Rossafa (X, 28/12); primeiro, Feras do Esporte (03/12): não fica, segundo o presidente Adson Batista; vai jogar na China, clube não informado", d: "2026-12-03"},
-    {c: "BOT", pid: 103381, n: "Tiquinho Soares", fim: 1, f: "O Globo (João Pedro Fragoso, 28/12): Botafogo decidiu não renovar o contrato, que termina em 31/12, e já comunicou o atacante (FogãoNET); Itatiaia (28/12) confirma", d: "2026-12-28", h: "14:23"},
+    {c: "BOT", pid: 103381, n: "Tiquinho Soares", fim: 1, f: "Botafogo (X oficial, 30/12 21h30) confirma a saída; primeiro, O Globo (João Pedro Fragoso, 28/12): Botafogo decidiu não renovar o contrato, que termina em 31/12, e já comunicou o atacante (FogãoNET); Itatiaia (28/12) confirma", d: "2026-12-28", h: "14:23"},
     {c: "SAO", pid: 72441, n: "Rafael Tolói", fim: 1, f: "UOL (15/12): clube e jogador decidiram não renovar o contrato, que termina em 31/12; ge SP (28/12): não renovou e deixa o clube", d: "2026-12-15"},
     {c: "MIR", pid: 234538, n: "Victor Luís", fim: 1, f: "ge (24/12): não renovou com o Mirassol e se despediu nas redes em 23/12", d: "2026-12-23"},
     {c: "MIR", pid: 277743, n: "Alex Muralha", fim: 1, f: "ge: quem chega, quem fica e quem sai do Mirassol; Placar (via SpaceMoney, 11/12): clube confirmou a saída", d: "2026-12-11"},
@@ -178,8 +180,8 @@ window.MERCADO = {
     {c: "INT", pid: 277335, n: "Bruno Henrique", fim: 1, f: "ge (04/12): contratações do Inter para 2027, quem chega, quem fica e quem vai embora", d: "2026-12-04"},
     {c: "INT", pid: 294873, n: "Thiago Maia", fim: 1, f: "ge (04/12): contratações do Inter para 2027, quem chega, quem fica e quem vai embora", d: "2026-12-04"},
     {c: "INT", pid: 405768, n: "Ronaldo", fim: 1, f: "ge (04/12): contratações do Inter para 2027, quem chega, quem fica e quem vai embora", d: "2026-12-04"},
-    {c: "BOT", pid: 126422, n: "Allan", fim: 1, f: "ge (04/12): contratações do Botafogo para 2027, quem chega, quem fica e quem vai embora", d: "2026-12-04"},
-    {c: "BOT", pid: 169052, n: "Edenilson", f: "ge (04/12): contratações do Botafogo para 2027, quem chega, quem fica e quem vai embora", d: "2026-12-04"},
+    {c: "BOT", pid: 126422, n: "Allan", fim: 1, f: "Botafogo (X oficial, 30/12 21h30) confirma a saída; primeiro, ge (04/12): contratações do Botafogo para 2027, quem chega, quem fica e quem vai embora", d: "2026-12-04"},
+    {c: "BOT", pid: 169052, n: "Edenilson", f: "Botafogo (X oficial, 30/12 21h30) confirma a saída; primeiro, ge (04/12): contratações do Botafogo para 2027, quem chega, quem fica e quem vai embora", d: "2026-12-04"},
     {c: "SPT", pid: 476339, n: "Marcelo Benevenuto", fim: 1, f: "Diario de Pernambuco (15/12): Sport define a saída antes da pré-temporada", d: "2026-12-15"},
     {c: "SPT", pid: 737821, n: "Patrick de Paula", fim: 1, f: "Diario de Pernambuco (15/12): Sport define a saída antes da pré-temporada", d: "2026-12-15"},
     {c: "OPE", pid: 726096, n: "Talles", fim: 1, f: "Operário-PR, via Banda B, D'Ponta News e aRede", d: "2026-12-04"},
