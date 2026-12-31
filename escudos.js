@@ -39,6 +39,7 @@ window.ESCUDOS = {
  "shanghai port": "shanghai-port.png",
  "shimizu s-pulse": "shimizu-s-pulse.png",
  "talleres": "talleres.png",
+ "the strongest": "the-strongest.png",
  "tochigi city": "tochigi-city.png",
  "tottenham": "tottenham.png",
  "trabzonspor": "trabzonspor.png",
