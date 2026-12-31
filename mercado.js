@@ -54,7 +54,7 @@
 //    SEM CRÉDITO AO VICTOR, 30/12/2026: notícia que ele mandar entra só com a fonte original (clube, veículo ou jornalista). Não escreva "notícia enviada pelo Victor" em f nem em creditos
 window.MERCADO = {
   atualizado: "31/12/2026",
-  hora: "2026-12-31T09:30",   // data e hora da última ronda (AAAA-MM-DDTHH:MM, horário de Brasília): aparece no topo do site
+  hora: "2026-12-31T09:28",   // data e hora da última ronda (AAAA-MM-DDTHH:MM, horário de Brasília): aparece no topo do site
   video: null,   // vídeo do canal para a chamada do topo: {t: "título", u: "https://youtu.be/..."}; null = link do canal
   creditos: [],   // quem ajudou pela aba Sugestões: {n: "@fulano", o: "avisou da renovação do Fulano"}
   fonte: "Clubes, técnicos e tabela de Arthur Silva (@arthursilvav) de 15/12/2026, conferida com o Transfermarkt e a imprensa",
