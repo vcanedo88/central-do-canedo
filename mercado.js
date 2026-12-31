@@ -53,14 +53,16 @@
 //    HONY (atacante, Fluminense de Feira → Santa Cruz), 30/12/2026: FORA, porque é sub-20. Retirado a pedido do Victor; não recolocar em nenhuma lista
 //    SEM CRÉDITO AO VICTOR, 30/12/2026: notícia que ele mandar entra só com a fonte original (clube, veículo ou jornalista). Não escreva "notícia enviada pelo Victor" em f nem em creditos
 window.MERCADO = {
-  atualizado: "30/12/2026",
-  hora: "2026-12-30T22:20",   // data e hora da última ronda (AAAA-MM-DDTHH:MM, horário de Brasília): aparece no topo do site
+  atualizado: "31/12/2026",
+  hora: "2026-12-31T06:29",   // data e hora da última ronda (AAAA-MM-DDTHH:MM, horário de Brasília): aparece no topo do site
   video: null,   // vídeo do canal para a chamada do topo: {t: "título", u: "https://youtu.be/..."}; null = link do canal
   creditos: [],   // quem ajudou pela aba Sugestões: {n: "@fulano", o: "avisou da renovação do Fulano"}
   fonte: "Clubes, técnicos e tabela de Arthur Silva (@arthursilvav) de 15/12/2026, conferida com o Transfermarkt e a imprensa",
   // saiu (pedido do Victor em 28/12/2026): quem tinha contrato e JÁ DEIXOU o clube conta como saída, mesmo que o próximo clube ainda não tenha assinado ou anunciado. c: clube que perdeu, pid, n, f: fonte, d e h. d é o dia em que a SAÍDA foi anunciada ou noticiada pela primeira vez, nunca o dia da matéria que só relembra ou lista quem já saiu: procure a data original antes de gravar.
   // Fim de contrato e fim de empréstimo que o Transfermarkt já registra entram sozinhos: ponha aqui quem ele não registra, e quem a imprensa confirmar que saiu e ainda não tem linha no Por data. O destino encaminhado continua em itens ou vendas
   saiu: [
+    {c: "COR", pid: 323934, n: "Matheus Pereira", f: "Fortaleza (Instagram oficial, 29/12, via Meu Timão, 18h34): o clube anunciou o retorno, no fim do empréstimo; ge SP (Vitor Chicarolli, 31/12 4h) confirma: não fica no Corinthians e já se reapresentou", d: "2026-12-29", h: "18:34"},
+    {c: "COR", pid: 385271, n: "Allan", f: "Venê Casagrande (X, 22/12 16h23): devolvido pelo Corinthians, volta ao Flamengo; ge SP (Vitor Chicarolli, 31/12 4h) confirma: o empréstimo não foi renovado, e ele se reapresenta ao Flamengo em janeiro", d: "2026-12-22", h: "16:23"},
     {c: "BOT", pid: 592347, n: "Júnior Santos", f: "Botafogo (X oficial, 30/12 21h30): encerra o ciclo no clube, no fim do empréstimo; pertence ao Atlético-MG e está encaminhado ao Juventude", d: "2026-12-30", h: "21:30"},
     {c: "CRB", pid: 865572, n: "Geovane", f: "ge AL (29/12 17h41): encerra a passagem pelo CRB no fim do empréstimo e volta ao Epitsentr, da Ucrânia, com contrato até junho de 2027", d: "2026-12-29", h: "17:41"},
     {c: "VIT", pid: 1316690, n: "Darlan", f: "Vitória (X oficial, 29/12 17h29) e ge BA: não segue em 2027; fim do empréstimo", d: "2026-12-29", h: "17:29"},
@@ -90,6 +92,8 @@ window.MERCADO = {
   },
   // fora: jogadores tirados à mão de um elenco (saíram, foram emprestados ou não fazem parte do grupo) · c: código do clube, pid, n · para (opcional): destino, que entra nas saídas do clube · md: "emprestimo" quando for empréstimo · fim: 1 quando foi dispensado ou não renovou e o destino não é conhecido (entra nas saídas como fim de contrato) · f: fonte, d: data
   fora: [
+    {c: "COR", pid: 141660, n: "Jesse Lingard", fim: 1, f: "ge SP (Vitor Chicarolli, 31/12 4h): já foi avisado de que não fica; não bateu a meta que renovaria o contrato, que termina em 31/12", d: "2026-12-31", h: "04:00"},
+    {c: "COR", pid: 730708, n: "Hugo", fim: 1, f: "ge SP (Vitor Chicarolli, 31/12 4h): já foi avisado de que não terá renovado o contrato, que termina em 31/12; primeiro, Bolavip (Michel Diniz de Camargo, 22/11 10h48): o clube decidiu não renovar e o comunicou", d: "2026-11-22", h: "10:48"},
     {c: "BOT", pid: 137745, n: "Marçal", fim: 1, f: "Botafogo (X oficial, 30/12 21h30): encerra o ciclo no clube e não fica em 2027; primeiro, Canal do Medeiros (via FogãoNET, 28/12 19h34) e RTI Esporte (Wilson Pimentel, via Terra, 29/12): contrato até 31/12, sem renovação", d: "2026-12-30", h: "21:30"},
     {c: "SAN", pid: 907359, n: "Diógenes", f: "Victor Canedo (falecimento, 30/12/2026)", d: "2026-12-30"},
     {c: "VIT", pid: 540963, n: "Yuri Sena", fim: 1, f: "Vitória (X oficial, 29/12 17h29), que o chama de Yuri Reis, e ge BA: não renova o contrato, que termina em 31/12", d: "2026-12-29", h: "17:29"},
@@ -273,7 +277,7 @@ window.MERCADO = {
     {c: "VAS", pid: 461937, n: "Nuno Moreira", para: "Santos Laguna", st: "encaminhada", md: "definitivo", x: "1.87m", f: "Itatiaia (Guilherme Abrahão, 28/12); primeiro, ge RJ (João Guerra e Sergio Santana, 26/12 18h28): US$ 2 mi, e o Vasco mantém um percentual; já assinou, falta o anúncio", d: "2026-12-28", h: "10:31"},
     {c: "ATH", pid: 800649, n: "Gustavinho", para: "Uberlândia", st: "oficial", f: "ge Triângulo Mineiro (26/12): anunciado pelo Uberlândia para 2027; em 2026 fez oito jogos pelo Athletic; modalidade e prazo não divulgados", d: "2026-12-26", h: "18:18"},
     {c: "CFC", pid: 1090822, n: "Guilherme Aquino", para: "Portuguesa", st: "oficial", md: "emprestimo", f: "Coritiba (X oficial, 26/12) e Portuguesa (nota oficial, via NETLUSA): emprestado até o fim de 2027; em 2026 jogou emprestado ao Avaí", d: "2026-12-26", h: "12:25"},
-    {c: "COR", pid: 135057, n: "André Carrillo", para: "Alianza Lima", st: "encaminhada", md: "definitivo", f: "Kevin Pacheco (DSports), RPP e ESPN Perú (23/12): acordo verbal para depois do fim do contrato com o Corinthians; falta assinar", d: "2026-12-23"},
+    {c: "COR", pid: 135057, n: "André Carrillo", para: "Alianza Lima", st: "encaminhada", md: "definitivo", f: "Kevin Pacheco (DSports), RPP e ESPN Perú (23/12): acordo verbal para depois do fim do contrato com o Corinthians; falta assinar; ge SP (Vitor Chicarolli, 31/12 4h): não fica no Corinthians e tem negociação avançada com o Alianza Lima", d: "2026-12-23"},
     {c: "CUI", pid: 1100070, n: "Eric", para: "Noroeste", st: "oficial", p: "LE", f: "ge (Bauru e Marília, 26/12): Noroeste anunciou o lateral-esquerdo Eric Melo em 25/12; Lucas Rossafa (X, 25/12): contrato até o fim do Paulistão de 2027", d: "2026-12-25"},
     {c: "NAU", pid: 203323, n: "Victor Andrade", para: "Avaí", st: "oficial", md: "definitivo", f: "Avaí (X oficial, 20/12): anunciado para 2027; Lucas Rossafa (X, 20/12): acordo até o fim da Série C; chega após deixar o Náutico", d: "2026-12-20"},
     {c: "NAU", pid: 53019, n: "Paulo Sérgio", para: "Juventus-SP", st: "oficial", md: "definitivo", f: "Diario de Pernambuco (20/12) e Itatiaia (21/12): anunciado pelo Juventus-SP para o Paulistão de 2027; chega após deixar o Náutico", d: "2026-12-20"},
