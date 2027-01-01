@@ -57,7 +57,7 @@
 //    SEM CRÉDITO AO VICTOR, 30/12/2026: notícia que ele mandar entra só com a fonte original (clube, veículo ou jornalista). Não escreva "notícia enviada pelo Victor" em f nem em creditos
 window.MERCADO = {
   atualizado: "01/01/2027",
-  hora: "2027-01-01T14:20",   // data e hora da última ronda (AAAA-MM-DDTHH:MM, horário de Brasília): aparece no topo do site
+  hora: "2027-01-01T15:20",   // data e hora da última ronda (AAAA-MM-DDTHH:MM, horário de Brasília): aparece no topo do site
   video: null,   // vídeo do canal para a chamada do topo: {t: "título", u: "https://youtu.be/..."}; null = link do canal
   creditos: [],   // quem ajudou pela aba Sugestões: {n: "@fulano", o: "avisou da renovação do Fulano"}
   fonte: "Clubes, técnicos e tabela de Arthur Silva (@arthursilvav) de 15/12/2026, conferida com o Transfermarkt e a imprensa",
@@ -477,6 +477,10 @@ window.MERCADO = {
     {pid: 749559, n: "Victor Hugo", v: 12, t: "recusada", f: "Jornal Cruzeiro do Sul", d: "2026-12-06"}
   ],
   itens: [
+    {c: "GRE", n: "Caio Paulista", p: "LE", de: "Palmeiras", st: "encaminhada", md: "definitivo", pid: 601011, ct: "20281231", f: "Venê Casagrande (X, 1/1 14h40): Grêmio e Palmeiras se acertaram, e ele vai assinar em definitivo por dois anos; Diogo Rossi (X, 1/1 14h55) também dá a permanência; valores não divulgados; jogou 2026 emprestado ao Grêmio; falta o anúncio", d: "2027-01-01", h: "14:40"},
+    {c: "ILI", n: "Miguel Bianconi", p: "A", st: "renovou", pid: 62832, ct: "20281231", f: "Inter de Limeira (X oficial, 1/1 13h17): renovação até o fim de 2028; Lucas Rossafa (X, 1/1 14h30) confirma", d: "2027-01-01", h: "13:17"},
+    {c: "ILI", n: "Lucas Buchecha", p: "V", st: "renovou", pid: 1011996, f: "Inter de Limeira (X oficial, 1/1 13h17): confirmado para 2027, na quinta temporada pelo clube; prazo não divulgado; primeiro, Futebol Interior (31/12 15h32)", d: "2027-01-01", h: "13:17"},
+    {c: "ILI", n: "Yan Silva", p: "LD", st: "renovou", pid: 1202403, ct: "20271231", f: "Inter de Limeira (X oficial, 1/1 13h15): segue em 2027; Lucas Rossafa (X, 1/1 14h30): renovação até o fim de 2027; primeiro, Futebol Interior (31/12 15h32)", d: "2027-01-01", h: "13:15"},
     {c: "JUV", n: "Clayson", p: "P", de: "Sport", st: "encaminhada", md: "definitivo", pid: 392809, ct: "20271231", f: "Felipe Silva (ESPN, X, 1/1 10h09): acertado, com contrato até o fim de 2027; estava livre desde o fim do contrato com o Sport; falta o anúncio", d: "2027-01-01", h: "10:09"},
     {c: "FOR", n: "Cássio", pos: "GOL", nasc: "20050202", nac: "Brasil", p: "G", st: "renovou", pid: 1090751, ct: "20271231", f: "Fortaleza (X oficial, 31/12 18h36): renovação até o fim de 2027; o goleiro foi integrado ao time principal em 2026", d: "2026-12-31", h: "18:36"},
     {c: "FOR", n: "Vinícius Silvestre", p: "G", st: "renovou", pid: 286772, ct: "20281231", f: "Fortaleza (X oficial, 31/12 17h34): renovação até o fim de 2028", d: "2026-12-31", h: "17:34"},
@@ -743,7 +747,7 @@ window.MERCADO = {
     {c: "ILI", n: "Isaque", pid: 627099, pos: "MEI", nasc: "19970422", nac: "Brasil", p: "M", de: "Guarani", st: "encaminhada", f: "Rápido no Ar", d: "2026-12-15"},
     {c: "ILI", n: "Kauã Jesus", p: "M", de: "São Bernardo", st: "encaminhada", pid: 704585, f: "Rápido no Ar (estava emprestado ao Guarani)", d: "2026-12-15"},
     {c: "ILI", n: "Robinho", p: "A", de: "Santa Cruz", st: "encaminhada", pid: 347184, f: "Rápido no Ar", d: "2026-11-26"},
-    {c: "ILI", n: "Thales", p: "A", de: "Criciúma", st: "encaminhada", pid: 1360738, ct: "20281231", f: "Rápido no Ar", d: "2026-12-03"},
+    {c: "ILI", n: "Thales", p: "A", de: "Criciúma", st: "oficial", pid: 1360738, ct: "20281231", f: "Inter de Limeira (X oficial, 1/1 13h16): anunciado, com contrato até o fim de 2028, e já integrado ao elenco; primeiro, Rápido no Ar (3/12)", d: "2027-01-01", h: "13:16"},
     {c: "STC", n: "Ricardo Graça", p: "Z", de: "Júbilo Iwata", st: "oficial", pid: 524607, f: "Santa Cruz (X)", d: "2026-12-17", h: "21:15"},
     {c: "STC", n: "Ricardo Silva", pid: 206097, foto: "x-ricardo-silva", pos: "ZAG", nasc: "19920813", nac: "Brasil", p: "Z", de: "América-MG", st: "oficial", f: "Santa Cruz (X oficial, 27/12): anunciado para 2027; ge PE e Diario de Pernambuco (27/12) confirmam; chega após deixar o América-MG; prazo do contrato não divulgado", d: "2026-12-27", h: "18:21"},
     {c: "STC", n: "Guilherme Sityá", pos: "LE", nasc: "19900401", nac: "Brasil/Portugal", v: 150, pid: 217863, p: "LE", de: "Konyaspor", st: "oficial", f: "Santa Cruz (X)", d: "2026-12-16"},
