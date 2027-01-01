@@ -36,6 +36,7 @@
 //    Achado na ronda das 9h de 30/12/2026: @pgiacomelliit (Paulo Giacomelli, jornalista esportivo brasileiro em Milão): São Paulo e mercado europeu
 //    Achado na ronda das 20h de 31/12/2026: @javigilnavarro (Javier Gil Navarro, jornalista da ESPN Argentina): River Plate
 //    Achada na ronda das 9h de 01/01/2027: @afernandissima (Fernanda Alves, repórter do Jogada, Diário do Nordeste): Fortaleza
+//    Achado na ronda das 10h de 01/01/2027: @falasoler (Gustavo Soler, setorista do Palmeiras na Rádio TMC): Palmeiras
 //    Notícia enviada pelo Victor em 30/12/2026: @Alexandre_Ernst (Alexandre Ernst, jornalista de Porto Alegre, cobre o Inter): Inter
 //    CRB (23/12/2026): Emerson Júnior, diretor de esportes da CBN Maceió e apresentador na TVPV/SBT, no Instagram @emersonjuniorf5 (o @PortalRegatiano, no X, reproduz com crédito)
 //    Perfis que compilam notícias (servem de pista, a fonte é o veículo ou jornalista que eles citam): @futebol_info (dá o crédito com o @ do autor) · @onossopalestra (Palmeiras) · @diariodopeixe (Santos) · @AVascainos (Vasco)
@@ -56,7 +57,7 @@
 //    SEM CRÉDITO AO VICTOR, 30/12/2026: notícia que ele mandar entra só com a fonte original (clube, veículo ou jornalista). Não escreva "notícia enviada pelo Victor" em f nem em creditos
 window.MERCADO = {
   atualizado: "01/01/2027",
-  hora: "2027-01-01T09:20",   // data e hora da última ronda (AAAA-MM-DDTHH:MM, horário de Brasília): aparece no topo do site
+  hora: "2027-01-01T10:27",   // data e hora da última ronda (AAAA-MM-DDTHH:MM, horário de Brasília): aparece no topo do site
   video: null,   // vídeo do canal para a chamada do topo: {t: "título", u: "https://youtu.be/..."}; null = link do canal
   creditos: [],   // quem ajudou pela aba Sugestões: {n: "@fulano", o: "avisou da renovação do Fulano"}
   fonte: "Clubes, técnicos e tabela de Arthur Silva (@arthursilvav) de 15/12/2026, conferida com o Transfermarkt e a imprensa",
@@ -475,6 +476,7 @@ window.MERCADO = {
     {pid: 749559, n: "Victor Hugo", v: 12, t: "recusada", f: "Jornal Cruzeiro do Sul", d: "2026-12-06"}
   ],
   itens: [
+    {c: "JUV", n: "Clayson", p: "P", de: "Sport", st: "encaminhada", md: "definitivo", pid: 392809, ct: "20271231", f: "Felipe Silva (ESPN, X, 1/1 10h09): acertado, com contrato até o fim de 2027; estava livre desde o fim do contrato com o Sport; falta o anúncio", d: "2027-01-01", h: "10:09"},
     {c: "FOR", n: "Cássio", pos: "GOL", nasc: "20050202", nac: "Brasil", p: "G", st: "renovou", pid: 1090751, ct: "20271231", f: "Fortaleza (X oficial, 31/12 18h36): renovação até o fim de 2027; o goleiro foi integrado ao time principal em 2026", d: "2026-12-31", h: "18:36"},
     {c: "FOR", n: "Vinícius Silvestre", p: "G", st: "renovou", pid: 286772, ct: "20281231", f: "Fortaleza (X oficial, 31/12 17h34): renovação até o fim de 2028", d: "2026-12-31", h: "17:34"},
     {c: "FOR", n: "Lucas Sasha", p: "V", st: "renovou", pid: 121986, ct: "20271231", f: "Fortaleza (X oficial, 31/12 15h42) e ge CE (Samuel Conrado, 31/12 16h59): renovação até o fim de 2027", d: "2026-12-31", h: "15:42"},
@@ -649,7 +651,7 @@ window.MERCADO = {
     {c: "NOV", n: "Léo Naldi", p: "V", de: "Vitória", st: "oficial", md: "definitivo", pid: 859135, f: "Novorizontino (X): exerceu o direito de compra", d: "2026-12-14"},
     {c: "NOV", n: "Jefferson Maciel", p: "Z", de: "Avaí", st: "oficial", md: "definitivo", pid: 1012161, ct: "20281231", f: "Novorizontino (X): contrato até 2028", d: "2026-12-14"},
     {c: "MIR", n: "Léo Pelé", p: "Z", de: "Athletico-PR", st: "oficial", md: "emprestimo", pid: 403296, ct: "20271231", f: "Mozart, técnico do Mirassol (via Lance): empréstimo até dez/2027", d: "2026-12-16", h: "21:26"},
-    {c: "PAL", n: "Lucas Barbosa", x: "€7mi", p: "A", de: "Bragantino", st: "encaminhada", md: "definitivo", pid: 816144, ct: "20311231", f: "ge SP (31/12 4h): € 7 mi mais Erick Belé, com contrato de cinco temporadas; antes, Leonardo Barbieri (Nosso Palestra, X, 30/12 17h04): tudo finalizado, e os clubes vão anunciar a troca, agora que Erick Belé fez os exames; antes, ele mesmo (X, 28/12 11h55); primeiro, UOL (Flavio Latif e Marcelo Braga): € 6 mi a € 7 mi mais Erick Belé; falta o anúncio", d: "2026-12-31", h: "04:00"},
+    {c: "PAL", n: "Lucas Barbosa", x: "€7mi", p: "A", de: "Bragantino", st: "encaminhada", md: "definitivo", pid: 816144, ct: "20311231", f: "Gustavo Soler (Rádio TMC, X, 1/1 9h25) confirma o contrato de cinco temporadas; falta o anúncio; antes, ge SP (31/12 4h): € 7 mi mais Erick Belé, com contrato de cinco temporadas; antes, Leonardo Barbieri (Nosso Palestra, X, 30/12 17h04): tudo finalizado, e os clubes vão anunciar a troca, agora que Erick Belé fez os exames; antes, ele mesmo (X, 28/12 11h55); primeiro, UOL (Flavio Latif e Marcelo Braga): € 6 mi a € 7 mi mais Erick Belé; falta o anúncio", d: "2027-01-01", h: "09:25"},
     {c: "RBB", n: "Erick Belé", p: "M", de: "Palmeiras", st: "encaminhada", md: "definitivo", pid: 1180021, f: "Leonardo Barbieri (Nosso Palestra, X, 30/12 17h04): fez exames no Bragantino nesta quarta e vai assinar por cinco anos; falta só a burocracia para o anúncio da troca; antes, ele mesmo (X, 28/12 11h55); primeiro, UOL (Flavio Latif e Marcelo Braga): em definitivo, na troca por Lucas Barbosa", d: "2026-12-30", h: "17:04"},
     {c: "PAL", n: "Fabiano", pos: "PON", nasc: "20060415", nac: "Brasil", pid: 1093843, p: "A", de: "Karpaty", st: "encaminhada", x: "€0.54mi", f: "ge SP (Maria Beatriz de Teves, 30/12 4h): acerto por cinco temporadas; o Palmeiras vai ativar a cláusula de compra, de € 540 mil, e o empréstimo vai até 31/1; primeiro, Nosso Palestra (via Bolavip) e Sport.ua (via 112.ua): compra de 70% dos direitos após empréstimo, contrato de 5 temporadas", d: "2026-12-30", h: "04:00"},
     {c: "VAS", n: "Robert Renan", p: "Z", de: "Zenit", st: "oficial", md: "definitivo", pid: 958598, ct: "20301231", x: "€8mi", f: "Zenit (X, 05/12) e Vasco (via A Crítica, 05/12): compra por € 8 mi, em quatro parcelas (Venê Casagrande, 10/12)", d: "2026-12-05"},
