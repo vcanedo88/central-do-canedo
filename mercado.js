@@ -55,7 +55,7 @@
 //    SEM CRÉDITO AO VICTOR, 30/12/2026: notícia que ele mandar entra só com a fonte original (clube, veículo ou jornalista). Não escreva "notícia enviada pelo Victor" em f nem em creditos
 window.MERCADO = {
   atualizado: "01/01/2027",
-  hora: "2027-01-01T07:24",   // data e hora da última ronda (AAAA-MM-DDTHH:MM, horário de Brasília): aparece no topo do site
+  hora: "2027-01-01T08:18",   // data e hora da última ronda (AAAA-MM-DDTHH:MM, horário de Brasília): aparece no topo do site
   video: null,   // vídeo do canal para a chamada do topo: {t: "título", u: "https://youtu.be/..."}; null = link do canal
   creditos: [],   // quem ajudou pela aba Sugestões: {n: "@fulano", o: "avisou da renovação do Fulano"}
   fonte: "Clubes, técnicos e tabela de Arthur Silva (@arthursilvav) de 15/12/2026, conferida com o Transfermarkt e a imprensa",
@@ -566,7 +566,7 @@ window.MERCADO = {
     {c: "GRE", n: "João Klauss", pos: "ATA", nasc: "19970301", nac: "Brasil/Itália", pid: 498862, p: "A", de: "LA Galaxy", st: "oficial", md: "definitivo", ct: "20281231", f: "Grêmio anunciou em 28/12 (ge RS): contrato até o fim de 2028; chega sem custo de transferência, após o fim do contrato com o LA Galaxy (GZH, Eduardo Gabardo, 24/12)", d: "2026-12-28", h: "11:34"},
     {c: "NOV", n: "Matheus Bianqui", p: "M", de: "Coritiba", st: "encaminhada", md: "definitivo", pid: 634737, ct: "20291231", f: "Lucas Rossafa (X, 29/12 15h50); primeiro, ge (Gabriel Castro, 21/12): em definitivo até o fim de 2029, com renovação automática até 2030 por metas; recusou Querétaro e Rio Ave; falta o anúncio", d: "2026-12-29", h: "15:50"},
     {c: "FOR", n: "Netinho", p: "V", de: "Atlético-GO", st: "encaminhada", pid: 978036, f: "O Popular (Alexandre Ferrari e Augusto Nunes, 27/12 19h45); primeiro, Victor Pimenta: acordo apalavrado, com a rescisão no Atlético-GO encaminhada", d: "2026-12-27", h: "19:45"},
-    {c: "GRE", n: "Diego Caito", x: "€0.33mi", p: "LD", de: "Goiás", st: "encaminhada", pid: 1092620, f: "GZH (Marco Souza), Correio do Povo e ge RS (Rafael Favero, 21/12): compra por R$ 2 mi, e o Grêmio chega a 50% dos direitos; falta assinar", d: "2026-12-21"},
+    {c: "GRE", n: "Diego Caito", x: "€0.33mi", p: "LD", de: "Goiás", st: "encaminhada", md: "definitivo", pid: 1092620, f: "ge RS (1/1 5h): adquirido em definitivo do Goiás; o novo contrato deve ser de quatro anos; primeiro, GZH (Marco Souza), Correio do Povo e ge RS (Rafael Favero, 21/12): compra por R$ 2 mi, e o Grêmio chega a 50% dos direitos; falta o anúncio", d: "2027-01-01", h: "05:00"},
     {c: "INT", n: "Tadeu", p: "G", de: "Goiás", st: "encaminhada", md: "definitivo", pid: 258367, f: "O Popular (Augusto Nunes, 28/12 20h26); primeiro, ge (Fernando Vasconcelos e Nathália Freitas, 22/12): rescisão com o Goiás publicada no BID; deve assinar por três temporadas; falta o anúncio, e o Inter precisa derrubar cinco transfer bans para registrá-lo", d: "2026-12-28", h: "20:26"},
     {c: "INT", n: "Djalma Silva", p: "LE", de: "Goiás", st: "encaminhada", pid: 555672, f: "ge RS (26/12); primeiro, Márcio, empresário do jogador (via Matheus Taffarel): fim de contrato no Goiás; já treina no Inter, falta o anúncio", d: "2026-12-26"},
     {c: "GRE", n: "Bruno Rodrigues", p: "A", de: "Palmeiras", st: "oficial", md: "definitivo", pid: 406766, ct: "20291231", f: "Grêmio (X e site oficial) e ge (Rafael Favero, 19/12): três temporadas; o Palmeiras mantém 40% dos direitos (GZH)", d: "2026-12-20", h: "11:14"},
