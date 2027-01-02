@@ -932,6 +932,7 @@ function tagJ0(j){
   if (j.st === 'emp') return '<span class="tag emp">emprestado</span>';
   const m = MPID[j.id];
   if (m && m.st === 'encaminhada' && m.c !== j.clube && CL[m.c]) return `<span class="tag emp" title="Acerto noticiado com o ${esc(CL[m.c].nome)}, sem anúncio oficial">encaminhado</span>`;
+  if (VPID[j.id] && VPID[j.id].resc) return `<span class="tag emp" title="Saída noticiada pela imprensa, sem anúncio do clube">de saída</span>`;   // rescisão ou fim de contrato noticiado, sem destino (vendas com para: "Sem clube" e resc)
   if (VPID[j.id]) return `<span class="tag emp" title="Venda para o ${esc(VPID[j.id].para)} noticiada, sem anúncio oficial">encaminhado: ${esc(VPID[j.id].para)}</span>`;
   if (j.fim) return '<span class="tag fim" title="Contrato termina em dezembro de 2026, sem renovação registrada">contrato até dez/26</span>';
   return '';
@@ -1788,7 +1789,7 @@ function renderDia(){
       : `${it.de ? clubeHTML(it.de) : '<span>sem clube</span>'}<i>→</i><span class="para">${/^sem clube$/i.test(dest) ? '<span class="semC">sem clube</span>' : clubeHTML(dest, 22)}</span>${it.saiu ? '<small class="enca">encaminhado</small>' : ''}`;
     const sit = neg ? '<span class="tp negociando" title="Proposta ou conversa aberta, sem acerto">Negociando</span>' : rec ? '<span class="tp recusada" title="Proposta oficial recusada, sem conversa em andamento">Recusada</span>' : mel ? '<span class="tp melou" title="Chegou a estar encaminhada e não se confirmou">Melou</span>'
       : enc ? '<span class="tp encaminhada" title="Acerto noticiado pela imprensa, ainda sem anúncio do clube">Encaminhada</span>' : it.saiu || it.certa || it.tm || it.fim ? OK_TAG.replace('Oficial: anunciada pelo clube', 'Já deixou o clube').replace('aria-label="Oficial"', 'aria-label="Já deixou o clube"') + '<span class="sitT">Saiu</span>' : OK_TAG;
-    const tipo = neg ? (it.com.length > 1 ? `<span class="tp nd">${it.com.length} clubes</span>` : '') : rec ? `<span class="tp nd">${it.por === 'jogador' ? 'Pelo jogador' : 'Pelo clube'}</span>` : mel ? '' : it.fim ? '<span class="tp fim">Fim de contrato</span>' : it.volta ? '<span class="tp volta">Fim de empréstimo</span>'
+    const tipo = it.resc ? `<span class="tp fim">${it.resc === 1 ? 'Rescisão' : esc(it.resc)}</span>` : neg ? (it.com.length > 1 ? `<span class="tp nd">${it.com.length} clubes</span>` : '') : rec ? `<span class="tp nd">${it.por === 'jogador' ? 'Pelo jogador' : 'Pelo clube'}</span>` : mel ? '' : it.fim ? '<span class="tp fim">Fim de contrato</span>' : it.volta ? '<span class="tp volta">Fim de empréstimo</span>'
       : md === 'emprestimo' ? '<span class="tp emprestimo">Empréstimo</span>' : md === 'definitivo' ? '<span class="tp definitivo">Definitivo</span>' : '<span class="tp nd" title="O anúncio não diz se é empréstimo ou definitivo">Não divulgado</span>';
     const val = !neg && !mel && valorDia(it) ? `<span class="vlr">${esc(euro(valorDia(it)))}</span>` : '';
     const fonte = it.tm && !it.f ? 'Fonte da saída: Transfermarkt' : `${neg || enc || it.saiu || it.certa ? 'Fonte' : 'Anúncio'}: ${esc(it.f || CL[it.c].nome)}${it.ct ? ' · contrato até ' + ctFmt(it.ct) : ''}`;
@@ -2140,7 +2141,7 @@ function clube2026(r){
   const e = (TT.est || {})[r[0]]; return e ? (NOME_CL[e[0]] || e[0]) : '';
 }
 // marca de quem está encaminhado (com clube dos 40 ou de fora)
-function encLivre(id){ const m = MPID[id], v = VPID[id], dest = m && m.st === 'encaminhada' && CL[m.c] ? CL[m.c].nome : v && v.st === 'encaminhada' ? v.para : ''; return dest ? `<span class="tag emp" title="Acerto noticiado com o ${esc(dest)}, sem anúncio oficial">encaminhado: ${esc(dest)}</span>` : ''; }
+function encLivre(id){ const m = MPID[id], v = VPID[id], dest = m && m.st === 'encaminhada' && CL[m.c] ? CL[m.c].nome : v && v.st === 'encaminhada' && !v.resc ? v.para : ''; return dest ? `<span class="tag emp" title="Acerto noticiado com o ${esc(dest)}, sem anúncio oficial">encaminhado: ${esc(dest)}</span>` : ''; }
 function renderLivres(){
   const lv = TT.livres || [];
   // quem já acertou oficialmente com outro clube sai da conta dos disponíveis
@@ -2167,7 +2168,7 @@ function renderLivres(){
   const linhas = rows.map((r, k) => {
     const [id, n, p, nasc, idade, nac, cl, data, vTM, tipo] = r, v = vSite(id, vTM);
     const o = infoJog(id), m = MPID[id];
-    const vd = VPID[id], ev = vd && escudoDe(vd.para);
+    const vd = VPID[id] && !VPID[id].resc ? VPID[id] : null, ev = vd && escudoDe(vd.para);
     const destino = m && CL[m.c] ? `<div class="pilha"><img class="esc" src="${escudo(CL[m.c])}" width="24" height="24" alt="${esc(CL[m.c].nome)}">${m.st === 'oficial' ? OK_TAG : '<span class="tp encaminhada">encaminhado</span>'}</div>`
       : vd ? `<div class="pilha" title="${esc(vd.para)}">${ev ? `<img class="esc" src="${ev}" width="24" height="24" alt="${esc(vd.para)}">` : `<span>${esc(vd.para)}</span>`}${vd.st === 'oficial' ? OK_TAG : '<span class="tp encaminhada">encaminhado</span>'}</div>` : '';
     const fid = 'lf' + k;
