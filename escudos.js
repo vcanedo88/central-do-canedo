@@ -8,6 +8,7 @@ window.ESCUDOS = {
  "birkirkara": "birkirkara.png",
  "carabobo": "carabobo.png",
  "chaves": "chaves.png",
+ "dc united": "dc-united.png",
  "deportivo cali": "deportivo-cali.png",
  "deportivo pasto": "deportivo-pasto.png",
  "dinamo moscou": "dinamo-moscou.png",
