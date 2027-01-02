@@ -58,7 +58,7 @@
 //    SEM CRÉDITO AO VICTOR, 30/12/2026: notícia que ele mandar entra só com a fonte original (clube, veículo ou jornalista). Não escreva "notícia enviada pelo Victor" em f nem em creditos
 window.MERCADO = {
   atualizado: "02/01/2027",
-  hora: "2027-01-02T09:21",   // data e hora da última ronda (AAAA-MM-DDTHH:MM, horário de Brasília): aparece no topo do site
+  hora: "2027-01-02T10:18",   // data e hora da última ronda (AAAA-MM-DDTHH:MM, horário de Brasília): aparece no topo do site
   video: null,   // vídeo do canal para a chamada do topo: {t: "título", u: "https://youtu.be/..."}; null = link do canal
   creditos: [],   // quem ajudou pela aba Sugestões: {n: "@fulano", o: "avisou da renovação do Fulano"}
   fonte: "Clubes, técnicos e tabela de Arthur Silva (@arthursilvav) de 15/12/2026, conferida com o Transfermarkt e a imprensa",
@@ -485,6 +485,7 @@ window.MERCADO = {
     {pid: 749559, n: "Victor Hugo", v: 12, t: "recusada", f: "Jornal Cruzeiro do Sul", d: "2026-12-06"}
   ],
   itens: [
+    {c: "INT", n: "Gustavo Cazonatti", p: "V", de: "Mirassol", st: "encaminhada", md: "emprestimo", pid: 520457, f: "Lucas Collar (X, 2/1 9h16) e Lucas Rossafa (X, 2/1 9h20), em apuração conjunta: empréstimo até o fim da Série B; faz exames no domingo (3/1), em Porto Alegre, e falta o anúncio; tem contrato com o Mirassol até dezembro de 2028", d: "2027-01-02", h: "09:16"},
     {c: "GRE", n: "Caio Paulista", p: "LE", de: "Palmeiras", st: "encaminhada", md: "definitivo", pid: 601011, ct: "20281231", f: "Fábio Vargas (X, 1/1 18h08): acerto fechado, em definitivo, com contrato até o fim de 2028; primeiro, Venê Casagrande (X, 1/1 14h40): Grêmio e Palmeiras se acertaram, e ele vai assinar em definitivo por dois anos; Diogo Rossi (X, 1/1 14h55) também dá a permanência; valores não divulgados; jogou 2026 emprestado ao Grêmio; falta o anúncio", d: "2027-01-01", h: "18:08"},
     {c: "ILI", n: "Miguel Bianconi", p: "A", st: "renovou", pid: 62832, ct: "20281231", f: "Inter de Limeira (X oficial, 1/1 13h17): renovação até o fim de 2028; Lucas Rossafa (X, 1/1 14h30) confirma", d: "2027-01-01", h: "13:17"},
     {c: "ILI", n: "Lucas Buchecha", p: "V", st: "renovou", pid: 1011996, f: "Inter de Limeira (X oficial, 1/1 13h17): confirmado para 2027, na quinta temporada pelo clube; prazo não divulgado; primeiro, Futebol Interior (31/12 15h32)", d: "2027-01-01", h: "13:17"},
