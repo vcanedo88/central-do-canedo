@@ -58,7 +58,7 @@
 //    SEM CRÉDITO AO VICTOR, 30/12/2026: notícia que ele mandar entra só com a fonte original (clube, veículo ou jornalista). Não escreva "notícia enviada pelo Victor" em f nem em creditos
 window.MERCADO = {
   atualizado: "02/01/2027",
-  hora: "2027-01-02T10:18",   // data e hora da última ronda (AAAA-MM-DDTHH:MM, horário de Brasília): aparece no topo do site
+  hora: "2027-01-02T10:24",   // data e hora da última ronda (AAAA-MM-DDTHH:MM, horário de Brasília): aparece no topo do site
   video: null,   // vídeo do canal para a chamada do topo: {t: "título", u: "https://youtu.be/..."}; null = link do canal
   creditos: [],   // quem ajudou pela aba Sugestões: {n: "@fulano", o: "avisou da renovação do Fulano"}
   fonte: "Clubes, técnicos e tabela de Arthur Silva (@arthursilvav) de 15/12/2026, conferida com o Transfermarkt e a imprensa",
@@ -112,6 +112,7 @@ window.MERCADO = {
   },
   // fora: jogadores tirados à mão de um elenco (saíram, foram emprestados ou não fazem parte do grupo) · c: código do clube, pid, n · para (opcional): destino, que entra nas saídas do clube · md: "emprestimo" quando for empréstimo · fim: 1 quando foi dispensado ou não renovou e o destino não é conhecido (entra nas saídas como fim de contrato) · f: fonte, d: data
   fora: [
+    {c: "BOT", pid: 661133, n: "Cristian Medina", fim: 1, f: "Botafogo (X oficial, 2/1 10h20): rescisão em comum acordo; o contrato ia até 2029; primeiro, Matheus Mandy (via FogãoNET, 31/12 18h32): tinha assinado a rescisão em 30/12 e negocia com o Inter Miami; livre no mercado", d: "2027-01-02", h: "10:20"},
     {c: "CAP", pid: 10471, n: "Luiz Gustavo", fim: 1, f: "Athletico (X oficial, 1/1 17h16): o clube informou que o contrato do volante, de 39 anos, não foi renovado; livre no mercado", d: "2027-01-01", h: "17:16"},
     {c: "CAM", pid: 1152154, n: "Tomás Pérez", para: "Porto", f: "Atlético-MG (X oficial, 1/1 17h12): o clube anunciou o fim do vínculo, encerrado em 31/12; estava emprestado pelo Porto, que tem contrato com ele até junho de 2029 (Transfermarkt); primeiro, Itatiaia (Rômulo Giacomin, 28/12 18h36)", d: "2027-01-01", h: "17:12"},
     {c: "CAP", pid: 140811, n: "Santos", fim: 1, f: "Athletico (X oficial, 31/12 15h27): o clube se despediu do goleiro, depois de 326 jogos; primeiro, Monique Vilela (TMC) e UmDois Esportes (Vinicius Cordeiro, 04/12 10h56): recusou a redução salarial pedida para renovar o contrato, que termina em 31/12; livre no mercado", d: "2026-12-31", h: "15:27"},
